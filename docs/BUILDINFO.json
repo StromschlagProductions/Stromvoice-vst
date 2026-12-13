@@ -2,16 +2,16 @@
   "product": "Stromvoice",
   "version": "0.1.0",
   "channel": "DEV",
-  "build_commit": "09ac6d860a10b2648c58a884fbdd137674daf17c",
-  "validation_run": "https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/49155235051",
+  "build_commit": "8b308fef81cbc289d76d07cce3831209bca9a894",
+  "validation_run": "https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/49156531897",
   "platform": "Windows x64 VST3, native GitHub Actions build (MSVC)",
   "juce_commit": "f72bad64d29715216226685810c5196bd0d79d77",
   "juce_archive_sha256": "53c9fc200c129a62bb6227d4951f324c8253a2f6743394ea9834aca6040e8cfb",
   "reference_tag": "v1.0",
   "reference_commit": "1dbd5a908664a2178f76e49331c991c08dc03e85",
-  "windows_plugin_sha256": "9cec3bc7a74c6090627061af5f7138552edb1a41b8eeea4c978c6b2163e1b179",
-  "windows_artifact_sha256": "2a993530b1bf8d06773a0f86274fef20d2f263ec8c5cf02bb849de94e31197f4",
-  "linux_artifact_sha256": "9671fde69c0f5f94f001440336c3d57430dc6c7fcde20258b3d18f7fdfbf2e6b",
+  "windows_plugin_sha256": "46df038b9d472d1920c1490be4a4f3b01f0e6860abcecc2bf785a915ac900cd8",
+  "windows_artifact_sha256": "b35e63b1140657919a077c337efa9d0be0ed1d66adfead2cd630666eede460b8",
+  "linux_artifact_sha256": "6f5cc62533589f4bcd5cc42f07a56e1f80fecfb5d373c5c2380557695e16479c",
   "vst3_classes": [
     {
       "CID": "ABCDEF019182FAEB5374726D5374766F",
@@ -35,7 +35,7 @@
     "CMakeLists.txt": "781fcb55f19dcbdd3e3f65a4b151cdbdd2a0db9ae47cfbca8972db924a52b2b3",
     "Source/EditorGeometry.h": "dd416a9e2739c6845439266c664e1b99a9f4abec29d1939c44e5273b766d6a66",
     "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
-    "Source/PluginEditor.cpp": "6b44e7fdb74b06035acf7035c378ab12d42542ebee13d4bfcef38016ef6a5fd3",
+    "Source/PluginEditor.cpp": "5af99613f0f23177d99dada4351fa1ef666cd166f6416c5a376515a3e38728bd",
     "Source/PluginEditor.h": "b4f3deb4e3d659e507a9521e1ea3138c5cf04f7fce277058ad8b335a1a6941ab",
     "Source/PluginProcessor.cpp": "cd3caf27174db5c555af6f26aaa2a4ee66ab3e627462461b42aa39fa62c56928",
     "Source/PluginProcessor.h": "2753fda214aa879ef3a60648bfb5c7a17a14cc83b4f29f616df09121ed3ce95b",
@@ -60,5 +60,6 @@
     "undefined": "passed",
     "scope": "DSP and complete JUCE Processor/GUI, Linux Debug -O1 -g1; default sanitizer runtime options",
     "log": "validation/linux-full-asan-ubsan.txt"
-  }
+  },
+  "gui_footer_version": "v0.1 DEV"
 }

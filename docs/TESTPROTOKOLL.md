@@ -15,7 +15,7 @@ Entwicklungsversion 0.1.0 zur manuellen Abnahme in Studio One Pro 8. Prüfung am
 | Quellpaket-JUCE gegen offizielles Archiv | 4.258 Dateien bytegleich; Archiv SHA256 53c9fc200c129a62bb6227d4951f324c8253a2f6743394ea9834aca6040e8cfb |
 | GUI-Komponenten / Original-Logo / Selawik / mic.svg gegen Stromclip v1.0 | Bytegleich; Referenzcommit 1dbd5a908664a2178f76e49331c991c08dc03e85 |
 
-Pipeline: https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/49155235051. Aktuelle Einzelprotokolle liegen unter validation/. SHA256 der Downloadpakete unter ../downloads/SHA256SUMS.txt. Das Windows-Plugin stammt unverändert aus dem nativen CI-Artefakt, nicht aus Cross-Compilation oder Wine.
+Pipeline: https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/49156531897. Aktuelle Einzelprotokolle liegen unter validation/. SHA256 der Downloadpakete unter ../downloads/SHA256SUMS.txt. Das Windows-Plugin stammt unverändert aus dem nativen CI-Artefakt, nicht aus Cross-Compilation oder Wine.
 
 ## Latenznachweis und Echtzeit
 
@@ -77,7 +77,7 @@ Native Windows-Screenshots aus dem erfolgreichen Build liegen direkt in docs/, w
 
 Echte JUCE-Editoren, kein HTML-Mockup: 75 % = 495×593, 100 % = 660×790, 125 % = 825×988, 150 % = 990×1185, 200 % = 1320×1580. Zusätzlich 100 % bei doppelter Pixelauflösung (1320×1580). Die Screenshots speisen das echte Plugin mit einem definierten synthetischen Testsignal; es werden keine erfundenen Analysekurven gezeichnet.
 
-Die Layoutprüfung verwendet die tatsächlich gezeichneten Caption-Rechtecke und verwendeten Schriftmaße: keine abgeschnittenen Texte, Überschneidungen oder außerhalb des Canvas liegenden Controls. Einheitlicher Content-Transform, Schrift-/Vektorneuzeichnung in Zielauflösung und Fenstergrößen-Recall sind geprüft. Produkttitel verwendet die eingebettete Selawik Bold 1.01 ohne OS-Fallback; Badgezentrum y=67,5 ist getestet. Ein 2×-Snapshot ist kein behaupteter manueller DAW-Test mit jeder Windows-DPI-Einstellung.
+Die Layoutprüfung verwendet die tatsächlich gezeichneten Caption-Rechtecke und verwendeten Schriftmaße: keine abgeschnittenen Texte, Überschneidungen oder außerhalb des Canvas liegenden Controls. Einheitlicher Content-Transform, Schrift-/Vektorneuzeichnung in Zielauflösung und Fenstergrößen-Recall sind geprüft. Die GUI-Fußzeile zeigt verbindlich v0.1 DEV. Der Produkttitel verwendet die eingebettete Selawik Bold 1.01 ohne OS-Fallback; Badgezentrum y=67,5 ist getestet. Ein 2×-Snapshot ist kein behaupteter manueller DAW-Test mit jeder Windows-DPI-Einstellung.
 
 ## Offen für die manuelle Abnahme
 

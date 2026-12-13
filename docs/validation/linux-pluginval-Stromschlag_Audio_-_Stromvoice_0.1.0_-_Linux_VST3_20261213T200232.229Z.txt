@@ -1,13 +1,13 @@
-Random seed: 0x4097c7d
+Random seed: 0x321cc7b
 Validation started
 Strictness level: 8
 -----------------------------------------------------------------
-Starting tests in: pluginval / Scan for plugins located in: D:\a\Stromvoice-vst\Stromvoice-vst\build\Stromvoice_artefacts\Release\VST3\Stromvoice.vst3...
+Starting tests in: pluginval / Scan for plugins located in: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3...
 Num plugins found: 1
 
-Testing plugin: VST3-Stromvoice-dd00db00-bcf6632c
+Testing plugin: VST3-Stromvoice-ba044981-bcf6632c
 Stromschlag Audio: Stromvoice v0.1.0
-Completed tests in pluginval / Scan for plugins located in: D:\a\Stromvoice-vst\Stromvoice-vst\build\Stromvoice_artefacts\Release\VST3\Stromvoice.vst3
+Completed tests in pluginval / Scan for plugins located in: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3
 -----------------------------------------------------------------
 Starting tests in: pluginval / Open plugin (cold)...
 Completed tests in pluginval / Open plugin (cold)

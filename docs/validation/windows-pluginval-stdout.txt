@@ -1,5 +1,5 @@
 Started validating: D:\a\Stromvoice-vst\Stromvoice-vst\build\Stromvoice_artefacts\Release\VST3\Stromvoice.vst3
-Random seed: 0x4097c7d
+Random seed: 0x3dafdce
 Validation started
 Strictness level: 8
 -----------------------------------------------------------------
