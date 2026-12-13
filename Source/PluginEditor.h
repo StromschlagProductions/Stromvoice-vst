@@ -1,35 +1,56 @@
 #pragma once
-#include "PluginProcessor.h"
 #include "LiveSeries.h"
-class StromvoiceEditor final : public juce::AudioProcessorEditor, private juce::Timer {
-public:
-    explicit StromvoiceEditor(StromvoiceProcessor&);
+#include "PluginProcessor.h"
+class StromvoiceEditor final : public juce::AudioProcessorEditor, private juce::Timer
+{
+  public:
+    explicit StromvoiceEditor(StromvoiceProcessor &);
     ~StromvoiceEditor() override;
-    void paint(juce::Graphics& g) override {g.fillAll(live::chassis);}
+    void paint(juce::Graphics &g) override
+    {
+        g.fillAll(live::chassis);
+    }
     void resized() override;
-    void refreshVisualisation(){timerCallback();}
+    void refreshVisualisation()
+    {
+        timerCallback();
+    }
     juce::StringArray layoutProblems() const;
-    float contentScale() const noexcept {return scale;}
-private:
-    struct Content final : juce::Component {
-        explicit Content(StromvoiceEditor& e):owner(e){}
-        void paint(juce::Graphics& g) override {owner.paintContent(g);}
-        StromvoiceEditor& owner;
+    float contentScale() const noexcept
+    {
+        return scale;
+    }
+
+  private:
+    struct Content final : juce::Component
+    {
+        explicit Content(StromvoiceEditor &e) : owner(e) {}
+        void paint(juce::Graphics &g) override
+        {
+            owner.paintContent(g);
+        }
+        StromvoiceEditor &owner;
     };
     void timerCallback() override;
-    void paintContent(juce::Graphics&);
-    void drawSpectrum(juce::Graphics&);
+    void paintContent(juce::Graphics &);
+    void drawSpectrum(juce::Graphics &);
     std::vector<live::Caption> captions() const;
     int fittedWidth(int) const;
-    StromvoiceProcessor& processor;live::Look look;Content content{*this};
-    std::array<juce::Slider,3> macro;
-    juce::Slider input,output;
-    juce::TextButton learn{"LEARN VOICE"},cancel{"CANCEL"},reset{"RESET"},bypass{"BYPASS"};
-    juce::TooltipWindow tips{this,600};
-    std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>,5> attachments;
+    StromvoiceProcessor &processor;
+    live::Look look;
+    Content content{*this};
+    std::array<juce::Slider, 3> macro;
+    juce::Slider input, output;
+    juce::TextButton learn{"LEARN VOICE"}, cancel{"CANCEL"}, reset{"RESET"}, bypass{"BYPASS"};
+    juce::TooltipWindow tips{this, 600};
+    std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>, 5> attachments;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> bypassAttachment;
-    juce::Image logo;voice::MeterFrame frame;std::array<double,voice::bands> spectrum{};
-    float scale=1;bool sizeReady=false;int clipFrames=0;
+    juce::Image logo;
+    voice::MeterFrame frame;
+    std::array<double, voice::bands> spectrum{};
+    float scale = 1;
+    bool sizeReady = false;
+    int clipFrames = 0;
     juce::Rectangle<int> lastUserArea;
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(StromvoiceEditor)
 };

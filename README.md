@@ -8,6 +8,10 @@ Kausale Verarbeitung mit 0 Samples Transport- und Host-Latenz. Keine Aufnahme wi
 
 Dies ist eine Entwicklungsversion zur manuellen Abnahme in Studio One Pro 8, kein offizielles Release.
 
+[Installation und Bedienung](docs/INSTALLATION.md) · [DSP und Parameter](docs/TECHNIK.md) · [Designreferenz](docs/DESIGNREFERENZ.md)
+
+Die fertigen DEV-Pakete, Prüfsummen und das Testprotokoll werden unter `downloads/` bzw. `docs/TESTPROTOKOLL.md` abgelegt. Es wird kein offizieller GitHub-Release angelegt.
+
 ## Bauen
 
 CMake ≥3.22, C++17, JUCE 8.0.9 (Commit fest im CMake-Build). Das vollständige Quellpaket enthält JUCE unter `third_party/JUCE`.

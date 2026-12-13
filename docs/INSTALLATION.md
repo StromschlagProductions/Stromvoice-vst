@@ -1,0 +1,38 @@
+# Installation · Stromvoice 0.1 DEV
+
+## Windows x64 / Studio One Pro 8
+
+1. Windows-x64-VST3-ZIP entpacken. Den vollständigen Ordner **Stromvoice.vst3** kopieren, einschließlich `Contents` und aller Unterordner.
+2. Ziel: `C:\Program Files\Common Files\VST3\Stromvoice.vst3`. Das Kopieren kann Administratorrechte benötigen. Alternativ einen eigenen VST3-Suchpfad verwenden, sofern der Host das unterstützt.
+3. Studio One neu starten oder Plugins neu scannen. Effekt **Stromvoice** von **Stromschlag Audio** auf den Sprachkanal laden.
+4. Zunächst Input und Output auf 0 dB lassen. CLEAN 25 %, ENHANCE 50 %, DYNAMICS 40 % sind die universellen Werkseinstellungen.
+5. Mikrofonvorverstärker so einstellen, dass laute Sprechstellen nicht am Audiointerface übersteuern. LEARN VOICE starten und 25 Sekunden natürlich sprechen: lautere und leisere Stellen sowie kurze Sprechpausen. CALIBRATED bestätigt die Übernahme.
+6. Output so einstellen, dass der nachfolgende Signalweg nicht übersteuert. CLIP warnt bei Sample-Peaks ab 0 dBFS und bleibt etwa drei Sekunden sichtbar. Bei Bedarf Stromclip separat nachschalten.
+
+Das ZIP enthält keine Installationssoftware und schreibt keine Registrierungseinträge. Zum Entfernen DAW schließen und den Ordner Stromvoice.vst3 löschen. Eine ältere DEV-Fassung desselben Plugins vorher sichern und ersetzen, nicht parallel unter anderem Dateinamen installieren. Plugin-ID und Parameternamen bleiben bei diesem Produkt eindeutig.
+
+## Bedienung
+
+- **CLEAN:** begrenzte Absenkung in Pausen. 0 % deaktiviert den Expander. Bei unklarer Sprachaktivität arbeitet er zurückhaltend.
+- **ENHANCE:** Stärke der konservativen EQ-Korrektur und des De-Essers. 0 % deaktiviert beide; der kausale Low Cut bleibt aktiv.
+- **DYNAMICS:** Sprachkompression und fest begrenzte Pegelkompensation. 0 % deaktiviert beides. Absichtliches Flüstern wird nicht auf laute Sprache normalisiert.
+- **INPUT / OUTPUT:** Werte anklicken und eintippen, per Maus ziehen oder +/- benutzen; −24 bis +24 dB. Doppelklick auf einen Klangregler setzt dessen Werkseinstellung, auf Gain 0 dB.
+- **LEARN VOICE:** 25 Sekunden Analyse. Speichern/Projekt-Recall enthält die gültige Kalibrierung, keine Sprachaufnahme.
+- **CANCEL:** Analyse abbrechen, bisherige Kalibrierung bleibt gültig.
+- **RESET:** nur Kalibrierung zurücksetzen; Klangregler und Gains bleiben unverändert.
+- **BYPASS:** vollständiges Originalsignal einschließlich Umgehung beider Gains und Low Cut. Der Übergang wird geglättet. Keine automatische Vergleichslautheit im Plugin; Input-/Output-Pegel vor dem Vergleich bewusst einstellen.
+- Sichtbarer Griff rechts unten: proportional 75–200 %. Fenstergröße wird im Projektzustand gespeichert und auf die verfügbare Bildschirmfläche begrenzt.
+
+Gold zeigt die tatsächliche EQ-/Low-Cut-Kurve (linke dB-Skala), Graublau das gemessene Eingangs-Bandspektrum (rechte dBFS-Skala). EXP, COMP und DE-ESS zeigen die tatsächlich angewendete Reduktion in dB. Input und Output zeigen Sample-Peaks in dBFS.
+
+## Analysehinweise
+
+READY ist sofort verwendbar. Bei INSUFFICIENT SIGNAL länger/deutlicher sprechen; bei NEED SPEECH PAUSES kurze natürliche Pausen einfügen. INPUT CLIPPED erfordert eine niedrigere Mikrofonvorverstärkung. INPUT GAIN CHANGED verlangt einen neuen Durchlauf mit festem Input Gain. UNSUITABLE SIGNAL kann bei Ton-/Musikmaterial erscheinen. CANCELLED bestätigt den Abbruch. Fehlversuche ersetzen keine gültige Kalibrierung.
+
+Die Erkennung ist eine statistische Heuristik, keine semantische Spracherkennung. Hintergrundgeräusche gleichzeitig mit Sprache werden nicht separat entfernt. Die natürliche Wirkung der DEV-Fassung ist anhand des eigenen Mikrofons, Raums und Sprechstils abzunehmen.
+
+## Grenzen und Abnahme
+
+Kein Hard Clipper und kein Lookahead-Limiter: Ausgangsspitzen sind nicht absolut begrenzt. Keine True-Peak-Garantie. Keine Rückkopplungssicherheit; erhöhte Verstärkung bei Live-Beschallung mit Mikrofon-/Lautsprecheraufstellung und verfügbarem Gain-before-feedback berücksichtigen.
+
+0 Samples bedeutet zusätzliche Plugin-Transportlatenz, nicht die Gesamtlatenz aus Audiointerface, Treiber und Host. Kausale Filter besitzen frequenzabhängige Phase und Gruppenlaufzeit. Studio-One- und manuelle Hörabnahme durch den Auftraggeber stehen aus; automatisierte Prüfungen ersetzen sie nicht.

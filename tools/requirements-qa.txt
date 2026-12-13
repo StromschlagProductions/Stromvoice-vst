@@ -1,0 +1,5 @@
+# Offline comparison tooling only; not a plug-in runtime dependency.
+numpy==2.5.5
+scipy==1.17.0
+soundfile==0.14.0
+pyloudnorm==0.2.0
