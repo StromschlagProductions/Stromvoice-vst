@@ -46,6 +46,7 @@ class StromvoiceEditor final : public juce::AudioProcessorEditor, private juce::
     std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>, 5> attachments;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> bypassAttachment;
     juce::Image logo;
+    std::unique_ptr<juce::Drawable> productIcon;
     voice::MeterFrame frame;
     std::array<double, voice::bands> spectrum{};
     float scale = 1;

@@ -13,6 +13,15 @@ int main()
     try
     {
         juce::ScopedJuceInitialiser_GUI gui;
+        const auto titleFont = live::productFont();
+        check(titleFont.getTypefacePtr() != nullptr && titleFont.getTypefacePtr()->getName() == "Selawik",
+              "embedded product font");
+        check(titleFont.getTypefaceStyle() == "Bold" && !titleFont.getFallbackEnabled(),
+              "real bold face, no OS fallback");
+        check(std::abs(titleFont.getHeight() - 38) < .01f, "release title font height");
+        const auto badge = live::ZeroLatencyBadge::alignedRight(636, 67.5f);
+        check(std::abs(badge.getCentreY() - 67.5f) < .01f && badge.getHeight() == 64,
+              "release badge alignment");
         juce::MidiBuffer midi;
         auto p = std::make_unique<StromvoiceProcessor>();
         check(p->getName() == "Stromvoice", "DAW product name");

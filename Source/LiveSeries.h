@@ -1,17 +1,27 @@
 #pragma once
 #include <juce_gui_basics/juce_gui_basics.h>
-// Shared LIVE SERIES palette and controls for STROMVOICE / STROMFINAL.
+#include <array>
+#include "ProductTypography.h"
+// Shared LIVE SERIES reference: Stromclip, Stromvoice, Stromspacer, Stromfinal.
 namespace live {
 inline juce::Font font(float size,bool bold=false) {
     return juce::Font(juce::FontOptions(juce::Font::getDefaultSansSerifFontName(),size,bold?juce::Font::bold:juce::Font::plain));
 }
+enum class FontRole { functional, productTitle };
 struct Caption {
     juce::String text; juce::Rectangle<int> bounds; float size; juce::Colour colour; int align; bool bold;
-    Caption(juce::String t,juce::Rectangle<int> r,float h,juce::Colour c,int a=juce::Justification::centredLeft,bool b=false)
-        :text(std::move(t)),bounds(r),size(h),colour(c),align(a),bold(b) {}
-    Caption(const char* t,juce::Rectangle<int> r,float h,juce::Colour c,int a=juce::Justification::centredLeft,bool b=false)
-        :Caption(juce::String::fromUTF8(t),r,h,c,a,b) {}
+    FontRole role;
+    Caption(juce::String t,juce::Rectangle<int> r,float h,juce::Colour c,int a=juce::Justification::centredLeft,bool b=false,FontRole f=FontRole::functional)
+        :text(std::move(t)),bounds(r),size(h),colour(c),align(a),bold(b),role(f) {}
+    Caption(const char* t,juce::Rectangle<int> r,float h,juce::Colour c,int a=juce::Justification::centredLeft,bool b=false,FontRole f=FontRole::functional)
+        :Caption(juce::String::fromUTF8(t),r,h,c,a,b,f) {}
 };
+inline juce::Font captionFont(const Caption& c) {
+    return c.role==FontRole::productTitle?productFont(c.size):font(c.size,c.bold);
+}
+inline void label(juce::Graphics& g,const Caption& c) {
+    g.setColour(c.colour);g.setFont(captionFont(c));g.drawText(c.text,c.bounds,c.align);
+}
 inline const juce::Colour chassis{0xff15191e},display{0xff090d11},control{0xff272d34},gold{0xffe0aa5a},
     selected{0xff76542c},signal{0xff77c4a2},status{0xff79d5a0},activity{0xffd6a057},
     secondary{0xffaab4be},text{0xffeeeeee},line{0xff39434d},ivory{0xffc6b99b},input{0xff8296a8};
@@ -27,6 +37,26 @@ inline void label(juce::Graphics& g,const char* s,juce::Rectangle<int> r,float s
 inline void panel(juce::Graphics& g,juce::Rectangle<float> r,juce::Colour c=display) {
     g.setColour(c); g.fillRoundedRectangle(r,9); g.setColour(line); g.drawRoundedRectangle(r,9,1);
 }
+// Fixed zero-latency status; use only for verified zero-sample signal paths.
+struct ZeroLatencyBadge {
+    static juce::Rectangle<float> alignedRight(float right,float axisY) {
+        return {right-170.0f,axisY-32.0f,170.0f,64.0f};
+    }
+    static std::array<Caption,2> captions(juce::Rectangle<float> r) {
+        const int x=juce::roundToInt(r.getX());
+        return {{
+            {"ZERO LATENCY",{x+25,juce::roundToInt(r.getY()+7.5f),136,23},14,status,juce::Justification::centredLeft,true},
+            {"0 SAMPLES / 0.00 ms",{x+11,juce::roundToInt(r.getY()+33.5f),151,23},13,secondary}
+        }};
+    }
+    static void paintFrame(juce::Graphics& g,juce::Rectangle<float> r) {
+        panel(g,r);g.setColour(status);g.fillEllipse(r.getX()+11,r.getY()+16,6,6);
+    }
+    static void paint(juce::Graphics& g,juce::Rectangle<float> r) {
+        paintFrame(g,r);
+        for(const auto& c:captions(r))label(g,c.text,c.bounds,c.size,c.colour,c.align,c.bold);
+    }
+};
 // Lucide audio-waveform path, ISC notice in Assets/LUCIDE-LICENSE.
 inline void waveformIcon(juce::Graphics& g,float x,float y,float size) {
     const float s=size/24;

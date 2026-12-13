@@ -62,3 +62,5 @@ Alle IDs haben JUCE-Parameter-Versionshint 1. Analyse starten/abbrechen/zurücks
 ## Plattform und Grenzen
 
 44,1 und 48 kHz sind primär; Tests umfassen weitere Raten bis 384 kHz, Engine akzeptiert technisch 8…768 kHz. Frequenzen werden unter Nyquist begrenzt; bei niedrigen Raten fehlen naturgemäß obere Sprachbänder, daher ist die Kalibrierung dort eingeschränkt. Keine Aussage über Mikrofonqualität, Rückkopplungssicherheit, absolute Peak-Limits oder perfekte semantische Spracherkennung. Windows x64 VST3 ist primäres Format, Linux dient zusätzlicher Verifikation. Keine Zusatz-Effekte, keine Musikanalyse und kein Stromspacer.
+
+Die endgültige GUI folgt Stromclip v1.0 mit eingebetteter Selawik-Bold-Produktschrift und gemeinsamem ZeroLatencyBadge; Herkunft und Kopierumfang siehe DESIGNREFERENZ.md.

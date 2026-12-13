@@ -3,6 +3,8 @@
 #include <complex>
 namespace
 {
+constexpr float headerAxis = 67.5f;
+const auto latencyBadge = live::ZeroLatencyBadge::alignedRight(636, headerAxis);
 const juce::Rectangle<float> displayBox{24, 144, 612, 230}, plot{66, 198, 520, 126};
 float xFor(double hz)
 {
@@ -55,6 +57,12 @@ StromvoiceEditor::StromvoiceEditor(StromvoiceProcessor &p) : AudioProcessorEdito
     addAndMakeVisible(content);
     logo =
         juce::ImageCache::getFromMemory(BinaryData::stromschlaglogo_png, BinaryData::stromschlaglogo_pngSize);
+    auto svg = juce::parseXML(juce::String::fromUTF8(BinaryData::mic_svg, BinaryData::mic_svgSize));
+    if (svg)
+    {
+        svg->setAttribute("stroke", "#E0AA5A");
+        productIcon = juce::Drawable::createFromSVG(*svg);
+    }
     const std::array<const char *, 3> names{"CLEAN", "ENHANCE", "DYNAMICS"};
     const std::array<const char *, 3> tooltips{
         "Sanfte Hintergrundabsenkung in Pausen. Maximal 12 dB bei 100 %. 0 % deaktiviert den Expander. Keine "
@@ -280,10 +288,10 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
     constexpr int left = juce::Justification::centredLeft, centre = juce::Justification::centred,
                   right = juce::Justification::centredRight;
     std::vector<Caption> result{
-        {"STROMVOICE", {163, 35, 295, 64}, 38, text, left, true},
+        {"STROMVOICE", {163, 35, 295, 65}, 38, text, left, true, FontRole::productTitle},
         {"ZERO LATENCY NARRATOR CHANNEL", {126, 101, 510, 24}, 14, gold},
-        {"ZERO LATENCY", {491, 34, 136, 23}, 14, status, left, true},
-        {"0 SAMPLES / 0.00 ms", {477, 60, 151, 23}, 13, secondary},
+        ZeroLatencyBadge::captions(latencyBadge)[0],
+        ZeroLatencyBadge::captions(latencyBadge)[1],
         {"VOICE OPTIMIZATION", {42, 155, 240, 25}, 14, secondary, left, true},
         {"INPUT", {329, 157, 60, 23}, 13, live::input},
         {"EQ + LOW CUT", {422, 157, 192, 23}, 13, gold, right},
@@ -340,24 +348,9 @@ void StromvoiceEditor::paintContent(juce::Graphics &g)
     g.setColour(live::line);
     g.drawHorizontalLine(131, 24, 636);
     g.drawImageWithin(logo, 24, 25, 85, 85, juce::RectanglePlacement::centred);
-    // Lucide mic: rect(9,2,6,12), path M5 10v2a7 7 0 0 0 14 0v-2 M12 19v3 M8 22h8.
-    const float x = 126, y = 50, s = 30.f / 24;
-    g.setColour(live::gold);
-    g.drawRoundedRectangle(x + 9 * s, y + 2 * s, 6 * s, 12 * s, 3 * s, 1.8f * s);
-    juce::Path mic;
-    mic.startNewSubPath(x + 5 * s, y + 10 * s);
-    mic.lineTo(x + 5 * s, y + 12 * s);
-    mic.cubicTo(x + 5 * s, y + 21.33f * s, x + 19 * s, y + 21.33f * s, x + 19 * s, y + 12 * s);
-    mic.lineTo(x + 19 * s, y + 10 * s);
-    mic.startNewSubPath(x + 12 * s, y + 19 * s);
-    mic.lineTo(x + 12 * s, y + 22 * s);
-    mic.startNewSubPath(x + 8 * s, y + 22 * s);
-    mic.lineTo(x + 16 * s, y + 22 * s);
-    g.strokePath(mic,
-                 juce::PathStrokeType(1.8f * s, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
-    live::panel(g, {466, 25, 170, 64});
-    g.setColour(live::status);
-    g.fillEllipse(477, 43, 6, 6);
+    if (productIcon)
+        productIcon->drawWithin(g, {126, headerAxis - 15, 30, 30}, juce::RectanglePlacement::centred, 1);
+    live::ZeroLatencyBadge::paintFrame(g, latencyBadge);
     drawSpectrum(g);
     for (int side = 0; side < 2; ++side)
     {
@@ -377,7 +370,7 @@ void StromvoiceEditor::paintContent(juce::Graphics &g)
     g.drawHorizontalLine(581, 24, 636);
     g.drawHorizontalLine(761, 24, 636);
     for (const auto &c : captions())
-        live::label(g, c.text, c.bounds, c.size, c.colour, c.align, c.bold);
+        live::label(g, c);
 }
 juce::StringArray StromvoiceEditor::layoutProblems() const
 {
@@ -388,7 +381,7 @@ juce::StringArray StromvoiceEditor::layoutProblems() const
         const auto &c = labels[i];
         if (!content.getLocalBounds().contains(c.bounds))
             problems.add("Outside canvas: " + c.text);
-        if (juce::GlyphArrangement::getStringWidth(live::font(c.size, c.bold), c.text) >
+        if (juce::GlyphArrangement::getStringWidth(live::captionFont(c), c.text) >
             float(c.bounds.getWidth()) + 1)
             problems.add("Text truncated: " + c.text);
         if (c.size > float(c.bounds.getHeight()))
