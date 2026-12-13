@@ -1,0 +1,145 @@
+{
+  "source": "https://www.openslr.org/12",
+  "license": "CC BY 4.0",
+  "attribution": "LibriSpeech, Vassil Panayotov, Daniel Povey et al., derived from LibriVox audiobooks",
+  "rate": 48000,
+  "listening_test": false,
+  "speakers": [
+    {
+      "learn_status": 2,
+      "render_seconds": 1.51106,
+      "audio_seconds": 41.92,
+      "gr_mean": [
+        0.0275867,
+        0.494027,
+        0.735485
+      ],
+      "gr_max": [
+        2.68021,
+        3.27848,
+        2.25
+      ],
+      "profile": [
+        75,
+        0.4,
+        -1.39973,
+        -0.718976,
+        -29,
+        -47,
+        -34.0291,
+        4800,
+        0,
+        -29,
+        -6.01142,
+        -52,
+        28,
+        0.6,
+        1,
+        3000,
+        0
+      ],
+      "speaker": "6930",
+      "sources": [
+        {
+          "file": "6930-75918-0000.flac",
+          "sha256": "9ce35224156f071ab58eb7feb8a5ceae600f6f9f353da2a6cbf797b6b1ac8a23"
+        },
+        {
+          "file": "6930-75918-0002.flac",
+          "sha256": "74ecfd628f49dca71995972c075fcc9904df804d49a4eb5b11fb712b3584f789"
+        },
+        {
+          "file": "6930-75918-0004.flac",
+          "sha256": "e1c4755c2febfc6b77fde418821c57e2e980d84d4c79a73ff60c6e6dfc794eac"
+        },
+        {
+          "file": "6930-75918-0005.flac",
+          "sha256": "ccc0da025ef4f4596a4e70fbde291527d140364166d19d9bb516a48407b3491e"
+        },
+        {
+          "file": "6930-75918-0006.flac",
+          "sha256": "4bed112ebfdba58ec061abd3fe013f89946863e9c51e8a83b50a5eb7afb9ce65"
+        },
+        {
+          "file": "6930-75918-0007.flac",
+          "sha256": "059969de8f6b780e1a4982805e977c3e73e40d3759c8fa8cb0cb8fabd9eb5b27"
+        }
+      ],
+      "before_lufs": -26.637973525359342,
+      "processed_lufs": -28.455352835448647,
+      "match_db": 1.8173793100893043,
+      "matched_lufs": -26.63797352535934,
+      "input_peak_dbfs": -6.011423192893902,
+      "output_peak_dbfs": -5.874173051875976,
+      "comparison_seconds": 15.92
+    },
+    {
+      "learn_status": 2,
+      "render_seconds": 1.3618,
+      "audio_seconds": 42.9,
+      "gr_mean": [
+        0.0644756,
+        0.872245,
+        0.133426
+      ],
+      "gr_max": [
+        2.62972,
+        3.67462,
+        2.25
+      ],
+      "profile": [
+        60,
+        -2.5,
+        1.8,
+        0.619475,
+        -24,
+        -43,
+        -37.1829,
+        4800,
+        0,
+        -21,
+        -5.08184,
+        -48,
+        29,
+        0.76,
+        1,
+        560,
+        0
+      ],
+      "speaker": "1320",
+      "sources": [
+        {
+          "file": "1320-122617-0002.flac",
+          "sha256": "c567f708d614c54f20e4727cdcb3cf81aaf434277bb180e878edc2118f5e4abc"
+        },
+        {
+          "file": "1320-122617-0003.flac",
+          "sha256": "bbe9ef85bbe228c73a414f064c9bd992c94135d73f9900b33104ad93c07d0594"
+        },
+        {
+          "file": "1320-122617-0012.flac",
+          "sha256": "6b5cd2c31ee61665ea0d81f2c76a1f2c32cb4f46e5ec5861bd9157e262785252"
+        },
+        {
+          "file": "1320-122617-0022.flac",
+          "sha256": "9c4d285c536c8562a3b9add558d159b84c5b3d8c27922669906ae8da831fc25c"
+        },
+        {
+          "file": "1320-122617-0025.flac",
+          "sha256": "f4ced0ed4c93b6419b189fa02344e85c629f697581f62bde20c89b74b6cb6391"
+        },
+        {
+          "file": "1320-122617-0026.flac",
+          "sha256": "8e46137d386c181c23a97932fb560a1fffa0b8e635bfe38c81c6f0791dbbe9ed"
+        }
+      ],
+      "before_lufs": -21.72989041570861,
+      "processed_lufs": -23.311938543923947,
+      "match_db": 1.5820481282153374,
+      "matched_lufs": -21.729890415708606,
+      "input_peak_dbfs": -4.612048286868507,
+      "output_peak_dbfs": -5.8007543279103615,
+      "comparison_seconds": 16.9
+    }
+  ]
+}

@@ -25,6 +25,8 @@ Das ZIP enthält keine Installationssoftware und schreibt keine Registrierungsei
 
 Gold zeigt die tatsächliche EQ-/Low-Cut-Kurve (linke dB-Skala), Graublau das gemessene Eingangs-Bandspektrum (rechte dBFS-Skala). EXP, COMP und DE-ESS zeigen die tatsächlich angewendete Reduktion in dB. Input und Output zeigen Sample-Peaks in dBFS.
 
+Der Host muss den Sprachkanal während LEARN VOICE mit Audiosamples versorgen; bei Live-Eingang das Eingangsmonitoring einschalten. Die 25 Sekunden beziehen sich auf verarbeitete Audiozeit.
+
 ## Analysehinweise
 
 READY ist sofort verwendbar. Bei INSUFFICIENT SIGNAL länger/deutlicher sprechen; bei NEED SPEECH PAUSES kurze natürliche Pausen einfügen. INPUT CLIPPED erfordert eine niedrigere Mikrofonvorverstärkung. INPUT GAIN CHANGED verlangt einen neuen Durchlauf mit festem Input Gain. UNSUITABLE SIGNAL kann bei Ton-/Musikmaterial erscheinen. CANCELLED bestätigt den Abbruch. Fehlversuche ersetzen keine gültige Kalibrierung.

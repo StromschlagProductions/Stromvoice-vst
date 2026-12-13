@@ -10,7 +10,14 @@ Dies ist eine Entwicklungsversion zur manuellen Abnahme in Studio One Pro 8, kei
 
 [Installation und Bedienung](docs/INSTALLATION.md) · [DSP und Parameter](docs/TECHNIK.md) · [Designreferenz](docs/DESIGNREFERENZ.md)
 
-Die fertigen DEV-Pakete, Prüfsummen und das Testprotokoll werden unter `downloads/` bzw. `docs/TESTPROTOKOLL.md` abgelegt. Es wird kein offizieller GitHub-Release angelegt.
+## DEV-Downloads
+
+- [Windows x64 VST3](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.1/downloads/Stromvoice-0.1-DEV-Windows-x64-VST3.zip)
+- [Vollständiger Quellcode einschließlich JUCE](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.1/downloads/Stromvoice-0.1-DEV-Source.zip)
+- [Pegelangepasster A/B-Sprachvergleich](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.1/downloads/Stromvoice-0.1-DEV-AB-Sprachvergleich.zip)
+- [SHA256-Prüfsummen](downloads/SHA256SUMS.txt) · [Testprotokoll](docs/TESTPROTOKOLL.md) · [Build-/Herkunftsnachweis](docs/BUILDINFO.json) · [Windows-GUI](docs/Stromvoice-0.1-DEV-100.png)
+
+Keine offizielle Veröffentlichung, kein Bundle- oder Homepage-Eingriff. Native Windows- und Linux-Prüfungen sind dokumentiert; die manuelle Studio-One-Pro-8- und Hörabnahme durch den Auftraggeber steht aus.
 
 ## Bauen
 

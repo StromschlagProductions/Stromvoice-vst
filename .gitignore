@@ -3,3 +3,6 @@ third_party/JUCE/
 pluginval*/
 *.log
 .DS_Store
+
+__pycache__/
+*.pyc

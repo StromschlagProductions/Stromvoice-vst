@@ -1,0 +1,36 @@
+UpdateCTestConfiguration  from :D:/a/Stromvoice-vst/Stromvoice-vst/build/DartConfiguration.tcl
+Parse Config file:D:/a/Stromvoice-vst/Stromvoice-vst/build/DartConfiguration.tcl
+Test project D:/a/Stromvoice-vst/Stromvoice-vst/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: DSP
+
+1: Test command: D:\a\Stromvoice-vst\Stromvoice-vst\build\Release\DSPTests.exe
+1: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build
+1: Test timeout computed to be: 1500
+1: Low cut 20/1000 Hz: -22.9832 dB
+1: Expander quiet attenuation: -12 dB
+1: Compressor net at -3.74 dBFS peak: -9.30935 dB
+1: De-esser 6.8kHz maximum reduction: 4.5 dB
+1: Burst response: comp first/last attack=3.85588/7.74764 dB; exp at 50/500ms=0/11.575 dB; comp after 1s=0.154883 dB
+1: Synthetic speech learn status: 2
+1: Stereo 26.77s DSP + synthetic generator wall time: 0.701218 s
+1: PASS 95663 checks
+1/2 Test #1: DSP ..............................   Passed    2.52 sec
+test 2
+    Start 2: Processor
+
+2: Test command: D:\a\Stromvoice-vst\Stromvoice-vst\build\ProcessorTests_artefacts\Release\ProcessorTests.exe
+2: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build
+2: Test timeout computed to be: 1500
+2: PASS 135 processor/GUI checks
+2/2 Test #2: Processor ........................   Passed    0.77 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   3.32 sec
