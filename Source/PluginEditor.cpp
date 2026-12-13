@@ -10,7 +10,7 @@ juce::String learnText(voice::LearnStatus s) {
     using S=voice::LearnStatus;
     switch(s){case S::Ready:return "READY";case S::Learning:return "LEARNING";case S::Calibrated:return "CALIBRATED";
         case S::Clipped:return "INPUT CLIPPED";case S::NoPauses:return "NEED SPEECH PAUSES";case S::Unsuitable:return "UNSUITABLE SIGNAL";
-        case S::InputChanged:return "INPUT GAIN CHANGED";case S::Cancelled:return "CANCELLED";default:return "INSUFFICIENT SIGNAL";}
+        case S::Insufficient:return "INSUFFICIENT SIGNAL";case S::InputChanged:return "INPUT GAIN CHANGED";case S::Cancelled:return "CANCELLED";default:return "INSUFFICIENT SIGNAL";}
 }
 }
 StromvoiceEditor::StromvoiceEditor(StromvoiceProcessor& p):AudioProcessorEditor(p),processor(p) {

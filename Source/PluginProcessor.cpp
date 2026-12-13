@@ -58,7 +58,7 @@ void StromvoiceProcessor::setStateInformation(const void* data,int bytes) {
             if(!profile.plausible())return;
         } else {
             const auto id=child["id"].toString();const double v=double(child["value"]);if(!std::isfinite(v))return;
-            auto it=std::find(ids.begin(),ids.end(),id);if(it==ids.end())return;
+            auto it=std::find_if(ids.begin(),ids.end(),[&](const char* key){return id==juce::String(key);});if(it==ids.end())return;
             const size_t index=size_t(it-ids.begin());if(found[index])return;found[index]=true;
             const bool db=index==0||index==4;
             if(v<(db?-24:0)||v>(db?24:index==5?1:100)||(index==5&&v!=0&&v!=1))return;
