@@ -22,3 +22,7 @@ Stromvoice-Grundfläche 660 × 790, um drei gleich große Klangregler, Spektrum,
 Input und Output sind kompakte editierbare Zahlenfelder. Der Goldverlauf zeigt die echte statische Filterübertragung einschließlich Low Cut; die dynamischen Reduktionen haben eigene dB-Anzeigen. Das Eingangs-Bandspektrum hat eine getrennte dBFS-Skala. Keine dekorativen Analysewerte.
 
 Die Grundgröße ist auf 100 % gut lesbar, der Griff skaliert alle Inhalte proportional. Auf Bildschirmen unter der Mindestfläche von 495 × 593 plus Fensterrahmen können Betriebssystem/Host zusätzliche Einschränkungen verursachen. Die Mindestgröße wird nicht zugunsten unlesbarer Schrift unterschritten. Tatsächliche Screenshots und geometrische Textprüfungen stehen im Testprotokoll.
+
+## Ergänzender Auftraggeber-Nachtrag
+
+Die Fußzeile verwendet verbindlich `v0.1 DEV` mit kleinem vorangestelltem v. Dies ergänzt die übernommene v1.0-Referenz für die gesamte LIVE SERIES. Am veröffentlichten Stromclip-Release oder dessen Binärdateien werden keine Änderungen vorgenommen.

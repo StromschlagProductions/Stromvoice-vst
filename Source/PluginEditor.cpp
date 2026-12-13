@@ -336,7 +336,7 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
          true},
         {"25 s · SPEAK WITH PAUSES", {326, 728, 296, 22}, 13, secondary, right},
         {"LIVE SERIES", {24, 765, 140, 22}, 12.5f, gold, left, true},
-        {"0.1 DEV", {232, 765, 190, 22}, 12.5f, secondary, centre},
+        {"v0.1 DEV", {232, 765, 190, 22}, 12.5f, secondary, centre},
         {"VST3", {523, 765, 100, 22}, 13, secondary, right}};
     return result;
 }
