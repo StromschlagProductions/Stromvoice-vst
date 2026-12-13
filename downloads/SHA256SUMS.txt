@@ -1,3 +1,3 @@
 ec0b14b26e84431b1e6155f3e2535ba432a9e5643e18c66d495c91f833560e1f  Stromvoice-0.1-DEV-AB-Sprachvergleich.zip
-b0acb478e428ce694bcbb02552ac873e8a9af5bf60e862f6422584e9b1756db3  Stromvoice-0.1-DEV-Source.zip
-a795aee840548ce52de3196dd243114da5b4a0c19af41b4f67e2c59850d98e9f  Stromvoice-0.1-DEV-Windows-x64-VST3.zip
+f2854196ed598e04d3e65a28e329e30649c002ff2879ca88385d6f9e60d26fa9  Stromvoice-0.1-DEV-Source.zip
+ee1420f76f80bd725c91f90576861e4e8da7365b6b6d3ca44f7892c0c4b53d22  Stromvoice-0.1-DEV-Windows-x64-VST3.zip
