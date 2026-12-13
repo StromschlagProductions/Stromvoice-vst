@@ -16,6 +16,11 @@ float eqY(double dB)
 {
     return plot.getCentreY() - float(std::clamp(dB, -6.0, 6.0)) * plot.getHeight() / 12;
 }
+juce::String peakText(float level)
+{
+    return voice::db(level) <= -90 ? juce::String::fromUTF8("≤−90 dBFS")
+                                   : juce::String(voice::db(level), 1) + " dBFS";
+}
 juce::String learnText(voice::LearnStatus s)
 {
     using S = voice::LearnStatus;
@@ -307,19 +312,15 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
          clipFrames > 0 ? juce::Colour(0xffeb8b78) : secondary,
          right,
          true},
-        {juce::String(std::max(-90.0, voice::db(frame.input)), 1) + " dBFS",
-         {28, 637, 126, 25},
-         13,
-         live::input},
+        {peakText(frame.input), {28, 637, 126, 25}, 13, live::input},
         {"EXP " + juce::String(frame.expander, 1) + " dB", {166, 637, 104, 25}, 13, activity, centre},
         {"COMP " + juce::String(frame.compressor, 1) + " dB", {278, 637, 104, 25}, 13, activity, centre},
         {"DE-ESS " + juce::String(frame.deesser, 1) + " dB", {390, 637, 108, 25}, 13, activity, centre},
-        {juce::String(std::max(-90.0, voice::db(frame.output)), 1) + " dBFS",
-         {510, 637, 122, 25},
-         13,
-         live::signal,
-         right},
-        {learnText(processor.engine.status.load()),
+        {peakText(frame.output), {510, 637, 122, 25}, 13, live::signal, right},
+        {learnText(processor.engine.status.load()) +
+             (processor.engine.status.load() == voice::LearnStatus::Learning
+                  ? " " + juce::String(int(std::round(processor.engine.progress.load() * 100))) + " %"
+                  : ""),
          {38, 728, 260, 22},
          13,
          processor.engine.status.load() == voice::LearnStatus::Calibrated ? status : secondary,

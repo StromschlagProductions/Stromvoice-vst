@@ -237,6 +237,35 @@ int main()
         zeros(*b, 48000, compensated);
         const double baseLevel = tone(*a, 1000, .08, 2), shiftedLevel = tone(*b, 1000, .08, 2, compensated);
         check(std::abs(db(shiftedLevel / baseLevel)) < .03, "input gain threshold compensation");
+        // Measure burst attack / release and pause hold independently of steady-state curves.
+        e = make();
+        Controls burst = neutral;
+        burst.clean = burst.dynamics = 100;
+        zeros(*e, 48000, burst);
+        e->monitor.enabled.store(true);
+        tone(*e, 1000, .4, .25, burst);
+        std::vector<MeterFrame> attack;
+        while (e->monitor.pop(f))
+            attack.push_back(f);
+        check(attack.size() >= 24 && attack.front().compressor > 0 &&
+                  attack.back().compressor > attack.front().compressor,
+              "compressor attack responds and builds density");
+        std::vector<MeterFrame> release;
+        for (int window = 0; window < 100; ++window)
+        {
+            zeros(*e, 480, burst);
+            while (e->monitor.pop(f))
+                release.push_back(f);
+        }
+        check(release.size() == 100, "10ms telemetry cadence");
+        check(release[4].expander < .05, "expander hold preserves a 50ms breath pause");
+        check(release[49].expander > 6 && release.back().expander <= 12.01,
+              "expander closes gently during a sustained pause");
+        check(release[9].compressor > release.back().compressor && release.back().compressor < .5,
+              "compressor releases without stuck gain reduction");
+        std::cout << "Burst response: comp first/last attack=" << attack.front().compressor << "/"
+                  << attack.back().compressor << " dB; exp at 50/500ms=" << release[4].expander << "/"
+                  << release[49].expander << " dB; comp after 1s=" << release.back().compressor << " dB\n";
         // Learn paths: success, silence, unsuitable material, no pauses, clipping, cancellation.
         e = make();
         learn(*e);

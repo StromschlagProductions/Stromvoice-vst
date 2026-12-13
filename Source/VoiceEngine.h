@@ -408,8 +408,10 @@ class Engine
         reference.prepare(sr, 200, profile.v[Profile::Reference]);
         resHz.prepare(sr, 200, profile.v[Profile::ResonanceHz]);
         resDb.prepare(sr, 200, profile.v[Profile::ResonanceDb]);
-        fastEnv = rmsEnv = deEnv = expReduction = slowReduction = fastReduction = deReduction = 0;
+        fastEnv = rmsEnv = expEnv = deEnv = expReduction = slowReduction = fastReduction = deReduction = 0;
         hold = 0;
+        expDetA = pole(.2, sr);
+        expDetR = pole(35, sr);
         rmsA = pole(25, sr);
         rmsR = pole(180, sr);
         peakA = pole(.8, sr);
@@ -501,6 +503,7 @@ class Engine
             if (status.load(std::memory_order_relaxed) == LearnStatus::Learning)
                 learner.samples += uint64_t(channels);
             // Linked detectors keep stereo position intact, including anti-phase input.
+            expEnv = follow(expEnv, detector, expDetA, expDetR);
             rmsEnv = follow(rmsEnv, detector * detector, rmsA, rmsR);
             fastEnv = follow(fastEnv, detector, peakA, peakR);
             deEnv = follow(deEnv, hfDetector * hfDetector, deEnvA, deEnvR);
@@ -514,7 +517,7 @@ class Engine
             else if (hold > 0)
                 --hold;
             const double expTarget =
-                hold > 0 ? 0 : std::min(12.0, kneeAbove(-level, -expThreshold, 8) * .65) * cl;
+                hold > 0 ? 0 : std::min(12.0, kneeAbove(-db(expEnv), -expThreshold, 8) * .65) * cl;
             expReduction = follow(expReduction, expTarget, expA, expR);
             const double slowTarget = kneeAbove(level, compThreshold.value + offset, 10) * (.32 * dy);
             const double fastTarget = kneeAbove(peakLevel, compThreshold.value + offset + 10, 6) * (.52 * dy);
@@ -559,10 +562,10 @@ class Engine
     Learner learner;
     Feature feature;
     MeterFrame meter;
-    double rmsEnv = 0, fastEnv = 0, deEnv = 0, expReduction = 0, slowReduction = 0, fastReduction = 0,
-           deReduction = 0;
-    double rmsA = 0, rmsR = 0, peakA = 0, peakR = 0, expA = 0, expR = 0, compA = 0, compR = 0, deA = 0,
-           deR = 0, deEnvA = 0, deEnvR = 0;
+    double rmsEnv = 0, expEnv = 0, fastEnv = 0, deEnv = 0, expReduction = 0, slowReduction = 0,
+           fastReduction = 0, deReduction = 0;
+    double expDetA = 0, expDetR = 0, rmsA = 0, rmsR = 0, peakA = 0, peakR = 0, expA = 0, expR = 0, compA = 0,
+           compR = 0, deA = 0, deR = 0, deEnvA = 0, deEnvR = 0;
     int hold = 0;
     void apply(const Profile &p) noexcept
     {
