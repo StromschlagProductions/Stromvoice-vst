@@ -4,16 +4,21 @@
 #include "VoiceEngine.h"
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <mutex>
+#include <thread>
 class StromvoiceProcessor final : public juce::AudioProcessor, private juce::Timer
 {
   public:
-    StromvoiceProcessor();
+    explicit StromvoiceProcessor(bool automaticAnalysis = true);
     ~StromvoiceProcessor() override
     {
         stopTimer();
+        stopWorker();
     }
     void prepareToPlay(double, int) override;
-    void releaseResources() override {}
+    void releaseResources() override
+    {
+        stopWorker();
+    }
     bool isBusesLayoutSupported(const BusesLayout &) const override;
     void processBlock(juce::AudioBuffer<float> &, juce::MidiBuffer &) override;
     void processBlock(juce::AudioBuffer<double> &, juce::MidiBuffer &) override;
@@ -84,6 +89,10 @@ class StromvoiceProcessor final : public juce::AudioProcessor, private juce::Tim
     voice::Profile currentProfile() const;
 
   private:
+    bool automaticAnalysis = true;
+    std::atomic<bool> workerRunning{false};
+    std::thread analysisThread;
+    void stopWorker();
     std::array<std::atomic<float> *, 6> raw{};
     std::atomic<int> uiWidth{live::EditorGeometry::width};
     void timerCallback() override;

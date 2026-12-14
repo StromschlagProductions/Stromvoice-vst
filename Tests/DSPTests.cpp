@@ -57,6 +57,7 @@ void zeros(Engine &e, int samples, Controls c = {})
         const int n = std::min(samples, 257);
         x.fill(0);
         e.process(p, 1, n, c);
+        e.serviceAnalysis();
         samples -= n;
     }
 }
@@ -74,6 +75,7 @@ double tone(Engine &e, double frequency, double amplitude, double seconds, Contr
             x[size_t(j)] =
                 amplitude * std::sin(2 * pi * frequency * double(i + uint64_t(j)) / e.sampleRate());
         e.process(p, 1, block, c);
+        e.serviceAnalysis();
         for (int j = 0; j < block; ++j)
             if (i + uint64_t(j) > n / 2)
             {
@@ -102,6 +104,7 @@ void learn(Engine &e, bool silence = false, bool continuous = false, bool clippe
                                         : speechSample(k, e.sampleRate());
         }
         e.process(p, 1, block, {});
+        e.serviceAnalysis();
         i += uint64_t(block);
     }
 }
@@ -132,7 +135,7 @@ int main()
         neutral.clean = neutral.enhance = neutral.dynamics = 0;
         const double low = tone(*e, 20, .1, 1, neutral), high = tone(*e, 1000, .1, 1, neutral);
         std::cout << "Low cut 20/1000 Hz: " << db(low / high) << " dB\n";
-        check(db(low / high) < -20 && db(low / high) > -28, "moderate 75Hz second-order highpass");
+        check(db(low / high) < -50 && db(low / high) > -55, "90Hz fourth-order Butterworth highpass");
         // Full neutral bypass ignores both gains and all filters after the documented transition.
         Controls by;
         by.input = 24;
@@ -151,7 +154,7 @@ int main()
         const double quietOff = tone(*a, 1000, .0001, 2, neutral), quietOn = tone(*b, 1000, .0001, 2, clean);
         const double exp = db(quietOn / quietOff);
         std::cout << "Expander quiet attenuation: " << exp << " dB\n";
-        check(exp >= -12.1 && exp < -10, "limited gentle downward expansion");
+        check(exp >= -18.1 && exp < -17, "limited gentle downward expansion");
         const double whisperOff = tone(*a, 1000, .004, 1, neutral),
                      whisperOn = tone(*b, 1000, .004, 1, clean);
         check(db(whisperOn / whisperOff) > -.3, "audible whisper preserved");
@@ -161,7 +164,14 @@ int main()
         onset.fill(.03);
         double *op[]{onset.data()};
         b->process(op, 1, 64, clean);
-        check(std::abs(onset[32]) > .01, "word onset opens within submillisecond");
+        auto onsetReference = make();
+        zeros(*onsetReference, 48000, neutral);
+        std::array<double, 64> referenceOnset;
+        referenceOnset.fill(.03);
+        double *refp[]{referenceOnset.data()};
+        onsetReference->process(refp, 1, 64, neutral);
+        check(std::abs(onset[32] / referenceOnset[32]) > .75,
+              "word onset opens within submillisecond relative to the same causal low cut");
         a = make();
         b = make();
         Controls compression = neutral;
@@ -169,10 +179,10 @@ int main()
         const double loudOff = tone(*a, 1000, .65, 2, neutral), loudOn = tone(*b, 1000, .65, 2, compression);
         const double comp = db(loudOn / loudOff);
         std::cout << "Compressor net at -3.74 dBFS peak: " << comp << " dB\n";
-        check(comp < -4 && comp > -20, "two-stage narration compression");
+        check(comp < -15 && comp > -32, "two-stage narration compression");
         const double softOff = tone(*a, 1000, .003, 1, neutral),
                      softOn = tone(*b, 1000, .003, 1, compression);
-        check(db(softOn / softOff) < 2.1, "makeup bounded at 2 dB; no quiet normalization");
+        check(db(softOn / softOff) < 4.1, "factory makeup bounded at 4 dB; no quiet normalization");
         auto unbounded = make();
         Controls loud = neutral;
         loud.input = 24;
@@ -204,7 +214,7 @@ int main()
         while (e->monitor.pop(f))
             gr = std::max(gr, f.deesser);
         std::cout << "De-esser 6.8kHz maximum reduction: " << gr << " dB\n";
-        check(gr > 1 && gr <= 4.51, "sibilant dynamic attenuation capped");
+        check(gr > 1 && gr <= 6.01, "sibilant dynamic attenuation capped");
         e = make();
         e->monitor.enabled.store(true);
         tone(*e, 500, .1, .4, de);
@@ -230,6 +240,10 @@ int main()
         // Calibrated thresholds follow manual input gain, without permanent re-analysis.
         a = make();
         b = make();
+        Profile calibrated;
+        calibrated.v[Profile::Valid] = 1;
+        a->restored.store(calibrated);
+        b->restored.store(calibrated);
         Controls compensated;
         compensated.input = 6;
         compensated.output = -6;
@@ -259,13 +273,125 @@ int main()
         }
         check(release.size() == 100, "10ms telemetry cadence");
         check(release[4].expander < .05, "expander hold preserves a 50ms breath pause");
-        check(release[49].expander > 6 && release.back().expander <= 12.01,
+        check(release[49].expander > 6 && release.back().expander <= 18.01,
               "expander closes gently during a sustained pause");
-        check(release[9].compressor > release.back().compressor && release.back().compressor < .5,
+        check(release[9].compressor > release.back().compressor && release.back().compressor < 1,
               "compressor releases without stuck gain reduction");
         std::cout << "Burst response: comp first/last attack=" << attack.front().compressor << "/"
                   << attack.back().compressor << " dB; exp at 50/500ms=" << release[4].expander << "/"
                   << release[49].expander << " dB; comp after 1s=" << release.back().compressor << " dB\n";
+        // Physical low-cut response, including the two different Butterworth SOS Q values.
+        for (double cutoff : {85., 90., 100.})
+        {
+            auto hpEngine = make();
+            Profile hpProfile;
+            hpProfile.v[Profile::HP] = cutoff;
+            hpEngine->restored.store(hpProfile);
+            zeros(*hpEngine, 96000, neutral);
+            const double pass = tone(*hpEngine, 1000, .05, 1, neutral);
+            const double atCut = tone(*hpEngine, cutoff, .05, 1, neutral);
+            const double octave = tone(*hpEngine, cutoff / 2, .05, 1, neutral);
+            check(std::abs(db(atCut / pass) + 3.0103) < .1, "fourth-order Butterworth -3dB cutoff");
+            check(db(octave / pass) < -23.9 && db(octave / pass) > -24.3,
+                  "24dB per octave low-cut characteristic");
+        }
+        // Independent, substantial macro transfer functions: 0/25/50/75/100, with makeup cancelled.
+        double lastEnhance = -100, lastClean = 1;
+        for (int percent : {0, 25, 50, 75, 100})
+        {
+            auto eq = make();
+            Controls c = neutral;
+            c.enhance = percent;
+            const double level = tone(*eq, 2800, .02, 1.4, c);
+            auto referenceEngine = make();
+            const double baseline = tone(*referenceEngine, 2800, .02, 1.4, neutral);
+            const double eqDb = db(level / baseline);
+            check(eqDb > lastEnhance - .02, "ENHANCE response monotonic");
+            lastEnhance = eqDb;
+            if (percent == 50)
+                check(eqDb > 1.7, "ENHANCE50 has meaningful presence correction");
+            if (percent == 100)
+                check(eqDb > 3.5, "ENHANCE100 has strong presence correction");
+            auto compEngine = make();
+            Profile curve;
+            curve.v[Profile::Valid] = 1;
+            curve.v[Profile::Comp] = -25;
+            curve.v[Profile::FastComp] = 24;
+            compEngine->restored.store(curve);
+            c = neutral;
+            c.dynamics = percent;
+            zeros(*compEngine, 96000, c);
+            const double lowTone = tone(*compEngine, 1000, gain(-16), 2, c),
+                         highTone = tone(*compEngine, 1000, gain(-8), 2, c);
+            const double measuredRatio = 8 / db(highTone / lowTone),
+                         expectedRatio = 1 + 3.5 * percent / 100.0;
+            check(std::abs(measuredRatio - expectedRatio) < .08, "actual DYNAMICS ratio mapping");
+            auto cleanEngine = make();
+            c = neutral;
+            c.clean = percent;
+            const double cleaned = tone(*cleanEngine, 1000, .0001, 2, c);
+            auto cleanRef = make();
+            const double unclean = tone(*cleanRef, 1000, .0001, 2, neutral);
+            const double cleanDb = db(cleaned / unclean);
+            check(cleanDb <= lastClean + .02 && cleanDb >= -18.1, "CLEAN monotonic bounded attenuation");
+            lastClean = cleanDb;
+            std::cout << "Macro " << percent << ": enhance2.8k=" << eqDb << " dB, ratio=" << measuredRatio
+                      << ", clean=" << cleanDb << " dB\n";
+        }
+        // FFT is data-only: no processing until the explicit non-audio pump, correct SR/Nyquist.
+        for (double sr : {44100., 48000., 96000.})
+        {
+            auto fftEngine = make(sr);
+            fftEngine->analysis.displayEnabled.store(true);
+            fftEngine->monitor.enabled.store(true);
+            tone(*fftEngine, 1000, .1, .7, neutral);
+            SpectrumFrame spec;
+            check(fftEngine->analysis.spectrum.load(spec) && spec.serial > 0,
+                  "off-audio full FFT produced data");
+            const double upper = std::min(20000.0, sr / 2);
+            auto nearest = [&](double hz)
+            { return size_t(std::round(std::log(hz / 20) / std::log(upper / 20) * (spectrumPoints - 1))); };
+            const auto index = nearest(1000);
+            float measured = -120;
+            for (size_t k = index - 1; k <= index + 1; ++k)
+                measured = std::max(measured, spec.db[k]);
+            check(std::abs(measured + 20) < 1.7, "FFT dBFS/bin calibration for -20dBFS tone");
+            check(spec.db[nearest(100)] < -60, "FFT does not invent bass signal");
+            check(spec.fftSize >= 8192, "FFT resolution at primary sample rates");
+            for (double hz : {30., 19000.})
+            {
+                auto edge = make(sr);
+                edge->analysis.displayEnabled.store(true);
+                tone(*edge, hz, .1, .7, neutral);
+                SpectrumFrame measuredEdge;
+                check(edge->analysis.spectrum.load(measuredEdge), "FFT edge signal published");
+                const auto centre = nearest(hz);
+                float peakDb = -120;
+                for (size_t k = centre > 1 ? centre - 2 : 0;
+                     k <= std::min(size_t(spectrumPoints - 1), centre + 2); ++k)
+                    peakDb = std::max(peakDb, measuredEdge.db[k]);
+                check(peakDb > -24 && peakDb < -18, "FFT measures actual low and high frequency coverage");
+            }
+        }
+        // Consumer backlog never stalls or allocates on audio; calibration fails safely.
+        auto overloaded = make();
+        Profile prior;
+        prior.v[Profile::Valid] = 1;
+        overloaded->restored.store(prior);
+        zeros(*overloaded, 1);
+        overloaded->command.store(1);
+        std::array<double, 1024> overloadSignal{};
+        double *overloadPtr[]{overloadSignal.data()};
+        for (int n = 0; n < 300; ++n)
+        {
+            overloadSignal.fill(.02);
+            overloaded->process(overloadPtr, 1, 1024, {});
+        }
+        check(overloaded->status.load() == LearnStatus::AnalysisOverload,
+              "analysis overflow rejected without waiting");
+        Profile retained;
+        overloaded->published.load(retained);
+        check(retained.v == prior.v, "analysis overflow retains valid calibration");
         // Learn paths: success, silence, unsuitable material, no pauses, clipping, cancellation.
         e = make();
         learn(*e);
@@ -330,7 +456,7 @@ int main()
         e->command.store(1);
 #ifndef __SANITIZE_ADDRESS__
         allocations.store(0);
-        watchAlloc.store(true);
+
 #endif
         const auto start = std::chrono::steady_clock::now();
         for (int k = 0; k < 5000; ++k)
@@ -340,16 +466,26 @@ int main()
                 l[size_t(i)] = speechSample(uint64_t(k * 257 + i), 48000);
                 r[size_t(i)] = l[size_t(i)];
             }
+#ifndef __SANITIZE_ADDRESS__
+            watchAlloc.store(true);
+#endif
             e->process(stereo, 2, 257, {});
+#ifndef __SANITIZE_ADDRESS__
+            watchAlloc.store(false);
+#endif
+            e->serviceAnalysis();
             while (e->monitor.pop(f))
             {
             };
         }
 #ifndef __SANITIZE_ADDRESS__
         watchAlloc.store(false);
-        check(allocations.load() == 0, "no allocations, including learn completion and telemetry");
+        check(allocations.load() == 0,
+              "no audio-path allocations, including mailbox acceptance and telemetry");
 #endif
-        std::cout << "Stereo 26.77s DSP + synthetic generator wall time: "
+        check(e->status.load() == LearnStatus::Calibrated,
+              "off-thread analysis completed while real-time path remained allocation-free");
+        std::cout << "Stereo 26.77s DSP + worker FFT + synthetic generator wall time: "
                   << std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count()
                   << " s\n";
         std::cout << "PASS " << checks << " checks\n";

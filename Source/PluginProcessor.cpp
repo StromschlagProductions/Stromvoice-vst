@@ -5,10 +5,7 @@ namespace
 {
 constexpr std::array<const char *, 6> ids{"sv_input",    "sv_clean",  "sv_enhance",
                                           "sv_dynamics", "sv_output", "sv_bypass"};
-constexpr std::array<const char *, voice::Profile::Count> fields{
-    "hp",      "body",       "presence",  "air",         "comp",       "noise",
-    "deess",   "deessHz",    "reference", "speech",      "peak",       "noiseMeasured",
-    "dynamic", "confidence", "valid",     "resonanceHz", "resonanceDb"};
+constexpr auto fields = voice::Profile::names;
 bool readNumber(const juce::var &value, double &result)
 {
     const auto text = value.toString().trim();
@@ -37,11 +34,11 @@ juce::AudioProcessorValueTreeState::ParameterLayout layout()
     return p;
 }
 } // namespace
-StromvoiceProcessor::StromvoiceProcessor()
+StromvoiceProcessor::StromvoiceProcessor(bool runAnalysis)
     : AudioProcessor(BusesProperties()
                          .withInput("Input", juce::AudioChannelSet::stereo(), true)
                          .withOutput("Output", juce::AudioChannelSet::stereo(), true)),
-      parameters(*this, nullptr, "STROMVOICE_STATE", layout())
+      parameters(*this, nullptr, "STROMVOICE_STATE", layout()), automaticAnalysis(runAnalysis)
 {
     for (size_t i = 0; i < ids.size(); ++i)
         raw[i] = parameters.getRawParameterValue(ids[i]);
@@ -59,8 +56,30 @@ void StromvoiceProcessor::timerCallback()
 }
 void StromvoiceProcessor::prepareToPlay(double sr, int)
 {
+    stopWorker();
     engine.prepare(sr);
+    if (automaticAnalysis)
+    {
+        workerRunning.store(true, std::memory_order_release);
+        analysisThread = std::thread(
+            [this]
+            {
+                while (workerRunning.load(std::memory_order_acquire))
+                {
+                    engine.serviceAnalysis();
+                    const bool active = engine.analysis.displayEnabled.load(std::memory_order_relaxed) ||
+                                        engine.analysis.requestedToken.load(std::memory_order_relaxed) != 0;
+                    std::this_thread::sleep_for(std::chrono::milliseconds(active ? 1 : 10));
+                }
+            });
+    }
     setLatencySamples(0);
+}
+void StromvoiceProcessor::stopWorker()
+{
+    workerRunning.store(false, std::memory_order_release);
+    if (analysisThread.joinable())
+        analysisThread.join();
 }
 bool StromvoiceProcessor::isBusesLayoutSupported(const BusesLayout &l) const
 {
@@ -119,9 +138,10 @@ void StromvoiceProcessor::getStateInformation(juce::MemoryBlock &b)
     auto state = parameters.copyState();
     while (state.getChildWithName("CALIBRATION").isValid())
         state.removeChild(state.getChildWithName("CALIBRATION"), nullptr);
-    state.setProperty("schema", 1, nullptr);
+    state.setProperty("schema", 2, nullptr);
     state.setProperty("uiW", editorWidth(), nullptr);
     juce::ValueTree calibration("CALIBRATION");
+    calibration.setProperty("model", 2, nullptr);
     for (size_t i = 0; i < fields.size(); ++i)
         calibration.setProperty(fields[i], juce::String(p.v[i], 17), nullptr);
     state.addChild(calibration, -1, nullptr);
@@ -133,8 +153,10 @@ void StromvoiceProcessor::setStateInformation(const void *data, int bytes)
     if (!data || bytes <= 0 || bytes > 1048576)
         return;
     const auto xml = getXmlFromBinary(data, bytes);
-    if (!xml || !xml->hasTagName("STROMVOICE_STATE") || xml->getIntAttribute("schema", 0) != 1)
+    if (!xml || !xml->hasTagName("STROMVOICE_STATE") ||
+        (xml->getIntAttribute("schema", 0) != 1 && xml->getIntAttribute("schema", 0) != 2))
         return;
+    const bool legacy = xml->getIntAttribute("schema", 0) == 1;
     auto state = juce::ValueTree::fromXml(*xml);
     std::array<bool, 6> found{};
     voice::Profile profile;
@@ -145,15 +167,39 @@ void StromvoiceProcessor::setStateInformation(const void *data, int bytes)
         {
             if (++calibrations > 1)
                 return;
-            for (size_t i = 0; i < fields.size(); ++i)
+            if (!legacy && int(child.getProperty("model", 0)) != 2)
+                return;
+            if (legacy)
             {
-                if (!child.hasProperty(fields[i]))
-                    return;
-                if (!readNumber(child[fields[i]], profile.v[i]))
+                constexpr std::array<double, 17> lo{55,  -3,   -2,   -1.2, -40, -80, -50, 3500, -24,
+                                                    -90, -100, -100, 0,    0,   0,   180, -2.5};
+                constexpr std::array<double, 17> hi{95, .8, 2,   1.2, -10, -35, -10,  8500, 24,
+                                                    0,  12, -20, 60,  1,   1,   4800, 0};
+                double wasValid = 0;
+                for (size_t i = 0; i < 17; ++i)
+                {
+                    double value = 0;
+                    if (!child.hasProperty(fields[i]) || !readNumber(child[fields[i]], value) ||
+                        value < lo[i] || value > hi[i])
+                        return;
+                    if (i == voice::Profile::Valid)
+                    {
+                        if (value != 0 && value != 1)
+                            return;
+                        wasValid = value;
+                    }
+                }
+                profile = voice::Profile{};
+                profile.v[voice::Profile::Relearn] = wasValid;
+            }
+            else
+            {
+                for (size_t i = 0; i < fields.size(); ++i)
+                    if (!child.hasProperty(fields[i]) || !readNumber(child[fields[i]], profile.v[i]))
+                        return;
+                if (!profile.plausible())
                     return;
             }
-            if (!profile.plausible())
-                return;
         }
         else
         {

@@ -6,17 +6,17 @@ namespace
 constexpr float headerAxis = 67.5f;
 const auto latencyBadge = live::ZeroLatencyBadge::alignedRight(636, headerAxis);
 const juce::Rectangle<float> displayBox{24, 144, 612, 230}, plot{66, 198, 520, 126};
-float xFor(double hz)
+float xFor(double hz, double upper = 20000)
 {
-    return plot.getX() + float(std::log(hz / 80) / std::log(12000.0 / 80)) * plot.getWidth();
+    return plot.getX() + float(std::log(hz / 20) / std::log(upper / 20)) * plot.getWidth();
 }
 float spectrumY(double dB)
 {
-    return plot.getBottom() - float(std::clamp((dB + 90) / 72, 0.0, 1.0)) * plot.getHeight();
+    return plot.getBottom() - float((dB + 108) / 96) * plot.getHeight();
 }
 float eqY(double dB)
 {
-    return plot.getCentreY() - float(std::clamp(dB, -6.0, 6.0)) * plot.getHeight() / 12;
+    return plot.getBottom() - float((dB + 60) / 72) * plot.getHeight();
 }
 juce::String peakText(float level)
 {
@@ -28,6 +28,10 @@ juce::String learnText(voice::LearnStatus s)
     using S = voice::LearnStatus;
     switch (s)
     {
+    case S::Relearn:
+        return "RELEARN VOICE";
+    case S::AnalysisOverload:
+        return "ANALYSIS OVERLOAD";
     case S::Ready:
         return "READY";
     case S::Learning:
@@ -53,6 +57,7 @@ juce::String learnText(voice::LearnStatus s)
 } // namespace
 StromvoiceEditor::StromvoiceEditor(StromvoiceProcessor &p) : AudioProcessorEditor(p), processor(p)
 {
+    frame.sampleRate = float(p.engine.sampleRate());
     setLookAndFeel(&look);
     addAndMakeVisible(content);
     logo =
@@ -65,7 +70,7 @@ StromvoiceEditor::StromvoiceEditor(StromvoiceProcessor &p) : AudioProcessorEdito
     }
     const std::array<const char *, 3> names{"CLEAN", "ENHANCE", "DYNAMICS"};
     const std::array<const char *, 3> tooltips{
-        "Sanfte Hintergrundabsenkung in Pausen. Maximal 12 dB bei 100 %. 0 % deaktiviert den Expander. Keine "
+        "Sanfte Hintergrundabsenkung in Pausen. Maximal 18 dB bei 100 %. 0 % deaktiviert den Expander. Keine "
         "KI-Rauschunterdrückung.",
         "Konservative Sprach-EQ-Korrektur und dynamischer De-Esser. 0 % deaktiviert beides. Der schützende "
         "Low Cut bleibt aktiv.",
@@ -137,14 +142,16 @@ StromvoiceEditor::StromvoiceEditor(StromvoiceProcessor &p) : AudioProcessorEdito
     {
     }
     p.engine.monitor.enabled.store(true);
+    p.engine.analysis.displayEnabled.store(true);
     for (auto &v : spectrum)
-        v = -90;
+        v = -120;
     startTimerHz(30);
 }
 StromvoiceEditor::~StromvoiceEditor()
 {
     stopTimer();
     processor.engine.monitor.enabled.store(false);
+    processor.engine.analysis.displayEnabled.store(false);
     setLookAndFeel(nullptr);
 }
 int StromvoiceEditor::fittedWidth(int width) const
@@ -203,10 +210,6 @@ void StromvoiceEditor::timerCallback()
         e = std::max(e, next.expander);
         c = std::max(c, next.compressor);
         d = std::max(d, next.deesser);
-        for (size_t i = 0; i < spectrum.size(); ++i)
-            spectrum[i] =
-                .6 * spectrum[i] +
-                .4 * std::clamp(10 * std::log10(std::max(1e-18, double(next.energy[i]))), -90.0, 6.0);
     }
     if (received)
     {
@@ -222,8 +225,33 @@ void StromvoiceEditor::timerCallback()
         frame.input *= .75f;
         frame.output *= .75f;
         frame.expander = frame.compressor = frame.deesser = 0;
-        for (auto &v : spectrum)
-            v = std::max(-90.0, v - 1);
+    }
+    const std::array<float, 3> incoming{frame.expander, frame.compressor, frame.deesser};
+    for (size_t i = 0; i < incoming.size(); ++i)
+    {
+        if (incoming[i] >= shownReduction[i])
+        {
+            shownReduction[i] = incoming[i];
+            reductionHold[i] = 8;
+        }
+        else if (reductionHold[i] > 0)
+            --reductionHold[i];
+        else
+            shownReduction[i] = std::max(incoming[i], shownReduction[i] - .5f);
+    }
+    frame.expander = shownReduction[0];
+    frame.compressor = shownReduction[1];
+    frame.deesser = shownReduction[2];
+    voice::SpectrumFrame fft;
+    if (processor.engine.analysis.spectrum.load(fft) && fft.serial != spectrumSerial)
+    {
+        spectrumSerial = fft.serial;
+        frame.sampleRate = fft.sampleRate;
+        for (size_t i = 0; i < spectrum.size(); ++i)
+        {
+            const double a = fft.db[i] > spectrum[i] ? .55 : .16;
+            spectrum[i] += a * (fft.db[i] - spectrum[i]);
+        }
     }
     if (frame.output >= 1)
         clipFrames = 90;
@@ -239,40 +267,41 @@ void StromvoiceEditor::drawSpectrum(juce::Graphics &g)
     live::panel(g, displayBox);
     g.saveState();
     g.reduceClipRegion(plot.toNearestInt());
+    const double upper = std::min(20000.0, double(frame.sampleRate) / 2);
     g.setColour(live::line.withAlpha(.42f));
-    for (double hz : {100., 300., 1000., 3000., 10000.})
-        g.drawVerticalLine(int(xFor(hz)), plot.getY(), plot.getBottom());
-    for (int db : {-6, 0, 6})
-        g.drawHorizontalLine(int(eqY(db)), plot.getX(), plot.getRight());
-    juce::Path area;
-    area.startNewSubPath(xFor(voice::frequencies[0]), plot.getBottom());
-    for (size_t i = 0; i < spectrum.size(); ++i)
-        area.lineTo(xFor(voice::frequencies[i]), spectrumY(spectrum[i]));
-    area.lineTo(xFor(voice::frequencies.back()), plot.getBottom());
-    area.closeSubPath();
-    g.setColour(live::input.withAlpha(.24f));
-    g.fillPath(area);
-    juce::Path trace;
+    for (double hz : {20., 100., 1000., 10000., 20000.})
+        if (hz <= upper)
+            g.drawVerticalLine(int(xFor(hz, upper)), plot.getY(), plot.getBottom());
+    for (int value : {12, 0, -24, -48, -60})
+        g.drawHorizontalLine(int(eqY(value)), plot.getX(), plot.getRight());
+    juce::Path area, trace;
+    area.startNewSubPath(plot.getX(), plot.getBottom());
     for (size_t i = 0; i < spectrum.size(); ++i)
     {
-        const auto x = xFor(voice::frequencies[i]), y = spectrumY(spectrum[i]);
+        const float x = plot.getX() + float(i) * plot.getWidth() / float(spectrum.size() - 1),
+                    y = spectrumY(spectrum[i]);
+        area.lineTo(x, y);
         if (i == 0)
             trace.startNewSubPath(x, y);
         else
             trace.lineTo(x, y);
     }
+    area.lineTo(plot.getRight(), plot.getBottom());
+    area.closeSubPath();
+    g.setColour(live::input.withAlpha(.24f));
+    g.fillPath(area);
     g.setColour(live::input);
-    g.strokePath(trace, juce::PathStrokeType(1.6f));
+    g.strokePath(trace, juce::PathStrokeType(1.5f));
     juce::Path eq;
-    for (int i = 0; i <= 300; ++i)
+    for (int i = 0; i <= 500; ++i)
     {
-        const double hz = 80 * std::pow(12000.0 / 80, double(i) / 300);
+        const double hz = 20 * std::pow(upper / 20, double(i) / 500);
         std::complex<double> response{1, 0};
         const auto z = std::polar(1.0, -2 * voice::pi * hz / frame.sampleRate);
         for (const auto &f : frame.eq)
             response *= (f.b0 + f.b1 * z + f.b2 * z * z) / (1.0 + f.a1 * z + f.a2 * z * z);
         response = 1.0 + double(frame.bypassMix) * (response - 1.0);
-        const float x = xFor(hz), y = eqY(voice::db(std::abs(response)));
+        const float x = xFor(hz, upper), y = eqY(voice::db(std::abs(response)));
         if (i == 0)
             eq.startNewSubPath(x, y);
         else
@@ -295,17 +324,16 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
         {"VOICE OPTIMIZATION", {42, 155, 240, 25}, 14, secondary, left, true},
         {"INPUT", {329, 157, 60, 23}, 13, live::input},
         {"EQ + LOW CUT", {422, 157, 192, 23}, 13, gold, right},
-        {"+6", {28, 190, 32, 22}, 13, gold, right},
-        {"0", {28, 250, 32, 22}, 13, gold, right},
-        {"−6", {28, 310, 32, 22}, 13, gold, right},
-        {"−18", {590, 190, 42, 22}, 13, live::input},
-        {"−54", {590, 250, 42, 22}, 13, live::input},
-        {"−90", {590, 310, 42, 18}, 13, live::input},
-        {"100", {60, 331, 52, 18}, 13, secondary},
-        {"1k", {302, 331, 48, 18}, 13, secondary, centre},
-        {"10k Hz", {525, 331, 66, 18}, 13, secondary, right},
+        {"+12", {28, 190, 32, 16}, 13, gold, right},
+        {"0", {28, 211, 32, 16}, 13, gold, right},
+        {"−24", {28, 253, 32, 16}, 13, gold, right},
+        {"−48", {28, 295, 32, 16}, 13, gold, right},
+        {"−60", {28, 316, 32, 16}, 13, gold, right},
+        {"−12", {590, 190, 42, 18}, 13, live::input},
+        {"−60", {590, 250, 42, 18}, 13, live::input},
+        {"−108", {590, 310, 42, 18}, 13, live::input},
         {"EQ · dB", {42, 351, 150, 22}, 12.5f, gold},
-        {"INPUT BAND ENERGY · dBFS", {316, 351, 296, 22}, 12.5f, live::input, right},
+        {"INPUT FFT · dBFS / BIN", {316, 351, 296, 22}, 12.5f, live::input, right},
         {"CLEAN", {24, 389, 196, 22}, 15, text, centre, true},
         {"ENHANCE", {232, 389, 196, 22}, 15, text, centre, true},
         {"DYNAMICS", {440, 389, 196, 22}, 15, text, centre, true},
@@ -336,8 +364,20 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
          true},
         {"25 s · SPEAK WITH PAUSES", {326, 728, 296, 22}, 13, secondary, right},
         {"LIVE SERIES", {24, 765, 140, 22}, 12.5f, gold, left, true},
-        {"v0.1 DEV", {232, 765, 190, 22}, 12.5f, secondary, centre},
+        {"v0.2 DEV", {232, 765, 190, 22}, 12.5f, secondary, centre},
         {"VST3", {523, 765, 100, 22}, 13, secondary, right}};
+    const double upper = std::min(20000.0, double(frame.sampleRate) / 2);
+    for (double hz : {20., 100., 1000., 10000.})
+        if (hz < upper * .72)
+        {
+            juce::String label = hz < 1000 ? juce::String(int(hz)) : juce::String(int(hz / 1000)) + "k";
+            result.emplace_back(label, juce::Rectangle<int>(int(xFor(hz, upper)) - 20, 333, 40, 18), 13,
+                                secondary, centre);
+        }
+    const juce::String last = juce::String(upper / 1000, upper == 20000 ? 0 : 1) + "k Hz";
+    result.emplace_back(last, juce::Rectangle<int>(556, 333, 62, 18), 13, secondary, right);
+    result.emplace_back("GAIN REDUCTION · PEAK HOLD 250 ms", juce::Rectangle<int>(38, 663, 584, 13), 12.5f,
+                        secondary, centre);
     return result;
 }
 void StromvoiceEditor::paintContent(juce::Graphics &g)

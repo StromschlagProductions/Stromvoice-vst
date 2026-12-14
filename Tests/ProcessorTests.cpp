@@ -8,7 +8,7 @@ void set(StromvoiceProcessor &p, const char *id, float v)
     auto *parameter = p.parameters.getParameter(id);
     parameter->setValueNotifyingHost(parameter->convertTo0to1(v));
 }
-int main()
+int main(int argc, char **argv)
 {
     try
     {
@@ -23,7 +23,7 @@ int main()
         check(std::abs(badge.getCentreY() - 67.5f) < .01f && badge.getHeight() == 64,
               "release badge alignment");
         juce::MidiBuffer midi;
-        auto p = std::make_unique<StromvoiceProcessor>();
+        auto p = std::make_unique<StromvoiceProcessor>(false);
         check(p->getName() == "Stromvoice", "DAW product name");
         check(p->getParameters().size() == 6, "five controls and bypass only");
         check(p->getBypassParameter() != nullptr, "host bypass parameter");
@@ -46,7 +46,7 @@ int main()
                     check(std::abs(audio.getSample(0, 0)) > .01f,
                           "first sample response; no processing delay");
                 }
-        p = std::make_unique<StromvoiceProcessor>();
+        p = std::make_unique<StromvoiceProcessor>(false);
         p->prepareToPlay(48000, 256);
         p->requestLearn(1);
         juce::AudioBuffer<double> audio(2, 256);
@@ -59,6 +59,7 @@ int main()
                 audio.setSample(1, i, -v);
             }
             p->processBlock(audio, midi);
+            p->engine.serviceAnalysis();
         }
         check(p->engine.status.load() == voice::LearnStatus::Calibrated, "processor calibration succeeds");
         const auto profile = p->currentProfile();
@@ -70,7 +71,11 @@ int main()
         p->rememberEditorWidth(825);
         juce::MemoryBlock state;
         p->getStateInformation(state);
-        auto restored = std::make_unique<StromvoiceProcessor>();
+        if (argc > 1)
+            check(
+                juce::File(juce::String::fromUTF8(argv[1])).replaceWithData(state.getData(), state.getSize()),
+                "write actual learned state for native wrapper integration");
+        auto restored = std::make_unique<StromvoiceProcessor>(false);
         restored->setStateInformation(state.getData(), int(state.getSize()));
         for (size_t i = 0; i < profile.v.size(); ++i)
             if (std::abs(restored->currentProfile().v[i] - profile.v[i]) > 1e-9)
@@ -114,6 +119,89 @@ int main()
             restored->setStateInformation(badState.getData(), int(badState.getSize()));
             restored->getStateInformation(afterBad);
             check(afterBad == state, "invalid structured state rejected atomically");
+        }
+        // Old host automation/geometry survives; incompatible v0.1 calibration explicitly requests LEARN.
+        auto legacy = p->parameters.copyState();
+        while (legacy.getChildWithName("CALIBRATION").isValid())
+            legacy.removeChild(legacy.getChildWithName("CALIBRATION"), nullptr);
+        legacy.setProperty("schema", 1, nullptr);
+        legacy.setProperty("uiW", 990, nullptr);
+        juce::ValueTree oldCalibration("CALIBRATION");
+        const std::array<double, 17> oldValues{75,  -.6, 1,   .2, -24, -56, -29,  6000, 0,
+                                               -24, -12, -65, 18, .75, 1,   1000, 0};
+        for (size_t i = 0; i < oldValues.size(); ++i)
+            oldCalibration.setProperty(voice::Profile::names[i], oldValues[i], nullptr);
+        legacy.addChild(oldCalibration, -1, nullptr);
+        juce::MemoryBlock oldState;
+        juce::AudioProcessor::copyXmlToBinary(*legacy.createXml(), oldState);
+        auto migrated = std::make_unique<StromvoiceProcessor>(false);
+        migrated->setStateInformation(oldState.getData(), int(oldState.getSize()));
+        check(migrated->editorWidth() == 990, "legacy geometry retained");
+        check(migrated->parameters.getRawParameterValue("sv_dynamics")->load() == 77,
+              "legacy host parameter ID/value retained");
+        check(migrated->currentProfile().v[voice::Profile::Valid] == 0 &&
+                  migrated->currentProfile().v[voice::Profile::HP] == 90,
+              "legacy calibration replaced by new low-cut factory model");
+        migrated->prepareToPlay(48000, 256);
+        audio.clear();
+        migrated->processBlock(audio, midi);
+        check(migrated->engine.status.load() == voice::LearnStatus::Relearn,
+              "legacy calibration visibly requests relearn");
+        migrated->getStateInformation(oldState);
+        auto migratedXml =
+            juce::AudioProcessor::getXmlFromBinary(oldState.getData(), int(oldState.getSize()));
+        check(migratedXml->getIntAttribute("schema") == 2 &&
+                  migratedXml->getChildByName("CALIBRATION")->getIntAttribute("model") == 2,
+              "migration is saved as schema/model2");
+        auto asynchronous = std::make_unique<StromvoiceProcessor>();
+        asynchronous->prepareToPlay(48000, 512);
+        std::unique_ptr<juce::AudioProcessorEditor> asyncEditor(asynchronous->createEditor());
+        std::function<bool(juce::Component &)> triggerLearn = [&](juce::Component &component)
+        {
+            if (auto *button = dynamic_cast<juce::TextButton *>(&component))
+                if (button->getButtonText() == "LEARN VOICE")
+                {
+                    button->onClick();
+                    return true;
+                }
+            for (int i = 0; i < component.getNumChildComponents(); ++i)
+                if (triggerLearn(*component.getChildComponent(i)))
+                    return true;
+            return false;
+        };
+        check(triggerLearn(*asyncEditor), "real editor LEARN handler");
+        juce::AudioBuffer<float> asyncBuffer(2, 512);
+        for (int block = 0; block < 2470; ++block)
+        {
+            for (int i = 0; i < 512; ++i)
+            {
+                const float v = float(speechSample(uint64_t(block * 512 + i), 48000));
+                asyncBuffer.setSample(0, i, v);
+                asyncBuffer.setSample(1, i, -v);
+            }
+            asynchronous->processBlock(asyncBuffer, midi);
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        }
+        juce::AudioBuffer<float> drain(2, 0);
+        for (int wait = 0; wait < 2000 && asynchronous->engine.status.load() == voice::LearnStatus::Learning;
+             ++wait)
+        {
+            asynchronous->processBlock(drain, midi);
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        }
+        check(asynchronous->engine.status.load() == voice::LearnStatus::Calibrated &&
+                  asynchronous->currentProfile().v[voice::Profile::Valid] == 1,
+              "background worker calibration reaches actual processor");
+        asyncEditor.reset();
+        asynchronous->releaseResources();
+        // Background consumer lifecycle, including repeated host prepare/release.
+        auto background = std::make_unique<StromvoiceProcessor>();
+        for (int n = 0; n < 3; ++n)
+        {
+            background->prepareToPlay(n % 2 ? 44100 : 48000, 256);
+            audio.clear();
+            background->processBlock(audio, midi);
+            background->releaseResources();
         }
         set(*restored, "sv_bypass", 1);
         for (int k = 0; k < 500; ++k)

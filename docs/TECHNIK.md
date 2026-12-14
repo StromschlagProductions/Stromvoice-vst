@@ -1,66 +1,47 @@
-# Technik · Stromvoice 0.1 DEV
+# Technik · Stromvoice v0.2 DEV
 
 ## Identität und Signalweg
 
-Numerische Version 0.1.0, DEV-Kanal. Produkt-/Bundle-/DAW-Name Stromvoice, Hersteller Stromschlag Audio, Bundle-ID `audio.stromschlag.stromvoice`, Manufacturer-Code `Strm`, Produktcode `Stvo`. Der VST3-Wrapper leitet seine eindeutigen Klassen-IDs aus dieser Identität ab. Kein MIDI, kein Instrument, Mono→Mono oder Stereo→Stereo, float32 und float64.
+Numerische Version 0.2.0; Anzeige `LIVE SERIES · v0.2 DEV · VST3`. Name Stromvoice, Hersteller Stromschlag Audio, Bundle-ID `audio.stromschlag.stromvoice`, Codes `Strm`/`Stvo`. VST3-Klassen-IDs und alle sechs Parameter-IDs bleiben erhalten. Mono→Mono und Stereo→Stereo, float32/float64, kein MIDI.
 
-Signalweg pro aktuellem Sample:
+Signalweg: Input Gain → Butterworth-Low-Cut (zwei SOS) → Body-Lowshelf → untere Mitten → Präsenz-Bell → Air-Highshelf → optionale Resonanzabsenkung → selektiver De-Esser → verknüpfte Expander-/Kompressorgains → Output Gain. Stereo verwendet gemeinsame Detektoren und Gains, getrennte Filterzustände. Bypass führt das exakte Eingangssignal einschließlich Umgehung beider Gains und des Low Cuts; 5-ms-Überblendung verhindert Schaltknackser. Kein Ausgangsclipper, kein True-Peak-Limiter.
 
-`Input Gain → Hochpass → Voice EQ → frequenzselektiver De-Esser → verknüpfte Expander-/Kompressor-Verstärkung → Output Gain`
+Die Detektoren werden nach dem tatsächlichen Low Cut, vor Klang-EQ gespeist. Kalibrierung erhält dieselben Hüllkurven, die die eigentliche Dynamiksteuerung verwendet. Hauptsignal ohne Warteschlange, Lookahead oder Verzögerungsleitung; tatsächliche und gemeldete zusätzliche Transportlatenz 0 Samples. Minimum-Phase-Filter besitzen ihre normale frequenzabhängige Phase/Gruppenlaufzeit.
 
-Detektoren greifen am Hochpasssignal beziehungsweise am HF-Anteil nach EQ ab. Diese Trennung verhindert, dass Makeup erneut in den Detektor zurückläuft. Beide Stereokanäle teilen Hüllkurven und Gain Reduction; Filterzustände bleiben getrennt. Der Maximalwert beider Kanalbeträge steuert die Dynamik, auch bei gegenphasigem Material. Spektralenergie mittelt Kanalenergien statt gegenphasige Kanäle auszulöschen.
+## Low Cut und ENHANCE
 
-## Tatsächlich 0 Samples Transportlatenz
+Low Cut: kausaler Minimum-Phase-Butterworth vierter Ordnung, zwei Biquads mit Q=0,541196100146197 und 1,306562964876377. Werk 90 Hz; LEARN entscheidet innerhalb 85–100 Hz anhand tiefer Stimmenergie und robuster Rumpelstatistik. −3,0103 dB an fc, asymptotisch 24 dB/Oktave. Keine laufende Grenzfrequenznachführung während der Performance; Änderung nur durch neuen Profilzustand mit 250-ms-Glättung. Auch bei ENHANCE 0 % aktiv. Ersetzt ausdrücklich 60–75 Hz/12 dB/Oktave aus 0.1.
 
-Der Ausgang für Sample n wird direkt aus Eingang n und vergangenen Filter-/Detektorzuständen berechnet. Kein Lookahead, kein Ringpuffer im Audiosignal, kein Oversampling, keine FFT-Synthese, keine Blockvorhaltung. Die Biquads haben ein von null verschiedenes b0; ein Impuls erscheint im selben Sample. Prozessortests prüfen zusätzlich `getLatencySamples()==0`. Das Plugin setzt die Host-Latenz in Konstruktor und prepareToPlay auf 0.
+ENHANCE skaliert stimmabhängige Korrekturen musikalisch nichtlinear. Lowshelf-Körper bis etwa −2…+4,8 dB, Mitten je nach vorhandener Balance etwa −4,5…+1,8 dB, Präsenz +2,8…+5 dB, Air +1…+4,5 dB bei vorhandener Energie. Optional erkannte lokale Resonanz bis −4,5 dB. Frequenzen werden ebenfalls stimmabhängig gewählt: Körper 170/260 Hz, Mitten 350–750 Hz, Präsenz 2,7/3,2 kHz, Air 6,5/8 kHz. Keine identische feste Lernkurve für jede Stimme. Die Werkseinstellung besitzt auch ohne LEARN kräftige Grundwirkung. Bei 0 % sind EQ und De-Esser deaktiviert.
 
-Die 10-ms-Analysefenster und 25-Sekunden-Statistik liegen ausschließlich im Analysepfad. Sie beeinflussen keine Transportverzögerung. Minimum-Phase-Hochpass und EQ besitzen die üblichen frequenzabhängigen Phasen-/Gruppenlaufeigenschaften; dies bedeutet keine feste zusätzliche Transportlatenz. Interface- und Host-Puffer bleiben außerhalb dieser Aussage.
+Kein zusätzlicher harmonischer Erzeuger: Die Qualitäts-/Latenzanforderung rechtfertigt keine weitere nichtlineare Klangstufe. Shelves und Bells sind eigenständig implementierte RBJ-Biquads. Spektrale Zweitontests bei 44,1/48 kHz erfassen verbleibende Modulations-/Restkomponenten; daraus folgt keine universelle Garantie für jedes Signal.
 
-## Filter und Makro-Zuordnung
+## DYNAMICS, CLEAN und De-Esser
 
-- **Low Cut:** Butterworth-Hochpass zweiter Ordnung, unkalibriert 75 Hz, kalibriert 60 oder 75 Hz anhand des tiefen Energieanteils. Validierung akzeptiert konservativ 55–95 Hz. Kein fortwährend wandernder Cutoff. Neue Kalibrierung: 200-ms-Glättung.
-- **CLEAN:** weiches Downward-Expanding unter einer festen, kalibrierten Grundschwelle. Eigener Peakdetektor mit 0,2/35 ms (getrennt vom langsameren Kompressordetektor); Knie 8 dB, wirksame Zusatzsteigung 0,65. Maximal `12 × CLEAN/100` dB, kein stummer Gate-Zustand. Öffnen 0,25 ms Zeitkonstante, Schließen 80 ms, Hold 120 ms nach erkanntem Pegel. Sehr leise Silben oberhalb der konservativen Schwelle öffnen, unklare Signale werden eher belassen. Kein KI-Denoising.
-- **ENHANCE:** vier Minimum-Phase-Peakfilter: Stimmkörper 320 Hz/Q .85, Präsenz 2,9 kHz/Q .7, Luft 8,2 kHz/Q .65 sowie ein optionaler analysierter Resonanz-Cut/Q 2. Die jeweilige dB-Korrektur wird mit ENHANCE/100 multipliziert. Werk: −0,6/+1/+0,2/0 dB; bei 50 % nur die Hälfte. Kalibrierung begrenzt Körper auf −2,5…+0,4, Präsenz auf −1,5…+1,8, Luft auf −0,8…+0,7 und Resonanz auf −2,5…0 dB. Die Summe ist die echte gezeichnete Kurve; einzelne Maxima sind keine pauschale Gesamtkurven-Grenze. Energiearme Höhen bekommen keinen automatischen Boost.
-- **DYNAMICS:** zwei weiche Kompressionsstufen. Langsamer RMS-Zweig: 10-dB-Knie, Reduktionssteigung `0,32 × DYNAMICS/100`, Gain-Glättung 12/160 ms. Schneller Peakzweig: Schwelle 10 dB höher, 6-dB-Knie, Steigung `0,52 × DYNAMICS/100`, 0,8/65 ms. Pegeldetektion folgt dem Programm über getrennte Hüllkurven. Festes, begrenztes Makeup `2 × DYNAMICS/100` dB; keine permanente Lautheitsnormalisierung und keine Nachregelung des Grundthresholds. Ohne Lookahead werden die allerersten Samples einer Spitze nicht vorausschauend begrenzt.
-- **De-Esser:** komplementäre Aufteilung `high = highpass1(x)`, `low = x-high`, Ausgang `low + high × gain`. Das vermiedene Subtrahieren eines Hochpasses zweiter Ordnung verhindert Anhebungen um dessen Phasendrehung. Grenzfrequenz Werk 6 kHz, kalibriert 4,8 oder 6,5 kHz. HF-Hüllkurve 2/45 ms, relativer HF-Energieanteil >0,10 und absolute kalibrierte Schwelle müssen zusammen ansprechen. 6-dB-Knie, Steigung .6, maximal `4,5 × ENHANCE/100` dB, Gain-Zeitkonstanten .6/65 ms. Keine dauerhafte Höhenabsenkung.
+RMS-Hüllkurve 8/100 ms (Leistung), Peak 0,25/45 ms, Expander 0,2/35 ms, HF 2/45 ms. DYNAMICS d=Prozent/100: langsame Ratio 1+3,5d (50 %=2,75:1, 100 %=4,5:1), schnelle Ratio 1+7d (maximal 8:1). Slow-Threshold ist kalibrierte RMS50−5 dB plus Makroverschiebung (0,5−d)×12 dB. Fast-Threshold ist kalibrierter Peak80+1 dB plus (0,5−d)×8 dB. Knie 8/5 dB; Reduktionsgrenzen 24/9 dB. Attack langsam 8−4d ms, schnell 0,35 ms. Programmabhängige Releasezeiten 90…240 ms beziehungsweise 45…75 ms. Maximal 5 dB feste, makroabhängige Pegelkompensation; keine dauernde Normalisierung. 0 % schaltet beide Kompressoren und Makeup aus.
 
-Zeitangaben sind exponentielle Zeitkonstanten, keine exakten Einschwingzeiten. Dynamische Detektoren und Gain-Hüllkurven verlängern sich in Kombination. Thresholds sind nach der Kalibrierung fix; nur die tatsächlichen Signalhüllkurven reagieren weiter.
+CLEAN ist ein weicher Abwärtsexpander, kein Hard Gate. Maximal 18×clean^0,8 dB Absenkung, 120-ms-Hold, 80-ms-Schließen, 0,25-ms-Öffnen. Die Schwelle berücksichtigt Q25 der wirklichen Expanderhüllkurve in etablierten Pausen und wird unter das leise Sprachquantil begrenzt. Kurze Atempausen bleiben offen; längere Pausen werden weich abgesenkt. Kein Entfernen gleichzeitig mit Sprache auftretenden Rauschens. Flüster-/Silbenprüfungen sind synthetische Schutztests und ersetzen keine reale Sprecherabnahme.
 
-## LEARN VOICE
+De-Esser: relative HF-Energie >0,055 und absoluter HF-Schwellenwert müssen gemeinsam ansprechen. Schwelle aus aktivem HF-Q75+4 dB, Bereich 4,8 oder 6,5 kHz, maximal 6×enhance^0,85 dB selektive Reduktion, Gain-Attack/Release 0,6/65 ms. Komplementäre Einpol-Aufteilung `low=x-high`, damit im neutralen Zustand keine Phasen-Auslöschungen oder Anhebungen entstehen. Kein pauschaler Tiefpass. Natürlichkeit von S-Lauten bleibt manuelles Abnahmekriterium.
 
-Zehn kausale Bandpässe (Q 1,35) bei 100/180/320/560/1000/1800/3000/4800/6800/9600 Hz analysieren Kanalenergie, zusätzlich RMS und Peak. 2500 vorreservierte 10-ms-Featureframes; keine Rohaufnahme. Histogramm mit 121 Pegelklassen statt Sortieren oder dynamischer Speicherbelegung im Audio-Thread. 10./70./90. Perzentil liefern konservative Schätzungen von Pausen-, Sprach- und oberem Sprachpegel.
+## LEARN VOICE und Pegel
 
-Eine Kalibrierung verlangt mindestens 8 Sekunden plausiblen Sprachpegel, 0,7 Sekunden deutlich darunter liegende Pausen, mindestens 8 dB Abstand der Perzentile und Energie in mindestens vier Bändern. Mehr als 0,5 % geclippte Rohsamples werden abgewiesen. Das ist eine Heuristik: Musik oder andere breitbandige Signale können sie unter Umständen passieren; die Engine versteht keine Sprache. Stille, Dauertöne, fehlende Pausen, zu kurze oder abgebrochene Proben werden nicht als neue gültige Stimme gespeichert.
+25 Sekunden verarbeitete Audiozeit. Feste SPSC-Pakete enthalten 128 Samples je Kanal plus tatsächliche Detektorstatistik. FFT, Quantile, Sprachauswahl und Profilberechnung laufen im Hintergrund-Worker, nie in `Engine::process`. RMS-/Peak-/Pausenquantile, Dynamik, HF-Statistik und 64 spektrale Bänder dienen zur Profilbildung. Spektrale Merkmale werden mit dem tatsächlichen Low Cut gewichtet; für Rumpeln wird ein Median pro Sprachframe verwendet.
 
-Die Körper-/Präsenz-/Höhenkorrektur folgt begrenzten Bandverhältnissen, keinem starren universellen Zielspektrum. Eine lokale spektrale Überhöhung zwischen benachbarten Bändern kann einen begrenzten Resonanz-Cut erzeugen. Das ersetzt keine hochauflösende Raumresonanzanalyse. Das Minimum verschiedener Pausen und die Quantisierung erlauben nur eine Schätzung des Hintergrundpegels.
+Schwellwerte sind breit genug für verschiedene Arbeitspegel. Die Messreihe kalibriert dieselben vier Stimmen separat bei 0/−12/−24 dB. Nach erfolgreichem LEARN kompensiert der interne Threshold-Offset Änderungen des Input Gains relativ zum gelernten Referenzgain. Der Input Gain beeinflusst weiterhin EQ-Pegel und Headroom, führt aber bei gelerntem Profil nicht einfach zu mehr Kompression. Ohne gültiges LEARN beeinflusst Input Gain die festen Werksschwellen konventionell. Output Gain bleibt davon unabhängig. Keine laufende Threshold-Nachführung innerhalb einer Sprecherperformance.
 
-Der Grund-Kompressorschwellwert ist P90−5 dB, begrenzt −35…−12 dBFS. Die Expandergrundschwelle ist P10+5 dB, begrenzt −78…−40 dBFS. HF-Pegel und Bandverteilung schätzen De-Esser-Schwelle und Bereich. Alle Ergebnisse werden nochmals auf Wertebereiche und Endlichkeit geprüft. Ein Fehler oder Abbruch lässt die bisherige gültige Kalibrierung unangetastet. Übernahme erfolgt mit 200-ms-Glättung, nicht per Sprung.
+Zu wenig Signal, fehlende Pausen, starke Übersteuerung, ungeeignete Dauertöne, Input-Gain-Änderung oder Analyseüberlast verwerfen das neue Profil. Abbruch/Fehlschlag erhalten das bisherige gültige Profil. Die statistische Heuristik ist keine semantische Spracherkennung. Queuekapazität 2048 Pakete (etwa 5,46 s bei 48 kHz); Überlauf blockiert Audio nicht. LEARN meldet in diesem Fall ANALYSIS OVERLOAD statt lückenhafte Daten zu akzeptieren. Offline-Tests pumpen den Worker ausdrücklich außerhalb des Audioaufrufs.
 
-Input Gain bei der Analyse wird als Referenz gespeichert. Im Betrieb verschiebt die aktuelle geglättete Differenz alle pegelbezogenen Schwellen gleichsinnig; der Charakter bleibt erhalten. Während der Aufnahme der Statistik bricht eine Änderung des Input-Zielwerts >0,5 dB ab. Nach Gain-Änderungen kurz einschwingen lassen, dann neu lernen. Kein Kalibrierungsparameter wird während normaler Wiedergabe automatisch neu gelernt.
+## FFT und Echtzeitverhalten
 
-## Echtzeit und Zustandsaustausch
+Eigenständige Radix-2-FFT mit Hann-Fenster, Größe nächste Zweierpotenz ab sr/6 (2048…65536), bei 48 kHz 8192; Hop N/4. Je 512 logarithmische Anzeigepunkte von 20 Hz bis min(20 kHz, Nyquist). Graublaue Kurve: gemessene Eingangs-Binpegel (Hann-Amplitudennormierung, dBFS/bin), Stereoenergie gemittelt. Keine Ergänzung fehlender Quellbandbreite. Gold: komplexer Frequenzgang der sieben tatsächlich verwendeten statischen EQ-/Low-Cut-Koeffizientensätze einschließlich Bypass-Mischung; dynamische De-Ess-/Gain-Reduktion wird separat angezeigt. Linke Skala −60…+12 dB für EQ, rechte −108…−12 dBFS/bin für Spektrum. Anzeige glättet zeitlich; Reduktionsanzeigen halten tatsächliche Ereignisspitzen etwa 250 ms, damit kurze Eingriffe sichtbar bleiben.
 
-Vorreservierte Filter, Featureframes und SPSC-Anzeigewarteschlange. Verarbeitung enthält keine Containervergrößerung, Allokation, Sperre, Datei-/Netzwerkzugriffe oder Host-Meldungen. Atomare Profilpostfächer benutzen versionierte atomare Einzelwerte; ein Audio-Leseversuch wird bei gleichzeitigem Schreiben ausgelassen statt zu warten. Profilpublikation hat einen einzelnen Audio-Schreiber. Ein Mutex serialisiert nur Nicht-Audio-State-Callbacks. Ein Prozessor-Timer meldet geänderte gültige Kalibrierungen mit 10 Hz als Nichtparameterzustand an den Host, ohne den Audio-Thread zu benachrichtigen oder dort Nachrichten zu senden. Die Anzeige läuft mit 30 Hz im Message-Thread und berechnet die Frequenzkurve dort aus den tatsächlichen gepublishten Koeffizienten. Eine volle Monitorqueue verwirft ausschließlich Anzeigeupdates.
+Audio enthält keine dynamische Speicherbelegung, Sperren, FFT, Sortierung, Datei-/Netzwerkzugriffe oder Host-Meldungen. Vorbereitete Filter, feste Queues, atomare begrenzte Profil-/Spektrumübergabe. Displayüberlauf verwirft Anzeigeupdates. Worker startet/stoppt außerhalb des Audio-Callbacks. Ein 10-Hz-Prozessortimer meldet geänderte Nichtparameterzustände dem Host. Gains 20 ms, Makros 30 ms, Profile 250 ms geglättet; Koeffizientenupdate alle 32 Samples.
 
-Input-/Output-Gain: 20-ms-, Makros 30-ms-, Bypass 5-ms-Zeitkonstante. Neue Filterkoeffizienten werden alle 32 Samples aus geglätteten Werten gebildet. Separate unterdrückte Denormalzustände; trockene Subnormalwerte bleiben im vollständigen Bypass erhalten. NaN/Inf und numerisch pathologische Werte werden defensiv verworfen, ohne nachfolgende Samples zu vergiften. Das ist kein musikalischer Clipper; reguläre Pegelspitzen über 0 dBFS werden nicht begrenzt.
+## Zustandsformat und Automationskompatibilität
 
-Hostzustand: JUCE APVTS/XML, Schema 1; sechs eindeutige Parameter-IDs, sämtliche 17 Kalibrierungswerte einschließlich Referenzpegel und Gültigkeit sowie Fensterbreite. Beschädigte, unvollständige, doppelte, unendliche oder außerhalb der Grenzen liegende Zustände werden komplett zurückgewiesen. Laufende Analyse und Anzeigehistorie sind flüchtig; die letzte gültige Kalibrierung bleibt speicherbar. Größe und Kalibrierung sind keine automatisierten Klangparameter.
+Unveränderte Parameter: `sv_input` (−24…24 dB, Werk0), `sv_clean` (0…100, Werk25), `sv_enhance` (0…100, Werk50), `sv_dynamics` (0…100, Werk40), `sv_output` (−24…24 dB, Werk0), `sv_bypass` (bool, Werk0).
 
-## Parameter
+State-Schema2 / CALIBRATION.model2 speichert 28 validierte Profilfelder mit 17 Nachkommastellen, Parameter und Fenstergröße, keine Rohaufnahme. Originale Schema1-Zustände werden geprüft, Parameter/Fenstergröße übernommen, alte Kalibrierung verworfen; bei zuvor gültigem Profil erscheint RELEARN VOICE. Modell2 mit fehlenden, doppelten, ungültigen oder nicht endlichen Daten wird zurückgewiesen. Reset setzt nur Kalibrierung zurück. Übernahme eines neuen gültigen Profils wird geglättet.
 
-| ID | Name | Bereich | Werk |
-|---|---|---|---|
-| sv_input | Input Gain | −24…+24 dB | 0 |
-| sv_clean | Clean | 0…100 % | 25 |
-| sv_enhance | Enhance | 0…100 % | 50 |
-| sv_dynamics | Dynamics | 0…100 % | 40 |
-| sv_output | Output Gain | −24…+24 dB | 0 |
-| sv_bypass | Bypass | 0/1 | 0 |
-
-Alle IDs haben JUCE-Parameter-Versionshint 1. Analyse starten/abbrechen/zurücksetzen sind Aktionen, keine zusätzliche Host-Automation. Es gibt ein universelles Profil, keine versteckten Expertenseiten.
-
-## Plattform und Grenzen
-
-44,1 und 48 kHz sind primär; Tests umfassen weitere Raten bis 384 kHz, Engine akzeptiert technisch 8…768 kHz. Frequenzen werden unter Nyquist begrenzt; bei niedrigen Raten fehlen naturgemäß obere Sprachbänder, daher ist die Kalibrierung dort eingeschränkt. Keine Aussage über Mikrofonqualität, Rückkopplungssicherheit, absolute Peak-Limits oder perfekte semantische Spracherkennung. Windows x64 VST3 ist primäres Format, Linux dient zusätzlicher Verifikation. Keine Zusatz-Effekte, keine Musikanalyse und kein Stromspacer.
-
-Die endgültige GUI folgt Stromclip v1.0 mit eingebetteter Selawik-Bold-Produktschrift und gemeinsamem ZeroLatencyBadge; Herkunft und Kopierumfang siehe DESIGNREFERENZ.md.
+LIVE SERIES-Komponenten, Original-Logo, Selawik Bold und Lucide-Symbol entsprechen der unveränderten Stromclip-v1.0-Referenz. Keine Änderungen am Referenzrelease oder dessen Binärdateien.

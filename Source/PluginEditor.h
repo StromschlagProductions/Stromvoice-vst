@@ -48,7 +48,10 @@ class StromvoiceEditor final : public juce::AudioProcessorEditor, private juce::
     juce::Image logo;
     std::unique_ptr<juce::Drawable> productIcon;
     voice::MeterFrame frame;
-    std::array<double, voice::bands> spectrum{};
+    std::array<double, voice::spectrumPoints> spectrum{};
+    uint64_t spectrumSerial = 0;
+    std::array<float, 3> shownReduction{};
+    std::array<int, 3> reductionHold{};
     float scale = 1;
     bool sizeReady = false;
     int clipFrames = 0;

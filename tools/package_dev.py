@@ -25,7 +25,7 @@ assert bundle.name == 'Stromvoice.vst3'
 assert binary.read_bytes()[:2] == b'MZ'
 assert hashlib.sha256(binary.read_bytes()).hexdigest() == manifest['windows_plugin_sha256']
 metadata = json.loads(re.sub(r',\s*([}\]])', r'\1', (bundle / 'Contents/Resources/moduleinfo.json').read_text(encoding='utf-8')))
-assert metadata['Name'] == 'Stromvoice' and metadata['Version'] == '0.1.0'
+assert metadata['Name'] == 'Stromvoice' and metadata['Version'] == (root / 'VERSION').read_text().strip()
 assert all(c['Name'] == 'Stromvoice' for c in metadata['Classes'])
 assert metadata['Factory Info']['Vendor'] == 'Stromschlag Audio'
 source_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
@@ -34,12 +34,12 @@ source_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, 
 def write_zip(path, entries, generated=None):
     with zipfile.ZipFile(path, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for name, file in sorted(entries):
-            info = zipfile.ZipInfo(name, date_time=(2026, 12, 13, 0, 0, 0))
+            info = zipfile.ZipInfo(name, date_time=(2026, 12, 14, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = (0o100644 << 16)
             archive.writestr(info, file.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
         for name, data in (generated or {}).items():
-            info = zipfile.ZipInfo(name, date_time=(2026, 12, 13, 0, 0, 0))
+            info = zipfile.ZipInfo(name, date_time=(2026, 12, 14, 0, 0, 0))
             archive.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
     with zipfile.ZipFile(path) as archive:
         assert archive.testzip() is None
@@ -53,14 +53,14 @@ common += [('ThirdPartyLicenses/JUCE/' + p.relative_to(root / 'third_party/JUCE'
            for p in (root / 'third_party/JUCE').rglob('*')
            if p.is_file() and p.name.upper().startswith(('LICENSE', 'COPYING', 'NOTICE'))]
 windows = [(f'Stromvoice.vst3/{p.relative_to(bundle).as_posix()}', p) for p in bundle.rglob('*') if p.is_file()]
-write_zip(output / 'Stromvoice-0.1-DEV-Windows-x64-VST3.zip', windows + common)
+write_zip(output / 'Stromvoice-0.2-DEV-Windows-x64-VST3.zip', windows + common)
 tracked = subprocess.check_output(['git', 'ls-files', '-z'], cwd=root).split(b'\0')
 source = [(n.decode(), root / n.decode()) for n in tracked if n and not n.decode().startswith('downloads/')]
 juce = root / 'third_party/JUCE'
 assert (juce / 'CMakeLists.txt').is_file()
 source += [(p.relative_to(root).as_posix(), p) for p in juce.rglob('*') if p.is_file() and '.git' not in p.parts]
-write_zip(output / 'Stromvoice-0.1-DEV-Source.zip', source, {'SOURCE-COMMIT.txt': source_commit + '\n', 'BUILD-COMMIT.txt': manifest['build_commit'] + '\n'})
-paths = sorted(output.glob('Stromvoice-0.1-DEV-*.zip'))
-(output / 'SHA256SUMS.txt').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.name + '\n' for p in paths), encoding='ascii')
+write_zip(output / 'Stromvoice-0.2-DEV-Source.zip', source, {'SOURCE-COMMIT.txt': source_commit + '\n', 'BUILD-COMMIT.txt': manifest['build_commit'] + '\n'})
+paths = sorted(output.glob('Stromvoice-0.2-DEV-*.zip'))
+(output / 'SHA256SUMS-0.2-DEV.txt').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.name + '\n' for p in paths), encoding='ascii')
 for p in paths:
     print(p.name, p.stat().st_size, hashlib.sha256(p.read_bytes()).hexdigest())

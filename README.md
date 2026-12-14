@@ -1,49 +1,24 @@
-# Stromvoice 0.1 DEV
+# Stromvoice v0.2 DEV
 
-**Zero Latency Narrator Channel · Stromschlag Audio · LIVE SERIES**
+Musikalische Sprachbearbeitung für Live-Einsatz und Sprachproduktion: CLEAN, ENHANCE und DYNAMICS, 25 Sekunden LEARN VOICE, vollständiger Bypass und **0 Samples zusätzliche Transportlatenz**. Windows x64 VST3, Mono/Stereo, float32/float64. Hersteller: Stromschlag Audio.
 
-JUCE-Sprachprozessor für Narration, Hörspiel, Voice-over und Live-Moderation.
-Drei Makroregler: CLEAN, ENHANCE und DYNAMICS. Lokale LEARN-VOICE-Kalibrierung.
-Kausale Verarbeitung mit 0 Samples Transport- und Host-Latenz. Keine Aufnahme wird gespeichert.
+0.2 überarbeitet die in der praktischen Abnahme beanstandete geringe Wirkung von 0.1: kräftigerer stimmabhängiger Shelf-/Bell-EQ, zweistufige Sprachkompression mit passenden kalibrierten Detektorschwellen, überprüfter Expander/De-Esser und vollständige FFT-Anzeige. Der Low Cut ist jetzt verbindlich ein kausaler Butterworth-Hochpass vierter Ordnung: 90 Hz ab Werk, kalibriert 85–100 Hz, 24 dB/Oktave. Er bleibt bei ENHANCE 0 % aktiv.
 
-Dies ist eine Entwicklungsversion zur manuellen Abnahme in Studio One Pro 8, kein offizielles Release.
+Dies ist eine **Entwicklungsversion zur klanglichen Abnahme**, kein offizielles Release. Automatische Wirksamkeitsmessungen und rechtmäßig nutzbare A/B-Dateien liegen bei; eine subjektive Verbesserung wird damit nicht als abgenommen behauptet. Die abschließende Beurteilung anhand eigener Hörspielstimmen und Live-Mikrofone erfolgt durch den Auftraggeber. Nach Auslieferung von 0.2 DEV erfolgt keine Weiterentwicklung bis zur nächsten praktischen Abnahme.
 
-[Installation und Bedienung](docs/INSTALLATION.md) · [DSP und Parameter](docs/TECHNIK.md) · [Designreferenz](docs/DESIGNREFERENZ.md)
+## Downloads
 
-## DEV-Downloads
+- [Windows x64 VST3](downloads/Stromvoice-0.2-DEV-Windows-x64-VST3.zip)
+- [Vollständiger Quellcode mit JUCE 8.0.9](downloads/Stromvoice-0.2-DEV-Source.zip)
+- [A/B-Stimmen 6930 und 1320](downloads/Stromvoice-0.2-DEV-AB-6930-1320.zip)
+- [A/B-Stimmen 260 und 5639](downloads/Stromvoice-0.2-DEV-AB-260-5639.zip)
+- [SHA256](downloads/SHA256SUMS-0.2-DEV.txt) · [Testprotokoll](docs/TESTPROTOKOLL.md) · [Buildnachweis](docs/BUILDINFO.json)
+- [Installation und Bedienung](docs/INSTALLATION.md) · [DSP und Zustandsformat](docs/TECHNIK.md) · [Windows-GUI](docs/Stromvoice-0.2-DEV-100.png)
 
-- [Windows x64 VST3](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.1/downloads/Stromvoice-0.1-DEV-Windows-x64-VST3.zip)
-- [Vollständiger Quellcode einschließlich JUCE](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.1/downloads/Stromvoice-0.1-DEV-Source.zip)
-- [Pegelangepasster A/B-Sprachvergleich](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.1/downloads/Stromvoice-0.1-DEV-AB-Sprachvergleich.zip)
-- [SHA256-Prüfsummen](downloads/SHA256SUMS.txt) · [Testprotokoll](docs/TESTPROTOKOLL.md) · [Build-/Herkunftsnachweis](docs/BUILDINFO.json) · [Windows-GUI](docs/Stromvoice-0.1-DEV-100.png)
+## Build
 
-Keine offizielle Veröffentlichung, kein Bundle- oder Homepage-Eingriff. Native Windows- und Linux-Prüfungen sind dokumentiert; die manuelle Studio-One-Pro-8- und Hörabnahme durch den Auftraggeber steht aus.
+CMake ≥3.22 und C++17-Compiler; Windows: Visual Studio 2022 x64. `cmake -S . -B build -A x64`, `cmake --build build --config Release`, `ctest --test-dir build -C Release --output-on-failure`. Quellpaket enthält JUCE vollständig. Im Git-Checkout lädt CMake den mit SHA256 fixierten JUCE-Commit, sofern `third_party/JUCE` fehlt. Linux benötigt die in `.github/workflows/dev.yml` genannten Entwicklungsbibliotheken und für GUI-Tests einen X-Server/Xvfb. `-DAUDIO_DSP_ONLY=ON` baut die portablen DSP-Prüfungen ohne GUI. `-DSTROMVOICE_SANITIZE=ON` aktiviert ASan/UBSan bei GCC/Clang.
 
-## Bauen
+Keine zusätzlichen Klangregler, kein Lookahead, kein Linear-Phase-EQ, keine permanente Lautheitsnormalisierung. Plugin-/Parameter-IDs bleiben gegenüber 0.1 erhalten; alte Kalibrierungen verlangen neues LEARN. Keine Änderungen an Stromclip, anderen LIVE SERIES-Produkten, Homepage oder bestehendem Bundle.
 
-CMake ≥3.22, C++17, JUCE 8.0.9 (Commit fest im CMake-Build). Das vollständige Quellpaket enthält JUCE unter `third_party/JUCE`.
-Windows: Visual Studio 2022 oder neuer, Desktopentwicklung C++, x64.
-
-```sh
-cmake -S . -B build -A x64
-cmake --build build --config Release --parallel 3
-ctest --test-dir build -C Release --output-on-failure -V
-```
-
-Linux: GCC/Clang, ALSA-/X11-/FreeType-/Fontconfig-/OpenGL-Entwicklungsdateien.
-
-```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel 3
-xvfb-run -a ctest --test-dir build --output-on-failure -V
-```
-
-Portable DSP-Tests benötigen JUCE nicht:
-
-```sh
-cmake -S . -B build-dsp -DAUDIO_DSP_ONLY=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build-dsp
-ctest --test-dir build-dsp --output-on-failure -V
-```
-
-AGPL-3.0; Drittanbieter und Markenrechte siehe THIRD_PARTY.md. Keine proprietären DSPs übernommen.
+AGPL-3.0; Lizenzen und Herkunft in [THIRD_PARTY.md](THIRD_PARTY.md).

@@ -1,0 +1,5011 @@
+{
+  "model": 2,
+  "source": "https://www.openslr.org/12",
+  "license": "CC BY 4.0",
+  "attribution": "LibriSpeech, Vassil Panayotov, Daniel Povey et al.; derived from LibriVox audiobooks",
+  "human_listening_test": false,
+  "cases": [
+    {
+      "speaker": "6930",
+      "sample_rate": 44100,
+      "sources": [
+        {
+          "file": "6930-75918-0000.flac",
+          "sha256": "9ce35224156f071ab58eb7feb8a5ceae600f6f9f353da2a6cbf797b6b1ac8a23"
+        },
+        {
+          "file": "6930-75918-0002.flac",
+          "sha256": "74ecfd628f49dca71995972c075fcc9904df804d49a4eb5b11fb712b3584f789"
+        },
+        {
+          "file": "6930-75918-0004.flac",
+          "sha256": "e1c4755c2febfc6b77fde418821c57e2e980d84d4c79a73ff60c6e6dfc794eac"
+        },
+        {
+          "file": "6930-75918-0005.flac",
+          "sha256": "ccc0da025ef4f4596a4e70fbde291527d140364166d19d9bb516a48407b3491e"
+        },
+        {
+          "file": "6930-75918-0006.flac",
+          "sha256": "4bed112ebfdba58ec061abd3fe013f89946863e9c51e8a83b50a5eb7afb9ce65"
+        },
+        {
+          "file": "6930-75918-0007.flac",
+          "sha256": "059969de8f6b780e1a4982805e977c3e73e40d3759c8fa8cb0cb8fabd9eb5b27"
+        }
+      ],
+      "seconds": 41.92,
+      "calibration": {
+        "hp": 90.26056016,
+        "body": 4.8,
+        "presence": 3.491861763,
+        "air": 3.667464327,
+        "comp": -28.25570745,
+        "noise": -42.71468035,
+        "deess": -23.65470363,
+        "deessHz": 4800,
+        "reference": 0,
+        "speech": -30.32396254,
+        "peak": -5.567722726,
+        "noiseMeasured": -61.14333364,
+        "dynamic": 36.49416525,
+        "confidence": 0.9127748441,
+        "valid": 1,
+        "resonanceHz": 3460.391478,
+        "resonanceDb": 0,
+        "mud": -2.8,
+        "fastComp": -15.56233383,
+        "rms50": -23.25570745,
+        "rms90": -17.92767558,
+        "peak80": -16.56233383,
+        "expNoise": -52.71468035,
+        "presenceHz": 3200,
+        "bodyHz": 260,
+        "airHz": 6500,
+        "relearn": 0,
+        "mudHz": 578.8051974
+      },
+      "macros": [
+        {
+          "baseline_lufs": -26.584794089316564,
+          "processed_lufs": -26.584794089316564,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 19.843062946303142,
+          "active_dynamic_after_db": 19.843062946303142,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -5.5662585921947,
+          "macro": "clean",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.584794089316564,
+          "processed_lufs": -26.584875003417128,
+          "match_db": 8.09141005646552e-05,
+          "shape_rms_db": 0.0004409490421020099,
+          "active_dynamic_before_db": 19.843062946303142,
+          "active_dynamic_after_db": 19.843062946303142,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": -0.00012717641338255703,
+          "output_peak_dbfs": -5.5662585921947,
+          "macro": "clean",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0.1117347687,
+              "p50": 0,
+              "p90": 0,
+              "max": 5.555129051
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.584794089316564,
+          "processed_lufs": -26.584926494334564,
+          "match_db": 0.00013240501800027005,
+          "shape_rms_db": 0.0006629298153763007,
+          "active_dynamic_before_db": 19.843062946303142,
+          "active_dynamic_after_db": 19.843062946303135,
+          "active_dynamic_reduction_db": 7.105427357601002e-15,
+          "robust_crest_reduction_db": -0.00020428069450773023,
+          "output_peak_dbfs": -5.5662585921947,
+          "macro": "clean",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0.1945415327,
+              "p50": 0,
+              "p90": 0,
+              "max": 9.672041893
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.584794089316564,
+          "processed_lufs": -26.584968111828246,
+          "match_db": 0.0001740225116826366,
+          "shape_rms_db": 0.0008189180145784914,
+          "active_dynamic_before_db": 19.843062946303142,
+          "active_dynamic_after_db": 19.843062946303135,
+          "active_dynamic_reduction_db": 7.105427357601002e-15,
+          "robust_crest_reduction_db": -0.00026484701987072867,
+          "output_peak_dbfs": -5.5662585921947,
+          "macro": "clean",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0.2690824285,
+              "p50": 0,
+              "p90": 0,
+              "max": 13.37799931
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.584794089316564,
+          "processed_lufs": -26.585003639679996,
+          "match_db": 0.0002095503634329532,
+          "shape_rms_db": 0.0009395933343530519,
+          "active_dynamic_before_db": 19.843062946303142,
+          "active_dynamic_after_db": 19.843062946303135,
+          "active_dynamic_reduction_db": 7.105427357601002e-15,
+          "robust_crest_reduction_db": -0.00031552961901226695,
+          "output_peak_dbfs": -5.5662585921947,
+          "macro": "clean",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0.3387164808,
+              "p50": 0,
+              "p90": 0,
+              "max": 16.84000206
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.584794089316564,
+          "processed_lufs": -26.584794089316564,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 19.843062946303142,
+          "active_dynamic_after_db": 19.843062946303142,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -5.5662585921947,
+          "macro": "enhance",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.584794089316564,
+          "processed_lufs": -25.855694449588295,
+          "match_db": -0.7290996397282683,
+          "shape_rms_db": 0.4536349661546107,
+          "active_dynamic_before_db": 19.843062946303142,
+          "active_dynamic_after_db": 19.61538431088356,
+          "active_dynamic_reduction_db": 0.22767863541958278,
+          "robust_crest_reduction_db": -0.08033042670046697,
+          "output_peak_dbfs": -4.816266490604455,
+          "macro": "enhance",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.1369246756,
+              "p50": 0.006914650556,
+              "p90": 0.4582213461,
+              "max": 1.772871733
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.584794089316564,
+          "processed_lufs": -25.22645300958317,
+          "match_db": -1.3583410797333926,
+          "shape_rms_db": 0.8314208488281558,
+          "active_dynamic_before_db": 19.843062946303142,
+          "active_dynamic_after_db": 19.51318537206423,
+          "active_dynamic_reduction_db": 0.32987757423891395,
+          "robust_crest_reduction_db": -0.1396331267266575,
+          "output_peak_dbfs": -4.200595772602196,
+          "macro": "enhance",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.2468068548,
+              "p50": 0.0124636637,
+              "p90": 0.8259444237,
+              "max": 3.195602894
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.584794089316564,
+          "processed_lufs": -24.615597016315537,
+          "match_db": -1.9691970730010269,
+          "shape_rms_db": 1.1901392448492134,
+          "active_dynamic_before_db": 19.843062946303142,
+          "active_dynamic_after_db": 19.414440800079618,
+          "active_dynamic_reduction_db": 0.4286221462235247,
+          "robust_crest_reduction_db": -0.20136910269728148,
+          "output_peak_dbfs": -3.6221977052468226,
+          "macro": "enhance",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.3483652182,
+              "p50": 0.01759232767,
+              "p90": 1.165811658,
+              "max": 4.510559082
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.584794089316564,
+          "processed_lufs": -24.012989269485548,
+          "match_db": -2.5718048198310157,
+          "shape_rms_db": 1.5383301686007873,
+          "active_dynamic_before_db": 19.843062946303142,
+          "active_dynamic_after_db": 19.42602777055296,
+          "active_dynamic_reduction_db": 0.4170351757501827,
+          "robust_crest_reduction_db": -0.23737092468744336,
+          "output_peak_dbfs": -3.0656219014939463,
+          "macro": "enhance",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.4448695845,
+              "p50": 0.02246576548,
+              "p90": 1.488765597,
+              "max": 5.760077477
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.584794089316564,
+          "processed_lufs": -26.584794089316564,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 19.843062946303142,
+          "active_dynamic_after_db": 19.843062946303142,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -5.5662585921947,
+          "macro": "dynamics",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.584794089316564,
+          "processed_lufs": -28.227651807842907,
+          "match_db": 1.6428577185263435,
+          "shape_rms_db": 0.8304716763163117,
+          "active_dynamic_before_db": 19.843062946303142,
+          "active_dynamic_after_db": 17.92558963228726,
+          "active_dynamic_reduction_db": 1.9174733140158828,
+          "robust_crest_reduction_db": 1.0203793724049248,
+          "output_peak_dbfs": -6.161542722747159,
+          "macro": "dynamics",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 1.699161417,
+              "p50": 1.203635216,
+              "p90": 4.110975742,
+              "max": 8.459914207
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.584794089316564,
+          "processed_lufs": -29.978604137195045,
+          "match_db": 3.393810047878482,
+          "shape_rms_db": 1.3755839227713285,
+          "active_dynamic_before_db": 19.843062946303142,
+          "active_dynamic_after_db": 17.044961932245993,
+          "active_dynamic_reduction_db": 2.798101014057149,
+          "robust_crest_reduction_db": 1.1750090125303387,
+          "output_peak_dbfs": -5.396211621160302,
+          "macro": "dynamics",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 4.11211598,
+              "p50": 3.613442898,
+              "p90": 8.446248055,
+              "max": 14.61943245
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.584794089316564,
+          "processed_lufs": -32.124958580293594,
+          "match_db": 5.5401644909770305,
+          "shape_rms_db": 1.7329692902416782,
+          "active_dynamic_before_db": 19.843062946303142,
+          "active_dynamic_after_db": 17.006059521147026,
+          "active_dynamic_reduction_db": 2.837003425156116,
+          "robust_crest_reduction_db": 1.12109932826775,
+          "output_peak_dbfs": -5.6865856998881625,
+          "macro": "dynamics",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 7.17186007,
+              "p50": 6.777785778,
+              "p90": 13.12762928,
+              "max": 20.2317543
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.584794089316564,
+          "processed_lufs": -34.59945372289355,
+          "match_db": 8.014659633576986,
+          "shape_rms_db": 2.0021732184887937,
+          "active_dynamic_before_db": 19.843062946303142,
+          "active_dynamic_after_db": 16.730794443813462,
+          "active_dynamic_reduction_db": 3.1122685024896803,
+          "robust_crest_reduction_db": 0.938422480328537,
+          "output_peak_dbfs": -7.275944271205263,
+          "macro": "dynamics",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 10.66275792,
+              "p50": 10.33901691,
+              "p90": 18.06775284,
+              "max": 25.02691841
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "6930",
+      "sample_rate": 48000,
+      "sources": [
+        {
+          "file": "6930-75918-0000.flac",
+          "sha256": "9ce35224156f071ab58eb7feb8a5ceae600f6f9f353da2a6cbf797b6b1ac8a23"
+        },
+        {
+          "file": "6930-75918-0002.flac",
+          "sha256": "74ecfd628f49dca71995972c075fcc9904df804d49a4eb5b11fb712b3584f789"
+        },
+        {
+          "file": "6930-75918-0004.flac",
+          "sha256": "e1c4755c2febfc6b77fde418821c57e2e980d84d4c79a73ff60c6e6dfc794eac"
+        },
+        {
+          "file": "6930-75918-0005.flac",
+          "sha256": "ccc0da025ef4f4596a4e70fbde291527d140364166d19d9bb516a48407b3491e"
+        },
+        {
+          "file": "6930-75918-0006.flac",
+          "sha256": "4bed112ebfdba58ec061abd3fe013f89946863e9c51e8a83b50a5eb7afb9ce65"
+        },
+        {
+          "file": "6930-75918-0007.flac",
+          "sha256": "059969de8f6b780e1a4982805e977c3e73e40d3759c8fa8cb0cb8fabd9eb5b27"
+        }
+      ],
+      "seconds": 41.92,
+      "calibration": {
+        "hp": 90,
+        "body": 4.8,
+        "presence": 3.494710338,
+        "air": 3.670420676,
+        "comp": -28.2708407,
+        "noise": -42.83811612,
+        "deess": -23.64135434,
+        "deessHz": 4800,
+        "reference": 0,
+        "speech": -30.44083112,
+        "peak": -5.470288291,
+        "noiseMeasured": -61.09259113,
+        "dynamic": 36.47276421,
+        "confidence": 0.9060704002,
+        "valid": 1,
+        "resonanceHz": 3460.391478,
+        "resonanceDb": 0,
+        "mud": -2.8,
+        "fastComp": -15.59676167,
+        "rms50": -23.2708407,
+        "rms90": -17.94230987,
+        "peak80": -16.59676167,
+        "expNoise": -52.83811612,
+        "presenceHz": 3200,
+        "bodyHz": 260,
+        "airHz": 6500,
+        "relearn": 0,
+        "mudHz": 579.1611286
+      },
+      "macros": [
+        {
+          "baseline_lufs": -26.586427371566995,
+          "processed_lufs": -26.586427371566995,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 19.843231522115946,
+          "active_dynamic_after_db": 19.843231522115946,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -5.4702886879306964,
+          "macro": "clean",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.586427371566995,
+          "processed_lufs": -26.586499007856286,
+          "match_db": 7.163628929163224e-05,
+          "shape_rms_db": 0.0005377280948811674,
+          "active_dynamic_before_db": 19.843231522115946,
+          "active_dynamic_after_db": 19.84323152211595,
+          "active_dynamic_reduction_db": -3.552713678800501e-15,
+          "robust_crest_reduction_db": -0.00011616027623162495,
+          "output_peak_dbfs": -5.4702886879306964,
+          "macro": "clean",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0.1102010318,
+              "p50": 0,
+              "p90": 0,
+              "max": 5.552128315
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.586427371566995,
+          "processed_lufs": -26.58654448058274,
+          "match_db": 0.00011710901574701893,
+          "shape_rms_db": 0.0007910697708630892,
+          "active_dynamic_before_db": 19.843231522115946,
+          "active_dynamic_after_db": 19.84323152211595,
+          "active_dynamic_reduction_db": -3.552713678800501e-15,
+          "robust_crest_reduction_db": -0.0001862081802563864,
+          "output_peak_dbfs": -5.4702886879306964,
+          "macro": "clean",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0.1918711408,
+              "p50": 0,
+              "p90": 0,
+              "max": 9.666816711
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.586427371566995,
+          "processed_lufs": -26.586581215268094,
+          "match_db": 0.00015384370109927659,
+          "shape_rms_db": 0.000959479293761742,
+          "active_dynamic_before_db": 19.843231522115946,
+          "active_dynamic_after_db": 19.843231522115957,
+          "active_dynamic_reduction_db": -1.0658141036401503e-14,
+          "robust_crest_reduction_db": -0.00024107309466003812,
+          "output_peak_dbfs": -5.4702886879306964,
+          "macro": "clean",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0.2653888443,
+              "p50": 0,
+              "p90": 0,
+              "max": 13.37077236
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.586427371566995,
+          "processed_lufs": -26.58661258557417,
+          "match_db": 0.0001852140071747499,
+          "shape_rms_db": 0.0010835154488449583,
+          "active_dynamic_before_db": 19.843231522115946,
+          "active_dynamic_after_db": 19.843231522115953,
+          "active_dynamic_reduction_db": -7.105427357601002e-15,
+          "robust_crest_reduction_db": -0.0002869037056321133,
+          "output_peak_dbfs": -5.4702886879306964,
+          "macro": "clean",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0.3340670582,
+              "p50": 0,
+              "p90": 0,
+              "max": 16.83090591
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.586427371566995,
+          "processed_lufs": -26.586427371566995,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 19.843231522115946,
+          "active_dynamic_after_db": 19.843231522115946,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -5.4702886879306964,
+          "macro": "enhance",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.586427371566995,
+          "processed_lufs": -25.854399027598134,
+          "match_db": -0.7320283439688602,
+          "shape_rms_db": 0.454697883460804,
+          "active_dynamic_before_db": 19.843231522115946,
+          "active_dynamic_after_db": 19.614993023702365,
+          "active_dynamic_reduction_db": 0.22823849841358168,
+          "robust_crest_reduction_db": -0.07756918379194744,
+          "output_peak_dbfs": -4.778589532565169,
+          "macro": "enhance",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.1370376158,
+              "p50": 0.006990836933,
+              "p90": 0.4592781961,
+              "max": 1.771562099
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.586427371566995,
+          "processed_lufs": -25.22263161675734,
+          "match_db": -1.3637957548096544,
+          "shape_rms_db": 0.8333274049427093,
+          "active_dynamic_before_db": 19.843231522115946,
+          "active_dynamic_after_db": 19.516681199760843,
+          "active_dynamic_reduction_db": 0.3265503223551036,
+          "robust_crest_reduction_db": -0.1529295261208361,
+          "output_peak_dbfs": -4.2146738311794145,
+          "macro": "enhance",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.2470104301,
+              "p50": 0.01260099001,
+              "p90": 0.8278493881,
+              "max": 3.193242311
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.586427371566995,
+          "processed_lufs": -24.60931738446936,
+          "match_db": -1.9771099870976343,
+          "shape_rms_db": 1.1928324604780776,
+          "active_dynamic_before_db": 19.843231522115946,
+          "active_dynamic_after_db": 19.417795920805872,
+          "active_dynamic_reduction_db": 0.42543560131007396,
+          "robust_crest_reduction_db": -0.20692764910246808,
+          "output_peak_dbfs": -3.6884412844039662,
+          "macro": "enhance",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.3486525629,
+              "p50": 0.01778616197,
+              "p90": 1.168500423,
+              "max": 4.507227421
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.586427371566995,
+          "processed_lufs": -24.00427332808162,
+          "match_db": -2.5821540434853745,
+          "shape_rms_db": 1.5417851010210182,
+          "active_dynamic_before_db": 19.843231522115946,
+          "active_dynamic_after_db": 19.42232217963754,
+          "active_dynamic_reduction_db": 0.4209093424784065,
+          "robust_crest_reduction_db": -0.2405526197973984,
+          "output_peak_dbfs": -3.126908708809456,
+          "macro": "enhance",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.4452365277,
+              "p50": 0.02271329612,
+              "p90": 1.492199302,
+              "max": 5.755822182
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.586427371566995,
+          "processed_lufs": -26.586427371566995,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 19.843231522115946,
+          "active_dynamic_after_db": 19.843231522115946,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -5.4702886879306964,
+          "macro": "dynamics",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.586427371566995,
+          "processed_lufs": -28.24074271965409,
+          "match_db": 1.6543153480870956,
+          "shape_rms_db": 0.8259099041675152,
+          "active_dynamic_before_db": 19.843231522115946,
+          "active_dynamic_after_db": 17.92141235450583,
+          "active_dynamic_reduction_db": 1.921819167610117,
+          "robust_crest_reduction_db": 1.014103379590395,
+          "output_peak_dbfs": -5.871085613587597,
+          "macro": "dynamics",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 1.706229674,
+              "p50": 1.207791209,
+              "p90": 4.12264204,
+              "max": 8.480607033
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.586427371566995,
+          "processed_lufs": -29.99772293747696,
+          "match_db": 3.411295565909967,
+          "shape_rms_db": 1.3631717147531663,
+          "active_dynamic_before_db": 19.843231522115946,
+          "active_dynamic_after_db": 17.062743995788793,
+          "active_dynamic_reduction_db": 2.7804875263271533,
+          "robust_crest_reduction_db": 1.1437917935886333,
+          "output_peak_dbfs": -5.134192096264249,
+          "macro": "dynamics",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 4.125655856,
+              "p50": 3.6227808,
+              "p90": 8.475601196,
+              "max": 14.64538097
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.586427371566995,
+          "processed_lufs": -32.14889672585536,
+          "match_db": 5.562469354288364,
+          "shape_rms_db": 1.7188832392422633,
+          "active_dynamic_before_db": 19.843231522115946,
+          "active_dynamic_after_db": 17.008670725730006,
+          "active_dynamic_reduction_db": 2.83456079638594,
+          "robust_crest_reduction_db": 1.1165070010812777,
+          "output_peak_dbfs": -5.483165807216082,
+          "macro": "dynamics",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 7.191266453,
+              "p50": 6.795209885,
+              "p90": 13.16807175,
+              "max": 20.26000404
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -26.586427371566995,
+          "processed_lufs": -34.62698886711905,
+          "match_db": 8.040561495552058,
+          "shape_rms_db": 1.9958851078414077,
+          "active_dynamic_before_db": 19.843231522115946,
+          "active_dynamic_after_db": 16.72114850000525,
+          "active_dynamic_reduction_db": 3.122083022110697,
+          "robust_crest_reduction_db": 0.9336531385430931,
+          "output_peak_dbfs": -7.137532285857605,
+          "macro": "dynamics",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 10.68695172,
+              "p50": 10.36201668,
+              "p90": 18.10815811,
+              "max": 25.03747749
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        }
+      ],
+      "example_common_headroom_db": -2.1375855549476546,
+      "examples": [
+        {
+          "variant": "ENHANCE-50",
+          "match_db": -1.235084015965299,
+          "stoi_reference_similarity": 0.9977376967953268,
+          "seconds": 12.0,
+          "common_headroom_db": -2.1375855549476546
+        },
+        {
+          "variant": "ENHANCE-100",
+          "match_db": -2.3899378629772734,
+          "stoi_reference_similarity": 0.9967896618561473,
+          "seconds": 12.0,
+          "common_headroom_db": -2.1375855549476546
+        },
+        {
+          "variant": "DYNAMICS-50",
+          "match_db": 3.617818205167918,
+          "stoi_reference_similarity": 0.9600987372798033,
+          "seconds": 12.0,
+          "common_headroom_db": -2.1375855549476546
+        },
+        {
+          "variant": "DYNAMICS-100",
+          "match_db": 8.157802476289095,
+          "stoi_reference_similarity": 0.9016383132036937,
+          "seconds": 12.0,
+          "common_headroom_db": -2.1375855549476546
+        },
+        {
+          "variant": "COMBINED",
+          "match_db": 2.3903226914454194,
+          "stoi_reference_similarity": 0.9524462023705549,
+          "seconds": 12.0,
+          "common_headroom_db": -2.1375855549476546
+        }
+      ]
+    },
+    {
+      "speaker": "1320",
+      "sample_rate": 44100,
+      "sources": [
+        {
+          "file": "1320-122617-0002.flac",
+          "sha256": "c567f708d614c54f20e4727cdcb3cf81aaf434277bb180e878edc2118f5e4abc"
+        },
+        {
+          "file": "1320-122617-0003.flac",
+          "sha256": "bbe9ef85bbe228c73a414f064c9bd992c94135d73f9900b33104ad93c07d0594"
+        },
+        {
+          "file": "1320-122617-0012.flac",
+          "sha256": "6b5cd2c31ee61665ea0d81f2c76a1f2c32cb4f46e5ec5861bd9157e262785252"
+        },
+        {
+          "file": "1320-122617-0022.flac",
+          "sha256": "9c4d285c536c8562a3b9add558d159b84c5b3d8c27922669906ae8da831fc25c"
+        },
+        {
+          "file": "1320-122617-0025.flac",
+          "sha256": "f4ced0ed4c93b6419b189fa02344e85c629f697581f62bde20c89b74b6cb6391"
+        },
+        {
+          "file": "1320-122617-0026.flac",
+          "sha256": "8e46137d386c181c23a97932fb560a1fffa0b8e635bfe38c81c6f0791dbbe9ed"
+        }
+      ],
+      "seconds": 42.9,
+      "calibration": {
+        "hp": 85,
+        "body": 2.906907216,
+        "presence": 4.596242765,
+        "air": 3.84347278,
+        "comp": -22.45753363,
+        "noise": -46.23719162,
+        "deess": -30.3535002,
+        "deessHz": 4800,
+        "reference": 0,
+        "speech": -23.40857255,
+        "peak": -2.875873565,
+        "noiseMeasured": -54.08232317,
+        "dynamic": 35.56716846,
+        "confidence": 0.9069500247,
+        "valid": 1,
+        "resonanceHz": 430.886938,
+        "resonanceDb": 0,
+        "mud": -3.287045952,
+        "fastComp": -11.56279379,
+        "rms50": -17.45753363,
+        "rms90": -14.3108363,
+        "peak80": -12.56279379,
+        "expNoise": -56.23719162,
+        "presenceHz": 2700,
+        "bodyHz": 170,
+        "airHz": 6500,
+        "relearn": 0,
+        "mudHz": 468.2762887
+      },
+      "macros": [
+        {
+          "baseline_lufs": -22.923407915703194,
+          "processed_lufs": -22.923407915703194,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 16.870452314200097,
+          "active_dynamic_after_db": 16.870452314200097,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -1.9078965795590699,
+          "macro": "clean",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923407915703194,
+          "processed_lufs": -22.923410106732316,
+          "match_db": 2.1910291216897804e-06,
+          "shape_rms_db": 0.00010969826733338044,
+          "active_dynamic_before_db": 16.870452314200097,
+          "active_dynamic_after_db": 16.870452314200094,
+          "active_dynamic_reduction_db": 3.552713678800501e-15,
+          "robust_crest_reduction_db": -9.652921317382379e-06,
+          "output_peak_dbfs": -1.9078965795590699,
+          "macro": "clean",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0.1427620571,
+              "p50": 0,
+              "p90": 0,
+              "max": 4.326642513
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923407915703194,
+          "processed_lufs": -22.923411308737318,
+          "match_db": 3.393034123888583e-06,
+          "shape_rms_db": 0.00017181645174737994,
+          "active_dynamic_before_db": 16.870452314200097,
+          "active_dynamic_after_db": 16.870452314200094,
+          "active_dynamic_reduction_db": 3.552713678800501e-15,
+          "robust_crest_reduction_db": -1.4712895367807732e-05,
+          "output_peak_dbfs": -1.9078965795590699,
+          "macro": "clean",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0.2485631781,
+              "p50": 0,
+              "p90": 0,
+              "max": 7.53312254
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923407915703194,
+          "processed_lufs": -22.92341219028686,
+          "match_db": 4.2745836665858405e-06,
+          "shape_rms_db": 0.0002185693562800383,
+          "active_dynamic_before_db": 16.870452314200097,
+          "active_dynamic_after_db": 16.870452314200094,
+          "active_dynamic_reduction_db": 3.552713678800501e-15,
+          "robust_crest_reduction_db": -1.8311864216968843e-05,
+          "output_peak_dbfs": -1.9078965795590699,
+          "macro": "clean",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0.3438031095,
+              "p50": 0,
+              "p90": 0,
+              "max": 10.41952801
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923407915703194,
+          "processed_lufs": -22.92341288976372,
+          "match_db": 4.974060527018764e-06,
+          "shape_rms_db": 0.0002564912554530729,
+          "active_dynamic_before_db": 16.870452314200097,
+          "active_dynamic_after_db": 16.870452314200094,
+          "active_dynamic_reduction_db": 3.552713678800501e-15,
+          "robust_crest_reduction_db": -2.1103228192487222e-05,
+          "output_peak_dbfs": -1.9078965795590699,
+          "macro": "clean",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0.4327736297,
+              "p50": 0,
+              "p90": 0,
+              "max": 13.1159277
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923407915703194,
+          "processed_lufs": -22.923407915703194,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 16.870452314200097,
+          "active_dynamic_after_db": 16.870452314200097,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -1.9078965795590699,
+          "macro": "enhance",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923407915703194,
+          "processed_lufs": -22.99500018860777,
+          "match_db": 0.07159227290457437,
+          "shape_rms_db": 0.8728859758611514,
+          "active_dynamic_before_db": 16.870452314200097,
+          "active_dynamic_after_db": 15.976598450157837,
+          "active_dynamic_reduction_db": 0.89385386404226,
+          "robust_crest_reduction_db": 0.38820003896464605,
+          "output_peak_dbfs": -2.1387200887645315,
+          "macro": "enhance",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.1016775076,
+              "p50": 5.349585626e-05,
+              "p90": 0.3241741359,
+              "max": 1.846716642
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923407915703194,
+          "processed_lufs": -22.969997212509423,
+          "match_db": 0.046589296806228475,
+          "shape_rms_db": 1.5334057137363548,
+          "active_dynamic_before_db": 16.870452314200097,
+          "active_dynamic_after_db": 15.45327618789214,
+          "active_dynamic_reduction_db": 1.4171761263079574,
+          "robust_crest_reduction_db": 0.7257325031156832,
+          "output_peak_dbfs": -2.3406777675703485,
+          "macro": "enhance",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.1832738012,
+              "p50": 9.642633086e-05,
+              "p90": 0.5843241811,
+              "max": 3.32870841
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923407915703194,
+          "processed_lufs": -22.877761966704007,
+          "match_db": -0.04564594899918717,
+          "shape_rms_db": 2.107008003516406,
+          "active_dynamic_before_db": 16.870452314200097,
+          "active_dynamic_after_db": 15.063252654820129,
+          "active_dynamic_reduction_db": 1.8071996593799682,
+          "robust_crest_reduction_db": 1.0657348156668558,
+          "output_peak_dbfs": -2.5414677686256275,
+          "macro": "enhance",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.258688998,
+              "p50": 0.0001361047325,
+              "p90": 0.8247672915,
+              "max": 4.69843626
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923407915703194,
+          "processed_lufs": -22.760203075986546,
+          "match_db": -0.16320483971664856,
+          "shape_rms_db": 2.6424994839840883,
+          "active_dynamic_before_db": 16.870452314200097,
+          "active_dynamic_after_db": 14.668534143927893,
+          "active_dynamic_reduction_db": 2.2019181702722044,
+          "robust_crest_reduction_db": 1.418379429714225,
+          "output_peak_dbfs": -2.7451770592898486,
+          "macro": "enhance",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.3303511965,
+              "p50": 0.0001738085411,
+              "p90": 1.053244829,
+              "max": 6
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923407915703194,
+          "processed_lufs": -22.923407915703194,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 16.870452314200097,
+          "active_dynamic_after_db": 16.870452314200097,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -1.9078965795590699,
+          "macro": "dynamics",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923407915703194,
+          "processed_lufs": -24.392478149024637,
+          "match_db": 1.4690702333214425,
+          "shape_rms_db": 0.9945713780654531,
+          "active_dynamic_before_db": 16.870452314200097,
+          "active_dynamic_after_db": 14.838635173234252,
+          "active_dynamic_reduction_db": 2.0318171409658454,
+          "robust_crest_reduction_db": 1.5524511156657521,
+          "output_peak_dbfs": -5.208933708139401,
+          "macro": "dynamics",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 1.638581472,
+              "p50": 1.330621958,
+              "p90": 3.570401192,
+              "max": 9.944210052
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923407915703194,
+          "processed_lufs": -26.15527144240606,
+          "match_db": 3.231863526702867,
+          "shape_rms_db": 1.6969304398538614,
+          "active_dynamic_before_db": 16.870452314200097,
+          "active_dynamic_after_db": 14.008716210303,
+          "active_dynamic_reduction_db": 2.8617361038970976,
+          "robust_crest_reduction_db": 1.6533154524550557,
+          "output_peak_dbfs": -5.709525662629336,
+          "macro": "dynamics",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 4.05402969,
+              "p50": 3.845744848,
+              "p90": 7.709481239,
+              "max": 16.47457314
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923407915703194,
+          "processed_lufs": -28.467991568371634,
+          "match_db": 5.5445836526684396,
+          "shape_rms_db": 2.472993967421515,
+          "active_dynamic_before_db": 16.870452314200097,
+          "active_dynamic_after_db": 13.885541048098915,
+          "active_dynamic_reduction_db": 2.9849112661011823,
+          "robust_crest_reduction_db": 1.232561418053514,
+          "output_peak_dbfs": -6.4619980428376325,
+          "macro": "dynamics",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 7.136700693,
+              "p50": 7.087464333,
+              "p90": 12.40017319,
+              "max": 22.23729706
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923407915703194,
+          "processed_lufs": -31.170844577026,
+          "match_db": 8.247436661322805,
+          "shape_rms_db": 3.3445110412676526,
+          "active_dynamic_before_db": 16.870452314200097,
+          "active_dynamic_after_db": 13.712801985572362,
+          "active_dynamic_reduction_db": 3.157650328627735,
+          "robust_crest_reduction_db": 0.7169469548648557,
+          "output_peak_dbfs": -7.415801835670001,
+          "macro": "dynamics",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 10.69803713,
+              "p50": 10.88772869,
+              "p90": 17.25519562,
+              "max": 25.88690758
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "1320",
+      "sample_rate": 48000,
+      "sources": [
+        {
+          "file": "1320-122617-0002.flac",
+          "sha256": "c567f708d614c54f20e4727cdcb3cf81aaf434277bb180e878edc2118f5e4abc"
+        },
+        {
+          "file": "1320-122617-0003.flac",
+          "sha256": "bbe9ef85bbe228c73a414f064c9bd992c94135d73f9900b33104ad93c07d0594"
+        },
+        {
+          "file": "1320-122617-0012.flac",
+          "sha256": "6b5cd2c31ee61665ea0d81f2c76a1f2c32cb4f46e5ec5861bd9157e262785252"
+        },
+        {
+          "file": "1320-122617-0022.flac",
+          "sha256": "9c4d285c536c8562a3b9add558d159b84c5b3d8c27922669906ae8da831fc25c"
+        },
+        {
+          "file": "1320-122617-0025.flac",
+          "sha256": "f4ced0ed4c93b6419b189fa02344e85c629f697581f62bde20c89b74b6cb6391"
+        },
+        {
+          "file": "1320-122617-0026.flac",
+          "sha256": "8e46137d386c181c23a97932fb560a1fffa0b8e635bfe38c81c6f0791dbbe9ed"
+        }
+      ],
+      "seconds": 42.9,
+      "calibration": {
+        "hp": 85,
+        "body": 2.893168681,
+        "presence": 4.591629641,
+        "air": 3.83966825,
+        "comp": -22.452852,
+        "noise": -46.19969772,
+        "deess": -30.29540741,
+        "deessHz": 4800,
+        "reference": 0,
+        "speech": -23.49431191,
+        "peak": -2.87182065,
+        "noiseMeasured": -54.19791171,
+        "dynamic": 35.65187369,
+        "confidence": 0.908143992,
+        "valid": 1,
+        "resonanceHz": 430.886938,
+        "resonanceDb": 0,
+        "mud": -3.293385177,
+        "fastComp": -11.53824073,
+        "rms50": -17.452852,
+        "rms90": -14.3119675,
+        "peak80": -12.53824073,
+        "expNoise": -56.19969772,
+        "presenceHz": 2700,
+        "bodyHz": 170,
+        "airHz": 6500,
+        "relearn": 0,
+        "mudHz": 467.7267472
+      },
+      "macros": [
+        {
+          "baseline_lufs": -22.923854084622928,
+          "processed_lufs": -22.923854084622928,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 16.86942831333347,
+          "active_dynamic_after_db": 16.86942831333347,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -1.9092709602619742,
+          "macro": "clean",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923854084622928,
+          "processed_lufs": -22.923856301410073,
+          "match_db": 2.2167871449596532e-06,
+          "shape_rms_db": 0.0001009010767110498,
+          "active_dynamic_before_db": 16.86942831333347,
+          "active_dynamic_after_db": 16.86942831333347,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": -9.775068754436234e-06,
+          "output_peak_dbfs": -1.9092709602619742,
+          "macro": "clean",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0.1432807692,
+              "p50": 0,
+              "p90": 0,
+              "max": 4.336397648
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923854084622928,
+          "processed_lufs": -22.92385751512637,
+          "match_db": 3.43050344397966e-06,
+          "shape_rms_db": 0.00015807276447026323,
+          "active_dynamic_before_db": 16.86942831333347,
+          "active_dynamic_after_db": 16.869428313333472,
+          "active_dynamic_reduction_db": -3.552713678800501e-15,
+          "robust_crest_reduction_db": -1.4886234486866101e-05,
+          "output_peak_dbfs": -1.9092709602619742,
+          "macro": "clean",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0.2494663085,
+              "p50": 0,
+              "p90": 0,
+              "max": 7.550106525
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923854084622928,
+          "processed_lufs": -22.923858404253046,
+          "match_db": 4.319630118487794e-06,
+          "shape_rms_db": 0.00020118463683398719,
+          "active_dynamic_before_db": 16.86942831333347,
+          "active_dynamic_after_db": 16.869428313333465,
+          "active_dynamic_reduction_db": 3.552713678800501e-15,
+          "robust_crest_reduction_db": -1.8515874211644245e-05,
+          "output_peak_dbfs": -1.9092709602619742,
+          "macro": "clean",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0.3450522869,
+              "p50": 0,
+              "p90": 0,
+              "max": 10.44301987
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923854084622928,
+          "processed_lufs": -22.923859109217464,
+          "match_db": 5.02459453599613e-06,
+          "shape_rms_db": 0.00023623758361513347,
+          "active_dynamic_before_db": 16.86942831333347,
+          "active_dynamic_after_db": 16.869428313333476,
+          "active_dynamic_reduction_db": -7.105427357601002e-15,
+          "robust_crest_reduction_db": -2.1327985626484747e-05,
+          "output_peak_dbfs": -1.9092709602619742,
+          "macro": "clean",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0.4343460714,
+              "p50": 0,
+              "p90": 0,
+              "max": 13.14549923
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923854084622928,
+          "processed_lufs": -22.923854084622928,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 16.86942831333347,
+          "active_dynamic_after_db": 16.86942831333347,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -1.9092709602619742,
+          "macro": "enhance",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923854084622928,
+          "processed_lufs": -22.9973118714596,
+          "match_db": 0.07345778683667348,
+          "shape_rms_db": 0.881355978779732,
+          "active_dynamic_before_db": 16.86942831333347,
+          "active_dynamic_after_db": 15.975918386939732,
+          "active_dynamic_reduction_db": 0.8935099263937367,
+          "robust_crest_reduction_db": 0.3838726214841053,
+          "output_peak_dbfs": -2.141266200424144,
+          "macro": "enhance",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.1005716244,
+              "p50": 5.058832176e-05,
+              "p90": 0.3176302314,
+              "max": 1.846716642
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923854084622928,
+          "processed_lufs": -22.973778700375004,
+          "match_db": 0.04992461575207585,
+          "shape_rms_db": 1.5479158193249691,
+          "active_dynamic_before_db": 16.86942831333347,
+          "active_dynamic_after_db": 15.455174807079882,
+          "active_dynamic_reduction_db": 1.414253506253587,
+          "robust_crest_reduction_db": 0.7328002080287543,
+          "output_peak_dbfs": -2.3441205300573564,
+          "macro": "enhance",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.1812804461,
+              "p50": 9.118549497e-05,
+              "p90": 0.5725287795,
+              "max": 3.32870841
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923854084622928,
+          "processed_lufs": -22.88285600495937,
+          "match_db": -0.040998079663559395,
+          "shape_rms_db": 2.1265284153613,
+          "active_dynamic_before_db": 16.86942831333347,
+          "active_dynamic_after_db": 15.065372576298522,
+          "active_dynamic_reduction_db": 1.8040557370349468,
+          "robust_crest_reduction_db": 1.0642457674124781,
+          "output_peak_dbfs": -2.545633704947426,
+          "macro": "enhance",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.2558753981,
+              "p50": 0.0001287073392,
+              "p90": 0.8081181645,
+              "max": 4.69843626
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923854084622928,
+          "processed_lufs": -22.766475313323863,
+          "match_db": -0.15737877129906508,
+          "shape_rms_db": 2.666430270061853,
+          "active_dynamic_before_db": 16.86942831333347,
+          "active_dynamic_after_db": 14.656989787369955,
+          "active_dynamic_reduction_db": 2.2124385259635133,
+          "robust_crest_reduction_db": 1.4211997040701707,
+          "output_peak_dbfs": -2.7498674801916057,
+          "macro": "enhance",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.3267581714,
+              "p50": 0.0001643619325,
+              "p90": 1.031983614,
+              "max": 6
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923854084622928,
+          "processed_lufs": -22.923854084622928,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 16.86942831333347,
+          "active_dynamic_after_db": 16.86942831333347,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -1.9092709602619742,
+          "macro": "dynamics",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923854084622928,
+          "processed_lufs": -24.386742660376683,
+          "match_db": 1.4628885757537553,
+          "shape_rms_db": 0.9979464791037016,
+          "active_dynamic_before_db": 16.86942831333347,
+          "active_dynamic_after_db": 14.849444384411896,
+          "active_dynamic_reduction_db": 2.0199839289215724,
+          "robust_crest_reduction_db": 1.5471079041591178,
+          "output_peak_dbfs": -5.202794646375795,
+          "macro": "dynamics",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 1.634844637,
+              "p50": 1.328617096,
+              "p90": 3.564253807,
+              "max": 9.92538166
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923854084622928,
+          "processed_lufs": -26.14525884912145,
+          "match_db": 3.221404764498523,
+          "shape_rms_db": 1.7094325913560948,
+          "active_dynamic_before_db": 16.86942831333347,
+          "active_dynamic_after_db": 14.01263974843382,
+          "active_dynamic_reduction_db": 2.8567885648996487,
+          "robust_crest_reduction_db": 1.658162163219659,
+          "output_peak_dbfs": -5.690437550958246,
+          "macro": "dynamics",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 4.046314999,
+              "p50": 3.839334965,
+              "p90": 7.693080425,
+              "max": 16.45116615
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923854084622928,
+          "processed_lufs": -28.45352738007743,
+          "match_db": 5.529673295454501,
+          "shape_rms_db": 2.495271144680489,
+          "active_dynamic_before_db": 16.86942831333347,
+          "active_dynamic_after_db": 13.893648289456046,
+          "active_dynamic_reduction_db": 2.975780023877423,
+          "robust_crest_reduction_db": 1.240091473048901,
+          "output_peak_dbfs": -6.443648771237167,
+          "macro": "dynamics",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 7.124655972,
+              "p50": 7.07728529,
+              "p90": 12.37591553,
+              "max": 22.21179008
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -22.923854084622928,
+          "processed_lufs": -31.142554138896276,
+          "match_db": 8.218700054273349,
+          "shape_rms_db": 3.353442209341017,
+          "active_dynamic_before_db": 16.86942831333347,
+          "active_dynamic_after_db": 13.714906602412967,
+          "active_dynamic_reduction_db": 3.154521710920502,
+          "robust_crest_reduction_db": 0.7161625770802917,
+          "output_peak_dbfs": -7.3860272089888035,
+          "macro": "dynamics",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 10.68226564,
+              "p50": 10.87217999,
+              "p90": 17.23391533,
+              "max": 25.8822422
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        }
+      ],
+      "example_common_headroom_db": 0.0,
+      "examples": [
+        {
+          "variant": "ENHANCE-50",
+          "match_db": 0.20337407575163624,
+          "stoi_reference_similarity": 0.9978908263428857,
+          "seconds": 12.0,
+          "common_headroom_db": 0.0
+        },
+        {
+          "variant": "ENHANCE-100",
+          "match_db": -0.026320849594196005,
+          "stoi_reference_similarity": 0.9972211617662454,
+          "seconds": 12.0,
+          "common_headroom_db": 0.0
+        },
+        {
+          "variant": "DYNAMICS-50",
+          "match_db": 2.4341105658240743,
+          "stoi_reference_similarity": 0.9756459364655637,
+          "seconds": 12.0,
+          "common_headroom_db": 0.0
+        },
+        {
+          "variant": "DYNAMICS-100",
+          "match_db": 7.329848621134989,
+          "stoi_reference_similarity": 0.9315306294778044,
+          "seconds": 12.0,
+          "common_headroom_db": 0.0
+        },
+        {
+          "variant": "COMBINED",
+          "match_db": 2.7579463023305344,
+          "stoi_reference_similarity": 0.9711658902475051,
+          "seconds": 12.0,
+          "common_headroom_db": 0.0
+        }
+      ]
+    },
+    {
+      "speaker": "260",
+      "sample_rate": 44100,
+      "sources": [
+        {
+          "file": "260-123440-0001.flac",
+          "sha256": "449a66d0f644eb6ff82a52fc4c45b3dbf96daf10d4cef97877e7789b46f42346"
+        },
+        {
+          "file": "260-123440-0002.flac",
+          "sha256": "f5497179cc011bb2d0a131789b68d322ef332a5c2da600df679873e7d981430e"
+        },
+        {
+          "file": "260-123440-0004.flac",
+          "sha256": "288d22f60ab2527ac2e4035a16c9095438c71deed8becde769d91a964234d139"
+        },
+        {
+          "file": "260-123440-0006.flac",
+          "sha256": "2f3da7ce72594375ef4aa623e444fe3fa6c04b0b51a1b2acfd9f6a98c3d13392"
+        },
+        {
+          "file": "260-123440-0007.flac",
+          "sha256": "87cb8fbcddb28a25deeb6ce7a889312eaede1ef07d26ebfdafe86c2a400ab493"
+        },
+        {
+          "file": "260-123440-0018.flac",
+          "sha256": "a80d66d866b8f9114094301a965a7b6d0a62d9467c96885ff1098a27f5b02cb4"
+        }
+      ],
+      "seconds": 38.21501133786848,
+      "calibration": {
+        "hp": 90,
+        "body": 4.113026008,
+        "presence": 4.801424853,
+        "air": 3.626471461,
+        "comp": -23.24645446,
+        "noise": -89.13762767,
+        "deess": -28.4929921,
+        "deessHz": 4800,
+        "reference": 0,
+        "speech": -26.31632261,
+        "peak": -5.585585314,
+        "noiseMeasured": -71.60783462,
+        "dynamic": 51.93068439,
+        "confidence": 1,
+        "valid": 1,
+        "resonanceHz": 480.8198367,
+        "resonanceDb": 0,
+        "mud": -2.8,
+        "fastComp": -12.03538076,
+        "rms50": -18.24645446,
+        "rms90": -14.59561632,
+        "peak80": -13.03538076,
+        "expNoise": -99.13762767,
+        "presenceHz": 2700,
+        "bodyHz": 170,
+        "airHz": 6500,
+        "relearn": 0,
+        "mudHz": 516.5210403
+      },
+      "macros": [
+        {
+          "baseline_lufs": -23.73409541371056,
+          "processed_lufs": -23.73409541371056,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 17.666949299862218,
+          "active_dynamic_after_db": 17.666949299862218,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -5.585585597500934,
+          "macro": "clean",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73409541371056,
+          "processed_lufs": -23.73409541375207,
+          "match_db": 4.150990662310505e-11,
+          "shape_rms_db": 1.7110428637537446e-07,
+          "active_dynamic_before_db": 17.666949299862218,
+          "active_dynamic_after_db": 17.666949299862218,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": -2.496669537777052e-11,
+          "output_peak_dbfs": -5.585585597500934,
+          "macro": "clean",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0.0377415807,
+              "p50": 0,
+              "p90": 0,
+              "max": 5.69402647
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73409541371056,
+          "processed_lufs": -23.734095413777407,
+          "match_db": 6.684786058031023e-11,
+          "shape_rms_db": 2.664353625226174e-07,
+          "active_dynamic_before_db": 17.666949299862218,
+          "active_dynamic_after_db": 17.666949299862214,
+          "active_dynamic_reduction_db": 3.552713678800501e-15,
+          "robust_crest_reduction_db": -4.029665490179468e-11,
+          "output_peak_dbfs": -5.585585597500934,
+          "macro": "clean",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0.06571190879,
+              "p50": 0,
+              "p90": 0,
+              "max": 9.91387558
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73409541371056,
+          "processed_lufs": -23.73409541379771,
+          "match_db": 8.715161925465509e-11,
+          "shape_rms_db": 3.3822220898984517e-07,
+          "active_dynamic_before_db": 17.666949299862218,
+          "active_dynamic_after_db": 17.666949299862214,
+          "active_dynamic_reduction_db": 3.552713678800501e-15,
+          "robust_crest_reduction_db": -5.261746593987482e-11,
+          "output_peak_dbfs": -5.585585597500934,
+          "macro": "clean",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0.09089020663,
+              "p50": 0,
+              "p90": 0,
+              "max": 13.71249485
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73409541371056,
+          "processed_lufs": -23.734095413815066,
+          "match_db": 1.0450662557559554e-10,
+          "shape_rms_db": 3.9708638304009147e-07,
+          "active_dynamic_before_db": 17.666949299862218,
+          "active_dynamic_after_db": 17.66694929986221,
+          "active_dynamic_reduction_db": 7.105427357601002e-15,
+          "robust_crest_reduction_db": -6.317790735010931e-11,
+          "output_peak_dbfs": -5.585585597500934,
+          "macro": "clean",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0.1144110787,
+              "p50": 0,
+              "p90": 0,
+              "max": 17.26106071
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73409541371056,
+          "processed_lufs": -23.73409541371056,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 17.666949299862218,
+          "active_dynamic_after_db": 17.666949299862218,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -5.585585597500934,
+          "macro": "enhance",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73409541371056,
+          "processed_lufs": -23.80827135039983,
+          "match_db": 0.07417593668927225,
+          "shape_rms_db": 1.0683643951061126,
+          "active_dynamic_before_db": 17.666949299862218,
+          "active_dynamic_after_db": 16.962387947167503,
+          "active_dynamic_reduction_db": 0.7045613526947143,
+          "robust_crest_reduction_db": 0.16145739183360952,
+          "output_peak_dbfs": -5.922685723211466,
+          "macro": "enhance",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.04039935854,
+              "p50": 0.0003164905647,
+              "p90": 0.1232785136,
+              "max": 1.076785088
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73409541371056,
+          "processed_lufs": -23.780070629840328,
+          "match_db": 0.045975216129768626,
+          "shape_rms_db": 1.8512420986793447,
+          "active_dynamic_before_db": 17.666949299862218,
+          "active_dynamic_after_db": 16.634802402948093,
+          "active_dynamic_reduction_db": 1.0321468969141243,
+          "robust_crest_reduction_db": 0.29424565767098443,
+          "output_peak_dbfs": -5.607417772181349,
+          "macro": "enhance",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.07281988129,
+              "p50": 0.0005704745417,
+              "p90": 0.2222096324,
+              "max": 1.940906048
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73409541371056,
+          "processed_lufs": -23.705853756165627,
+          "match_db": -0.028241657544931797,
+          "shape_rms_db": 2.5350288775141934,
+          "active_dynamic_before_db": 17.666949299862218,
+          "active_dynamic_after_db": 16.301968769031642,
+          "active_dynamic_reduction_db": 1.3649805308305751,
+          "robust_crest_reduction_db": 0.39929867466108604,
+          "output_peak_dbfs": -5.1592718061516205,
+          "macro": "enhance",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.1027844783,
+              "p50": 0.000805218704,
+              "p90": 0.3136464953,
+              "max": 2.739567995
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73409541371056,
+          "processed_lufs": -23.590856488924608,
+          "match_db": -0.14323892478595113,
+          "shape_rms_db": 3.148308775846417,
+          "active_dynamic_before_db": 17.666949299862218,
+          "active_dynamic_after_db": 16.001638212908034,
+          "active_dynamic_reduction_db": 1.6653110869541834,
+          "robust_crest_reduction_db": 0.4939443957356442,
+          "output_peak_dbfs": -4.756442900176415,
+          "macro": "enhance",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.131257903,
+              "p50": 0.001028280938,
+              "p90": 0.4005330503,
+              "max": 3.49848485
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73409541371056,
+          "processed_lufs": -23.73409541371056,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 17.666949299862218,
+          "active_dynamic_after_db": 17.666949299862218,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -5.585585597500934,
+          "macro": "dynamics",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73409541371056,
+          "processed_lufs": -24.754517483010478,
+          "match_db": 1.0204220692999186,
+          "shape_rms_db": 0.8003269809791927,
+          "active_dynamic_before_db": 17.666949299862218,
+          "active_dynamic_after_db": 16.38369534266136,
+          "active_dynamic_reduction_db": 1.2832539572008592,
+          "robust_crest_reduction_db": 0.334776098426536,
+          "output_peak_dbfs": -7.087352348173256,
+          "macro": "dynamics",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 1.405131556,
+              "p50": 1.2800771,
+              "p90": 3.080000162,
+              "max": 5.930397987
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73409541371056,
+          "processed_lufs": -26.396401715628933,
+          "match_db": 2.662306301918374,
+          "shape_rms_db": 1.606253421315046,
+          "active_dynamic_before_db": 17.666949299862218,
+          "active_dynamic_after_db": 15.805812379649748,
+          "active_dynamic_reduction_db": 1.86113692021247,
+          "robust_crest_reduction_db": 0.2934777324885882,
+          "output_peak_dbfs": -5.873239477206159,
+          "macro": "dynamics",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 3.553726372,
+              "p50": 3.756258249,
+              "p90": 6.808193684,
+              "max": 11.31790638
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73409541371056,
+          "processed_lufs": -28.65060455528851,
+          "match_db": 4.916509141577951,
+          "shape_rms_db": 2.4729658359373414,
+          "active_dynamic_before_db": 17.666949299862218,
+          "active_dynamic_after_db": 15.377463623116874,
+          "active_dynamic_reduction_db": 2.2894856767453433,
+          "robust_crest_reduction_db": -0.19351130697875973,
+          "output_peak_dbfs": -4.892936309003976,
+          "macro": "dynamics",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 6.35424665,
+              "p50": 6.87439537,
+              "p90": 11.18401432,
+              "max": 16.54046249
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73409541371056,
+          "processed_lufs": -31.33054507687182,
+          "match_db": 7.596449663161263,
+          "shape_rms_db": 3.3735914737481214,
+          "active_dynamic_before_db": 17.666949299862218,
+          "active_dynamic_after_db": 14.898253168685432,
+          "active_dynamic_reduction_db": 2.7686961311767853,
+          "robust_crest_reduction_db": -0.8897218157355642,
+          "output_peak_dbfs": -4.515875993481215,
+          "macro": "dynamics",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 9.664248514,
+              "p50": 10.46278381,
+              "p90": 16.00695992,
+              "max": 21.67974091
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "260",
+      "sample_rate": 48000,
+      "sources": [
+        {
+          "file": "260-123440-0001.flac",
+          "sha256": "449a66d0f644eb6ff82a52fc4c45b3dbf96daf10d4cef97877e7789b46f42346"
+        },
+        {
+          "file": "260-123440-0002.flac",
+          "sha256": "f5497179cc011bb2d0a131789b68d322ef332a5c2da600df679873e7d981430e"
+        },
+        {
+          "file": "260-123440-0004.flac",
+          "sha256": "288d22f60ab2527ac2e4035a16c9095438c71deed8becde769d91a964234d139"
+        },
+        {
+          "file": "260-123440-0006.flac",
+          "sha256": "2f3da7ce72594375ef4aa623e444fe3fa6c04b0b51a1b2acfd9f6a98c3d13392"
+        },
+        {
+          "file": "260-123440-0007.flac",
+          "sha256": "87cb8fbcddb28a25deeb6ce7a889312eaede1ef07d26ebfdafe86c2a400ab493"
+        },
+        {
+          "file": "260-123440-0018.flac",
+          "sha256": "a80d66d866b8f9114094301a965a7b6d0a62d9467c96885ff1098a27f5b02cb4"
+        }
+      ],
+      "seconds": 38.215,
+      "calibration": {
+        "hp": 90,
+        "body": 4.123341415,
+        "presence": 4.801841351,
+        "air": 3.626393275,
+        "comp": -23.24938748,
+        "noise": -87.27799877,
+        "deess": -28.45445219,
+        "deessHz": 4800,
+        "reference": 0,
+        "speech": -26.36428943,
+        "peak": -5.583134363,
+        "noiseMeasured": -71.37223105,
+        "dynamic": 51.6198196,
+        "confidence": 1,
+        "valid": 1,
+        "resonanceHz": 249.0394169,
+        "resonanceDb": 0,
+        "mud": -2.8,
+        "fastComp": -12.05790489,
+        "rms50": -18.24938748,
+        "rms90": -14.59438411,
+        "peak80": -13.05790489,
+        "expNoise": -97.27799877,
+        "presenceHz": 2700,
+        "bodyHz": 170,
+        "airHz": 6500,
+        "relearn": 0,
+        "mudHz": 516.9336566
+      },
+      "macros": [
+        {
+          "baseline_lufs": -23.73458404392895,
+          "processed_lufs": -23.73458404392895,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 17.66685408579486,
+          "active_dynamic_after_db": 17.66685408579486,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -5.583134631358757,
+          "macro": "clean",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73458404392895,
+          "processed_lufs": -23.734584044010965,
+          "match_db": 8.201439527510956e-11,
+          "shape_rms_db": 3.4377670031570963e-07,
+          "active_dynamic_before_db": 17.66685408579486,
+          "active_dynamic_after_db": 17.666854085794853,
+          "active_dynamic_reduction_db": 7.105427357601002e-15,
+          "robust_crest_reduction_db": -4.956923760346399e-11,
+          "output_peak_dbfs": -5.583134631358757,
+          "macro": "clean",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0.04141332244,
+              "p50": 0,
+              "p90": 0,
+              "max": 5.760577679
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73458404392895,
+          "processed_lufs": -23.73458404406046,
+          "match_db": 1.3150724953447934e-10,
+          "shape_rms_db": 5.469885034788652e-07,
+          "active_dynamic_before_db": 17.66685408579486,
+          "active_dynamic_after_db": 17.666854085794856,
+          "active_dynamic_reduction_db": 3.552713678800501e-15,
+          "robust_crest_reduction_db": -7.960743175772222e-11,
+          "output_peak_dbfs": -5.583134631358757,
+          "macro": "clean",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0.0721047831,
+              "p50": 0,
+              "p90": 0,
+              "max": 10.02974892
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73458404392895,
+          "processed_lufs": -23.734584044099243,
+          "match_db": 1.702922247659444e-10,
+          "shape_rms_db": 7.061676721154544e-07,
+          "active_dynamic_before_db": 17.66685408579486,
+          "active_dynamic_after_db": 17.666854085794853,
+          "active_dynamic_reduction_db": 7.105427357601002e-15,
+          "robust_crest_reduction_db": -1.0319922694179695e-10,
+          "output_peak_dbfs": -5.583134631358757,
+          "macro": "clean",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0.09973258506,
+              "p50": 0,
+              "p90": 0,
+              "max": 13.87276554
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73458404392895,
+          "processed_lufs": -23.73458404413157,
+          "match_db": 2.0261836652935017e-10,
+          "shape_rms_db": 8.403165361050155e-07,
+          "active_dynamic_before_db": 17.66685408579486,
+          "active_dynamic_after_db": 17.66685408579486,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": -1.2288836614970933e-10,
+          "output_peak_dbfs": -5.583134631358757,
+          "macro": "clean",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0.1255417182,
+              "p50": 0,
+              "p90": 0,
+              "max": 17.4628067
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73458404392895,
+          "processed_lufs": -23.73458404392895,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 17.66685408579486,
+          "active_dynamic_after_db": 17.66685408579486,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -5.583134631358757,
+          "macro": "enhance",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73458404392895,
+          "processed_lufs": -23.80744021939768,
+          "match_db": 0.07285617546872913,
+          "shape_rms_db": 1.0729977160624697,
+          "active_dynamic_before_db": 17.66685408579486,
+          "active_dynamic_after_db": 16.959279458782948,
+          "active_dynamic_reduction_db": 0.7075746270119119,
+          "robust_crest_reduction_db": 0.15566164824869588,
+          "output_peak_dbfs": -5.9068348944623885,
+          "macro": "enhance",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.04039486424,
+              "p50": 0.0002566645853,
+              "p90": 0.1233020201,
+              "max": 1.079566121
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73458404392895,
+          "processed_lufs": -23.77801897647328,
+          "match_db": 0.043434932544329286,
+          "shape_rms_db": 1.8592359299970245,
+          "active_dynamic_before_db": 17.66685408579486,
+          "active_dynamic_after_db": 16.63473453846087,
+          "active_dynamic_reduction_db": 1.0321195473339912,
+          "robust_crest_reduction_db": 0.2824120943971451,
+          "output_peak_dbfs": -5.643702053827076,
+          "macro": "enhance",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.07281178031,
+              "p50": 0.000462638156,
+              "p90": 0.2222520113,
+              "max": 1.945919037
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73458404392895,
+          "processed_lufs": -23.702534256802192,
+          "match_db": -0.0320497871267591,
+          "shape_rms_db": 2.54585176033435,
+          "active_dynamic_before_db": 17.66685408579486,
+          "active_dynamic_after_db": 16.294384866246013,
+          "active_dynamic_reduction_db": 1.3724692195488473,
+          "robust_crest_reduction_db": 0.38806730025327063,
+          "output_peak_dbfs": -5.151780103904558,
+          "macro": "enhance",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.102773044,
+              "p50": 0.0006530087558,
+              "p90": 0.3137063086,
+              "max": 2.746643782
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73458404392895,
+          "processed_lufs": -23.598779642957314,
+          "match_db": -0.1358044009716366,
+          "shape_rms_db": 3.1722250726087107,
+          "active_dynamic_before_db": 17.66685408579486,
+          "active_dynamic_after_db": 15.993154284698502,
+          "active_dynamic_reduction_db": 1.6736998010963582,
+          "robust_crest_reduction_db": 0.4989359732617995,
+          "output_peak_dbfs": -4.706522081815107,
+          "macro": "enhance",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.1312433015,
+              "p50": 0.0008339057094,
+              "p90": 0.4006094635,
+              "max": 3.507520914
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73458404392895,
+          "processed_lufs": -23.73458404392895,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 17.66685408579486,
+          "active_dynamic_after_db": 17.66685408579486,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -5.583134631358757,
+          "macro": "dynamics",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73458404392895,
+          "processed_lufs": -24.758270444071865,
+          "match_db": 1.023686400142914,
+          "shape_rms_db": 0.7943580779558116,
+          "active_dynamic_before_db": 17.66685408579486,
+          "active_dynamic_after_db": 16.383541419148564,
+          "active_dynamic_reduction_db": 1.283312666646296,
+          "robust_crest_reduction_db": 0.3309882647388438,
+          "output_peak_dbfs": -7.078650469063902,
+          "macro": "dynamics",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 1.406946146,
+              "p50": 1.281230211,
+              "p90": 3.084065437,
+              "max": 5.942914486
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73458404392895,
+          "processed_lufs": -26.404033583522242,
+          "match_db": 2.669449539593291,
+          "shape_rms_db": 1.6034490823376588,
+          "active_dynamic_before_db": 17.66685408579486,
+          "active_dynamic_after_db": 15.8023031960109,
+          "active_dynamic_reduction_db": 1.8645508897839598,
+          "robust_crest_reduction_db": 0.29179358787746246,
+          "output_peak_dbfs": -5.862078969032122,
+          "macro": "dynamics",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 3.558233787,
+              "p50": 3.760324478,
+              "p90": 6.819132805,
+              "max": 11.33316135
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73458404392895,
+          "processed_lufs": -28.662181211586482,
+          "match_db": 4.927597167657531,
+          "shape_rms_db": 2.4798020944061374,
+          "active_dynamic_before_db": 17.66685408579486,
+          "active_dynamic_after_db": 15.370585545444591,
+          "active_dynamic_reduction_db": 2.296268540350269,
+          "robust_crest_reduction_db": -0.18983577346734748,
+          "output_peak_dbfs": -4.8763352425544095,
+          "macro": "dynamics",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 6.361950221,
+              "p50": 6.879590511,
+              "p90": 11.2036314,
+              "max": 16.55685616
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -23.73458404392895,
+          "processed_lufs": -31.344956832427734,
+          "match_db": 7.610372788498783,
+          "shape_rms_db": 3.386327164952646,
+          "active_dynamic_before_db": 17.66685408579486,
+          "active_dynamic_after_db": 14.89168677000941,
+          "active_dynamic_reduction_db": 2.775167315785449,
+          "robust_crest_reduction_db": -0.9075385398379492,
+          "output_peak_dbfs": -4.515840293237993,
+          "macro": "dynamics",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 9.674818755,
+              "p50": 10.47412109,
+              "p90": 16.02966499,
+              "max": 21.69675255
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        }
+      ],
+      "example_common_headroom_db": -1.229083932025909,
+      "examples": [
+        {
+          "variant": "ENHANCE-50",
+          "match_db": -0.012838824568820684,
+          "stoi_reference_similarity": 0.9981957327069978,
+          "seconds": 12.0,
+          "common_headroom_db": -1.229083932025909
+        },
+        {
+          "variant": "ENHANCE-100",
+          "match_db": -0.14342341273997405,
+          "stoi_reference_similarity": 0.9973875968875994,
+          "seconds": 12.0,
+          "common_headroom_db": -1.229083932025909
+        },
+        {
+          "variant": "DYNAMICS-50",
+          "match_db": 2.9350633789029033,
+          "stoi_reference_similarity": 0.9718472966586549,
+          "seconds": 12.0,
+          "common_headroom_db": -1.229083932025909
+        },
+        {
+          "variant": "DYNAMICS-100",
+          "match_db": 7.595638179588359,
+          "stoi_reference_similarity": 0.9082221347961636,
+          "seconds": 12.0,
+          "common_headroom_db": -1.229083932025909
+        },
+        {
+          "variant": "COMBINED",
+          "match_db": 3.1736586864924696,
+          "stoi_reference_similarity": 0.9658964751134305,
+          "seconds": 12.0,
+          "common_headroom_db": -1.229083932025909
+        }
+      ]
+    },
+    {
+      "speaker": "5639",
+      "sample_rate": 44100,
+      "sources": [
+        {
+          "file": "5639-40744-0001.flac",
+          "sha256": "1ebdee7e694543ec03aaee954ce90a7b27911c24423b1a67f872cd82a426f59d"
+        },
+        {
+          "file": "5639-40744-0002.flac",
+          "sha256": "111c6b8b19d093736570bced344035b48f75c770aacc60103da9d9a20f904fb2"
+        },
+        {
+          "file": "5639-40744-0023.flac",
+          "sha256": "dd277d4b42ef738b14b59fa1d835988e71ec031e2f01d024279202edc26ad9c0"
+        },
+        {
+          "file": "5639-40744-0030.flac",
+          "sha256": "c7f95b2f012ab8f4629d15c8c78e78bf17b3445c96e5a9b0c525b0743e50d9c5"
+        },
+        {
+          "file": "5639-40744-0032.flac",
+          "sha256": "ecba1c65406f3d2fdfe383a22385dfe19cc117b71b126817f5e20df791f22a50"
+        },
+        {
+          "file": "5639-40744-0033.flac",
+          "sha256": "3cf3d1325b9a643f43f503a3be74b29e081e2a233774f39a48fe40e0040258cf"
+        }
+      ],
+      "seconds": 84.13501133786848,
+      "calibration": {
+        "hp": 90,
+        "body": 4.555610601,
+        "presence": 4.55824118,
+        "air": 3.440728164,
+        "comp": -28.85517938,
+        "noise": -63.0676275,
+        "deess": -33.35909316,
+        "deessHz": 6500,
+        "reference": 0,
+        "speech": -31.33299944,
+        "peak": -6.697995319,
+        "noiseMeasured": -71.57498559,
+        "dynamic": 47.12421097,
+        "confidence": 1,
+        "valid": 1,
+        "resonanceHz": 430.886938,
+        "resonanceDb": -0.2990337057,
+        "mud": -3.083383761,
+        "fastComp": -16.885138,
+        "rms50": -23.85517938,
+        "rms90": -18.91380492,
+        "peak80": -17.885138,
+        "expNoise": -73.0676275,
+        "presenceHz": 2700,
+        "bodyHz": 260,
+        "airHz": 6500,
+        "relearn": 0,
+        "mudHz": 534.2244241
+      },
+      "macros": [
+        {
+          "baseline_lufs": -30.854678446276022,
+          "processed_lufs": -30.854678446276022,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 20.582560062966458,
+          "active_dynamic_after_db": 20.582560062966458,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -6.697995184910523,
+          "macro": "clean",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.854678446276022,
+          "processed_lufs": -30.854679290328423,
+          "match_db": 8.440524013053619e-07,
+          "shape_rms_db": 1.8518111641988722e-05,
+          "active_dynamic_before_db": 20.582560062966458,
+          "active_dynamic_after_db": 20.582560062966447,
+          "active_dynamic_reduction_db": 1.0658141036401503e-14,
+          "robust_crest_reduction_db": -1.64408377756331e-06,
+          "output_peak_dbfs": -6.697995184910523,
+          "macro": "clean",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0.1998549449,
+              "p50": 0,
+              "p90": 0,
+              "max": 5.922461033
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.854678446276022,
+          "processed_lufs": -30.854679810561116,
+          "match_db": 1.364285093785611e-06,
+          "shape_rms_db": 3.0752948692000954e-05,
+          "active_dynamic_before_db": 20.582560062966458,
+          "active_dynamic_after_db": 20.582560062966458,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": -2.5895821416099807e-06,
+          "output_peak_dbfs": -6.697995184910523,
+          "macro": "clean",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0.3479676702,
+              "p50": 0,
+              "p90": 0,
+              "max": 10.31160355
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.854678446276022,
+          "processed_lufs": -30.854680221780214,
+          "match_db": 1.775504191670052e-06,
+          "shape_rms_db": 4.088723969377712e-05,
+          "active_dynamic_before_db": 20.582560062966458,
+          "active_dynamic_after_db": 20.58256006296645,
+          "active_dynamic_reduction_db": 7.105427357601002e-15,
+          "robust_crest_reduction_db": -3.306558042481811e-06,
+          "output_peak_dbfs": -6.697995184910523,
+          "macro": "clean",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0.4812956129,
+              "p50": 0,
+              "p90": 0,
+              "max": 14.26261616
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.854678446276022,
+          "processed_lufs": -30.854680566613414,
+          "match_db": 2.120337391886551e-06,
+          "shape_rms_db": 4.9699832051435956e-05,
+          "active_dynamic_before_db": 20.582560062966458,
+          "active_dynamic_after_db": 20.58256006296645,
+          "active_dynamic_reduction_db": 7.105427357601002e-15,
+          "robust_crest_reduction_db": -3.890045420007482e-06,
+          "output_peak_dbfs": -6.697995184910523,
+          "macro": "clean",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0.6058469033,
+              "p50": 0,
+              "p90": 0,
+              "max": 17.95354462
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.854678446276022,
+          "processed_lufs": -30.854678446276022,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 20.582560062966458,
+          "active_dynamic_after_db": 20.582560062966458,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -6.697995184910523,
+          "macro": "enhance",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.854678446276022,
+          "processed_lufs": -30.815489161717256,
+          "match_db": -0.039189284558766246,
+          "shape_rms_db": 0.9487362492772647,
+          "active_dynamic_before_db": 20.582560062966458,
+          "active_dynamic_after_db": 19.731478017039773,
+          "active_dynamic_reduction_db": 0.8510820459266846,
+          "robust_crest_reduction_db": 0.005855109759160371,
+          "output_peak_dbfs": -6.473594458248045,
+          "macro": "enhance",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.009241338474,
+              "p50": 2.760450221e-14,
+              "p90": 0.001643306692,
+              "max": 1.097830892
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.854678446276022,
+          "processed_lufs": -30.674640583937336,
+          "match_db": -0.18003786233868624,
+          "shape_rms_db": 1.6195801424195215,
+          "active_dynamic_before_db": 20.582560062966458,
+          "active_dynamic_after_db": 19.019283460599382,
+          "active_dynamic_reduction_db": 1.5632766023670754,
+          "robust_crest_reduction_db": 0.032569269441950155,
+          "output_peak_dbfs": -6.211084973106143,
+          "macro": "enhance",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.01665752109,
+              "p50": 4.975713784e-14,
+              "p90": 0.00296206167,
+              "max": 1.978841186
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.854678446276022,
+          "processed_lufs": -30.471486925944074,
+          "match_db": -0.38319152033194825,
+          "shape_rms_db": 2.1814292332353107,
+          "active_dynamic_before_db": 20.582560062966458,
+          "active_dynamic_after_db": 18.391667523225987,
+          "active_dynamic_reduction_db": 2.190892539740471,
+          "robust_crest_reduction_db": 0.04427827580665422,
+          "output_peak_dbfs": -5.959080257106418,
+          "macro": "enhance",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.02351191176,
+              "p50": 7.023166906e-14,
+              "p90": 0.004180918448,
+              "max": 2.793112993
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.854678446276022,
+          "processed_lufs": -30.21562930187826,
+          "match_db": -0.6390491443977631,
+          "shape_rms_db": 2.666853579705074,
+          "active_dynamic_before_db": 20.582560062966458,
+          "active_dynamic_after_db": 17.832173849034834,
+          "active_dynamic_reduction_db": 2.7503862139316233,
+          "robust_crest_reduction_db": 0.11105693020090257,
+          "output_peak_dbfs": -5.714211293392982,
+          "macro": "enhance",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.03002519721,
+              "p50": 8.96872908e-14,
+              "p90": 0.005339119118,
+              "max": 3.56686306
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.854678446276022,
+          "processed_lufs": -30.854678446276022,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 20.582560062966458,
+          "active_dynamic_after_db": 20.582560062966458,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -6.697995184910523,
+          "macro": "dynamics",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.854678446276022,
+          "processed_lufs": -31.960803130583752,
+          "match_db": 1.10612468430773,
+          "shape_rms_db": 1.0735034937195864,
+          "active_dynamic_before_db": 20.582560062966458,
+          "active_dynamic_after_db": 18.73538809215021,
+          "active_dynamic_reduction_db": 1.8471719708162482,
+          "robust_crest_reduction_db": 1.2287682008282985,
+          "output_peak_dbfs": -9.480094794812313,
+          "macro": "dynamics",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.994484979,
+              "p50": 0.3527882099,
+              "p90": 2.873164415,
+              "max": 9.859839439
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.854678446276022,
+          "processed_lufs": -33.251338387909165,
+          "match_db": 2.4020620744335943,
+          "shape_rms_db": 1.9387892842702132,
+          "active_dynamic_before_db": 20.582560062966458,
+          "active_dynamic_after_db": 17.160414832028902,
+          "active_dynamic_reduction_db": 3.4221452309375557,
+          "robust_crest_reduction_db": 1.5889853032003582,
+          "output_peak_dbfs": -10.263717046941771,
+          "macro": "dynamics",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 2.584560229,
+              "p50": 1.679479957,
+              "p90": 6.3992033,
+              "max": 16.40003586
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.854678446276022,
+          "processed_lufs": -34.92551736637684,
+          "match_db": 4.070838920100815,
+          "shape_rms_db": 2.70094104553326,
+          "active_dynamic_before_db": 20.582560062966458,
+          "active_dynamic_after_db": 16.554415600428673,
+          "active_dynamic_reduction_db": 4.028144462537785,
+          "robust_crest_reduction_db": 1.6519252349792914,
+          "output_peak_dbfs": -10.8060479885946,
+          "macro": "dynamics",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 4.809693026,
+              "p50": 4.109079838,
+              "p90": 10.52104187,
+              "max": 22.18334389
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.854678446276022,
+          "processed_lufs": -36.94919507373561,
+          "match_db": 6.094516627459587,
+          "shape_rms_db": 3.348284470939374,
+          "active_dynamic_before_db": 20.582560062966458,
+          "active_dynamic_after_db": 16.141506271923486,
+          "active_dynamic_reduction_db": 4.441053791042972,
+          "robust_crest_reduction_db": 1.4014600771172887,
+          "output_peak_dbfs": -11.357010472509545,
+          "macro": "dynamics",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 7.565974554,
+              "p50": 7.100976467,
+              "p90": 15.11097145,
+              "max": 26.03016472
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "speaker": "5639",
+      "sample_rate": 48000,
+      "sources": [
+        {
+          "file": "5639-40744-0001.flac",
+          "sha256": "1ebdee7e694543ec03aaee954ce90a7b27911c24423b1a67f872cd82a426f59d"
+        },
+        {
+          "file": "5639-40744-0002.flac",
+          "sha256": "111c6b8b19d093736570bced344035b48f75c770aacc60103da9d9a20f904fb2"
+        },
+        {
+          "file": "5639-40744-0023.flac",
+          "sha256": "dd277d4b42ef738b14b59fa1d835988e71ec031e2f01d024279202edc26ad9c0"
+        },
+        {
+          "file": "5639-40744-0030.flac",
+          "sha256": "c7f95b2f012ab8f4629d15c8c78e78bf17b3445c96e5a9b0c525b0743e50d9c5"
+        },
+        {
+          "file": "5639-40744-0032.flac",
+          "sha256": "ecba1c65406f3d2fdfe383a22385dfe19cc117b71b126817f5e20df791f22a50"
+        },
+        {
+          "file": "5639-40744-0033.flac",
+          "sha256": "3cf3d1325b9a643f43f503a3be74b29e081e2a233774f39a48fe40e0040258cf"
+        }
+      ],
+      "seconds": 84.135,
+      "calibration": {
+        "hp": 90,
+        "body": 4.565346222,
+        "presence": 4.559994526,
+        "air": 3.443576694,
+        "comp": -28.83787305,
+        "noise": -63.1607742,
+        "deess": -33.29832242,
+        "deessHz": 6500,
+        "reference": 0,
+        "speech": -31.45613673,
+        "peak": -6.677531629,
+        "noiseMeasured": -71.62145011,
+        "dynamic": 47.16696511,
+        "confidence": 1,
+        "valid": 1,
+        "resonanceHz": 430.886938,
+        "resonanceDb": -0.2809456945,
+        "mud": -3.079974758,
+        "fastComp": -16.89992305,
+        "rms50": -23.83787305,
+        "rms90": -18.91190971,
+        "peak80": -17.89992305,
+        "expNoise": -73.1607742,
+        "presenceHz": 2700,
+        "bodyHz": 260,
+        "airHz": 6500,
+        "relearn": 0,
+        "mudHz": 534.6138489
+      },
+      "macros": [
+        {
+          "baseline_lufs": -30.855271568730846,
+          "processed_lufs": -30.855271568730846,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 20.5823156509948,
+          "active_dynamic_after_db": 20.5823156509948,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -6.677531632315715,
+          "macro": "clean",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.855271568730846,
+          "processed_lufs": -30.855272390184496,
+          "match_db": 8.214536499906444e-07,
+          "shape_rms_db": 2.302161139545996e-05,
+          "active_dynamic_before_db": 20.5823156509948,
+          "active_dynamic_after_db": 20.5823156509948,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": -1.6044261421654937e-06,
+          "output_peak_dbfs": -6.677531632315715,
+          "macro": "clean",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0.1980717683,
+              "p50": 0,
+              "p90": 0,
+              "max": 5.921954155
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.855271568730846,
+          "processed_lufs": -30.85527289715387,
+          "match_db": 1.328423024915537e-06,
+          "shape_rms_db": 3.8247832166879915e-05,
+          "active_dynamic_before_db": 20.5823156509948,
+          "active_dynamic_after_db": 20.582315650994797,
+          "active_dynamic_reduction_db": 3.552713678800501e-15,
+          "robust_crest_reduction_db": -2.527677796848593e-06,
+          "output_peak_dbfs": -6.677531632315715,
+          "macro": "clean",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0.3448629786,
+              "p50": 0,
+              "p90": 0,
+              "max": 10.3107214
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.855271568730846,
+          "processed_lufs": -30.855273298294026,
+          "match_db": 1.7295631806746314e-06,
+          "shape_rms_db": 5.082571299655063e-05,
+          "active_dynamic_before_db": 20.5823156509948,
+          "active_dynamic_after_db": 20.582315650994797,
+          "active_dynamic_reduction_db": 3.552713678800501e-15,
+          "robust_crest_reduction_db": -3.2280788566652063e-06,
+          "output_peak_dbfs": -6.677531632315715,
+          "macro": "clean",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0.4770013219,
+              "p50": 0,
+              "p90": 0,
+              "max": 14.26139641
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.855271568730846,
+          "processed_lufs": -30.85527363497283,
+          "match_db": 2.0662419828454404e-06,
+          "shape_rms_db": 6.171989497192621e-05,
+          "active_dynamic_before_db": 20.5823156509948,
+          "active_dynamic_after_db": 20.5823156509948,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": -3.7982798346547497e-06,
+          "output_peak_dbfs": -6.677531632315715,
+          "macro": "clean",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0.6004413221,
+              "p50": 0,
+              "p90": 0,
+              "max": 17.95200729
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.855271568730846,
+          "processed_lufs": -30.855271568730846,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 20.5823156509948,
+          "active_dynamic_after_db": 20.5823156509948,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -6.677531632315715,
+          "macro": "enhance",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.855271568730846,
+          "processed_lufs": -30.81196741324032,
+          "match_db": -0.043304155490524465,
+          "shape_rms_db": 0.9507403374345242,
+          "active_dynamic_before_db": 20.5823156509948,
+          "active_dynamic_after_db": 19.731692420776856,
+          "active_dynamic_reduction_db": 0.8506232302179448,
+          "robust_crest_reduction_db": 0.005738903442114918,
+          "output_peak_dbfs": -6.417762327869547,
+          "macro": "enhance",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.009264483977,
+              "p50": 2.193164134e-14,
+              "p90": 0.001497866586,
+              "max": 1.104729891
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.855271568730846,
+          "processed_lufs": -30.668081819495587,
+          "match_db": -0.18718974923525877,
+          "shape_rms_db": 1.6233268798496947,
+          "active_dynamic_before_db": 20.5823156509948,
+          "active_dynamic_after_db": 19.0209571033895,
+          "active_dynamic_reduction_db": 1.5613585476053018,
+          "robust_crest_reduction_db": 0.0220600366404895,
+          "output_peak_dbfs": -6.197823331217708,
+          "macro": "enhance",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.01669924092,
+              "p50": 3.953180353e-14,
+              "p90": 0.002699905774,
+              "max": 1.991276741
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.855271568730846,
+          "processed_lufs": -30.46231441689402,
+          "match_db": -0.3929571518368249,
+          "shape_rms_db": 2.1868575242908324,
+          "active_dynamic_before_db": 20.5823156509948,
+          "active_dynamic_after_db": 18.38337955526363,
+          "active_dynamic_reduction_db": 2.1989360957311703,
+          "robust_crest_reduction_db": 0.052601453825456446,
+          "output_peak_dbfs": -5.989081463782524,
+          "macro": "enhance",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.02357079876,
+              "p50": 5.579871892e-14,
+              "p90": 0.003810887923,
+              "max": 2.810665607
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.855271568730846,
+          "processed_lufs": -30.20411810197481,
+          "match_db": -0.6511534667560355,
+          "shape_rms_db": 2.6739001744435833,
+          "active_dynamic_before_db": 20.5823156509948,
+          "active_dynamic_after_db": 17.831537944210332,
+          "active_dynamic_reduction_db": 2.7507777067844685,
+          "robust_crest_reduction_db": 0.10964097399026329,
+          "output_peak_dbfs": -5.747378669182343,
+          "macro": "enhance",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.03010039735,
+              "p50": 7.125611814e-14,
+              "p90": 0.004866582807,
+              "max": 3.589278221
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.855271568730846,
+          "processed_lufs": -30.855271568730846,
+          "match_db": 0.0,
+          "shape_rms_db": 0.0,
+          "active_dynamic_before_db": 20.5823156509948,
+          "active_dynamic_after_db": 20.5823156509948,
+          "active_dynamic_reduction_db": 0.0,
+          "robust_crest_reduction_db": 0.0,
+          "output_peak_dbfs": -6.677531632315715,
+          "macro": "dynamics",
+          "percent": 0,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.855271568730846,
+          "processed_lufs": -31.956729366611295,
+          "match_db": 1.1014577978804496,
+          "shape_rms_db": 1.0819929292785113,
+          "active_dynamic_before_db": 20.5823156509948,
+          "active_dynamic_after_db": 18.737290195916703,
+          "active_dynamic_reduction_db": 1.8450254550780976,
+          "robust_crest_reduction_db": 1.2250607164156762,
+          "output_peak_dbfs": -9.472022047616555,
+          "macro": "dynamics",
+          "percent": 25,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 0.9911129905,
+              "p50": 0.348950237,
+              "p90": 2.86568141,
+              "max": 9.869686127
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.855271568730846,
+          "processed_lufs": -33.24479615648794,
+          "match_db": 2.389524587757098,
+          "shape_rms_db": 1.954916628514165,
+          "active_dynamic_before_db": 20.5823156509948,
+          "active_dynamic_after_db": 17.167890768795083,
+          "active_dynamic_reduction_db": 3.414424882199718,
+          "robust_crest_reduction_db": 1.5739026617330083,
+          "output_peak_dbfs": -10.258103233518579,
+          "macro": "dynamics",
+          "percent": 50,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 2.578379205,
+              "p50": 1.670302868,
+              "p90": 6.394577026,
+              "max": 16.41080284
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.855271568730846,
+          "processed_lufs": -34.9175859562334,
+          "match_db": 4.062314387502557,
+          "shape_rms_db": 2.7267561437135583,
+          "active_dynamic_before_db": 20.5823156509948,
+          "active_dynamic_after_db": 16.553936264145676,
+          "active_dynamic_reduction_db": 4.028379386849124,
+          "robust_crest_reduction_db": 1.6503791757025343,
+          "output_peak_dbfs": -10.75043283276523,
+          "macro": "dynamics",
+          "percent": 75,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 4.801603797,
+              "p50": 4.095437527,
+              "p90": 10.51123524,
+              "max": 22.19431305
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        },
+        {
+          "baseline_lufs": -30.855271568730846,
+          "processed_lufs": -36.94061566485634,
+          "match_db": 6.0853440961254925,
+          "shape_rms_db": 3.3807969019077984,
+          "active_dynamic_before_db": 20.5823156509948,
+          "active_dynamic_after_db": 16.138549875934604,
+          "active_dynamic_reduction_db": 4.443765775060196,
+          "robust_crest_reduction_db": 1.4032388595255565,
+          "output_peak_dbfs": -11.385631880298323,
+          "macro": "dynamics",
+          "percent": 100,
+          "gain_reduction": [
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            },
+            {
+              "mean": 7.557065873,
+              "p50": 7.08731699,
+              "p90": 15.1086874,
+              "max": 26.01646614
+            },
+            {
+              "mean": 0,
+              "p50": 0,
+              "p90": 0,
+              "max": 0
+            }
+          ]
+        }
+      ],
+      "example_common_headroom_db": 0.0,
+      "examples": [
+        {
+          "variant": "ENHANCE-50",
+          "match_db": -0.27228507374650235,
+          "stoi_reference_similarity": 0.9978044562741843,
+          "seconds": 12.0,
+          "common_headroom_db": 0.0
+        },
+        {
+          "variant": "ENHANCE-100",
+          "match_db": -0.8553236236882675,
+          "stoi_reference_similarity": 0.9968081695754166,
+          "seconds": 12.0,
+          "common_headroom_db": 0.0
+        },
+        {
+          "variant": "DYNAMICS-50",
+          "match_db": 3.0606376861451636,
+          "stoi_reference_similarity": 0.9684953304667424,
+          "seconds": 12.0,
+          "common_headroom_db": 0.0
+        },
+        {
+          "variant": "DYNAMICS-100",
+          "match_db": 7.564632468250075,
+          "stoi_reference_similarity": 0.9108007332576816,
+          "seconds": 12.0,
+          "common_headroom_db": 0.0
+        },
+        {
+          "variant": "COMBINED",
+          "match_db": 2.867026608436703,
+          "stoi_reference_similarity": 0.9624779149388452,
+          "seconds": 12.0,
+          "common_headroom_db": 0.0
+        }
+      ]
+    }
+  ],
+  "level_tests": [
+    {
+      "speaker": "6930",
+      "attenuation_db": -24,
+      "compressor_threshold_dbfs": -52.2708407,
+      "rms50_dbfs": -47.2708407,
+      "low_cut_hz": 90,
+      "dynamics50_mean_gr_db": 4.125650433
+    },
+    {
+      "speaker": "6930",
+      "attenuation_db": -12,
+      "compressor_threshold_dbfs": -40.27084069,
+      "rms50_dbfs": -35.27084069,
+      "low_cut_hz": 90,
+      "dynamics50_mean_gr_db": 4.125653137
+    },
+    {
+      "speaker": "6930",
+      "attenuation_db": 0,
+      "compressor_threshold_dbfs": -28.2708407,
+      "rms50_dbfs": -23.2708407,
+      "low_cut_hz": 90,
+      "dynamics50_mean_gr_db": 4.125655856
+    },
+    {
+      "speaker": "1320",
+      "attenuation_db": -24,
+      "compressor_threshold_dbfs": -46.45285198,
+      "rms50_dbfs": -41.45285198,
+      "low_cut_hz": 85,
+      "dynamics50_mean_gr_db": 4.046307277
+    },
+    {
+      "speaker": "1320",
+      "attenuation_db": -12,
+      "compressor_threshold_dbfs": -34.45285198,
+      "rms50_dbfs": -29.45285198,
+      "low_cut_hz": 85,
+      "dynamics50_mean_gr_db": 4.046311137
+    },
+    {
+      "speaker": "1320",
+      "attenuation_db": 0,
+      "compressor_threshold_dbfs": -22.452852,
+      "rms50_dbfs": -17.452852,
+      "low_cut_hz": 85,
+      "dynamics50_mean_gr_db": 4.046314999
+    },
+    {
+      "speaker": "260",
+      "attenuation_db": -24,
+      "compressor_threshold_dbfs": -47.24938749,
+      "rms50_dbfs": -42.24938749,
+      "low_cut_hz": 90,
+      "dynamics50_mean_gr_db": 3.558229285
+    },
+    {
+      "speaker": "260",
+      "attenuation_db": -12,
+      "compressor_threshold_dbfs": -35.24938749,
+      "rms50_dbfs": -30.24938749,
+      "low_cut_hz": 90,
+      "dynamics50_mean_gr_db": 3.558231539
+    },
+    {
+      "speaker": "260",
+      "attenuation_db": 0,
+      "compressor_threshold_dbfs": -23.24938748,
+      "rms50_dbfs": -18.24938748,
+      "low_cut_hz": 90,
+      "dynamics50_mean_gr_db": 3.558233787
+    },
+    {
+      "speaker": "5639",
+      "attenuation_db": -24,
+      "compressor_threshold_dbfs": -52.83787305,
+      "rms50_dbfs": -47.83787305,
+      "low_cut_hz": 90,
+      "dynamics50_mean_gr_db": 2.578374738
+    },
+    {
+      "speaker": "5639",
+      "attenuation_db": -12,
+      "compressor_threshold_dbfs": -40.83787304,
+      "rms50_dbfs": -35.83787304,
+      "low_cut_hz": 90,
+      "dynamics50_mean_gr_db": 2.578376971
+    },
+    {
+      "speaker": "5639",
+      "attenuation_db": 0,
+      "compressor_threshold_dbfs": -28.83787305,
+      "rms50_dbfs": -23.83787305,
+      "low_cut_hz": 90,
+      "dynamics50_mean_gr_db": 2.578379205
+    }
+  ],
+  "noise_tests": [
+    {
+      "speaker": "6930",
+      "calibration": {
+        "hp": 91.94861174,
+        "body": 4.8,
+        "presence": 3.563542672,
+        "air": 3.704880884,
+        "comp": -28.49668471,
+        "noise": -41.01878444,
+        "deess": -24.0612882,
+        "deessHz": 4800,
+        "reference": 0,
+        "speech": -31.38278034,
+        "peak": -5.495078189,
+        "noiseMeasured": -53.56363521,
+        "dynamic": 28.32609495,
+        "confidence": 0.5672341948,
+        "valid": 1,
+        "resonanceHz": 3460.391478,
+        "resonanceDb": 0,
+        "mud": -2.8,
+        "fastComp": -15.96558192,
+        "rms50": -23.49668471,
+        "rms90": -18.22853959,
+        "peak80": -16.96558192,
+        "expNoise": -46.20825817,
+        "presenceHz": 3200,
+        "bodyHz": 260,
+        "airHz": 6500,
+        "relearn": 0,
+        "mudHz": 582.0527213
+      },
+      "synthetic_contamination": "650Hz lowpass fan noise +35Hz rumble; 800ms known pauses inserted between clips",
+      "clean": [
+        {
+          "percent": 0,
+          "pause_rms_dbfs": -52.827125177327694,
+          "mean_expander_gr_db": 0,
+          "maximum_expander_gr_db": 0
+        },
+        {
+          "percent": 25,
+          "pause_rms_dbfs": -53.75874852281653,
+          "mean_expander_gr_db": 0.1361514298,
+          "maximum_expander_gr_db": 1.800895452
+        },
+        {
+          "percent": 50,
+          "pause_rms_dbfs": -54.426625890590074,
+          "mean_expander_gr_db": 0.2370534078,
+          "maximum_expander_gr_db": 3.135540962
+        },
+        {
+          "percent": 75,
+          "pause_rms_dbfs": -55.01042072158025,
+          "mean_expander_gr_db": 0.3278832351,
+          "maximum_expander_gr_db": 4.336960793
+        },
+        {
+          "percent": 100,
+          "pause_rms_dbfs": -55.54015397226314,
+          "mean_expander_gr_db": 0.4127339564,
+          "maximum_expander_gr_db": 5.459293842
+        }
+      ]
+    },
+    {
+      "speaker": "1320",
+      "calibration": {
+        "hp": 85,
+        "body": 2.913918045,
+        "presence": 4.600508071,
+        "air": 3.850232163,
+        "comp": -22.40206591,
+        "noise": -33.68497521,
+        "deess": -30.23238747,
+        "deessHz": 4800,
+        "reference": 0,
+        "speech": -23.7895713,
+        "peak": -2.831614035,
+        "noiseMeasured": -46.45298887,
+        "dynamic": 27.82542912,
+        "confidence": 0.5865367028,
+        "valid": 1,
+        "resonanceHz": 430.886938,
+        "resonanceDb": 0,
+        "mud": -3.27294069,
+        "fastComp": -11.43365075,
+        "rms50": -17.40206591,
+        "rms90": -14.2191576,
+        "peak80": -12.43365075,
+        "expNoise": -39.82822433,
+        "presenceHz": 2700,
+        "bodyHz": 170,
+        "airHz": 6500,
+        "relearn": 0,
+        "mudHz": 468.5567218
+      },
+      "synthetic_contamination": "650Hz lowpass fan noise +35Hz rumble; 800ms known pauses inserted between clips",
+      "clean": [
+        {
+          "percent": 0,
+          "pause_rms_dbfs": -46.1790198732688,
+          "mean_expander_gr_db": 0,
+          "maximum_expander_gr_db": 0
+        },
+        {
+          "percent": 25,
+          "pause_rms_dbfs": -47.40915034827264,
+          "mean_expander_gr_db": 0.235630377,
+          "maximum_expander_gr_db": 1.890238643
+        },
+        {
+          "percent": 50,
+          "pause_rms_dbfs": -48.31086848370618,
+          "mean_expander_gr_db": 0.410256315,
+          "maximum_expander_gr_db": 3.291096687
+        },
+        {
+          "percent": 75,
+          "pause_rms_dbfs": -49.11522640001955,
+          "mean_expander_gr_db": 0.5674508901,
+          "maximum_expander_gr_db": 4.552119255
+        },
+        {
+          "percent": 100,
+          "pause_rms_dbfs": -49.86025972219273,
+          "mean_expander_gr_db": 0.7142977318,
+          "maximum_expander_gr_db": 5.730132103
+        }
+      ]
+    },
+    {
+      "speaker": "260",
+      "calibration": {
+        "hp": 90,
+        "body": 4.122932194,
+        "presence": 4.803447664,
+        "air": 3.642616809,
+        "comp": -23.18438021,
+        "noise": -36.91192504,
+        "deess": -28.44836282,
+        "deessHz": 4800,
+        "reference": 0,
+        "speech": -27.05000008,
+        "peak": -5.55215735,
+        "noiseMeasured": -49.45512974,
+        "dynamic": 29.64352983,
+        "confidence": 0.5762051866,
+        "valid": 1,
+        "resonanceHz": 223.1767985,
+        "resonanceDb": 0,
+        "mud": -2.8,
+        "fastComp": -11.98543064,
+        "rms50": -18.18438021,
+        "rms90": -14.53735736,
+        "peak80": -12.98543064,
+        "expNoise": -41.59594445,
+        "presenceHz": 2700,
+        "bodyHz": 170,
+        "airHz": 6500,
+        "relearn": 0,
+        "mudHz": 516.9172878
+      },
+      "synthetic_contamination": "650Hz lowpass fan noise +35Hz rumble; 800ms known pauses inserted between clips",
+      "clean": [
+        {
+          "percent": 0,
+          "pause_rms_dbfs": -47.54171729631179,
+          "mean_expander_gr_db": 0,
+          "maximum_expander_gr_db": 0
+        },
+        {
+          "percent": 25,
+          "pause_rms_dbfs": -48.3449116366383,
+          "mean_expander_gr_db": 0.2038623736,
+          "maximum_expander_gr_db": 1.4408108
+        },
+        {
+          "percent": 50,
+          "pause_rms_dbfs": -48.93343792373166,
+          "mean_expander_gr_db": 0.3549450076,
+          "maximum_expander_gr_db": 2.508597374
+        },
+        {
+          "percent": 75,
+          "pause_rms_dbfs": -49.45830160371845,
+          "mean_expander_gr_db": 0.4909464002,
+          "maximum_expander_gr_db": 3.469796181
+        },
+        {
+          "percent": 100,
+          "pause_rms_dbfs": -49.944393084005945,
+          "mean_expander_gr_db": 0.6179951529,
+          "maximum_expander_gr_db": 4.367721558
+        }
+      ]
+    },
+    {
+      "speaker": "5639",
+      "calibration": {
+        "hp": 90,
+        "body": 4.535595144,
+        "presence": 4.547750294,
+        "air": 3.444392749,
+        "comp": -28.98389451,
+        "noise": -43.21042975,
+        "deess": -33.41845349,
+        "deessHz": 6500,
+        "reference": 0,
+        "speech": -32.26436985,
+        "peak": -6.723897583,
+        "noiseMeasured": -56.16889927,
+        "dynamic": 31.53463019,
+        "confidence": 0.6361811771,
+        "valid": 1,
+        "resonanceHz": 430.886938,
+        "resonanceDb": -0.4347057953,
+        "mud": -3.100625695,
+        "fastComp": -16.91981341,
+        "rms50": -23.98389451,
+        "rms90": -18.90251327,
+        "peak80": -17.91981341,
+        "expNoise": -48.85670429,
+        "presenceHz": 2700,
+        "bodyHz": 260,
+        "airHz": 6500,
+        "relearn": 0,
+        "mudHz": 533.4238058
+      },
+      "synthetic_contamination": "650Hz lowpass fan noise +35Hz rumble; 800ms known pauses inserted between clips",
+      "clean": [
+        {
+          "percent": 0,
+          "pause_rms_dbfs": -54.82418131919191,
+          "mean_expander_gr_db": 0,
+          "maximum_expander_gr_db": 0
+        },
+        {
+          "percent": 25,
+          "pause_rms_dbfs": -55.858051802489115,
+          "mean_expander_gr_db": 0.2025928423,
+          "maximum_expander_gr_db": 1.739531159
+        },
+        {
+          "percent": 50,
+          "pause_rms_dbfs": -56.61512962279964,
+          "mean_expander_gr_db": 0.3527346258,
+          "maximum_expander_gr_db": 3.028699636
+        },
+        {
+          "percent": 75,
+          "pause_rms_dbfs": -57.28991875359721,
+          "mean_expander_gr_db": 0.4878890837,
+          "maximum_expander_gr_db": 4.189181805
+        },
+        {
+          "percent": 100,
+          "pause_rms_dbfs": -57.91448697311725,
+          "mean_expander_gr_db": 0.6141466543,
+          "maximum_expander_gr_db": 5.273272514
+        }
+      ]
+    }
+  ],
+  "spectral_nonlinearity": [
+    {
+      "sample_rate": 44100,
+      "mode": "ENHANCE100",
+      "two_tone_residual_dbc": -73.45963550245582
+    },
+    {
+      "sample_rate": 44100,
+      "mode": "ALL100",
+      "two_tone_residual_dbc": -73.40109023002536
+    },
+    {
+      "sample_rate": 48000,
+      "mode": "ENHANCE100",
+      "two_tone_residual_dbc": -117.93360042381568
+    },
+    {
+      "sample_rate": 48000,
+      "mode": "ALL100",
+      "two_tone_residual_dbc": -117.87424009969932
+    }
+  ]
+}

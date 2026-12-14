@@ -1,4 +1,4 @@
-# Installation · Stromvoice 0.1 DEV
+# Installation · Stromvoice v0.2 DEV
 
 ## Windows x64 / Studio One Pro 8
 
@@ -14,7 +14,7 @@ Das ZIP enthält keine Installationssoftware und schreibt keine Registrierungsei
 ## Bedienung
 
 - **CLEAN:** begrenzte Absenkung in Pausen. 0 % deaktiviert den Expander. Bei unklarer Sprachaktivität arbeitet er zurückhaltend.
-- **ENHANCE:** Stärke der konservativen EQ-Korrektur und des De-Essers. 0 % deaktiviert beide; der kausale Low Cut bleibt aktiv.
+- **ENHANCE:** Stärke des stimmabhängigen Shelf-/Bell-EQs und des De-Essers. 0 % deaktiviert beide; der kausale Low Cut bleibt aktiv.
 - **DYNAMICS:** Sprachkompression und fest begrenzte Pegelkompensation. 0 % deaktiviert beides. Absichtliches Flüstern wird nicht auf laute Sprache normalisiert.
 - **INPUT / OUTPUT:** Werte anklicken und eintippen, per Maus ziehen oder +/- benutzen; −24 bis +24 dB. Doppelklick auf einen Klangregler setzt dessen Werkseinstellung, auf Gain 0 dB.
 - **LEARN VOICE:** 25 Sekunden Analyse. Speichern/Projekt-Recall enthält die gültige Kalibrierung, keine Sprachaufnahme.
@@ -23,13 +23,15 @@ Das ZIP enthält keine Installationssoftware und schreibt keine Registrierungsei
 - **BYPASS:** vollständiges Originalsignal einschließlich Umgehung beider Gains und Low Cut. Der Übergang wird geglättet. Keine automatische Vergleichslautheit im Plugin; Input-/Output-Pegel vor dem Vergleich bewusst einstellen.
 - Sichtbarer Griff rechts unten: proportional 75–200 %. Fenstergröße wird im Projektzustand gespeichert und auf die verfügbare Bildschirmfläche begrenzt.
 
-Gold zeigt die tatsächliche EQ-/Low-Cut-Kurve (linke dB-Skala), Graublau das gemessene Eingangs-Bandspektrum (rechte dBFS-Skala). EXP, COMP und DE-ESS zeigen die tatsächlich angewendete Reduktion in dB. Input und Output zeigen Sample-Peaks in dBFS.
+Gold zeigt die tatsächliche EQ-/Low-Cut-Kurve (linke dB-Skala), Graublau das gemessene Eingangs-FFT-Spektrum (rechte dBFS-Skala). EXP, COMP und DE-ESS zeigen tatsächlich angewendete Reduktionen in dB mit etwa 250 ms Spitzenhaltezeit. Input und Output zeigen Sample-Peaks in dBFS.
 
 Der Host muss den Sprachkanal während LEARN VOICE mit Audiosamples versorgen; bei Live-Eingang das Eingangsmonitoring einschalten. Die 25 Sekunden beziehen sich auf verarbeitete Audiozeit.
 
+Der Low Cut ist immer aktiv: Werk 90 Hz, nach LEARN 85–100 Hz, vierte Ordnung / 24 dB pro Oktave. Nur der vollständige Bypass umgeht ihn. Nach erfolgreichem LEARN gleicht ein interner Threshold-Offset spätere Input-Gain-Änderungen aus; ohne Kalibrierung beeinflusst Input Gain die Kompression unmittelbar. Keine permanente Threshold-Nachführung.
+
 ## Analysehinweise
 
-READY ist sofort verwendbar. Bei INSUFFICIENT SIGNAL länger/deutlicher sprechen; bei NEED SPEECH PAUSES kurze natürliche Pausen einfügen. INPUT CLIPPED erfordert eine niedrigere Mikrofonvorverstärkung. INPUT GAIN CHANGED verlangt einen neuen Durchlauf mit festem Input Gain. UNSUITABLE SIGNAL kann bei Ton-/Musikmaterial erscheinen. CANCELLED bestätigt den Abbruch. Fehlversuche ersetzen keine gültige Kalibrierung.
+READY ist sofort verwendbar. RELEARN VOICE nach einem alten 0.1-Projekt verlangt eine neue Kalibrierung; dessen Reglerwerte bleiben erhalten. ANALYSIS OVERLOAD verlangt einen neuen Durchlauf bei geringerer Systemlast. Bei INSUFFICIENT SIGNAL länger/deutlicher sprechen; bei NEED SPEECH PAUSES kurze natürliche Pausen einfügen. INPUT CLIPPED erfordert eine niedrigere Mikrofonvorverstärkung. INPUT GAIN CHANGED verlangt einen neuen Durchlauf mit festem Input Gain. UNSUITABLE SIGNAL kann bei Ton-/Musikmaterial erscheinen. CANCELLED bestätigt den Abbruch. Fehlversuche ersetzen keine gültige Kalibrierung.
 
 Die Erkennung ist eine statistische Heuristik, keine semantische Spracherkennung. Hintergrundgeräusche gleichzeitig mit Sprache werden nicht separat entfernt. Die natürliche Wirkung der DEV-Fassung ist anhand des eigenen Mikrofons, Raums und Sprechstils abzunehmen.
 
