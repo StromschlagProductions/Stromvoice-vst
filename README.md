@@ -8,10 +8,10 @@ Dies ist eine **Entwicklungsversion zur klanglichen Abnahme**, kein offizielles 
 
 ## Downloads
 
-- [Windows x64 VST3](downloads/Stromvoice-0.2-DEV-Windows-x64-VST3.zip)
-- [Vollständiger Quellcode mit JUCE 8.0.9](downloads/Stromvoice-0.2-DEV-Source.zip)
-- [A/B-Stimmen 6930 und 1320](downloads/Stromvoice-0.2-DEV-AB-6930-1320.zip)
-- [A/B-Stimmen 260 und 5639](downloads/Stromvoice-0.2-DEV-AB-260-5639.zip)
+- [Windows x64 VST3](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.2/downloads/Stromvoice-0.2-DEV-Windows-x64-VST3.zip)
+- [Vollständiger Quellcode mit JUCE 8.0.9](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.2/downloads/Stromvoice-0.2-DEV-Source.zip)
+- [A/B-Stimmen 6930 und 1320](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.2/downloads/Stromvoice-0.2-DEV-AB-6930-1320.zip)
+- [A/B-Stimmen 260 und 5639](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.2/downloads/Stromvoice-0.2-DEV-AB-260-5639.zip)
 - [SHA256](downloads/SHA256SUMS-0.2-DEV.txt) · [Testprotokoll](docs/TESTPROTOKOLL.md) · [Buildnachweis](docs/BUILDINFO.json)
 - [Installation und Bedienung](docs/INSTALLATION.md) · [DSP und Zustandsformat](docs/TECHNIK.md) · [Windows-GUI](docs/Stromvoice-0.2-DEV-100.png)
 

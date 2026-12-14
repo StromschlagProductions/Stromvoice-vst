@@ -1,5 +1,5 @@
 Started validating: /workspace/work/Stromvoice-vst/build-linux/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3
-Random seed: 0x3bcf1ec
+Random seed: 0x2385689
 Validation started
 Strictness level: 8
 -----------------------------------------------------------------
@@ -7,7 +7,7 @@ Starting tests in: pluginval / Scan for plugins located in: /workspace/work/Stro
 Num plugins found: 1
 
 Testing plugin: VST3-Stromvoice-4da98cfb-bcf6632c
-Stromschlag Audio: Stromvoice v0.1.0
+Stromschlag Audio: Stromvoice v0.2.0
 Completed tests in pluginval / Scan for plugins located in: /workspace/work/Stromvoice-vst/build-linux/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3
 -----------------------------------------------------------------
 Starting tests in: pluginval / Open plugin (cold)...

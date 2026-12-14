@@ -13,24 +13,39 @@ test 1
 1: Test command: D:\a\Stromvoice-vst\Stromvoice-vst\build\Release\DSPTests.exe
 1: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build
 1: Test timeout computed to be: 1500
-1: Low cut 20/1000 Hz: -22.9832 dB
-1: Expander quiet attenuation: -12 dB
-1: Compressor net at -3.74 dBFS peak: -9.30935 dB
-1: De-esser 6.8kHz maximum reduction: 4.5 dB
-1: Burst response: comp first/last attack=3.85588/7.74764 dB; exp at 50/500ms=0/11.575 dB; comp after 1s=0.154883 dB
+1: Low cut 20/1000 Hz: -52.2575 dB
+1: Expander quiet attenuation: -18 dB
+1: Compressor net at -3.74 dBFS peak: -27.1465 dB
+1: De-esser 6.8kHz maximum reduction: 6 dB
+1: Burst response: comp first/last attack=21.5994/26.6286 dB; exp at 50/500ms=0/17.3646 dB; comp after 1s=0.199164 dB
+1: Macro 0: enhance2.8k=0 dB, ratio=1, clean=0 dB
+1: Macro 25: enhance2.8k=1.20851 dB, ratio=1.87505, clean=-5.93778 dB
+1: Macro 50: enhance2.8k=2.17832 dB, ratio=2.75011, clean=-10.3383 dB
+1: Macro 75: enhance2.8k=3.07463 dB, ratio=3.62505, clean=-14.2995 dB
+1: Macro 100: enhance2.8k=3.92631 dB, ratio=4.49999, clean=-18 dB
 1: Synthetic speech learn status: 2
-1: Stereo 26.77s DSP + synthetic generator wall time: 1.05452 s
-1: PASS 95663 checks
-1/2 Test #1: DSP ..............................   Passed    3.82 sec
+1: Stereo 26.77s DSP + worker FFT + synthetic generator wall time: 1.38994 s
+1: PASS 95724 checks
+1/3 Test #1: DSP ..............................   Passed    5.91 sec
 test 2
     Start 2: Processor
 
-2: Test command: D:\a\Stromvoice-vst\Stromvoice-vst\build\ProcessorTests_artefacts\Release\ProcessorTests.exe
+2: Test command: D:\a\Stromvoice-vst\Stromvoice-vst\build\ProcessorTests_artefacts\Release\ProcessorTests.exe "D:/a/Stromvoice-vst/Stromvoice-vst/build/calibration-fixture.bin"
 2: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build
 2: Test timeout computed to be: 1500
-2: PASS 135 processor/GUI checks
-2/2 Test #2: Processor ........................   Passed    1.11 sec
+2: PASS 143 processor/GUI checks
+2/3 Test #2: Processor ........................   Passed    6.47 sec
+test 3
+    Start 3: NativeVST3
 
-100% tests passed out of 2
+3: Test command: D:\a\Stromvoice-vst\Stromvoice-vst\build\VST3Tests_artefacts\Release\VST3Tests.exe "D:/a/Stromvoice-vst/Stromvoice-vst/build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3/Contents/x86_64-win/../.." "D:/a/Stromvoice-vst/Stromvoice-vst/build/calibration-fixture.bin"
+3: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build
+3: Test timeout computed to be: 1500
+3: Native VST3 enhance gain at 2.8kHz: 3.44734 dB; compression net: -12.6682 dB
+3: Native VST3 calibrated/factory dynamics50 difference: -2.35274 dB; measured learned compressor threshold -28.9292 dBFS
+3: PASS 83 native VST3 wrapper checks
+3/3 Test #3: NativeVST3 .......................   Passed    0.17 sec
 
-Total Test time (real) =   4.96 sec
+100% tests passed out of 3
+
+Total Test time (real) =  12.58 sec

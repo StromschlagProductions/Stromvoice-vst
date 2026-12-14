@@ -1,3 +1,4 @@
+Rechecked2026-12-14 forv0.2DEV; reference checkout clean.
 Stromclip v1.0 / 1dbd5a908664a2178f76e49331c991c08dc03e85
 a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299  Source/LiveSeries.h  (byte-identical)
 4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc  Source/ProductTypography.h  (byte-identical)

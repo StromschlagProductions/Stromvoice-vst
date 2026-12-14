@@ -1,0 +1,9 @@
+Completed real speech macro matrix: 6930 44100
+Completed real speech macro matrix: 6930 48000
+Completed real speech macro matrix: 1320 44100
+Completed real speech macro matrix: 1320 48000
+Completed real speech macro matrix: 260 44100
+Completed real speech macro matrix: 260 48000
+Completed real speech macro matrix: 5639 44100
+Completed real speech macro matrix: 5639 48000
+PASS: real-speech macro/level/noise matrix, audio readback and alias/IMD probes

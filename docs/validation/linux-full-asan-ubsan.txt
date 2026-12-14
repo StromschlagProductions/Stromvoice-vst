@@ -13,25 +13,34 @@ test 1
 1: Test command: /workspace/work/Stromvoice-vst/build-asan/DSPTests
 1: Working Directory: /workspace/work/Stromvoice-vst/build-asan
 1: Test timeout computed to be: 1500
-1: Low cut 20/1000 Hz: -22.9832 dB
-1: Expander quiet attenuation: -12 dB
-1: Compressor net at -3.74 dBFS peak: -9.30935 dB
-1: De-esser 6.8kHz maximum reduction: 4.5 dB
-1: Burst response: comp first/last attack=3.85588/7.74764 dB; exp at 50/500ms=0/11.575 dB; comp after 1s=0.154883 dB
+1: Low cut 20/1000 Hz: -52.2575 dB
+1: Expander quiet attenuation: -18 dB
+1: Compressor net at -3.74 dBFS peak: -27.1465 dB
+1: De-esser 6.8kHz maximum reduction: 6 dB
+1: Burst response: comp first/last attack=21.5994/26.6286 dB; exp at 50/500ms=0/17.3646 dB; comp after 1s=0.199164 dB
+1: Macro 0: enhance2.8k=0 dB, ratio=1, clean=0 dB
+1: Macro 25: enhance2.8k=1.20851 dB, ratio=1.87505, clean=-5.93778 dB
+1: Macro 50: enhance2.8k=2.17832 dB, ratio=2.75011, clean=-10.3383 dB
+1: Macro 75: enhance2.8k=3.07463 dB, ratio=3.62505, clean=-14.2995 dB
+1: Macro 100: enhance2.8k=3.92631 dB, ratio=4.49999, clean=-18 dB
 1: Synthetic speech learn status: 2
-1: Stereo 26.77s DSP + synthetic generator wall time: 2.56401 s
-1: PASS 95662 checks
-1/2 Test #1: DSP ..............................   Passed   10.84 sec
+1: Stereo 26.77s DSP + worker FFT + synthetic generator wall time: 6.6041 s
+1: PASS 95723 checks
+1/2 Test #1: DSP ..............................   Passed   28.58 sec
 test 2
     Start 2: Processor
 
-2: Test command: /workspace/work/Stromvoice-vst/build-asan/ProcessorTests_artefacts/Debug/ProcessorTests
+2: Test command: /workspace/work/Stromvoice-vst/build-asan/ProcessorTests_artefacts/Debug/ProcessorTests "/workspace/work/Stromvoice-vst/build-asan/calibration-fixture.bin"
 2: Working Directory: /workspace/work/Stromvoice-vst/build-asan
 2: Test timeout computed to be: 1500
 2: JUCE v8.0.9
-2: PASS 135 processor/GUI checks
-2/2 Test #2: Processor ........................   Passed   11.77 sec
+2: PASS 143 processor/GUI checks
+2/2 Test #2: Processor ........................   Passed   39.55 sec
+
+The following tests passed:
+	DSP
+	Processor
 
 100% tests passed out of 2
 
-Total Test time (real) =  22.61 sec
+Total Test time (real) =  68.14 sec

@@ -1,5 +1,5 @@
 Started validating: D:\a\Stromvoice-vst\Stromvoice-vst\build\Stromvoice_artefacts\Release\VST3\Stromvoice.vst3
-Random seed: 0x3dafdce
+Random seed: 0x7d61b84
 Validation started
 Strictness level: 8
 -----------------------------------------------------------------
@@ -7,7 +7,7 @@ Starting tests in: pluginval / Scan for plugins located in: D:\a\Stromvoice-vst\
 Num plugins found: 1
 
 Testing plugin: VST3-Stromvoice-dd00db00-bcf6632c
-Stromschlag Audio: Stromvoice v0.1.0
+Stromschlag Audio: Stromvoice v0.2.0
 Completed tests in pluginval / Scan for plugins located in: D:\a\Stromvoice-vst\Stromvoice-vst\build\Stromvoice_artefacts\Release\VST3\Stromvoice.vst3
 -----------------------------------------------------------------
 Starting tests in: pluginval / Open plugin (cold)...
