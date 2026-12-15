@@ -1,0 +1,22 @@
+[
+  {
+    "sample_rate": 44100,
+    "mode": "ENHANCE100",
+    "residual_dbc": -67.90188013815607
+  },
+  {
+    "sample_rate": 44100,
+    "mode": "ALL100",
+    "residual_dbc": -68.19453081075653
+  },
+  {
+    "sample_rate": 48000,
+    "mode": "ENHANCE100",
+    "residual_dbc": -108.1168933737098
+  },
+  {
+    "sample_rate": 48000,
+    "mode": "ALL100",
+    "residual_dbc": -108.1296384701001
+  }
+]

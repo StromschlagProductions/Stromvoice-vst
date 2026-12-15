@@ -9,5 +9,5 @@
 - pluginval 1.0.4 (Tracktion, GPL-3.0) ausschließlich externes Prüfwerkzeug; nicht in das Plugin eingebunden.
 
 - Produkttitel: unverändertes Microsoft Selawik Bold 1.01 (`Assets/fonts/selawkb.ttf`), Copyright 2015 Microsoft Corporation, Reserved Font Name Selawik, SIL Open Font License 1.1. Vollständige Lizenz in Assets/fonts/OFL.txt; Herkunft und Hashes in Assets/fonts/ORIGIN.md. Schriftdatei und Lizenz werden in Quell- und Binärpaket mitgeliefert.
-- Offline-Sprachvergleich: LibriSpeech / OpenSLR SLR12, CC BY 4.0, Vassil Panayotov, Daniel Povey et al., abgeleitet aus LibriVox-Hörbüchern. Audio ausschließlich im separaten, entsprechend attribuierten A/B-Testpaket; nicht im Plugin und nicht im Quellpaket. Quellen/Hashes in docs/effectiveness-results.json.
-- NumPy (BSD), SciPy (BSD), SoundFile (BSD) pyloudnorm (MIT) und pystoi (MIT) sind ausschließlich externe Offline-Prüfwerkzeuge; sie werden nicht in das Plugin eingebunden oder in den Downloadpaketen als Bibliotheken verteilt.
+- Offline-Sprachvergleich: LibriSpeech / OpenSLR SLR12, CC BY 4.0, Vassil Panayotov, Daniel Povey et al., abgeleitet aus LibriVox-Hörbüchern. Audio ausschließlich im separaten, entsprechend attribuierten A/B-Testpaket; nicht im Plugin und nicht im Quellpaket. Quellen/Hashes in docs/practical-results.json.
+- NumPy (BSD), SciPy (BSD), SoundFile (BSD), pyloudnorm (MIT) und pystoi (MIT) sind ausschließlich externe Offline-Prüfwerkzeuge; sie werden nicht in das Plugin eingebunden oder in den Downloadpaketen als Bibliotheken verteilt.

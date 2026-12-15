@@ -1,0 +1,13 @@
+PASS macro matrix 6930 44100
+PASS macro matrix 6930 48000
+PASS levels, sibilance, clean and exports 6930
+PASS macro matrix 1320 44100
+PASS macro matrix 1320 48000
+PASS levels, sibilance, clean and exports 1320
+PASS macro matrix 260 44100
+PASS macro matrix 260 48000
+PASS levels, sibilance, clean and exports 260
+PASS macro matrix 5639 44100
+PASS macro matrix 5639 48000
+PASS levels, sibilance, clean and exports 5639
+PASS complete practical QA matrix; no subjective listening claim

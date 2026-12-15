@@ -1,4 +1,4 @@
-Rechecked2026-12-14 forv0.2DEV.
-JUCE f72bad64d29715216226685810c5196bd0d79d77
-Official archive SHA256: 53c9fc200c129a62bb6227d4951f324c8253a2f6743394ea9834aca6040e8cfb
-4258 regular files individually byte-identical to the pinned official archive.
+Rechecked2026-12-15 forv0.3DEV.
+JUCEf72bad64d29715216226685810c5196bd0d79d77
+OfficialarchiveSHA256:53c9fc200c129a62bb6227d4951f324c8253a2f6743394ea9834aca6040e8cfb
+4258regularfilesindividuallybyte-identicaltothepinnedofficialarchive.

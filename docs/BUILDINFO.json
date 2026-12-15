@@ -1,18 +1,18 @@
 {
   "product": "Stromvoice",
-  "version": "0.2.0",
-  "gui_footer_version": "v0.2 DEV",
+  "version": "0.3.0",
+  "gui_footer_version": "v0.3 DEV",
   "channel": "DEV",
-  "build_commit": "814d30aa4e40f2207b00a6401620a6ef941bb944",
-  "validation_run": "https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/49364064935",
-  "platform": "Windows x64 VST3, native GitHub Actions MSVC build",
+  "build_commit": "b77658145e0baeb9b07bc3381f7dab1d18bbc407",
+  "validation_run": "https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/49623511431",
+  "platform": "Windows x64 VST3, native MSVC CI build",
   "juce_commit": "f72bad64d29715216226685810c5196bd0d79d77",
   "juce_archive_sha256": "53c9fc200c129a62bb6227d4951f324c8253a2f6743394ea9834aca6040e8cfb",
   "reference_tag": "v1.0",
   "reference_commit": "1dbd5a908664a2178f76e49331c991c08dc03e85",
-  "windows_plugin_sha256": "1ac72fcd908639a0222a3cf3f6e2fc2ba9b10b73d2a4fb7c520fd9368259bb6b",
-  "windows_artifact_sha256": "8d652ed583bb101a80e8b4bb785a9f175d2751852dbcfd15c795819782debb3c",
-  "linux_artifact_sha256": "bf351ab734b227708b782c38d5e8169d2bcbc631d24216bd06652e1bbb8cb80f",
+  "windows_plugin_sha256": "b016376de7822dd24ba7453299a92bcd42a78b61b369b6231d15f56848dbf09b",
+  "windows_artifact_sha256": "57eb11e35d3d75c0179d87bffd4d9e01efaad88cb518dfe01a64972dce962fe9",
+  "linux_artifact_sha256": "80239501c7b46e42319dc09edaf0dce467663008a13a0f56586ae52abd392f1e",
   "vst3_classes": [
     {
       "CID": "ABCDEF019182FAEB5374726D5374766F",
@@ -33,24 +33,27 @@
     "Assets/icons/ORIGIN.md": "25f011b41fad3268d4be0f91ba1ebef6c0d123f8971600cb5c88e14013f0ecce",
     "Assets/icons/mic.svg": "9b940cd735d1ffa270ba670c4e677d9a09400f3fa81d6b3f405b12a3b67a59a8",
     "Assets/stromschlag-logo.png": "612dd08abdb094faf7b3d4118f51420f148d6028f78a69a5dbd5bc5c512bc016",
-    "CMakeLists.txt": "515ed2bd877548f7f3b10a4523809e8959b5078c28cec472aa4ed9665fa38800",
+    "CMakeLists.txt": "9585e9b28a8c11d54418bdfe6002c1557bafce0648fb00fc65bfe565aea56683",
     "Source/EditorGeometry.h": "dd416a9e2739c6845439266c664e1b99a9f4abec29d1939c44e5273b766d6a66",
+    "Source/GainControl.h": "67aeefe90582fde7971807df69ebff508645b43cdff786160b0c1e73c43fdd3c",
     "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
-    "Source/PluginEditor.cpp": "b9b88b6ebb242a9c7e146e00f39d54f6917867160dec7ee3aaa6de2102f93219",
-    "Source/PluginEditor.h": "49ca7fdc457c0ceefaeb58f5fc993fa6285d00982192ff16ef3cf753920872bc",
-    "Source/PluginProcessor.cpp": "df2149f2aac5fe93ea33bbdce337f3ebaa8996f07cf59efd04468cfdf87fa2ae",
+    "Source/PluginEditor.cpp": "33a913bbb6365e98256e7874930f69f39fdecfddd6b225ca0e9fa719542eef47",
+    "Source/PluginEditor.h": "d26dc1ce14da82199925e737108af9cc7035c14157dc3b927efdfb9af7bd97cb",
+    "Source/PluginProcessor.cpp": "327b6c397497c310986c44f9b7d911448b77c5d537863e301ff585ed0819fc95",
     "Source/PluginProcessor.h": "0baf6c615c444268117c16c2d210c871063386142dc167a2f8c6e5e7172b5978",
     "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8",
     "Source/ProductTypography.h": "4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc",
-    "Source/VoiceAnalysis.h": "658ec3ecef3bac1052154d0b8e616e6156218ae31da12ae1555a2bd871de9b54",
-    "Source/VoiceCommon.h": "8ef5d234c00bf49edd1ee519bc596f616242b88e9e8d19caf34eb24ea0450c55",
-    "Source/VoiceEngine.h": "4d5fdffb637ebe1f5318934b7836f316ce60588c56166866f542848f3c9b590f",
-    "VERSION": "1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9"
+    "Source/VoiceAnalysis.h": "5fa6c77ffacce243c73929c1c291cef0b197f83816026987424ae44949275e9b",
+    "Source/VoiceCommon.h": "d523f4ae0e0afd32d1f958db8d824ccee42cc9f94b736e78e4235738b33c5b28",
+    "Source/VoiceDynamics.h": "9ed0e40aaea1b23d084c624a0aafb4c316a158a46bd6c604e5229361475189df",
+    "Source/VoiceEngine.h": "5e9ee7e74eaba9d3b1c925d8224cddfe1d3f43ccf61d5a58ce15cb3f4894b9cb",
+    "VERSION": "d915cc95d6ca8f47ae297713ed46d4e5c5d99ddd29fc3c61e263bdf305f2b5b0"
   },
   "latency_samples": {
     "transport": 0,
     "reported": 0
   },
+  "calibration_model": 3,
   "low_cut": {
     "default_hz": 90,
     "learn_min_hz": 85,
@@ -59,14 +62,36 @@
     "slope_db_octave": 24,
     "type": "causal minimum-phase Butterworth; two SOS"
   },
+  "audio_renderer_commit": "7f396c4d1e7e11a883ed26c923fc443584d3a5d7",
+  "learned_makeup_max_db": 14,
+  "learn_audio_storage": "transient RAM analysis window only; no file or project-state recording",
   "checks": {
-    "dsp_regular": 95724,
-    "processor_gui": 143,
-    "native_vst3_wrapper": 83,
+    "dsp_regular": 95732,
+    "dsp_sanitized": 95731,
+    "processor_gui": 145,
+    "native_vst3_wrapper": 89,
+    "windows_actual_os_mouse": [
+      {
+        "requested_scale": 100,
+        "checks": 21,
+        "actual_editor_width": 495
+      },
+      {
+        "requested_scale": 200,
+        "checks": 21,
+        "actual_editor_width": 495
+      },
+      {
+        "requested_scale": 75,
+        "checks": 21,
+        "actual_editor_width": 495
+      }
+    ],
     "pluginval_strictness_windows": 8,
     "pluginval_strictness_linux": 8,
     "real_voice_macro_cases": 120,
-    "dsp_sanitized": 95723
+    "independent_level_cases": 60,
+    "audio_examples": 128
   },
   "sanitizers": {
     "address": "passed",
@@ -79,5 +104,5 @@
     "subjective_voice_quality": "pending user",
     "live_microphone": "pending user"
   },
-  "packaging_note": "Native CI VST3 binary remains byte-identical; documentation/assets/licenses accompany it. No release or tag."
+  "packaging_note": "Native CI VST3 binary remains byte-identical; no release or tag."
 }

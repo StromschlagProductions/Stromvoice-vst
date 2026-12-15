@@ -1,0 +1,226 @@
+[
+  {
+    "speaker": "6930",
+    "version": "0.2.0",
+    "dynamics": [
+      {
+        "percent": 0,
+        "lufs": -26.60897843597216,
+        "speech_dbkfs": -26.092587036236818,
+        "speech_change_db": 0.0,
+        "sample_peak_dbfs": -5.4702886879306964,
+        "peak4x_dbtp_estimate": -5.392208228645452,
+        "active_range_db": 22.202684317444064,
+        "active_range_change_db": 0.0
+      },
+      {
+        "percent": 25,
+        "lufs": -28.27106068550442,
+        "speech_dbkfs": -27.666964454914353,
+        "speech_change_db": -1.5743774186775354,
+        "sample_peak_dbfs": -5.871085613587597,
+        "peak4x_dbtp_estimate": -5.816288184132006,
+        "active_range_db": 19.668255825754983,
+        "active_range_change_db": -2.5344284916890807
+      },
+      {
+        "percent": 50,
+        "lufs": -30.009645277415988,
+        "speech_dbkfs": -29.3306947960521,
+        "speech_change_db": -3.238107759815282,
+        "sample_peak_dbfs": -5.134192096264249,
+        "peak4x_dbtp_estimate": -5.068674563439064,
+        "active_range_db": 18.466386941037342,
+        "active_range_change_db": -3.7362973764067213
+      },
+      {
+        "percent": 75,
+        "lufs": -32.17048014195381,
+        "speech_dbkfs": -31.420564333076786,
+        "speech_change_db": -5.327977296839968,
+        "sample_peak_dbfs": -5.483165807216082,
+        "peak4x_dbtp_estimate": -5.396993002543413,
+        "active_range_db": 18.06056235029688,
+        "active_range_change_db": -4.142121967147183
+      },
+      {
+        "percent": 100,
+        "lufs": -34.63047876981217,
+        "speech_dbkfs": -33.853123739413626,
+        "speech_change_db": -7.7605367031768075,
+        "sample_peak_dbfs": -7.137532285857605,
+        "peak4x_dbtp_estimate": -7.028196163474344,
+        "active_range_db": 17.704135041009806,
+        "active_range_change_db": -4.498549276434257
+      }
+    ]
+  },
+  {
+    "speaker": "1320",
+    "version": "0.2.0",
+    "dynamics": [
+      {
+        "percent": 0,
+        "lufs": -22.92072212201615,
+        "speech_dbkfs": -22.426756254190295,
+        "speech_change_db": 0.0,
+        "sample_peak_dbfs": -1.9092709602619742,
+        "peak4x_dbtp_estimate": -1.9037435852309026,
+        "active_range_db": 19.15794512664408,
+        "active_range_change_db": 0.0
+      },
+      {
+        "percent": 25,
+        "lufs": -24.369894686745624,
+        "speech_dbkfs": -23.81124632643881,
+        "speech_change_db": -1.3844900722485143,
+        "sample_peak_dbfs": -5.202794646375795,
+        "peak4x_dbtp_estimate": -5.197267271344723,
+        "active_range_db": 16.722918602746375,
+        "active_range_change_db": -2.4350265238977045
+      },
+      {
+        "percent": 50,
+        "lufs": -26.1266684226651,
+        "speech_dbkfs": -25.52555111329008,
+        "speech_change_db": -3.0987948590997867,
+        "sample_peak_dbfs": -5.690437550958246,
+        "peak4x_dbtp_estimate": -5.679130734646959,
+        "active_range_db": 15.919440039375182,
+        "active_range_change_db": -3.238505087268898
+      },
+      {
+        "percent": 75,
+        "lufs": -28.43402243258196,
+        "speech_dbkfs": -27.773247521237852,
+        "speech_change_db": -5.346491267047558,
+        "sample_peak_dbfs": -6.443648771237167,
+        "peak4x_dbtp_estimate": -6.438121396206097,
+        "active_range_db": 15.163190368710591,
+        "active_range_change_db": -3.9947547579334888
+      },
+      {
+        "percent": 100,
+        "lufs": -31.129798330438714,
+        "speech_dbkfs": -30.42823786158622,
+        "speech_change_db": -8.001481607395924,
+        "sample_peak_dbfs": -7.3860272089888035,
+        "peak4x_dbtp_estimate": -7.3804998339577335,
+        "active_range_db": 14.66939309312506,
+        "active_range_change_db": -4.488552033519021
+      }
+    ]
+  },
+  {
+    "speaker": "260",
+    "version": "0.2.0",
+    "dynamics": [
+      {
+        "percent": 0,
+        "lufs": -23.703495120221206,
+        "speech_dbkfs": -22.896132048219584,
+        "speech_change_db": 0.0,
+        "sample_peak_dbfs": -5.583134631358757,
+        "peak4x_dbtp_estimate": -5.569838542439686,
+        "active_range_db": 20.053439391061843,
+        "active_range_change_db": 0.0
+      },
+      {
+        "percent": 25,
+        "lufs": -24.73757137260948,
+        "speech_dbkfs": -23.84008563893465,
+        "speech_change_db": -0.9439535907150649,
+        "sample_peak_dbfs": -7.078650469063902,
+        "peak4x_dbtp_estimate": -7.0703173355859485,
+        "active_range_db": 18.639102205374996,
+        "active_range_change_db": -1.414337185686847
+      },
+      {
+        "percent": 50,
+        "lufs": -26.391533109920154,
+        "speech_dbkfs": -25.442627175711632,
+        "speech_change_db": -2.5464951274920473,
+        "sample_peak_dbfs": -5.862078969032122,
+        "peak4x_dbtp_estimate": -5.850712491213953,
+        "active_range_db": 18.0781404013202,
+        "active_range_change_db": -1.975298989741642
+      },
+      {
+        "percent": 75,
+        "lufs": -28.65503031729195,
+        "speech_dbkfs": -27.64505361789282,
+        "speech_change_db": -4.748921569673236,
+        "sample_peak_dbfs": -4.8763352425544095,
+        "peak4x_dbtp_estimate": -4.848403838348066,
+        "active_range_db": 17.537975975798147,
+        "active_range_change_db": -2.515463415263696
+      },
+      {
+        "percent": 100,
+        "lufs": -31.33687591745255,
+        "speech_dbkfs": -30.280948938191294,
+        "speech_change_db": -7.3848168899717095,
+        "sample_peak_dbfs": -4.515840293237993,
+        "peak4x_dbtp_estimate": -4.497691087923807,
+        "active_range_db": 16.830054010976212,
+        "active_range_change_db": -3.223385380085631
+      }
+    ]
+  },
+  {
+    "speaker": "5639",
+    "version": "0.2.0",
+    "dynamics": [
+      {
+        "percent": 0,
+        "lufs": -30.79697768806552,
+        "speech_dbkfs": -30.382641724104484,
+        "speech_change_db": 0.0,
+        "sample_peak_dbfs": -6.677531632315715,
+        "peak4x_dbtp_estimate": -6.672004257284643,
+        "active_range_db": 22.68261224160922,
+        "active_range_change_db": 0.0
+      },
+      {
+        "percent": 25,
+        "lufs": -31.93075530856693,
+        "speech_dbkfs": -31.346579484147888,
+        "speech_change_db": -0.9639377600434038,
+        "sample_peak_dbfs": -9.472022047616555,
+        "peak4x_dbtp_estimate": -9.466494672585483,
+        "active_range_db": 21.024503733878763,
+        "active_range_change_db": -1.6581085077304571
+      },
+      {
+        "percent": 50,
+        "lufs": -33.232971052707654,
+        "speech_dbkfs": -32.55224486864617,
+        "speech_change_db": -2.1696031445416857,
+        "sample_peak_dbfs": -10.258103233518579,
+        "peak4x_dbtp_estimate": -10.24576680432489,
+        "active_range_db": 19.309854715476376,
+        "active_range_change_db": -3.372757526132844
+      },
+      {
+        "percent": 75,
+        "lufs": -34.913296276973114,
+        "speech_dbkfs": -34.176914440692364,
+        "speech_change_db": -3.79427271658788,
+        "sample_peak_dbfs": -10.75043283276523,
+        "peak4x_dbtp_estimate": -10.744905457734157,
+        "active_range_db": 18.390789874240077,
+        "active_range_change_db": -4.291822367369143
+      },
+      {
+        "percent": 100,
+        "lufs": -36.939898760774994,
+        "speech_dbkfs": -36.150620402694095,
+        "speech_change_db": -5.7679786785896106,
+        "sample_peak_dbfs": -11.385631880298323,
+        "peak4x_dbtp_estimate": -11.342291046829065,
+        "active_range_db": 17.86655142682475,
+        "active_range_change_db": -4.816060814784471
+      }
+    ]
+  }
+]
