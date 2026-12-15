@@ -58,7 +58,7 @@ def enter(name,text):
 with (folder/'host.txt').open('w',encoding='utf-8') as log:
     host=subprocess.Popen([str(exe),str(folder),str(scale)],stdout=log,stderr=log)
     try:
-        wait_for(lambda s:len(s['controls'])==6,'native editor is ready',10)
+        wait_for(lambda s:s.get('ready') and len(s['controls'])==6,'native editor is ready',10)
         click();time.sleep(.2)
         (folder/'capture-before').touch()
         click('Input Gain plus');wait_for(lambda s:abs(s['input']-.5)<.001,'short INPUT plus click = +0.5dB')

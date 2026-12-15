@@ -10,7 +10,7 @@ class MouseHost final : private juce::Timer, public juce::MouseListener
     std::unique_ptr<StromvoiceProcessor> processor = std::make_unique<StromvoiceProcessor>(false);
     juce::DocumentWindow window{"Stromvoice native mouse test", live::chassis, 0};
     juce::File folder;
-    int requestedScale = 100;
+    int requestedScale = 100, ticks = 0;
     juce::String lastEvent;
     void mouseDown(const juce::MouseEvent &e) override
     {
@@ -28,7 +28,11 @@ class MouseHost final : private juce::Timer, public juce::MouseListener
         processor->prepareToPlay(48000, 512);
         window.setUsingNativeTitleBar(false);
         window.setContentOwned(processor->createEditor(), true);
-        window.centreWithSize(660 * percent / 100, 790 * percent / 100 + 30);
+        int width = 660 * percent / 100;
+        if (const auto *screen = juce::Desktop::getInstance().getDisplays().getPrimaryDisplay())
+            width = live::EditorGeometry::fitToScreen(width, screen->userArea.getWidth() - 40,
+                                                      screen->userArea.getHeight() - 80);
+        window.centreWithSize(width + 2, live::EditorGeometry::heightFor(width) + 30);
         window.addMouseListener(this, true);
         window.setVisible(true);
         window.toFront(true);
@@ -71,6 +75,7 @@ class MouseHost final : private juce::Timer, public juce::MouseListener
             return;
         }
         auto *obj = new juce::DynamicObject();
+        obj->setProperty("ready", ++ticks >= 5);
         obj->setProperty("last_mouse_event", lastEvent);
         obj->setProperty("input", processor->parameters.getRawParameterValue("sv_input")->load());
         obj->setProperty("output", processor->parameters.getRawParameterValue("sv_output")->load());

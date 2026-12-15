@@ -392,6 +392,18 @@ int main()
         Profile retained;
         overloaded->published.load(retained);
         check(retained.v == prior.v, "analysis overflow retains valid calibration");
+        auto finishing = make();
+        finishing->command.store(1);
+        finishing->process(overloadPtr, 1, 1, {});
+        finishing->analysis.progress.store(1); // Training window complete; analysis worker is replaying.
+        finishing->analysis.displayEnabled.store(true);
+        for (int n = 0; n < 300; ++n)
+        {
+            overloadSignal.fill(.02);
+            finishing->process(overloadPtr, 1, 1024, {});
+        }
+        check(finishing->analysis.dropped.load() > 0 && finishing->status.load() == LearnStatus::Learning,
+              "display overflow during final replay does not reject a complete training window");
         // Learn paths: success, silence, unsuitable material, no pauses, clipping, cancellation.
         e = make();
         learn(*e);
@@ -419,9 +431,16 @@ int main()
         e->command.store(1);
         zeros(*e, 4800);
         Controls changed;
-        changed.input = 6;
+        changed.input = .5;
         zeros(*e, 4800, changed);
-        check(e->status.load() == LearnStatus::InputChanged, "gain changes invalidate partial learn");
+        check(e->status.load() == LearnStatus::InputChanged,
+              "one0.5dB button step invalidates partial learn");
+        e->command.store(1);
+        zeros(*e, 4800);
+        changed.input = .01;
+        zeros(*e, 4800, changed);
+        check(e->status.load() == LearnStatus::InputChanged,
+              "fine direct gain entry invalidates partial learn");
         e->command.store(3);
         zeros(*e, 1);
         e->published.load(kept);

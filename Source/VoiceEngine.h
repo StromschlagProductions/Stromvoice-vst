@@ -351,7 +351,7 @@ class Engine
             apply(Profile{});
             stopLearn(LearnStatus::Ready);
         }
-        if (activeToken && std::abs(controls.input - learnInput) > .5)
+        if (activeToken && std::abs(controls.input - learnInput) > .009)
             stopLearn(LearnStatus::InputChanged);
         if (activeToken && analysis.completedToken.load(std::memory_order_acquire) == activeToken)
         {
@@ -403,7 +403,8 @@ class Engine
         if (!analysis.queue.push(packet))
         {
             analysis.dropped.fetch_add(1, std::memory_order_relaxed);
-            if (activeToken)
+            // Once all25s are complete, only display packets can be lost while the worker replays.
+            if (activeToken && analysis.progress.load(std::memory_order_relaxed) < 1)
                 stopLearn(LearnStatus::AnalysisOverload);
         }
         packet = {};
