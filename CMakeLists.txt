@@ -65,3 +65,22 @@ endif()
 add_dependencies(VST3Tests Stromvoice_VST3)
 add_test(NAME NativeVST3 COMMAND VST3Tests "$<TARGET_FILE_DIR:Stromvoice_VST3>/../.." "${CMAKE_CURRENT_BINARY_DIR}/calibration-fixture.bin")
 set_tests_properties(NativeVST3 PROPERTIES DEPENDS Processor)
+juce_add_console_app(MouseTests PRODUCT_NAME "Stromvoice actual mouse tests")
+target_sources(MouseTests PRIVATE Tests/MouseTests.cpp)
+target_include_directories(MouseTests PRIVATE Source Tests $<TARGET_PROPERTY:Stromvoice,INCLUDE_DIRECTORIES>)
+target_link_libraries(MouseTests PRIVATE Stromvoice)
+# Require physical desktop input tests on the Windows delivery platform; optional on Linux.
+option(STROMVOICE_NATIVE_MOUSE_TESTS "Run OS mouse/keyboard integration tests" ${WIN32})
+if(STROMVOICE_NATIVE_MOUSE_TESTS)
+find_package(Python3 COMPONENTS Interpreter REQUIRED)
+add_test(NAME NativeMouse COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/native_mouse_qa.py" "$<TARGET_FILE:MouseTests>" "${CMAKE_CURRENT_BINARY_DIR}/mouse-evidence" 100)
+set_tests_properties(NativeMouse PROPERTIES TIMEOUT 30)
+
+add_test(NAME NativeMouse75 COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/native_mouse_qa.py" "$<TARGET_FILE:MouseTests>" "${CMAKE_CURRENT_BINARY_DIR}/mouse-evidence75" 75)
+add_test(NAME NativeMouse200 COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/native_mouse_qa.py" "$<TARGET_FILE:MouseTests>" "${CMAKE_CURRENT_BINARY_DIR}/mouse-evidence200" 200)
+set_tests_properties(NativeMouse75 NativeMouse200 PROPERTIES TIMEOUT 30)
+
+# These tests share the OS pointer/keyboard and must never overlap another native test.
+set_tests_properties(NativeMouse NativeMouse75 NativeMouse200 PROPERTIES RUN_SERIAL TRUE)
+
+endif()

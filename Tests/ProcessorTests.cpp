@@ -120,6 +120,22 @@ int main(int argc, char **argv)
             restored->getStateInformation(afterBad);
             check(afterBad == state, "invalid structured state rejected atomically");
         }
+        // A genuine model2-shaped state preserves automation but requires new detector/makeup learning.
+        auto v2xml = juce::AudioProcessor::getXmlFromBinary(state.getData(), int(state.getSize()));
+        v2xml->setAttribute("schema", 2);
+        auto *v2cal = v2xml->getChildByName("CALIBRATION");
+        v2cal->setAttribute("model", 2);
+        for (size_t i = 28; i < voice::Profile::names.size(); ++i)
+            v2cal->removeAttribute(voice::Profile::names[i]);
+        juce::MemoryBlock v2state;
+        juce::AudioProcessor::copyXmlToBinary(*v2xml, v2state);
+        auto v2migrated = std::make_unique<StromvoiceProcessor>(false);
+        v2migrated->setStateInformation(v2state.getData(), int(v2state.getSize()));
+        check(v2migrated->parameters.getRawParameterValue("sv_dynamics")->load() == 77,
+              "v0.2 automation retained");
+        check(v2migrated->currentProfile().v[voice::Profile::Valid] == 0 &&
+                  v2migrated->currentProfile().v[voice::Profile::Relearn] == 1,
+              "v0.2 calibration requires new LEARN");
         // Old host automation/geometry survives; incompatible v0.1 calibration explicitly requests LEARN.
         auto legacy = p->parameters.copyState();
         while (legacy.getChildWithName("CALIBRATION").isValid())
@@ -150,9 +166,9 @@ int main(int argc, char **argv)
         migrated->getStateInformation(oldState);
         auto migratedXml =
             juce::AudioProcessor::getXmlFromBinary(oldState.getData(), int(oldState.getSize()));
-        check(migratedXml->getIntAttribute("schema") == 2 &&
-                  migratedXml->getChildByName("CALIBRATION")->getIntAttribute("model") == 2,
-              "migration is saved as schema/model2");
+        check(migratedXml->getIntAttribute("schema") == 3 &&
+                  migratedXml->getChildByName("CALIBRATION")->getIntAttribute("model") == 3,
+              "migration is saved as schema/model3");
         auto asynchronous = std::make_unique<StromvoiceProcessor>();
         asynchronous->prepareToPlay(48000, 512);
         std::unique_ptr<juce::AudioProcessorEditor> asyncEditor(asynchronous->createEditor());
@@ -183,7 +199,7 @@ int main(int argc, char **argv)
             std::this_thread::sleep_for(std::chrono::milliseconds(1));
         }
         juce::AudioBuffer<float> drain(2, 0);
-        for (int wait = 0; wait < 2000 && asynchronous->engine.status.load() == voice::LearnStatus::Learning;
+        for (int wait = 0; wait < 15000 && asynchronous->engine.status.load() == voice::LearnStatus::Learning;
              ++wait)
         {
             asynchronous->processBlock(drain, midi);

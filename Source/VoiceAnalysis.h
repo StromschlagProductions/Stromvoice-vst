@@ -1,6 +1,7 @@
 // Copyright (C) 2026 Stromschlag Audio · AGPL-3.0. Worker analysis, never called by process().
 #pragma once
 #include "VoiceCommon.h"
+#include "VoiceDynamics.h"
 #include <complex>
 #include <vector>
 namespace voice
@@ -9,6 +10,8 @@ constexpr int analysisChunk = 128;
 struct DetectorFeature
 {
     double power = 0, peak = 0, rmsDb = 0, peakDb = 0, expDb = 0, hfDb = 0, inputDb = 0;
+    double activityDb = 0, loudPower = 0;
+    std::array<double, 3> sibDb{}, sibRatio{};
 };
 struct AnalysisPacket
 {
@@ -96,6 +99,8 @@ class Analysis
         hpWeights.assign(bins.size(), 1);
         cachedHP = -1;
         work.resize(size_t(fftSize));
+        learningAudio.clear();
+        learningAudio.reserve(size_t(std::ceil(sr * 25)) + analysisChunk * 2);
         features.clear();
         features.reserve(size_t(std::ceil(sr * 25 / analysisChunk)) + 2);
         spectral.clear();
@@ -120,6 +125,11 @@ class Analysis
     // Single consumer. Real plug-in: background thread. Offline tools/tests: explicit non-audio pump.
     void service()
     {
+        if (workerToken && requestedToken.load(std::memory_order_acquire) != workerToken)
+        {
+            learningAudio.clear();
+            workerToken = 0;
+        }
         AnalysisPacket p;
         int processed = 0;
         while (processed++ < 256 && queue.pop(p))
@@ -130,6 +140,8 @@ class Analysis
             {
                 workerToken = p.token;
                 features.clear();
+                learningAudio.clear();
+                learnedChannels = p.channels;
                 spectral.clear();
                 sampleCount = clipCount = totalCount = 0;
                 reference = p.targetInput;
@@ -138,6 +150,9 @@ class Analysis
             if (learn)
             {
                 features.push_back(p.feature);
+                for (int i = 0; i < analysisChunk; ++i)
+                    learningAudio.push_back(
+                        {p.audio[0][size_t(i)], p.audio[size_t(p.channels - 1)][size_t(i)]});
                 sampleCount += analysisChunk;
                 clipCount += p.clipped;
                 totalCount += uint64_t(analysisChunk * p.channels);
@@ -167,7 +182,8 @@ class Analysis
                     resultStatus.store(state, std::memory_order_relaxed);
                     completedToken.store(workerToken, std::memory_order_release);
                 }
-                workerToken = 0; // ignore further packets of this completed session
+                learningAudio.clear(); // transient LEARN material never enters saved state
+                workerToken = 0;       // ignore further packets of this completed session
                 finishedToken = p.token;
             }
         }
@@ -187,6 +203,8 @@ class Analysis
     std::vector<double> bins, scratch, hpWeights;
     double cachedHP = -1;
     std::vector<DetectorFeature> features;
+    std::vector<std::array<float, 2>> learningAudio;
+    int learnedChannels = 1;
     std::vector<SpectralFeature> spectral;
     static double center(int b) noexcept
     {
@@ -294,6 +312,161 @@ class Analysis
         const auto i = size_t(where);
         const auto j = std::min(i + 1, scratch.size() - 1);
         return scratch[i] + (scratch[j] - scratch[i]) * (where - double(i));
+    }
+    // Final profile is replayed only on the worker. Detectors see precisely the final HP/EQ.
+    void replay(Profile &p, double gate, double noise)
+    {
+        std::array<std::array<Filter, eqStages>, 2> eq;
+        std::array<std::array<Filter, 3>, 2> hf;
+        std::array<std::array<Filter, 2>, 2> kweight;
+        const std::array<double, 3> centers{4800, 6000, 7500};
+        const std::array<Coeff, eqStages> coeff{
+            highpass(sr, p.v[Profile::HP], hpQ1),
+            highpass(sr, p.v[Profile::HP], hpQ2),
+            shelf(sr, p.v[Profile::BodyHz], p.v[Profile::Body], false),
+            peak(sr, p.v[Profile::MudHz], p.v[Profile::Mud], .8),
+            peak(sr, p.v[Profile::PresenceHz], p.v[Profile::Presence], .7),
+            shelf(sr, p.v[Profile::AirHz], p.v[Profile::Air], true),
+            peak(sr, p.v[Profile::ResonanceHz], p.v[Profile::ResonanceDb], 2)};
+        for (int c = 0; c < 2; ++c)
+        {
+            for (int j = 0; j < eqStages; ++j)
+                eq[size_t(c)][size_t(j)].c = coeff[size_t(j)];
+            for (int j = 0; j < 3; ++j)
+                hf[size_t(c)][size_t(j)].c = bandpass(sr, centers[size_t(j)], .75);
+            kweight[size_t(c)][0].c = shelf(sr, 1682, 4, true);
+            kweight[size_t(c)][1].c = highpass(sr, 38.135, .500327);
+        }
+        double rms = 0, pk = 0, exp = 0, shortPower = 0, full = 0;
+        std::array<double, 3> hfPower{};
+        const double ra = pole(8, sr), rr = pole(100, sr), pa = pole(.25, sr), pr = pole(45, sr),
+                     ea = pole(.2, sr), er = pole(35, sr), sa = pole(1, sr), st = pole(18, sr),
+                     ha = pole(1.2, sr), hr = pole(18, sr);
+        size_t index = 0;
+        for (auto &f : features)
+        {
+            f.rmsDb = f.peakDb = f.expDb = f.activityDb = f.loudPower = 0;
+            f.sibDb.fill(0);
+            f.sibRatio.fill(0);
+            for (int n = 0; n < analysisChunk && index < learningAudio.size(); ++n, ++index)
+            {
+                double detect = 0, power = 0, postPower = 0, loud = 0;
+                std::array<double, 3> h{};
+                for (int c = 0; c < learnedChannels; ++c)
+                {
+                    auto &bank = eq[size_t(c)];
+                    double v = bank[1].tick(bank[0].tick(learningAudio[index][size_t(c)]));
+                    detect = std::max(detect, std::abs(v));
+                    power += v * v / learnedChannels;
+                    const double k = kweight[size_t(c)][1].tick(kweight[size_t(c)][0].tick(v));
+                    loud += k * k / learnedChannels;
+                    for (int j = 2; j < eqStages; ++j)
+                        v = bank[size_t(j)].tick(v);
+                    postPower += v * v / learnedChannels;
+                    for (int j = 0; j < 3; ++j)
+                    {
+                        const double hv = hf[size_t(c)][size_t(j)].tick(v);
+                        h[size_t(j)] += hv * hv / learnedChannels;
+                    }
+                }
+                rms = follow(rms, detect * detect, ra, rr);
+                pk = follow(pk, detect, pa, pr);
+                exp = follow(exp, detect, ea, er);
+                shortPower = follow(shortPower, power, sa, st);
+                full = follow(full, postPower, ha, hr);
+                f.rmsDb += db(std::sqrt(rms));
+                f.peakDb += db(pk);
+                f.expDb += db(exp);
+                f.activityDb += db(std::sqrt(shortPower));
+                f.loudPower += loud;
+                for (int j = 0; j < 3; ++j)
+                {
+                    hfPower[size_t(j)] = follow(hfPower[size_t(j)], h[size_t(j)], ha, hr);
+                    f.sibDb[size_t(j)] += db(std::sqrt(hfPower[size_t(j)]));
+                    f.sibRatio[size_t(j)] += hfPower[size_t(j)] / std::max(1e-24, full);
+                }
+            }
+            for (auto *v : {&f.rmsDb, &f.peakDb, &f.expDb, &f.activityDb, &f.loudPower})
+                *v /= analysisChunk;
+            for (int j = 0; j < 3; ++j)
+            {
+                f.sibDb[size_t(j)] /= analysisChunk;
+                f.sibRatio[size_t(j)] /= analysisChunk;
+            }
+        }
+        p.v[Profile::Rms50] = quantile(&DetectorFeature::rmsDb, .5, gate);
+        p.v[Profile::Rms90] = quantile(&DetectorFeature::rmsDb, .9, gate);
+        p.v[Profile::Peak80] = quantile(&DetectorFeature::peakDb, .8, gate);
+        p.v[Profile::Comp] = std::clamp(p.v[Profile::Rms50] - 5, -105.0, 8.0);
+        p.v[Profile::FastComp] = std::clamp(p.v[Profile::Peak80] + 1, -100.0, 20.0);
+        const double pause = quantile(&DetectorFeature::activityDb, .75, -1000, noise + 5);
+        p.v[Profile::Activity] = std::clamp(
+            std::min(pause + 4, quantile(&DetectorFeature::activityDb, .1, gate) - 8), -120.0, 5.0);
+        // Sibilant candidates use the same post-EQ bandpasses and matched full/HF envelopes as audio.
+        int selected = 0;
+        double best = -1;
+        for (int j = 0; j < 3; ++j)
+        {
+            scratch.clear();
+            for (const auto &f : features)
+                if (db(std::sqrt(f.power)) > gate)
+                    scratch.push_back(f.sibRatio[size_t(j)]);
+            std::sort(scratch.begin(), scratch.end());
+            const double score = scratch[size_t(.92 * (scratch.size() - 1))];
+            if (score > best)
+            {
+                best = score;
+                selected = j;
+            }
+        }
+        scratch.clear();
+        for (const auto &f : features)
+            if (db(std::sqrt(f.power)) > gate)
+                scratch.push_back(f.sibRatio[size_t(selected)]);
+        std::sort(scratch.begin(), scratch.end());
+        const double relative = std::clamp(scratch[size_t(.6 * (scratch.size() - 1))] * 1.8, .10, .26);
+        p.v[Profile::DeessRatio] = relative;
+        p.v[Profile::DeessHz] = centers[size_t(selected)];
+        scratch.clear();
+        for (const auto &f : features)
+            if (db(std::sqrt(f.power)) > gate && f.sibRatio[size_t(selected)] < relative)
+                scratch.push_back(f.sibDb[size_t(selected)]);
+        std::sort(scratch.begin(), scratch.end());
+        p.v[Profile::Deess] =
+            scratch.empty() ? -45 : std::clamp(scratch[size_t(.6 * (scratch.size() - 1))] - 3, -105.0, 5.0);
+        // Four static compensation knots from the learned speech. No live loudness follower.
+        for (int knot = 1; knot <= 4; ++knot)
+        {
+            Compression compressor;
+            compressor.prepare(sr);
+            std::vector<std::array<double, 3>> prediction;
+            prediction.reserve(features.size());
+            double baseline = 0, activity = 0;
+            for (const auto &f : features)
+            {
+                const double gr = compressor.tick(f.rmsDb, f.peakDb, knot * .25, p.v[Profile::Comp],
+                                                  p.v[Profile::FastComp], analysisChunk);
+                activity = follow(activity, activityFraction(f.activityDb, p.v[Profile::Activity]),
+                                  pole(1.5, sr / analysisChunk), pole(50, sr / analysisChunk));
+                if (db(std::sqrt(f.power)) > gate)
+                {
+                    baseline += f.loudPower;
+                    prediction.push_back({f.loudPower, gr, activity});
+                }
+            }
+            double lo = 0, hi = 14;
+            for (int n = 0; n < 18; ++n)
+            {
+                double m = (lo + hi) * .5, power = 0;
+                for (const auto &v : prediction)
+                    power += v[0] * std::pow(10.0, (-v[1] + m * v[2]) / 10);
+                if (power < baseline)
+                    lo = m;
+                else
+                    hi = m;
+            }
+            p.v[size_t(Profile::Makeup25 + knot - 1)] = (lo + hi) * .5;
+        }
     }
     LearnStatus finish(Profile &p)
     {
@@ -413,6 +586,7 @@ class Analysis
             }
         p.v[Profile::ResonanceHz] = std::clamp(center(resonance), 180.0, 4800.0);
         p.v[Profile::ResonanceDb] = -std::clamp((contrast - 5) * .45, 0.0, 4.5);
+        replay(p, gate, noise);
         p.v[Profile::Reference] = reference;
         p.v[Profile::Speech] = speech;
         p.v[Profile::Peak] = peak;

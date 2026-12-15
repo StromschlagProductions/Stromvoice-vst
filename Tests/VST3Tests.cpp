@@ -78,9 +78,9 @@ int main(int argc, char **argv)
         juce::MemoryBlock state;
         plugin->getStateInformation(state);
         auto xml = processorXml(state);
-        check(xml && xml->getIntAttribute("schema") == 2, "native wrapper state schema2");
+        check(xml && xml->getIntAttribute("schema") == 3, "native wrapper state schema3");
         auto *c = xml->getChildByName("CALIBRATION");
-        check(c && c->getIntAttribute("model") == 2, "native calibration model2");
+        check(c && c->getIntAttribute("model") == 3, "native calibration model3");
         juce::MemoryBlock learnedState;
         check(juce::File(juce::String::fromUTF8(argv[2])).loadFileAsData(learnedState),
               "read actual learned fixture");
@@ -107,8 +107,12 @@ int main(int argc, char **argv)
         std::cout << "Native VST3 calibrated/factory dynamics50 difference: "
                   << voice::db(calibrated / factoryMedium) << " dB; measured learned compressor threshold "
                   << c->getDoubleAttribute("comp") << " dBFS\n";
-        check(std::abs(voice::db(calibrated / factoryMedium)) > .5,
-              "actual learned thresholds affect audio in delivered VST3");
+        const double learnedMakeup =
+            learnedXml->getChildByName("CALIBRATION")->getDoubleAttribute("makeup50");
+        const double thresholdEffect = voice::db(calibrated / factoryMedium) - learnedMakeup + 2;
+        std::cout << "Native VST3 threshold effect after removing known static makeup: " << thresholdEffect
+                  << " dB\n";
+        check(std::abs(thresholdEffect) > .5, "actual learned thresholds affect audio in delivered VST3");
         set("Bypass", 1);
         for (int i = 0; i < 150; ++i)
         {

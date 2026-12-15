@@ -138,10 +138,10 @@ void StromvoiceProcessor::getStateInformation(juce::MemoryBlock &b)
     auto state = parameters.copyState();
     while (state.getChildWithName("CALIBRATION").isValid())
         state.removeChild(state.getChildWithName("CALIBRATION"), nullptr);
-    state.setProperty("schema", 2, nullptr);
+    state.setProperty("schema", 3, nullptr);
     state.setProperty("uiW", editorWidth(), nullptr);
     juce::ValueTree calibration("CALIBRATION");
-    calibration.setProperty("model", 2, nullptr);
+    calibration.setProperty("model", 3, nullptr);
     for (size_t i = 0; i < fields.size(); ++i)
         calibration.setProperty(fields[i], juce::String(p.v[i], 17), nullptr);
     state.addChild(calibration, -1, nullptr);
@@ -154,9 +154,10 @@ void StromvoiceProcessor::setStateInformation(const void *data, int bytes)
         return;
     const auto xml = getXmlFromBinary(data, bytes);
     if (!xml || !xml->hasTagName("STROMVOICE_STATE") ||
-        (xml->getIntAttribute("schema", 0) != 1 && xml->getIntAttribute("schema", 0) != 2))
+        (xml->getIntAttribute("schema", 0) < 1 || xml->getIntAttribute("schema", 0) > 3))
         return;
-    const bool legacy = xml->getIntAttribute("schema", 0) == 1;
+    const int schema = xml->getIntAttribute("schema", 0);
+    const bool legacy = schema == 1;
     auto state = juce::ValueTree::fromXml(*xml);
     std::array<bool, 6> found{};
     voice::Profile profile;
@@ -167,7 +168,7 @@ void StromvoiceProcessor::setStateInformation(const void *data, int bytes)
         {
             if (++calibrations > 1)
                 return;
-            if (!legacy && int(child.getProperty("model", 0)) != 2)
+            if (!legacy && int(child.getProperty("model", 0)) != schema)
                 return;
             if (legacy)
             {
@@ -194,11 +195,17 @@ void StromvoiceProcessor::setStateInformation(const void *data, int bytes)
             }
             else
             {
-                for (size_t i = 0; i < fields.size(); ++i)
+                for (size_t i = 0; i < (schema == 2 ? size_t(28) : fields.size()); ++i)
                     if (!child.hasProperty(fields[i]) || !readNumber(child[fields[i]], profile.v[i]))
                         return;
                 if (!profile.plausible())
                     return;
+                if (schema == 2)
+                {
+                    const double valid = profile.v[voice::Profile::Valid];
+                    profile = voice::Profile{};
+                    profile.v[voice::Profile::Relearn] = valid;
+                }
             }
         }
         else

@@ -88,7 +88,7 @@ int main(int argc, char **argv)
     {
     }
     std::vector<float> audio = original;
-    std::array<std::vector<double>, 3> reductions;
+    std::array<std::vector<double>, 5> reductions;
     uint64_t frameCount = 0;
     MeterFrame f;
     for (size_t i = 0; i < audio.size(); i += 256)
@@ -104,6 +104,8 @@ int main(int argc, char **argv)
                 reductions[0].push_back(f.expander);
                 reductions[1].push_back(f.compressor);
                 reductions[2].push_back(f.deesser);
+                reductions[3].push_back(f.deesserControl);
+                reductions[4].push_back(f.makeup);
             }
         }
     }
@@ -112,7 +114,7 @@ int main(int argc, char **argv)
     if (!output)
         return 3;
     std::ofstream metrics(argv[8]);
-    metrics << std::setprecision(10) << "{\"model\":2,\"learn_status\":" << int(learnStatus)
+    metrics << std::setprecision(10) << "{\"model\":3,\"learn_status\":" << int(learnStatus)
             << ",\"render_seconds\":"
             << std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count()
             << ",\"audio_seconds\":" << audio.size() / sr << ",\"macros\":[" << controls.clean << ','
@@ -124,7 +126,7 @@ int main(int argc, char **argv)
         metrics << '"' << Profile::names[i] << "\":" << profile.v[i];
     }
     metrics << "},\"gain_reduction\":[";
-    for (size_t stage = 0; stage < 3; ++stage)
+    for (size_t stage = 0; stage < 5; ++stage)
     {
         auto &values = reductions[stage];
         if (stage)

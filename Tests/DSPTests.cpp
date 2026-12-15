@@ -154,7 +154,7 @@ int main()
         const double quietOff = tone(*a, 1000, .0001, 2, neutral), quietOn = tone(*b, 1000, .0001, 2, clean);
         const double exp = db(quietOn / quietOff);
         std::cout << "Expander quiet attenuation: " << exp << " dB\n";
-        check(exp >= -18.1 && exp < -17, "limited gentle downward expansion");
+        check(exp >= -30.1 && exp < -29, "bounded stronger established-pause attenuation");
         const double whisperOff = tone(*a, 1000, .004, 1, neutral),
                      whisperOn = tone(*b, 1000, .004, 1, clean);
         check(db(whisperOn / whisperOff) > -.3, "audible whisper preserved");
@@ -273,7 +273,7 @@ int main()
         }
         check(release.size() == 100, "10ms telemetry cadence");
         check(release[4].expander < .05, "expander hold preserves a 50ms breath pause");
-        check(release[49].expander > 6 && release.back().expander <= 18.01,
+        check(release[49].expander < 6 && release.back().expander > 25 && release.back().expander <= 30.01,
               "expander closes gently during a sustained pause");
         check(release[9].compressor > release.back().compressor && release.back().compressor < 1,
               "compressor releases without stuck gain reduction");
@@ -333,7 +333,7 @@ int main()
             auto cleanRef = make();
             const double unclean = tone(*cleanRef, 1000, .0001, 2, neutral);
             const double cleanDb = db(cleaned / unclean);
-            check(cleanDb <= lastClean + .02 && cleanDb >= -18.1, "CLEAN monotonic bounded attenuation");
+            check(cleanDb <= lastClean + .02 && cleanDb >= -30.1, "CLEAN monotonic bounded attenuation");
             lastClean = cleanDb;
             std::cout << "Macro " << percent << ": enhance2.8k=" << eqDb << " dB, ratio=" << measuredRatio
                       << ", clean=" << cleanDb << " dB\n";

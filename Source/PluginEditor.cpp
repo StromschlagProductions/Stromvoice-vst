@@ -70,9 +70,10 @@ StromvoiceEditor::StromvoiceEditor(StromvoiceProcessor &p) : AudioProcessorEdito
     }
     const std::array<const char *, 3> names{"CLEAN", "ENHANCE", "DYNAMICS"};
     const std::array<const char *, 3> tooltips{
-        "Sanfte Hintergrundabsenkung in Pausen. Maximal 18 dB bei 100 %. 0 % deaktiviert den Expander. Keine "
+        "Sanfte Hintergrundabsenkung in Pausen. Maximal 30 dB in etablierten Pausen bei 100 %. 0 % "
+        "deaktiviert den Expander. Keine "
         "KI-Rauschunterdrückung.",
-        "Konservative Sprach-EQ-Korrektur und dynamischer De-Esser. 0 % deaktiviert beides. Der schützende "
+        "Stimmabhängige Sprach-EQ-Korrektur und dynamischer De-Esser. 0 % deaktiviert beides. Der schützende "
         "Low Cut bleibt aktiv.",
         "Musikalische Sprachkompression mit begrenzter Pegelkompensation. 0 % deaktiviert Kompression und "
         "Makeup. Kein Limiter."};
@@ -93,22 +94,10 @@ StromvoiceEditor::StromvoiceEditor(StromvoiceProcessor &p) : AudioProcessorEdito
         attachments[i] =
             std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(p.parameters, ids[i], s);
     }
-    auto setupGain = [this](juce::Slider &s, const char *name, const char *id, size_t index)
-    {
-        content.addAndMakeVisible(s);
-        s.setName(name);
-        s.setTooltip(juce::String::fromUTF8("Direkt editierbare Verstärkung: −24 bis +24 dB. Ziehen oder "
-                                            "Wert anklicken. Doppelklick: 0 dB."));
-        s.setSliderStyle(juce::Slider::IncDecButtons);
-        s.setIncDecButtonsMode(juce::Slider::incDecButtonsDraggable_AutoDirection);
-        s.setTextBoxStyle(juce::Slider::TextBoxLeft, false, 106, 32);
-        s.setTextValueSuffix(" dB");
-        s.setDoubleClickReturnValue(true, 0);
-        attachments[index] = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(
-            processor.parameters, id, s);
-    };
-    setupGain(input, "Input Gain", "sv_input", 3);
-    setupGain(output, "Output Gain", "sv_output", 4);
+    content.addAndMakeVisible(input);
+    content.addAndMakeVisible(output);
+    input.attach(*p.parameters.getParameter("sv_input"), "Input Gain");
+    output.attach(*p.parameters.getParameter("sv_output"), "Output Gain");
     for (auto *b : {&learn, &cancel, &reset, &bypass})
         content.addAndMakeVisible(b);
     learn.setTooltip(
@@ -364,7 +353,7 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
          true},
         {"25 s · SPEAK WITH PAUSES", {326, 728, 296, 22}, 13, secondary, right},
         {"LIVE SERIES", {24, 765, 140, 22}, 12.5f, gold, left, true},
-        {"v0.2 DEV", {232, 765, 190, 22}, 12.5f, secondary, centre},
+        {"v0.3 DEV", {232, 765, 190, 22}, 12.5f, secondary, centre},
         {"VST3", {523, 765, 100, 22}, 13, secondary, right}};
     const double upper = std::min(20000.0, double(frame.sampleRate) / 2);
     for (double hz : {20., 100., 1000., 10000.})

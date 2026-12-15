@@ -58,7 +58,14 @@ class Engine
         bodyHz.prepare(sr, 250, profile.v[Profile::BodyHz]);
         presenceHz.prepare(sr, 250, profile.v[Profile::PresenceHz]);
         airHz.prepare(sr, 250, profile.v[Profile::AirHz]);
-        fastEnv = rmsEnv = expEnv = deEnv = expReduction = slowReduction = fastReduction = deReduction = 0;
+        fastEnv = rmsEnv = expEnv = deEnv = expReduction = deReduction = 0;
+        shortEnv = deFullEnv = makeupActivity = deBefore = deAfter = 0;
+        pauseSamples = 0;
+        compression.prepare(sr);
+        activityFloor.prepare(sr, 250, profile.v[Profile::Activity]);
+        deRatio.prepare(sr, 250, profile.v[Profile::DeessRatio]);
+        for (int k = 0; k < 4; ++k)
+            makeupCurve[size_t(k)].prepare(sr, 250, profile.v[size_t(Profile::Makeup25 + k)]);
         hold = 0;
         expDetA = pole(.2, sr);
         expDetR = pole(35, sr);
@@ -66,12 +73,16 @@ class Engine
         rmsR = pole(100, sr);
         peakA = pole(.25, sr);
         peakR = pole(45, sr);
-        expA = pole(80, sr);
+        expA = pole(100, sr);
         expR = pole(.25, sr);
         deA = pole(.6, sr);
-        deR = pole(65, sr);
-        deEnvA = pole(2, sr);
-        deEnvR = pole(45, sr);
+        deR = pole(35, sr);
+        deEnvA = pole(1.2, sr);
+        deEnvR = pole(18, sr);
+        shortA = pole(1, sr);
+        shortR = pole(18, sr);
+        makeupA = pole(1.5, sr);
+        makeupR = pole(50, sr);
         fastGainA = pole(.35, sr);
         status.store(profile.v[Profile::Relearn] > .5 ? LearnStatus::Relearn
                      : profile.v[Profile::Valid] > .5 ? LearnStatus::Calibrated
@@ -117,6 +128,10 @@ class Engine
             const double inDb = input.tick(), inGain = gain(inDb), outGain = gain(output.tick()),
                          cl = std::pow(clean.tick(), .8), en = std::pow(enhance.tick(), .85),
                          dy = dynamics.tick(), mix = wet.tick();
+            activityFloor.tick();
+            deRatio.tick();
+            for (auto &k : makeupCurve)
+                k.tick();
             hp.tick();
             body.tick();
             presence.tick();
@@ -138,7 +153,7 @@ class Engine
             if ((phase++ % 32) == 0)
                 updateFilters();
             std::array<double, 2> raw{}, x{}, hf{};
-            double detector = 0, hfDetector = 0, power = 0;
+            double detector = 0, hfDetector = 0, power = 0, postPower = 0;
             for (int c = 0; c < channels; ++c)
             {
                 raw[size_t(c)] = safe(double(audio[c][i]));
@@ -148,10 +163,12 @@ class Engine
                 x[size_t(c)] = f[1].tick(f[0].tick(pre));
                 detector = std::max(detector, std::abs(x[size_t(c)]));
                 power += x[size_t(c)] * x[size_t(c)] / channels;
-                hfDetector = std::max(hfDetector, std::abs(deDetectors[size_t(c)].tick(x[size_t(c)])));
                 for (int k = 2; k < eqStages; ++k)
                     x[size_t(c)] = f[size_t(k)].tick(x[size_t(c)]);
                 hf[size_t(c)] = f[eqStages].tick(x[size_t(c)]);
+                const double high = deDetectors[size_t(c)].tick(x[size_t(c)]);
+                hfDetector += high * high / channels;
+                postPower += x[size_t(c)] * x[size_t(c)] / channels;
                 if (capture)
                 {
                     packet.audio[size_t(c)][size_t(packetCount)] = std::abs(pre) < 1e10 ? float(pre) : 0;
@@ -163,38 +180,56 @@ class Engine
             expEnv = follow(expEnv, detector, expDetA, expDetR);
             rmsEnv = follow(rmsEnv, detector * detector, rmsA, rmsR);
             fastEnv = follow(fastEnv, detector, peakA, peakR);
-            deEnv = follow(deEnv, hfDetector * hfDetector, deEnvA, deEnvR);
+            deEnv = follow(deEnv, hfDetector, deEnvA, deEnvR);
+            deFullEnv = follow(deFullEnv, postPower, deEnvA, deEnvR);
+            shortEnv = follow(shortEnv, power, shortA, shortR);
             const double level = db(std::sqrt(std::max(0.0, rmsEnv))), peakLevel = db(fastEnv),
                          hfLevel = db(std::sqrt(std::max(0.0, deEnv)));
             const double offset = (inDb - reference.value) * calibratedMix.value;
             const double expThreshold = noiseThreshold.value + offset;
-            if (detector > gain(expThreshold + 5))
-                hold = int(sr * .12);
+            const double shortLevel = db(std::sqrt(shortEnv)), floor = activityFloor.value + offset;
+            if (shortLevel > floor || detector > gain(floor + 8))
+            {
+                hold = int(sr * .25);
+                pauseSamples = 0;
+            }
             else if (hold > 0)
                 --hold;
+            else
+                pauseSamples = std::min(pauseSamples + 1, int(sr * 2));
+            const double established =
+                shortLevel < floor - 2 ? std::clamp((pauseSamples / sr - .18) / .25, 0.0, 1.0) : 0;
             const double expTarget =
-                hold > 0 ? 0 : std::min(18.0, kneeAbove(-db(expEnv), -expThreshold, 8) * .9) * cl;
+                hold > 0 ? 0
+                         : std::max(std::min(12.0, kneeAbove(-db(expEnv), -expThreshold, 8) * .9),
+                                    30 * established) *
+                               cl;
             expReduction = follow(expReduction, expTarget, expA, expR);
-            const double ratio = 1 + 3.5 * dy, peakRatio = 1 + 7 * dy;
-            const double slowTarget = std::min(
-                24.0, kneeAbove(level, compThreshold.value + offset + (.5 - dy) * 12, 8) * (1 - 1 / ratio));
-            const double fastTarget =
-                std::min(9.0, kneeAbove(peakLevel, fastThreshold.value + offset + (.5 - dy) * 8, 5) *
-                                  (1 - 1 / peakRatio));
-            slowReduction = follow(slowReduction, slowTarget, compA, compR);
-            fastReduction = follow(fastReduction, fastTarget, fastGainA, fastGainR);
-            const double hfRatio = deEnv / std::max(1e-24, rmsEnv);
+            const double compressorReduction = compression.tick(
+                level, peakLevel, dy, compThreshold.value + offset, fastThreshold.value + offset);
+            const double hfRatio = deEnv / std::max(1e-24, deFullEnv);
+            const double relativeDb = 10 * std::log10(std::max(1e-12, hfRatio) / deRatio.value);
+            // Absolute and relative criteria both refer to the real, post-EQ detector.
             const double deTarget =
-                hfRatio > .055 ? std::min(6.0, kneeAbove(hfLevel, deThreshold.value + offset, 6) * .75) * en
-                               : 0;
+                std::min(8.0, std::min(kneeAbove(hfLevel, deThreshold.value + offset, 4) * .85,
+                                       kneeAbove(relativeDb, 0, 3) * 1.5)) *
+                en;
             deReduction = follow(deReduction, deTarget, deA, deR);
-            // Bounded, preset compensation; never an adaptive loudness normalizer.
-            const double makeup = std::clamp((4.0 + calibratedMix.value) * dy, 0.0, 5.0);
-            const double amplitude = gain(-expReduction - slowReduction - fastReduction + makeup) * outGain,
+            makeupActivity = follow(makeupActivity, activityFraction(shortLevel, floor), makeupA, makeupR);
+            const double at = std::clamp(dy * 4, 0.0, 4.0);
+            const int lo = int(at);
+            const double left = lo == 0 ? 0 : makeupCurve[size_t(lo - 1)].value;
+            const double right = lo >= 4 ? left : makeupCurve[size_t(lo)].value;
+            const double learnedMakeup = left + (right - left) * (at - lo);
+            const double makeup = std::clamp(learnedMakeup * makeupActivity, 0.0, 14.0);
+            const double amplitude = gain(-expReduction - compressorReduction + makeup) * outGain,
                          highGain = gain(-deReduction);
             for (int c = 0; c < channels; ++c)
             {
-                const double processed = (x[size_t(c)] + (highGain - 1) * hf[size_t(c)]) * amplitude;
+                const double deProcessed = x[size_t(c)] + (highGain - 1) * hf[size_t(c)];
+                deBefore += x[size_t(c)] * x[size_t(c)] / channels;
+                deAfter += deProcessed * deProcessed / channels;
+                const double processed = deProcessed * amplitude;
                 const double result = mix == 0   ? raw[size_t(c)]
                                       : mix == 1 ? processed
                                                  : raw[size_t(c)] + mix * (processed - raw[size_t(c)]);
@@ -203,8 +238,9 @@ class Engine
                 meter.output = std::max(meter.output, float(std::min(1e12, std::abs(double(audio[c][i])))));
             }
             meter.expander = std::max(meter.expander, float(expReduction * mix));
-            meter.compressor = std::max(meter.compressor, float((slowReduction + fastReduction) * mix));
-            meter.deesser = std::max(meter.deesser, float(deReduction * mix));
+            meter.compressor = std::max(meter.compressor, float(compressorReduction * mix));
+            meter.deesserControl = std::max(meter.deesserControl, float(deReduction * mix));
+            meter.makeup = std::max(meter.makeup, float(makeup * mix));
             if (capture)
             {
                 auto &f = packet.feature;
@@ -231,13 +267,16 @@ class Engine
     std::array<Filter, 2> deDetectors;
     Smooth input, output, clean, enhance, dynamics, wet, hp, body, presence, air, mud, compThreshold,
         fastThreshold, noiseThreshold, deThreshold, deHz, reference, calibratedMix, resHz, resDb, bodyHz,
-        presenceHz, airHz, mudHz;
+        presenceHz, airHz, mudHz, activityFloor, deRatio;
+    std::array<Smooth, 4> makeupCurve;
+    Compression compression;
     uint64_t phase = 0, restoredRevision = 0, sessionCounter = 0, activeToken = 0;
-    int frameSamples = 480, frameCount = 0, packetCount = 0, hold = 0;
+    int frameSamples = 480, frameCount = 0, packetCount = 0, hold = 0, pauseSamples = 0;
     AnalysisPacket packet;
     MeterFrame meter;
-    double rmsEnv = 0, expEnv = 0, fastEnv = 0, deEnv = 0, expReduction = 0, slowReduction = 0,
-           fastReduction = 0, deReduction = 0;
+    double rmsEnv = 0, expEnv = 0, fastEnv = 0, deEnv = 0, expReduction = 0, deReduction = 0;
+    double shortEnv = 0, deFullEnv = 0, makeupActivity = 0, deBefore = 0, deAfter = 0;
+    double shortA = 0, shortR = 0, makeupA = 0, makeupR = 0;
     double expDetA = 0, expDetR = 0, rmsA = 0, rmsR = 0, peakA = 0, peakR = 0, expA = 0, expR = 0, compA = 0,
            compR = 0, fastGainA = 0, fastGainR = 0, deA = 0, deR = 0, deEnvA = 0, deEnvR = 0;
     void stopLearn(LearnStatus s) noexcept
@@ -256,6 +295,10 @@ class Engine
             reference.value = p.v[Profile::Reference];
         profile = p;
         calibratedMix.target = p.v[Profile::Valid];
+        activityFloor.target = p.v[Profile::Activity];
+        deRatio.target = p.v[Profile::DeessRatio];
+        for (int k = 0; k < 4; ++k)
+            makeupCurve[size_t(k)].target = p.v[size_t(Profile::Makeup25 + k)];
         hp.target = p.v[Profile::HP];
         body.target = p.v[Profile::Body];
         presence.target = p.v[Profile::Presence];
@@ -328,7 +371,7 @@ class Engine
     double learnInput = 0;
     void updateFilters() noexcept
     {
-        const double en = std::pow(enhance.value, .85), dy = dynamics.value;
+        const double en = std::pow(enhance.value, .85);
         const std::array<Coeff, eqStages + 1> c{highpass(sr, hp.value, hpQ1),
                                                 highpass(sr, hp.value, hpQ2),
                                                 shelf(sr, bodyHz.value, body.value * en, false),
@@ -336,16 +379,13 @@ class Engine
                                                 peak(sr, presenceHz.value, presence.value * en, .7),
                                                 shelf(sr, airHz.value, air.value * en, true),
                                                 peak(sr, resHz.value, resDb.value * en, 2),
-                                                selectiveHighpass(sr, deHz.value)};
+                                                selectiveHighpass(sr, deHz.value * .95)};
         for (size_t channel = 0; channel < filters.size(); ++channel)
         {
             for (size_t i = 0; i < c.size(); ++i)
                 filters[channel][i].c = c[i];
-            deDetectors[channel].c = c.back();
+            deDetectors[channel].c = bandpass(sr, deHz.value, .75);
         }
-        compA = pole(8 - 4 * dy, sr);
-        compR = pole(90 + 15 * std::min(10.0, slowReduction), sr);
-        fastGainR = pole(45 + 5 * std::min(6.0, fastReduction), sr);
     }
     void finishPacket(int channels) noexcept
     {
@@ -371,6 +411,12 @@ class Engine
     }
     void finishMeter() noexcept
     {
+        meter.deesser =
+            deBefore > 1e-20
+                ? float(std::clamp(10 * std::log10(deBefore / std::max(1e-24, deAfter)), 0.0, 8.0) *
+                        wet.value)
+                : 0;
+        deBefore = deAfter = 0;
         if (monitor.enabled.load(std::memory_order_relaxed))
         {
             for (size_t i = 0; i < eqStages; ++i)

@@ -1,4 +1,5 @@
 #pragma once
+#include "GainControl.h"
 #include "LiveSeries.h"
 #include "PluginProcessor.h"
 class StromvoiceEditor final : public juce::AudioProcessorEditor, private juce::Timer
@@ -40,10 +41,10 @@ class StromvoiceEditor final : public juce::AudioProcessorEditor, private juce::
     live::Look look;
     Content content{*this};
     std::array<juce::Slider, 3> macro;
-    juce::Slider input, output;
+    GainControl input, output;
     juce::TextButton learn{"LEARN VOICE"}, cancel{"CANCEL"}, reset{"RESET"}, bypass{"BYPASS"};
     juce::TooltipWindow tips{this, 600};
-    std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>, 5> attachments;
+    std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>, 3> attachments;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> bypassAttachment;
     juce::Image logo;
     std::unique_ptr<juce::Drawable> productIcon;

@@ -165,21 +165,29 @@ struct Profile
         AirHz,
         Relearn,
         MudHz,
+        Activity,
+        DeessRatio,
+        Makeup25,
+        Makeup50,
+        Makeup75,
+        Makeup100,
         Count
     };
     static constexpr std::array<const char *, Count> names{
-        "hp",      "body",        "presence",    "air",    "comp",          "noise",   "deess",
-        "deessHz", "reference",   "speech",      "peak",   "noiseMeasured", "dynamic", "confidence",
-        "valid",   "resonanceHz", "resonanceDb", "mud",    "fastComp",      "rms50",   "rms90",
-        "peak80",  "expNoise",    "presenceHz",  "bodyHz", "airHz",         "relearn", "mudHz"};
-    std::array<double, Count> v{90, 3.2,  4, 3.5,  -27, -55, -28, 6000, 0,   -22,  -10, -70,  25, 0,
-                                0,  1000, 0, -2.5, -13, -22, -18, -12,  -65, 2800, 170, 7500, 0,  500};
-    static constexpr std::array<double, Count> low{85,   -3,   -2,   -2,   -110, -115, -110, 4000, -24,  -110,
-                                                   -120, -130, 0,    0,    0,    180,  -5,   -5,   -105, -110,
-                                                   -110, -110, -130, 2000, 120,  6000, 0,    250};
-    static constexpr std::array<double, Count> high{100, 5,   5,   4.5,  12,  -20,   10, 8500, 24, 20,
-                                                    40,  -15, 100, 1,    1,   4800,  0,  2,    24, 20,
-                                                    24,  30,  -15, 3800, 300, 10000, 1,  850};
+        "hp",       "body",        "presence",    "air",      "comp",          "noise",    "deess",
+        "deessHz",  "reference",   "speech",      "peak",     "noiseMeasured", "dynamic",  "confidence",
+        "valid",    "resonanceHz", "resonanceDb", "mud",      "fastComp",      "rms50",    "rms90",
+        "peak80",   "expNoise",    "presenceHz",  "bodyHz",   "airHz",         "relearn",  "mudHz",
+        "activity", "deessRatio",  "makeup25",    "makeup50", "makeup75",      "makeup100"};
+    std::array<double, Count> v{90,  3.2,  4, 3.5,  -27, -55,  -28, 6000, 0,   -22, -10, -70,
+                                25,  0,    0, 1000, 0,   -2.5, -13, -22,  -18, -12, -65, 2800,
+                                170, 7500, 0, 500,  -55, .16,  1,   2,    3,   4};
+    static constexpr std::array<double, Count> low{
+        85, -3,   -2,   -2,   -110, -115, -110, 4000, -24,  -110, -120, -130, 0,   0, 0, 180, -5,
+        -5, -105, -110, -110, -110, -130, 2000, 120,  6000, 0,    250,  -120, .06, 0, 0, 0,   0};
+    static constexpr std::array<double, Count> high{100, 5,     5, 4.5,  12, -20, 10, 8500, 24, 20, 40,  -15,
+                                                    100, 1,     1, 4800, 0,  2,   24, 20,   24, 30, -15, 3800,
+                                                    300, 10000, 1, 850,  10, .45, 14, 14,   14, 14};
     bool plausible() const noexcept
     {
         for (size_t i = 0; i < v.size(); ++i)
@@ -239,7 +247,7 @@ enum class LearnStatus : int
 };
 struct MeterFrame
 {
-    float input = 0, output = 0, expander = 0, compressor = 0, deesser = 0;
+    float input = 0, output = 0, expander = 0, compressor = 0, deesser = 0, deesserControl = 0, makeup = 0;
     std::array<Coeff, eqStages> eq{};
     float sampleRate = 48000, bypassMix = 1;
 };
