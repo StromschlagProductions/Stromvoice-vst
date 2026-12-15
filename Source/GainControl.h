@@ -3,6 +3,26 @@
 #include "LiveSeries.h"
 #include <charconv>
 #include <juce_audio_processors/juce_audio_processors.h>
+// Paint the sign as a vector: the shared18px button font can elide '+' in a narrow gain button.
+class GainStepButton final : public juce::TextButton
+{
+  public:
+    GainStepButton(const char *label, bool increase) : juce::TextButton(label), positive(increase) {}
+    void paintButton(juce::Graphics &g, bool over, bool down) override
+    {
+        getLookAndFeel().drawButtonBackground(g, *this, findColour(juce::TextButton::buttonColourId), over,
+                                              down);
+        g.setColour(isEnabled() ? live::text : live::secondary);
+        const float cx = getWidth() * .5f, cy = getHeight() * .5f,
+                    r = std::min(getWidth(), getHeight()) * .24f;
+        g.drawLine(cx - r, cy, cx + r, cy, 1.8f);
+        if (positive)
+            g.drawLine(cx, cy - r, cx, cy + r, 1.8f);
+    }
+
+  private:
+    bool positive = false;
+};
 class GainControl final : public juce::Component
 {
   public:
@@ -68,7 +88,7 @@ class GainControl final : public juce::Component
 
   private:
     juce::Label value;
-    juce::TextButton minus{"-"}, plus{"+"};
+    GainStepButton minus{"-", false}, plus{"+", true};
     std::unique_ptr<juce::ParameterAttachment> attachment;
     float current = 0;
     void refresh()
