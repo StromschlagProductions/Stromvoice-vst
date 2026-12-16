@@ -25,6 +25,11 @@ LabEditor::LabEditor(LabProcessor &p)
     bypass.setTooltip(juce::String::fromUTF8("Vollständiges Originalsignal nach kurzer Überblendung."));
     logo =
         juce::ImageCache::getFromMemory(BinaryData::stromschlaglogo_png, BinaryData::stromschlaglogo_pngSize);
+    if (auto svg = juce::parseXML(juce::String::fromUTF8(BinaryData::mic_svg, BinaryData::mic_svgSize)))
+    {
+        svg->setAttribute("stroke", "#E0AA5A");
+        icon = juce::Drawable::createFromSVG(*svg);
+    }
     setResizable(true, true);
     setResizeLimits(495, 315, 1320, 840);
     getConstrainer()->setFixedAspectRatio(660.0 / 420);
@@ -51,13 +56,13 @@ std::vector<live::Caption> LabEditor::captions() const
     const bool bypassed = processor.parameters.getRawParameterValue("lab_bypass")->load() > .5f;
     std::vector<Caption> v{
         {"STROMVOICE",
-         {112, 27, 340, 38},
+         {146, 40, 304, 38},
          30,
          text,
          juce::Justification::centredLeft,
          true,
          FontRole::productTitle},
-        {"DE-REVERB LAB R1", {114, 68, 335, 24}, 15, gold},
+        {"DE-REVERB LAB R1", {148, 80, 300, 20}, 14, gold},
         {"R1 · EXPERIMENTELL", {44, 150, 170, 24}, 14, gold, juce::Justification::centredLeft, true},
         {"Hallfahnen reduzieren", {44, 184, 170, 22}, 14, text},
         {"Leise Stellen prüfen", {44, 212, 170, 22}, 14, secondary},
@@ -85,6 +90,8 @@ void LabEditor::paintContent(juce::Graphics &g)
     g.setGradientFill(juce::ColourGradient(juce::Colour(0xff222830), 0, 0, live::chassis, 0, 110, false));
     g.fillRect(0, 0, 660, 110);
     g.drawImageWithin(logo, 24, 22, 72, 72, juce::RectanglePlacement::centred);
+    if (icon)
+        icon->drawWithin(g, {110, 47, 30, 30}, juce::RectanglePlacement::centred, 1);
     live::ZeroLatencyBadge::paintFrame(g, live::ZeroLatencyBadge::alignedRight(636, 62));
     live::panel(g, {24, 122, 612, 250});
     g.setColour(live::line);

@@ -1,5 +1,9 @@
+#if LAB_NATIVE_HOST
+#include <juce_audio_processors/juce_audio_processors.h>
+#else
 #include "Editor.h"
 #include "Processor.h"
+#endif
 #include <cstring>
 #include <filesystem>
 #include <iostream>

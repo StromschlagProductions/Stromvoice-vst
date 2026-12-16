@@ -12,7 +12,7 @@ else()
     FetchContent_Declare(JUCE URL https://github.com/juce-framework/JUCE/archive/f72bad64d29715216226685810c5196bd0d79d77.tar.gz URL_HASH SHA256=53c9fc200c129a62bb6227d4951f324c8253a2f6743394ea9834aca6040e8cfb)
     FetchContent_MakeAvailable(JUCE)
 endif()
-juce_add_binary_data(LabAssets SOURCES "${ROOT}/Assets/stromschlag-logo.png" "${ROOT}/Assets/fonts/selawkb.ttf")
+juce_add_binary_data(LabAssets SOURCES "${ROOT}/Assets/stromschlag-logo.png" "${ROOT}/Assets/fonts/selawkb.ttf" "${ROOT}/Assets/icons/mic.svg")
 juce_add_plugin(StromvoiceDereverbLab COMPANY_NAME "Stromschlag Audio" BUNDLE_ID "audio.stromschlag.stromvoice.dereverb.lab.r1"
     PLUGIN_MANUFACTURER_CODE Strm PLUGIN_CODE DrL1 FORMATS VST3 PRODUCT_NAME "Stromvoice De-Reverb LAB R1"
     IS_SYNTH FALSE NEEDS_MIDI_INPUT FALSE NEEDS_MIDI_OUTPUT FALSE IS_MIDI_EFFECT FALSE VST3_CATEGORIES Fx Dynamics COPY_PLUGIN_AFTER_BUILD FALSE)

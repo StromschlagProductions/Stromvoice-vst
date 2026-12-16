@@ -42,5 +42,6 @@ class LabEditor final : public juce::AudioProcessorEditor, private juce::Timer
     juce::AudioProcessorValueTreeState::ButtonAttachment removedAttachment, bypassAttachment;
     juce::TooltipWindow tips{this, 600};
     juce::Image logo;
+    std::unique_ptr<juce::Drawable> icon;
     bool ready = false;
 };
