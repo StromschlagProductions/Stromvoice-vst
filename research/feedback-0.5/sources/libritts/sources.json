@@ -1,0 +1,170 @@
+[
+  {
+    "file": "audio/260/260_123440_000014_000002.wav",
+    "archive_path": "./LibriTTS/test-clean/260/123440/260_123440_000014_000002.wav",
+    "sha256": "fa6116da0977972de217ebb1bac93792ca700599301b2e838f467635b350ab93",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/260/260_123440_000019_000000.wav",
+    "archive_path": "./LibriTTS/test-clean/260/123440/260_123440_000019_000000.wav",
+    "sha256": "e8a9faf8b030ebbfeaa1855e68d8f3a039990182ac53da73a2ba0b92e4111760",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/260/260_123440_000002_000004.wav",
+    "archive_path": "./LibriTTS/test-clean/260/123440/260_123440_000002_000004.wav",
+    "sha256": "5a6d850b09121d377324fafcc6f2b02729e1bac3fba9a08e9d8a913f6fcd2828",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/260/260_123440_000020_000000.wav",
+    "archive_path": "./LibriTTS/test-clean/260/123440/260_123440_000020_000000.wav",
+    "sha256": "47522db3297299305453f3138d0069f90b87613c4b25ea801cda23b418d579d9",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/260/260_123440_000008_000000.wav",
+    "archive_path": "./LibriTTS/test-clean/260/123440/260_123440_000008_000000.wav",
+    "sha256": "5738dc7c060d80138c753098273203bc3bb240fd1cb502c8922a1cb07f0bc440",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/260/260_123440_000026_000000.wav",
+    "archive_path": "./LibriTTS/test-clean/260/123440/260_123440_000026_000000.wav",
+    "sha256": "b035f1f863a17aa06853a815a1b79298928d7307fef141bb20c87696b4b65638",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/6930/6930_81414_000048_000002.wav",
+    "archive_path": "./LibriTTS/test-clean/6930/81414/6930_81414_000048_000002.wav",
+    "sha256": "5efb6b25a69fb0962cd22b51ec6696a16721ce5ff3da20deed125ea3530042d1",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/6930/6930_81414_000014_000003.wav",
+    "archive_path": "./LibriTTS/test-clean/6930/81414/6930_81414_000014_000003.wav",
+    "sha256": "728011cf8b9d7adba452c063ed2d88cba4aa2d60e44285d978157c86ff82238f",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/6930/6930_81414_000009_000000.wav",
+    "archive_path": "./LibriTTS/test-clean/6930/81414/6930_81414_000009_000000.wav",
+    "sha256": "f6517e3b43a97a136673bcdf850068584585f90ceeef3c5fe49b9de7d45c142e",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/6930/6930_81414_000046_000004.wav",
+    "archive_path": "./LibriTTS/test-clean/6930/81414/6930_81414_000046_000004.wav",
+    "sha256": "cd6ac1ba601a89a41ea66fd72fa014bacc0e5d3cb48581de0ae85d5bdf25dbf8",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/6930/6930_81414_000001_000000.wav",
+    "archive_path": "./LibriTTS/test-clean/6930/81414/6930_81414_000001_000000.wav",
+    "sha256": "6167ca4a91986b9e1c724e4268ee3b2ae0c0d8b6b466fa1db3aafdcdf4136e32",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/6930/6930_81414_000038_000001.wav",
+    "archive_path": "./LibriTTS/test-clean/6930/81414/6930_81414_000038_000001.wav",
+    "sha256": "8c7d083e9232d9c013b0345a0aff837cf0c80ea6ed1927ee21f078b5b3a5e296",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/1320/1320_122617_000029_000001.wav",
+    "archive_path": "./LibriTTS/test-clean/1320/122617/1320_122617_000029_000001.wav",
+    "sha256": "3a27167863163d61b0197bdb9f7141bbd12db6398206b399e90e0ff0154ebe41",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/1320/1320_122617_000022_000001.wav",
+    "archive_path": "./LibriTTS/test-clean/1320/122617/1320_122617_000022_000001.wav",
+    "sha256": "938096277b363472895b888240cdf8867585c1dfda73dd0b936ef0f573509b84",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/1320/1320_122617_000049_000001.wav",
+    "archive_path": "./LibriTTS/test-clean/1320/122617/1320_122617_000049_000001.wav",
+    "sha256": "fa066fdb5062fab7a216fdf6b33229faac19db69ca9e26b3215ee85a901a19ef",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/1320/1320_122617_000069_000000.wav",
+    "archive_path": "./LibriTTS/test-clean/1320/122617/1320_122617_000069_000000.wav",
+    "sha256": "5e3438917cd6b5ae09559ea6b14b87bf1af6d7663f3e7bf1b6e6aa20f556993b",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/1320/1320_122617_000017_000000.wav",
+    "archive_path": "./LibriTTS/test-clean/1320/122617/1320_122617_000017_000000.wav",
+    "sha256": "0414cc538aa3dd03a3a96665bc14695ef241875000bb1326fa102dd518d9c999",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/1320/1320_122617_000055_000002.wav",
+    "archive_path": "./LibriTTS/test-clean/1320/122617/1320_122617_000055_000002.wav",
+    "sha256": "1d9cf1f7a93f558ce0fefdba6a54f4374a32c7f24f6940f3f54c557f5f122329",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/5639/5639_40744_000022_000001.wav",
+    "archive_path": "./LibriTTS/test-clean/5639/40744/5639_40744_000022_000001.wav",
+    "sha256": "3c385ab0273e9639ad9f601caf82492c5b677f09dc95d9fa04a1aa5ad6fd6c4c",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/5639/5639_40744_000003_000000.wav",
+    "archive_path": "./LibriTTS/test-clean/5639/40744/5639_40744_000003_000000.wav",
+    "sha256": "c1841f1e2a9acfea65d3da80e6c86c3442e7cdb90d074a1c94860f5cfee2243b",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/5639/5639_40744_000004_000009.wav",
+    "archive_path": "./LibriTTS/test-clean/5639/40744/5639_40744_000004_000009.wav",
+    "sha256": "07a486894ba52bbf8f7cebf88c8e9787de2f4fc62d77cfd8bea8df355ba8837d",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/5639/5639_40744_000012_000006.wav",
+    "archive_path": "./LibriTTS/test-clean/5639/40744/5639_40744_000012_000006.wav",
+    "sha256": "4171a3ce5b8cf51de339bb57b95c6dc10d06866710d4ef686987c46cd6c2276b",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/5639/5639_40744_000016_000003.wav",
+    "archive_path": "./LibriTTS/test-clean/5639/40744/5639_40744_000016_000003.wav",
+    "sha256": "bd1f006e3c422fef21d9fbc1ddfee69692c5226def2513ff98a0fed4141ba2fb",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  },
+  {
+    "file": "audio/5639/5639_40744_000020_000002.wav",
+    "archive_path": "./LibriTTS/test-clean/5639/40744/5639_40744_000020_000002.wav",
+    "sha256": "f857ceaf7d6e3bde21741b60cf3b60aedfb5667d32891b2816f62dacd63d6b1c",
+    "source": "https://openslr.trmal.net/resources/60/test-clean.tar.gz",
+    "license": "CC BY 4.0"
+  }
+]

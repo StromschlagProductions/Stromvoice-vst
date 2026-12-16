@@ -1,30 +1,40 @@
-# Stromvoice v0.4 DEV
+# Stromvoice v0.5 DEV
 
-Aktualisierung des bestehenden **Stromvoice** mit integrierter experimenteller Hallfahnen-/Sustain-Absenkung. Der Produktname, `Stromvoice.vst3`, Hersteller und beide bisherigen VST3-Klassen-IDs bleiben erhalten. Die sechs bisherigen Parameter behalten ID, Reihenfolge und Bedeutung; einzig `sv_dereverb` wird angehängt. Kein separates LAB-Plugin erforderlich.
+Update des bestehenden **Stromvoice** zur Hörabnahme: CLEAN schließt schneller, der De-Esser greift im tatsächlichen Ausgang stärker, DYNAMICS bleibt unverändert. Signalweg und Oberfläche: **DE-REVERB · CLEAN · ENHANCE · DYNAMICS**. DE-REVERB hilft nach qualifiziertem LEARN bei stabilen einzelnen Echoanteilen; **kurzer und diffuser Raumhall bleiben ungelöst**. Keine Lösung des konkreten Auftraggeberfalls behauptet: dessen unbearbeitete Aufnahme fehlt.
 
-## Download und Update
+## Download
 
-- [Windows x64 VST3](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.4/downloads/Stromvoice-0.4-DEV-Windows-x64-VST3.zip)
-- [Vollständiger Quellcode mit JUCE](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.4/downloads/Stromvoice-0.4-DEV-Source.zip)
-- [SHA256](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.4/downloads/SHA256SUMS-0.4-DEV.txt)
-- [Bedienung](docs/INSTALLATION.md) · [Testprotokoll](docs/TESTPROTOKOLL.md) · [Buildnachweis](docs/BUILDINFO.json) · [Windows-GUI](docs/Stromvoice-0.4-DEV-100.png)
+- [Windows x64 VST3](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.5/downloads/Stromvoice-0.5-DEV-Windows-x64-VST3.zip)
+- [Vollständiger Quellcode mit JUCE](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.5/downloads/Stromvoice-0.5-DEV-Source.zip)
+- [SHA256-Prüfsummen](downloads/SHA256SUMS-0.5-DEV.txt)
+- [Änderungen](docs/AENDERUNGEN-0.5.md) · [Testprotokoll](docs/TESTPROTOKOLL.md) · [Messungen und sieben Hörpakete](docs/WIRKSAMKEIT.md) · [Buildnachweis](docs/BUILDINFO.json)
 
-DAW schließen, bisherigen **Stromvoice.vst3**-Ordner sichern und durch den vollständigen gleichnamigen Ordner aus dem ZIP ersetzen: `C:\Program Files\Common Files\VST3\Stromvoice.vst3`. Nach erneutem Scannen heißt das Plugin weiterhin **Stromvoice** von **Stromschlag Audio** und verwendet denselben Plugin-Slot/Instanztyp. Keine zweite Kopie desselben Plugins unter umbenanntem Dateinamen installieren. Das zuvor gelieferte separate LAB ist für diese Fassung nicht erforderlich.
+**Pluginname weiterhin Stromvoice, Bundle weiterhin Stromvoice.vst3.** Gleiche VST3-/Parameter-IDs und Automationszuordnungen. DAW schließen, bisherigen vollständigen Bundle-Ordner sichern und gleichnamig ersetzen: `C:\Program Files\Common Files\VST3\Stromvoice.vst3`. Keine umbenannte zweite Kopie installieren. Vorhandene Projekte sichern; Schema5-Zustände nicht in ältere Versionen zurückladen. Alte Reglerwerte und DYNAMICS-/Makeup-Kalibrierung bleiben erhalten, De-Esser verlangt bei alten Profilen neues LEARN. Für die geänderte Hallstufe ist neues qualifiziertes LEARN nötig. [Installation/Bedienung](docs/INSTALLATION.md).
 
-v0.3-Projekte behalten Regler, Kalibrierung und Fenstergröße. Der hinzugefügte Regler **DE-REVERB steht nach dem Laden alter Projekte auf 0 %**. Bei 0 % ist die neue Stufe neutral; die vollständige Verarbeitung entspricht bytegenau v0.3. Für Zustände aus v0.1/0.2 gilt weiterhin die bisherige Aufforderung zu neuem LEARN.
+## Ergebnis und Grenzen
 
-## Bedienung und Grenzen
+CLEAN100 erreicht im definierten Burst-/Hintergrundtest−20 dB nach305 statt875 ms,−28 dB nach345 statt1035 ms. Reale leise Enden bleiben im Test weitgehend erhalten; die letzten Atem-Proxy-Abschnitte können bei100 % mit abgesenkt werden. Keine Rauschtrennung während Sprache.
 
-CLEAN, ENHANCE einschließlich De-Esser, DYNAMICS und Input/Output bleiben vorhanden. Gain weiter ±0,5 dB pro Klick mit Haltewiederholung und direkter Zahleneingabe. Low Cut weiter 90 Hz ab Werk, LEARN 85–100 Hz, 24 dB/Oktave, kausaler Minimum-Phase-Butterworth vierter Ordnung. Auch bei ENHANCE 0 aktiv, im globalen Bypass vollständig umgangen, tatsächliche EQ-/Low-Cut-Kurve in Gold. Fußzeile `LIVE SERIES · v0.4 DEV · VST3`.
+ENHANCE enthält den bisherigen stimmabhängigen EQ und einen selektiveren De-Esser. Bei vier24-kHz-Originalstimmen sinkt die Zischlautenergie einschließlich EQ bei100 % um etwa2,0–4,2 dB gegenüber0 %. EQ-/De-Esser-Einzelvergleiche, alte/neue Versionen und alle Reglerstellungen hörbar bereitgestellt. Subjektiver EQ-Nutzen, Natürlichkeit und Lispelfreiheit bleiben Teil der Hörabnahme.
 
-**DE-REVERB 0–100 %, Standard 0 %:** eigenständig entwickelte kausale Hüllkurven-/Sustain-Bearbeitung des untersuchten breitbandigen R1-Ansatzes. Mit 25–50 % beginnen und gegen 0 % vergleichen. Hauptwirkung an ausklingenden Raumanteilen; keine garantierte Entfernung früher Reflexionen oder überlappender Raumanteile während Sprache. **Experimentell: Leise Silben und Wortenden können mit abgesenkt werden, maximal etwa 6 dB zusätzlich bei 100 %.** Besonders zusammen mit viel CLEAN prüfen. Keine Gleichwertigkeit mit Accentize oder SPL behauptet. Keine neue LEARN-Erweiterung erforderlich.
+DYNAMICS bleibt bei60 Realstimmen-/Eingangspegel-/Reglerfällen byteidentisch v0.4. Gelernter Lautheitsausgleich ist begrenzt, keine laufende Normalisierung und kein Limiter; Ausgangsheadroom beachten.
 
-Mono/Stereo, float32/64, tatsächliche und gemeldete zusätzliche Transportlatenz **0 Samples**, auch mit DE-REVERB. Keine verzögerte Wet-Verarbeitung. Globaler Bypass umgeht sämtliche Stufen und beide Gains. Diagnose des entfernten Anteils ist im Offline-Renderer verfügbar, ohne zusätzlichen Hostparameter oder UI-Schalter.
+DE-REVERB0–100 %, Standard0 %. Bei **ECHO LEARNED** kann die neue kausale Einzelecho-Inverse stabile Reflexionen reduzieren, nachgewiesen bei31/65 ms auch während Sprache. **NO RELIABLE ECHO** bedeutet vollständige Neutralität statt zusätzlichem Gate-/Sustain-Abschneiden. Kurze7-ms-/mehrfache frühe Reflexionen und diffuser/langer Hall bleiben ungelöst. Änderungen am Raum/Mikrofonweg nach LEARN können zusätzliche Echos/Verfärbungen erzeugen: neu lernen oder0 %. Fehlfälle, echter Raum-Replay und entfernter Anteil sind im Limits-Hörpaket enthalten. Keine Gleichwertigkeit mit Accentize oder SPL.
 
-[Wirksamkeitsnachweise und Hörbeispiele](docs/WIRKSAMKEIT.md), [Technik](docs/TECHNIK.md) und ursprüngliche [R1-Untersuchung](research/dereverb/BERICHT.md). Klangliche Abnahme im Zielhost und am eigenen Mikrofon bleibt beim Auftraggeber.
+Tatsächliche und gemeldete zusätzliche Transportlatenz **0 Samples**, auch mit aktiver Hallstufe; vollständiger Signalverlauf und native VST3 geprüft. Mono/Stereo, float32/64. Kein Lookahead/verzögerter Wet-Zweig. Low Cut weiterhin90 Hz ab Werk, gelernt85–100 Hz, kausaler Minimum-Phase-Butterworth vierter Ordnung/24 dB/Oktave, auch bei ENHANCE0 aktiv; globaler Bypass umgeht sämtliche Stufen und Gains. Goldene Kurve zeigt EQ/Low Cut. Input/Output±0,5 dB pro Klick mit Haltewiederholung/direkter Eingabe. LIVE-SERIES-Gestaltung mit Fußzeile **v0.5 DEV**, frei proportional75–200 % skalierbar.
+
+Native Windows-/Linux-Validierung, ASan/UBSan und pluginval Strictness8 bestanden. Offline-CPU-Mittelwerte niedrig, aber Shared-Cloud-Callback-Ausreißer dokumentiert; keine garantierte Live-/Treiber-/Studio-One-Dropout-Freiheit. [Windows-GUI](docs/Stromvoice-0.5-DEV-100.png).
 
 ## Build
 
-CMake ≥ 3.22, C++17; Windows Visual Studio 2022 x64. `cmake -S . -B build -A x64`, `cmake --build build --config Release`, `ctest --test-dir build -C Release --output-on-failure`. JUCE vollständig im Quellpaket; Git-Checkout lädt bei Bedarf den mit SHA256 fixierten Commit. Python 3 wird für die nativen Maus-/Tastaturtests auf Windows benötigt, nicht zur Plugin-Laufzeit. `-DAUDIO_DSP_ONLY=ON` baut die portablen DSP-/Integrationstests ohne GUI; `-DSTROMVOICE_SANITIZE=ON` aktiviert ASan/UBSan bei GCC/Clang. Linux-GUI-Tests benötigen ein X-Display. Siehe [Testprotokoll](docs/TESTPROTOKOLL.md).
+CMake≥3.22, C++17, unter Windows Visual Studio2022 x64:
 
-DEV-Ausgabe zur Hörabnahme, kein offizielles Release und kein Tag. Keine Änderung am veröffentlichten Stromclip. Nach Auslieferung Entwicklungsstopp bis zur praktischen Rückmeldung. AGPL-3.0, siehe LICENSE und THIRD_PARTY.md.
+```
+cmake -S . -B build -A x64
+cmake --build build --config Release --parallel 3
+ctest --test-dir build -C Release --output-on-failure
+```
+
+JUCE vollständig im Quellpaket; ein Git-Checkout lädt bei Bedarf den SHA256-fixierten Commit. Python3 für Windows-Maustests, nicht zur Plugin-Laufzeit. `-DAUDIO_DSP_ONLY=ON` baut portable DSP-/Regressionstests und beide Vergleichsrenderer. `-DSTROMVOICE_SANITIZE=ON` aktiviert ASan/UBSan. Offline-Sprachwerkzeuge/Reproduktion in [research/feedback-0.5](research/feedback-0.5/README.md).
+
+**DEV zur Hörabnahme, kein offizielles Release/Tag.** Veröffentlichtes Stromclip und bisherige Binärpakete unverändert. Nach Auslieferung Entwicklungsstopp bis zur praktischen Rückmeldung. AGPL-3.0, siehe LICENSE und THIRD_PARTY.md.

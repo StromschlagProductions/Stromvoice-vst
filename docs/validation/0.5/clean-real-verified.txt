@@ -1,0 +1,4 @@
+PASS real CLEAN curves 6930
+PASS real CLEAN curves 1320
+PASS real CLEAN curves 260
+PASS real CLEAN curves 5639

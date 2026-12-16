@@ -1,0 +1,13 @@
+# Stromvoice v0.5 DEV · Änderungen gegenüber v0.4
+
+CLEAN reagiert am tatsächlichen Ausgang deutlich schneller:−20/−28 dB im definierten Burst-/Hintergrundtest nach305/345 statt875/1035 ms. Schwelle und maximale30-dB-Pausenabsenkung unverändert. Kurze Offenhalte-/Qualifizierungs-/Rampen-/Gainzeiten und ein separater Post-Raum-Detektor ersetzen die bisher lange Staffelung. Reale leise Enden bleiben im Test weitgehend erhalten; die letzten Atem-Proxy-Abschnitte können bei100 % mit abgesenkt werden.
+
+De-Esser neu abgestimmt: selektiverer Detektor, übereinstimmendes Pre-EQ-Lern-/Laufzeitsignal, besser geeignete absolute/relative Schwellen und dynamischer HF-Shelf nach dem EQ. Getrennte interne Vergleiche EQ / De-Esser / beides zeigen auch einschließlich Aufhellung weniger Zischlautenergie. EQ-Voicing selbst bleibt erhalten; subjektive Klangabnahme offen. Alte De-Esser-Kalibrierungen werden überbrückt und verlangen RELEARN DE-ESS, statt die bewährte DYNAMICS-Kalibrierung zu verwerfen.
+
+Hauptsignalweg und GUI-Reglerfolge jetzt Input → Low Cut → DE-REVERB → CLEAN → ENHANCE mit De-Esser → DYNAMICS mit Makeup → Output. DYNAMICS behält bewusst seine bisherige Sidechain vor Raum/CLEAN/EQ.60 Realstimmen-/Eingangspegel-/Reglervergleiche liefern identische isolierte DYNAMICS-Ausgaben gegenüber v0.4.
+
+DE-REVERB ersetzt die häufig kaum greifende Sustain-Stufe durch eine eng begrenzte, nach LEARN qualifizierte kausale Einzelecho-Inverse. Nutzen für stabile31-/65-ms-Reflexionen auch während Sprache belegt. Unsichere/trockene/kurze/diffuse Fälle bleiben neutral, ohne Gate-Fallback. Kurzer und diffuser Raumhall weiterhin ungelöst. Änderungen am Raum nach LEARN können schaden: erneut lernen oder0 %. Die bisherige geringe Sustain-Absenkung entfällt in solchen unqualifizierten Fällen; alte gespeicherte DE-Werte benötigen für neue Wirkung neues LEARN. Kein allgemeines Hallentfernungsversprechen.
+
+Stromvoice-Name, Bundle, Plugin-/Parameter-IDs, Automation, Gain-Klickbedienung, Low Cut und LIVE-SERIES-Gestaltung erhalten.0 Samples tatsächliche und gemeldete zusätzliche Transportlatenz auch bei aktiver Inverse; vollständiger Signalverlauf und native VST3 geprüft. Schema5/Modell4, echte alte States geprüft, Projektkopie vor Update. Neue Zustände nicht in alte Binärversionen zurückladen.
+
+Lieferung Windows x64 VST3 + vollständiger Quellcode/JUCE + Prüfsummen + Prüf-/Wirkungsbericht + sieben lautheitsangepasste Hörpakete einschließlich erfolgloser Fälle/entfernter Anteile. Konkrete Auftraggeberaufnahme fehlt; keine Lösung seines konkreten Falls oder manuelle Klangfreigabe behauptet. Kein Release/Tag. Entwicklungsstopp nach Auslieferung bis zur praktischen Rückmeldung.

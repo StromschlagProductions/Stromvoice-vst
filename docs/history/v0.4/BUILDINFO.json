@@ -1,0 +1,177 @@
+{
+  "juce_commit": "f72bad64d29715216226685810c5196bd0d79d77",
+  "juce_archive_sha256": "53c9fc200c129a62bb6227d4951f324c8253a2f6743394ea9834aca6040e8cfb",
+  "reference_tag": "v1.0",
+  "reference_commit": "1dbd5a908664a2178f76e49331c991c08dc03e85",
+  "low_cut": {
+    "default_hz": 90,
+    "learn_min_hz": 85,
+    "learn_max_hz": 100,
+    "order": 4,
+    "slope_db_octave": 24,
+    "type": "causal minimum-phase Butterworth; two SOS"
+  },
+  "product": "Stromvoice",
+  "version": "0.4.0",
+  "gui_footer_version": "v0.4 DEV",
+  "channel": "DEV hearing candidate; no official release or tag",
+  "build_commit": "2c208ffec884b71ca2259a14746a81b2fd0cfb8c",
+  "base_stromvoice_commit": "1f058778ec45f12c22422a0560ebf41ed3adefba",
+  "validation_run": "https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/49824295720",
+  "validation_result": {
+    "windows": "success",
+    "linux": "success",
+    "sanitizers": "success"
+  },
+  "platform": "Windows x64 VST3, native MSVC CI build",
+  "windows_plugin_sha256": "5e2e4e799e14379b76e6787e59be91319dbfba82b4f9371c0a6fc36b62481d3d",
+  "windows_artifact_sha256": "039d2d00216b5a6b89b1bbc7843c4afa4b0c6d488260ee368eb53d87a3161355",
+  "windows_artifact_id": 17013785864,
+  "linux_artifact_sha256": "a4d58eea18f1a334511fffed50c6daa2456cb173d99836838d1db5281dc52646",
+  "linux_artifact_id": 17013287861,
+  "vst3_classes": [
+    {
+      "CID": "ABCDEF019182FAEB5374726D5374766F",
+      "Category": "Audio Module Class",
+      "Name": "Stromvoice",
+      "Vendor": "Stromschlag Audio",
+      "Version": "0.4.0",
+      "SDKVersion": "VST 3.7.12",
+      "Sub Categories": [
+        "Fx",
+        "Dynamics",
+        "EQ"
+      ],
+      "Class Flags": 0,
+      "Cardinality": 2147483647,
+      "Snapshots": []
+    },
+    {
+      "CID": "ABCDEF011234ABCD5374726D5374766F",
+      "Category": "Component Controller Class",
+      "Name": "Stromvoice",
+      "Vendor": "Stromschlag Audio",
+      "Version": "0.4.0",
+      "SDKVersion": "VST 3.7.12",
+      "Sub Categories": [
+        "Fx",
+        "Dynamics",
+        "EQ"
+      ],
+      "Class Flags": 0,
+      "Cardinality": 2147483647,
+      "Snapshots": []
+    }
+  ],
+  "bundle": "Stromvoice.vst3",
+  "bundle_id": "audio.stromschlag.stromvoice",
+  "manufacturer_code": "Strm",
+  "plugin_code": "Stvo",
+  "existing_identity_preserved": true,
+  "parameter_ids": [
+    "sv_input",
+    "sv_clean",
+    "sv_enhance",
+    "sv_dynamics",
+    "sv_output",
+    "sv_bypass",
+    "sv_dereverb"
+  ],
+  "source_sha256": {
+    "Assets/LUCIDE-LICENSE": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "Assets/fonts/OFL.txt": "77b7c2506d4efb22e09c8ccf10159f4956eab3ef7c007fef95de136bcf45300c",
+    "Assets/fonts/ORIGIN.md": "84d6ec44b21914583f148a1a564d6453fe13d0f251a7f85a11b11fad84cc2a4b",
+    "Assets/fonts/selawkb.ttf": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904",
+    "Assets/icons/ORIGIN.md": "25f011b41fad3268d4be0f91ba1ebef6c0d123f8971600cb5c88e14013f0ecce",
+    "Assets/icons/mic.svg": "9b940cd735d1ffa270ba670c4e677d9a09400f3fa81d6b3f405b12a3b67a59a8",
+    "Assets/stromschlag-logo.png": "612dd08abdb094faf7b3d4118f51420f148d6028f78a69a5dbd5bc5c512bc016",
+    "CMakeLists.txt": "fc8804bc896f03ed4c5e6f262b10474d83b221d095ccaeec387ff2f85b1887db",
+    "Source/EditorGeometry.h": "dd416a9e2739c6845439266c664e1b99a9f4abec29d1939c44e5273b766d6a66",
+    "Source/GainControl.h": "67aeefe90582fde7971807df69ebff508645b43cdff786160b0c1e73c43fdd3c",
+    "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
+    "Source/PluginEditor.cpp": "c22ff19c133e63ab7b125f5bd1b650168bdf2824820c02a51bf144fc96c56ff4",
+    "Source/PluginEditor.h": "57d5852cbc809fed78844851c05e09577ac1dd1cc55b8eeeea7e39b1d3ef5718",
+    "Source/PluginProcessor.cpp": "83785e546e3083f0a23a9f30c2c55c5f84e45455a8426b38cb349c98ae739e05",
+    "Source/PluginProcessor.h": "78a29fb58e41249af95bd8d8a1687cbbedbc9bfa51d4b60e09653cf8e574d1e9",
+    "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8",
+    "Source/ProductTypography.h": "4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc",
+    "Source/VoiceAnalysis.h": "5fa6c77ffacce243c73929c1c291cef0b197f83816026987424ae44949275e9b",
+    "Source/VoiceCommon.h": "4f26b4844972cd7ef87398700eee2399ebc90be13f50c6665f0f2779092b99d1",
+    "Source/VoiceDereverb.h": "bd727e52a19b016e3fa1731b0b51f1bc93ab33d2b8a5ea99006d8194adae0f06",
+    "Source/VoiceDynamics.h": "9ed0e40aaea1b23d084c624a0aafb4c316a158a46bd6c604e5229361475189df",
+    "Source/VoiceEngine.h": "0f32b3f8dbbbfa72feafdcbade7789457f0234ac19d34f7ac8f809c2c5153f1f",
+    "VERSION": "40b8eb4000a913a7791090535f291d3d369874162a89ef3c9e3d4e887a1b9e79"
+  },
+  "latency_samples": {
+    "transport": 0,
+    "reported": 0
+  },
+  "latency_proof": "Whole active sample scalar comparison against identical zero-amount full-chain/native VST3, no delayed audio path; source inspection and block-grid identity. Filter phase separate.",
+  "state_schema": 4,
+  "calibration_model": 3,
+  "old_state_compatibility": {
+    "v0.3": "existing parameters/calibration/UI retained; appended De-Reverb explicitly zero",
+    "v0.1_v0.2": "previous RELEARN migration retained",
+    "genuine_v03_state_sha256": "8fa3fe9e14fc8bb52f42bf2d26422d144f6226c0efdfadb43b1899fefa8dac68"
+  },
+  "dereverb": {
+    "method": "R1 broadband ProtectedSustain, algorithm unchanged",
+    "default_percent": 0,
+    "range_percent": [
+      0,
+      100
+    ],
+    "maximum_reduction_db": 6,
+    "at_zero": "byte-identical to frozen complete v0.3 engine across tested grids",
+    "insertion": "after selective de-esser, before unchanged CLEAN/compression/makeup/output gains",
+    "removed_monitor": "internal diagnostic flag / offline renderer only, no extra host parameter",
+    "quality_status": "experimental; known quiet speech/endings risk remains; manual acceptance pending"
+  },
+  "checks": {
+    "dsp_regular": 95732,
+    "dsp_sanitized": 95731,
+    "dereverb_integration": 10369265,
+    "dereverb_integration_sanitized": 10369265,
+    "processor_gui": 189,
+    "native_vst3_wrapper": 539806,
+    "windows_actual_os_mouse": [
+      {
+        "requested_scale": 100,
+        "checks": 21,
+        "actual_editor_width": 495
+      },
+      {
+        "requested_scale": 200,
+        "checks": 21,
+        "actual_editor_width": 495
+      },
+      {
+        "requested_scale": 75,
+        "checks": 21,
+        "actual_editor_width": 495
+      }
+    ],
+    "pluginval_strictness_windows": 8,
+    "pluginval_strictness_linux": 8,
+    "real_voice_renders": 168,
+    "known_reference_voices": 4,
+    "real_room_voices": 4,
+    "listening_sets": 8,
+    "r1_chain_byte_identical_cases": 20,
+    "cpu_grid_cases_per_run": 40,
+    "cpu_runs": 2
+  },
+  "sanitizers": {
+    "address": "passed",
+    "undefined": "passed",
+    "scope": "portable full DSP and De-Reverb integration, Linux RelWithDebInfo; no new full JUCE sanitizer run claimed",
+    "log": "validation/0.4/linux-asan-ubsan-ci.txt"
+  },
+  "manual_acceptance": {
+    "studio_one_projects": "pending user",
+    "subjective_voice_quality": "pending user",
+    "live_microphone": "pending user",
+    "realtime_dropout_test": "pending user"
+  },
+  "packaging_note": "Native Windows CI VST3 binary remains byte-identical. Existing published binaries and Stromclip untouched. New DEV replaces installed Stromvoice using original IDs; no separate LAB required."
+}

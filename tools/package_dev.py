@@ -48,7 +48,7 @@ def write_zip(path, entries, generated=None):
 common = [(p.name, p) for p in (root / 'README.md', root / 'LICENSE', root / 'THIRD_PARTY.md')]
 common += [(p.relative_to(root).as_posix(), p) for p in (root / 'docs').rglob('*') if p.is_file()]
 common += [(p.relative_to(root).as_posix(), p) for p in (root / 'Assets').rglob('*') if p.is_file()]
-common += [(n, root / n) for n in subprocess.check_output(['git', 'ls-files', 'research/dereverb'], cwd=root, text=True).splitlines()]
+common += [(n, root / n) for n in subprocess.check_output(['git', 'ls-files', 'research/dereverb', 'research/feedback-0.5'], cwd=root, text=True).splitlines()]
 common += [('JUCE-LICENSE.md', root / 'third_party/JUCE/LICENSE.md')]
 common += [('ThirdPartyLicenses/JUCE/' + p.relative_to(root / 'third_party/JUCE').as_posix(), p)
            for p in (root / 'third_party/JUCE').rglob('*')

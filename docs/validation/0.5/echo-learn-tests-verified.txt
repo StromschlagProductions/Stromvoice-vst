@@ -1,0 +1,11 @@
+Echo 31ms 0.5: learned 31ms 0.522299 confidence 0.975
+Held-out improvement 25.6087 dB
+Echo 65ms 0.5: learned 65ms 0.494927 confidence 0.9
+Held-out improvement 38.6211 dB
+Echo 31ms -0.35: learned 31ms -0.340385 confidence 0.95
+Held-out improvement 30.6792 dB
+Echo 7ms 0.5: learned 0ms 0 confidence 0
+Held vowel proxy 55 Hz: 0ms confidence 0
+Held vowel proxy 110 Hz: 0ms confidence 0
+Held vowel proxy 220 Hz: 0ms confidence 0
+PASS 26799 echo learning checks

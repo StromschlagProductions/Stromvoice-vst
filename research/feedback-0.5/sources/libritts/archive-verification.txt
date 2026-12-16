@@ -1,0 +1,2 @@
+OpenSLR60 test-clean official MD5 7bed3bdb047c4c197f1ad3bc412db59f verified
+SHA256 234ea5b25859102a87024a4b9b86641f5b5aaaf1197335c95090cde04fe9a4f5

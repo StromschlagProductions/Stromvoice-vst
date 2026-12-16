@@ -1,0 +1,324 @@
+[
+  {
+    "speaker": "6930",
+    "room": "dry",
+    "error_before_db": null,
+    "error_after_db": -12.943793618308009,
+    "output_change_db": 0.1922931151943405,
+    "peak_lags_ms": [
+      6.12,
+      7.25,
+      7.5,
+      8.0,
+      9.88
+    ],
+    "qualified_updates": 9
+  },
+  {
+    "speaker": "6930",
+    "room": "echo7",
+    "error_before_db": -6.020599913279627,
+    "error_after_db": -11.515401633940963,
+    "output_change_db": -0.7125276628923374,
+    "peak_lags_ms": [
+      7.0,
+      14.38
+    ],
+    "qualified_updates": 141
+  },
+  {
+    "speaker": "6930",
+    "room": "echo31",
+    "error_before_db": -6.020599913279627,
+    "error_after_db": -14.648018733103203,
+    "output_change_db": -0.807028500224823,
+    "peak_lags_ms": [
+      31.0
+    ],
+    "qualified_updates": 123
+  },
+  {
+    "speaker": "6930",
+    "room": "echo65",
+    "error_before_db": -6.020599913279625,
+    "error_after_db": -11.18143180119754,
+    "output_change_db": -0.6645450631490262,
+    "peak_lags_ms": [
+      65.0
+    ],
+    "qualified_updates": 74
+  },
+  {
+    "speaker": "6930",
+    "room": "early",
+    "error_before_db": -4.054139374602548,
+    "error_after_db": -7.0834110159279,
+    "output_change_db": -0.6516496569901391,
+    "peak_lags_ms": [
+      7.0
+    ],
+    "qualified_updates": 102
+  },
+  {
+    "speaker": "6930",
+    "room": "office",
+    "error_before_db": 1.5400455954312897,
+    "error_after_db": 1.5927964463405297,
+    "output_change_db": 0.031052700627298903,
+    "peak_lags_ms": [
+      9.88
+    ],
+    "qualified_updates": 2
+  },
+  {
+    "speaker": "6930",
+    "room": "hall",
+    "error_before_db": 4.439957439202395,
+    "error_after_db": 4.481839277757774,
+    "output_change_db": 0.024461839457446982,
+    "peak_lags_ms": [
+      6.12,
+      9.88
+    ],
+    "qualified_updates": 4
+  },
+  {
+    "speaker": "1320",
+    "room": "dry",
+    "error_before_db": null,
+    "error_after_db": -20.646439661235036,
+    "output_change_db": 0.0856598334482239,
+    "peak_lags_ms": [
+      6.25
+    ],
+    "qualified_updates": 1
+  },
+  {
+    "speaker": "1320",
+    "room": "echo7",
+    "error_before_db": -6.020599913279629,
+    "error_after_db": -18.273375856855644,
+    "output_change_db": -1.397490198654607,
+    "peak_lags_ms": [
+      7.0
+    ],
+    "qualified_updates": 187
+  },
+  {
+    "speaker": "1320",
+    "room": "echo31",
+    "error_before_db": -6.020599913279627,
+    "error_after_db": -15.359111803790576,
+    "output_change_db": -0.911014408256886,
+    "peak_lags_ms": [
+      31.0
+    ],
+    "qualified_updates": 146
+  },
+  {
+    "speaker": "1320",
+    "room": "echo65",
+    "error_before_db": -6.020599913279627,
+    "error_after_db": -12.817290213229294,
+    "output_change_db": -0.7657003445831687,
+    "peak_lags_ms": [
+      65.0
+    ],
+    "qualified_updates": 102
+  },
+  {
+    "speaker": "1320",
+    "room": "early",
+    "error_before_db": -3.714762487589388,
+    "error_after_db": -7.337471898076044,
+    "output_change_db": -1.2070106694235907,
+    "peak_lags_ms": [
+      7.0,
+      18.0
+    ],
+    "qualified_updates": 136
+  },
+  {
+    "speaker": "1320",
+    "room": "office",
+    "error_before_db": 5.782835456786499,
+    "error_after_db": 5.782835456786499,
+    "output_change_db": 0.0,
+    "peak_lags_ms": [],
+    "qualified_updates": 0
+  },
+  {
+    "speaker": "1320",
+    "room": "hall",
+    "error_before_db": 8.238643802543267,
+    "error_after_db": 8.289936438681142,
+    "output_change_db": 0.04878239752826075,
+    "peak_lags_ms": [
+      6.25
+    ],
+    "qualified_updates": 2
+  },
+  {
+    "speaker": "260",
+    "room": "dry",
+    "error_before_db": null,
+    "error_after_db": -17.631032782740316,
+    "output_change_db": -0.12436790782949193,
+    "peak_lags_ms": [
+      6.88
+    ],
+    "qualified_updates": 4
+  },
+  {
+    "speaker": "260",
+    "room": "echo7",
+    "error_before_db": -6.020599913279624,
+    "error_after_db": -13.149791610463463,
+    "output_change_db": -0.3769837381587979,
+    "peak_lags_ms": [
+      7.0
+    ],
+    "qualified_updates": 112
+  },
+  {
+    "speaker": "260",
+    "room": "echo31",
+    "error_before_db": -6.020599913279624,
+    "error_after_db": -10.489913832710522,
+    "output_change_db": -0.7850922785940634,
+    "peak_lags_ms": [
+      6.88,
+      31.0
+    ],
+    "qualified_updates": 85
+  },
+  {
+    "speaker": "260",
+    "room": "echo65",
+    "error_before_db": -6.020599913279626,
+    "error_after_db": -12.094945778733647,
+    "output_change_db": -0.7242573901028191,
+    "peak_lags_ms": [
+      65.0
+    ],
+    "qualified_updates": 55
+  },
+  {
+    "speaker": "260",
+    "room": "early",
+    "error_before_db": -4.1503732261382416,
+    "error_after_db": -6.674004322810832,
+    "output_change_db": -0.20661556157376199,
+    "peak_lags_ms": [
+      7.0
+    ],
+    "qualified_updates": 72
+  },
+  {
+    "speaker": "260",
+    "room": "office",
+    "error_before_db": 5.857955126171783,
+    "error_after_db": 5.7020203192653245,
+    "output_change_db": -0.1864733157589177,
+    "peak_lags_ms": [
+      6.88
+    ],
+    "qualified_updates": 3
+  },
+  {
+    "speaker": "260",
+    "room": "hall",
+    "error_before_db": 8.096845574145622,
+    "error_after_db": 7.776345474539136,
+    "output_change_db": -0.3107117934071575,
+    "peak_lags_ms": [
+      6.88
+    ],
+    "qualified_updates": 4
+  },
+  {
+    "speaker": "5639",
+    "room": "dry",
+    "error_before_db": null,
+    "error_after_db": -23.515689769323394,
+    "output_change_db": -0.03171143821814781,
+    "peak_lags_ms": [
+      7.25,
+      7.38,
+      8.0
+    ],
+    "qualified_updates": 11
+  },
+  {
+    "speaker": "5639",
+    "room": "echo7",
+    "error_before_db": -6.02059991327963,
+    "error_after_db": -15.049426514386388,
+    "output_change_db": -0.9649904283971724,
+    "peak_lags_ms": [
+      7.0
+    ],
+    "qualified_updates": 239
+  },
+  {
+    "speaker": "5639",
+    "room": "echo31",
+    "error_before_db": -6.0205999132796295,
+    "error_after_db": -13.830328195169395,
+    "output_change_db": -0.8212089319177864,
+    "peak_lags_ms": [
+      31.0
+    ],
+    "qualified_updates": 228
+  },
+  {
+    "speaker": "5639",
+    "room": "echo65",
+    "error_before_db": -6.02059991327963,
+    "error_after_db": -11.796333016002041,
+    "output_change_db": -0.6885893367795344,
+    "peak_lags_ms": [
+      65.0
+    ],
+    "qualified_updates": 100
+  },
+  {
+    "speaker": "5639",
+    "room": "early",
+    "error_before_db": -4.079137891799165,
+    "error_after_db": -6.472804149764211,
+    "output_change_db": -0.5560727442408792,
+    "peak_lags_ms": [
+      7.0,
+      18.0
+    ],
+    "qualified_updates": 161
+  },
+  {
+    "speaker": "5639",
+    "room": "office",
+    "error_before_db": 5.340595201821242,
+    "error_after_db": 5.321651140360128,
+    "output_change_db": -0.030192886588706423,
+    "peak_lags_ms": [
+      7.25,
+      7.38,
+      7.5
+    ],
+    "qualified_updates": 9
+  },
+  {
+    "speaker": "5639",
+    "room": "hall",
+    "error_before_db": 8.050028880343838,
+    "error_after_db": 8.097938726710394,
+    "output_change_db": 0.04451840879658675,
+    "peak_lags_ms": [
+      6.12,
+      7.25,
+      7.5,
+      8.75
+    ],
+    "qualified_updates": 26
+  }
+]

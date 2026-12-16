@@ -1,12 +1,12 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "images": [
-    "Stromvoice-0.4-DEV-75.png",
-    "Stromvoice-0.4-DEV-100.png",
-    "Stromvoice-0.4-DEV-125.png",
-    "Stromvoice-0.4-DEV-150.png",
-    "Stromvoice-0.4-DEV-200.png"
+    "Stromvoice-0.5-DEV-75.png",
+    "Stromvoice-0.5-DEV-100.png",
+    "Stromvoice-0.5-DEV-125.png",
+    "Stromvoice-0.5-DEV-150.png",
+    "Stromvoice-0.5-DEV-200.png"
   ],
-  "hidpi": "Stromvoice-0.4-DEV-100-HiDPI.png",
+  "hidpi": "Stromvoice-0.5-DEV-100-HiDPI.png",
   "signal": "synthetic modulated harmonic speech surrogate; no human listening test"
 }

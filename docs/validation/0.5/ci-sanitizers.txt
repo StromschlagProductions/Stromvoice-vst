@@ -1,0 +1,81 @@
+Full job build log at https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/49884046300 . Extract begins at ctest.
+##[group]Run ctest --test-dir build --output-on-failure -V
+2026-12-16T19:25:53.4227092Z [36;1mctest --test-dir build --output-on-failure -V[0m
+2026-12-16T19:25:53.4260411Z shell: /usr/bin/bash -e {0}
+2026-12-16T19:25:53.4260687Z ##[endgroup]
+2026-12-16T19:25:53.4603971Z UpdateCTestConfiguration  from :/home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DartConfiguration.tcl
+2026-12-16T19:25:53.4680314Z Parse Config file:/home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DartConfiguration.tcl
+2026-12-16T19:25:53.4681267Z Test project /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+2026-12-16T19:25:53.4681860Z Constructing a list of tests
+2026-12-16T19:25:53.4682277Z Done constructing a list of tests
+2026-12-16T19:25:53.4682730Z Updating test list for fixtures
+2026-12-16T19:25:53.4683168Z Added 0 tests to meet fixture requirements
+2026-12-16T19:25:53.4686514Z Checking test dependency graph...
+2026-12-16T19:25:53.4687144Z Checking test dependency graph end
+2026-12-16T19:25:53.4702258Z test 1
+2026-12-16T19:25:53.4704619Z     Start 1: EchoLearn
+2026-12-16T19:25:53.4704915Z 
+2026-12-16T19:25:53.4705312Z 1: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/EchoLearnTests
+2026-12-16T19:25:53.4706201Z 1: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+2026-12-16T19:25:53.4706898Z 1: Test timeout computed to be: 1500
+2026-12-16T19:25:58.2784657Z 1: Echo 31ms 0.5: learned 31ms 0.522299 confidence 0.975
+2026-12-16T19:25:58.2785295Z 1: Held-out improvement 25.6087 dB
+2026-12-16T19:25:58.2786303Z 1: Echo 65ms 0.5: learned 65ms 0.494927 confidence 0.9
+2026-12-16T19:25:58.2787100Z 1: Held-out improvement 38.6211 dB
+2026-12-16T19:25:58.2787818Z 1: Echo 31ms -0.35: learned 31ms -0.340385 confidence 0.95
+2026-12-16T19:25:58.2788157Z 1: Held-out improvement 30.6792 dB
+2026-12-16T19:25:58.2788447Z 1: Echo 7ms 0.5: learned 0ms 0 confidence 0
+2026-12-16T19:25:58.2788770Z 1: Held vowel proxy 55 Hz: 0ms confidence 0
+2026-12-16T19:25:58.2789111Z 1: Held vowel proxy 110 Hz: 0ms confidence 0
+2026-12-16T19:25:58.2789424Z 1: Held vowel proxy 220 Hz: 0ms confidence 0
+2026-12-16T19:25:58.2789718Z 1: PASS 26799 echo learning checks
+2026-12-16T19:25:58.3034726Z 1/3 Test #1: EchoLearn ........................   Passed    4.83 sec
+2026-12-16T19:25:58.3051983Z test 2
+2026-12-16T19:25:58.3052657Z     Start 2: DereverbIntegration
+2026-12-16T19:25:58.3053173Z 
+2026-12-16T19:25:58.3053807Z 2: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DereverbIntegrationTests
+2026-12-16T19:25:58.3055368Z 2: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+2026-12-16T19:25:58.3056330Z 2: Test timeout computed to be: 1500
+2026-12-16T19:26:14.9881218Z 2: PASS 11531785 feedback integration checks
+2026-12-16T19:26:15.0214781Z 2/3 Test #2: DereverbIntegration ..............   Passed   16.72 sec
+2026-12-16T19:26:15.0218178Z test 3
+2026-12-16T19:26:15.0218589Z     Start 3: DSP
+2026-12-16T19:26:15.0218817Z 
+2026-12-16T19:26:15.0219239Z 3: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DSPTests
+2026-12-16T19:26:15.0220135Z 3: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+2026-12-16T19:26:15.0220825Z 3: Test timeout computed to be: 1500
+2026-12-16T19:26:40.0079494Z 3: Low cut 20/1000 Hz: -52.2575 dB
+2026-12-16T19:26:40.0080303Z 3: Expander quiet attenuation: -30 dB
+2026-12-16T19:26:40.0081126Z 3: Compressor net at -3.74 dBFS peak: -27.1465 dB
+2026-12-16T19:26:40.0082018Z 3: De-esser 6.8kHz maximum reduction: 8.15819 dB
+2026-12-16T19:26:40.0083441Z 3: Burst response: comp first/last attack=21.5994/26.6286 dB; exp at 50/500ms=0/29.9964 dB; comp after 1s=0.199164 dB
+2026-12-16T19:26:40.0084842Z 3: Macro 0: enhance2.8k=0 dB, ratio=1, clean=0 dB
+2026-12-16T19:26:40.0085858Z 3: Macro 25: enhance2.8k=1.20851 dB, ratio=1.87505, clean=-9.89631 dB
+2026-12-16T19:26:40.0086986Z 3: Macro 50: enhance2.8k=2.17832 dB, ratio=2.75011, clean=-17.2305 dB
+2026-12-16T19:26:40.0088770Z 3: Macro 75: enhance2.8k=3.07463 dB, ratio=3.62506, clean=-23.8325 dB
+2026-12-16T19:26:40.0089863Z 3: Macro 100: enhance2.8k=3.92631 dB, ratio=4.49999, clean=-30 dB
+2026-12-16T19:26:40.0090779Z 3: Synthetic speech learn status: 2
+2026-12-16T19:26:40.0091720Z 3: Stereo 26.77s DSP + worker FFT + synthetic generator wall time: 5.4587 s
+2026-12-16T19:26:40.0092701Z 3: PASS 95735 checks
+2026-12-16T19:26:40.0217344Z 3/3 Test #3: DSP ..............................   Passed   25.00 sec
+2026-12-16T19:26:40.0223322Z 
+2026-12-16T19:26:40.0223513Z 100% tests passed out of 3
+2026-12-16T19:26:40.0223869Z 
+2026-12-16T19:26:40.0224016Z Total Test time (real) =  46.56 sec
+2026-12-16T19:26:40.0371272Z Post job cleanup.
+2026-12-16T19:26:40.1258019Z [command]/usr/bin/git version
+2026-12-16T19:26:40.1307786Z git version 2.56.1
+2026-12-16T19:26:40.1345433Z Temporarily overriding HOME='/home/runner/work/_temp/c1594310-b601-4e27-85be-b76d39e686a0' before making global git config changes
+2026-12-16T19:26:40.1346804Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T19:26:40.1351753Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Stromvoice-vst/Stromvoice-vst
+2026-12-16T19:26:40.1396857Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T19:26:40.1435223Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T19:26:40.1759521Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T19:26:40.1790248Z http.https://github.com/.extraheader
+2026-12-16T19:26:40.1803279Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-16T19:26:40.1844752Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T19:26:40.2169294Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T19:26:40.2209160Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T19:26:40.2744607Z Cleaning up orphan processes
+2026-12-16T19:26:40.3151365Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

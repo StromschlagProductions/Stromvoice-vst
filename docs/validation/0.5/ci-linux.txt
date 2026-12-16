@@ -1,0 +1,299 @@
+Full job build log at https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/49884046300 . Extract begins at ctest.
+##[group]Run xvfb-run -a ctest --test-dir build --output-on-failure -V --output-log test-results.txt
+2026-12-16T19:31:31.1680221Z [36;1mxvfb-run -a ctest --test-dir build --output-on-failure -V --output-log test-results.txt[0m
+2026-12-16T19:31:31.1712956Z shell: /usr/bin/bash -e {0}
+2026-12-16T19:31:31.1713216Z ##[endgroup]
+2026-12-16T19:31:32.0482115Z UpdateCTestConfiguration  from :/home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DartConfiguration.tcl
+2026-12-16T19:31:32.0483461Z Parse Config file:/home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DartConfiguration.tcl
+2026-12-16T19:31:32.1401057Z Test project /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+2026-12-16T19:31:32.1401925Z Constructing a list of tests
+2026-12-16T19:31:32.1582623Z Done constructing a list of tests
+2026-12-16T19:31:32.1583430Z Updating test list for fixtures
+2026-12-16T19:31:32.1584464Z Added 0 tests to meet fixture requirements
+2026-12-16T19:31:32.1744112Z Checking test dependency graph...
+2026-12-16T19:31:32.1744791Z Checking test dependency graph end
+2026-12-16T19:31:32.1902814Z test 1
+2026-12-16T19:31:32.1905687Z     Start 1: EchoLearn
+2026-12-16T19:31:32.1906078Z 
+2026-12-16T19:31:32.1906827Z 1: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/EchoLearnTests
+2026-12-16T19:31:32.1908030Z 1: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+2026-12-16T19:31:32.1908821Z 1: Test timeout computed to be: 1500
+2026-12-16T19:31:35.2689200Z 1: Echo 31ms 0.5: learned 31ms 0.522299 confidence 0.975
+2026-12-16T19:31:35.2689774Z 1: Held-out improvement 25.6087 dB
+2026-12-16T19:31:35.2690176Z 1: Echo 65ms 0.5: learned 65ms 0.494927 confidence 0.9
+2026-12-16T19:31:35.2690526Z 1: Held-out improvement 38.6211 dB
+2026-12-16T19:31:35.2691026Z 1: Echo 31ms -0.35: learned 31ms -0.340385 confidence 0.95
+2026-12-16T19:31:35.2691573Z 1: Held-out improvement 30.6792 dB
+2026-12-16T19:31:35.2691891Z 1: Echo 7ms 0.5: learned 0ms 0 confidence 0
+2026-12-16T19:31:35.2692218Z 1: Held vowel proxy 55 Hz: 0ms confidence 0
+2026-12-16T19:31:35.2692522Z 1: Held vowel proxy 110 Hz: 0ms confidence 0
+2026-12-16T19:31:35.2692833Z 1: Held vowel proxy 220 Hz: 0ms confidence 0
+2026-12-16T19:31:35.2693145Z 1: PASS 26799 echo learning checks
+2026-12-16T19:31:35.2693490Z 1/5 Test #1: EchoLearn ........................   Passed    3.08 sec
+2026-12-16T19:31:35.2755769Z test 2
+2026-12-16T19:31:35.2756529Z     Start 2: DereverbIntegration
+2026-12-16T19:31:35.2756958Z 
+2026-12-16T19:31:35.2757482Z 2: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DereverbIntegrationTests
+2026-12-16T19:31:35.2758721Z 2: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+2026-12-16T19:31:35.2759616Z 2: Test timeout computed to be: 1500
+2026-12-16T19:31:38.8181797Z 2: PASS 11531785 feedback integration checks
+2026-12-16T19:31:38.8197293Z 2/5 Test #2: DereverbIntegration ..............   Passed    3.54 sec
+2026-12-16T19:31:38.8199910Z test 3
+2026-12-16T19:31:38.8200689Z     Start 3: DSP
+2026-12-16T19:31:38.8201085Z 
+2026-12-16T19:31:38.8201635Z 3: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DSPTests
+2026-12-16T19:31:38.8202910Z 3: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+2026-12-16T19:31:38.8204224Z 3: Test timeout computed to be: 1500
+2026-12-16T19:31:47.7900955Z 3: Low cut 20/1000 Hz: -52.2575 dB
+2026-12-16T19:31:47.7901789Z 3: Expander quiet attenuation: -30 dB
+2026-12-16T19:31:47.7902612Z 3: Compressor net at -3.74 dBFS peak: -27.1465 dB
+2026-12-16T19:31:47.7903358Z 3: De-esser 6.8kHz maximum reduction: 8.15819 dB
+2026-12-16T19:31:47.7904732Z 3: Burst response: comp first/last attack=21.5994/26.6286 dB; exp at 50/500ms=0/29.9964 dB; comp after 1s=0.199164 dB
+2026-12-16T19:31:47.7905720Z 3: Macro 0: enhance2.8k=0 dB, ratio=1, clean=0 dB
+2026-12-16T19:31:47.7906243Z 3: Macro 25: enhance2.8k=1.20851 dB, ratio=1.87505, clean=-9.89631 dB
+2026-12-16T19:31:47.7907655Z 3: Macro 50: enhance2.8k=2.17832 dB, ratio=2.75011, clean=-17.2305 dB
+2026-12-16T19:31:47.7908590Z 3: Macro 75: enhance2.8k=3.07463 dB, ratio=3.62506, clean=-23.8325 dB
+2026-12-16T19:31:47.7909516Z 3: Macro 100: enhance2.8k=3.92631 dB, ratio=4.49999, clean=-30 dB
+2026-12-16T19:31:47.7910289Z 3: Synthetic speech learn status: 2
+2026-12-16T19:31:47.7911100Z 3: Stereo 26.77s DSP + worker FFT + synthetic generator wall time: 2.05922 s
+2026-12-16T19:31:47.7911951Z 3: PASS 95736 checks
+2026-12-16T19:31:47.7912565Z 3/5 Test #3: DSP ..............................   Passed    8.97 sec
+2026-12-16T19:31:47.7913292Z test 4
+2026-12-16T19:31:47.7913833Z     Start 4: Processor
+2026-12-16T19:31:47.7914060Z 
+2026-12-16T19:31:47.7914989Z 4: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/ProcessorTests_artefacts/Release/ProcessorTests "/home/runner/work/Stromvoice-vst/Stromvoice-vst/build/calibration-fixture.bin"
+2026-12-16T19:31:47.7916014Z 4: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+2026-12-16T19:31:47.7916606Z 4: Test timeout computed to be: 1500
+2026-12-16T19:31:54.1251473Z 4: PASS 209 processor/GUI checks
+2026-12-16T19:31:54.1301196Z 4/5 Test #4: Processor ........................   Passed    6.34 sec
+2026-12-16T19:31:54.1304044Z test 5
+2026-12-16T19:31:54.1304551Z     Start 5: NativeVST3
+2026-12-16T19:31:54.1304898Z 
+2026-12-16T19:31:54.1306198Z 5: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/VST3Tests_artefacts/Release/VST3Tests "/home/runner/work/Stromvoice-vst/Stromvoice-vst/build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3/Contents/x86_64-linux/../.." "/home/runner/work/Stromvoice-vst/Stromvoice-vst/build/calibration-fixture.bin"
+2026-12-16T19:31:54.1308010Z 5: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+2026-12-16T19:31:54.1308685Z 5: Test timeout computed to be: 1500
+2026-12-16T19:31:54.5588985Z 5: Native VST3 enhance gain at 2.8kHz: 3.92634 dB; compression net: -12.6682 dB
+2026-12-16T19:31:54.5590769Z 5: Native VST3 calibrated/factory dynamics50 difference: -0.201382 dB; measured learned compressor threshold -28.8172 dBFS
+2026-12-16T19:31:54.5592463Z 5: Native VST3 threshold effect after removing known static makeup: -2.75596 dB
+2026-12-16T19:31:54.5593507Z 5: PASS 231416 native VST3 wrapper checks
+2026-12-16T19:31:54.5600208Z 5/5 Test #5: NativeVST3 .......................   Passed    0.43 sec
+2026-12-16T19:31:54.5607005Z 
+2026-12-16T19:31:54.5608918Z 100% tests passed out of 5
+2026-12-16T19:31:54.5609167Z 
+2026-12-16T19:31:54.5609272Z Total Test time (real) =  22.42 sec
+2026-12-16T19:31:54.6000101Z ##[group]Run xvfb-run -a ./build/StromvoiceScreenshot_artefacts/Release/StromvoiceScreenshot "$PWD/docs"
+2026-12-16T19:31:54.6000921Z [36;1mxvfb-run -a ./build/StromvoiceScreenshot_artefacts/Release/StromvoiceScreenshot "$PWD/docs"[0m
+2026-12-16T19:31:54.6032973Z shell: /usr/bin/bash -e {0}
+2026-12-16T19:31:54.6033273Z ##[endgroup]
+2026-12-16T19:31:55.5478323Z Stromvoice-0.5-DEV-75.png: 495 x 593; layout passed
+2026-12-16T19:31:55.5479265Z Stromvoice-0.5-DEV-100.png: 660 x 790; layout passed
+2026-12-16T19:31:55.5480051Z Stromvoice-0.5-DEV-125.png: 825 x 988; layout passed
+2026-12-16T19:31:55.5480753Z Stromvoice-0.5-DEV-150.png: 990 x 1185; layout passed
+2026-12-16T19:31:55.5481432Z Stromvoice-0.5-DEV-200.png: 1320 x 1580; layout passed
+2026-12-16T19:31:55.5573896Z ##[group]Run curl -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Linux.zip
+2026-12-16T19:31:55.5575487Z [36;1mcurl -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Linux.zip[0m
+2026-12-16T19:31:55.5576984Z [36;1mecho 'c01c49d8063965c4c2dea8324468336768f5c9139e0b1caebde14c2400b55352  pluginval.zip' | sha256sum --check[0m
+2026-12-16T19:31:55.5578027Z [36;1munzip -q pluginval.zip -d pluginval[0m
+2026-12-16T19:31:55.5578573Z [36;1mchmod +x pluginval/pluginval[0m
+2026-12-16T19:31:55.5579073Z [36;1mmkdir -p pluginval-logs[0m
+2026-12-16T19:31:55.5580540Z [36;1mxvfb-run -a pluginval/pluginval --strictness-level 8 --output-dir "$PWD/pluginval-logs" --validate "$PWD/build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3" | tee pluginval-logs/stdout.txt[0m
+2026-12-16T19:31:55.5582138Z [36;1mpython3 tools/check_pluginval.py pluginval-logs[0m
+2026-12-16T19:31:55.5629368Z shell: /usr/bin/bash -e {0}
+2026-12-16T19:31:55.5629825Z ##[endgroup]
+2026-12-16T19:31:55.7725089Z pluginval.zip: OK
+2026-12-16T19:31:55.9514362Z Started validating: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3
+2026-12-16T19:31:55.9576598Z Random seed: 0x4fd9c75
+2026-12-16T19:31:55.9577059Z Validation started
+2026-12-16T19:31:55.9577514Z Strictness level: 8
+2026-12-16T19:31:55.9578096Z -----------------------------------------------------------------
+2026-12-16T19:31:55.9579311Z Starting tests in: pluginval / Scan for plugins located in: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3...
+2026-12-16T19:31:55.9580777Z Num plugins found: 1
+2026-12-16T19:31:55.9580966Z 
+2026-12-16T19:31:55.9581161Z Testing plugin: VST3-Stromvoice-ba044981-bcf6632c
+2026-12-16T19:31:55.9581618Z Stromschlag Audio: Stromvoice v0.5.0
+2026-12-16T19:31:55.9582639Z Completed tests in pluginval / Scan for plugins located in: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3
+2026-12-16T19:31:55.9583942Z -----------------------------------------------------------------
+2026-12-16T19:31:55.9584466Z Starting tests in: pluginval / Open plugin (cold)...
+2026-12-16T19:31:56.1227377Z Completed tests in pluginval / Open plugin (cold)
+2026-12-16T19:31:56.1228432Z -----------------------------------------------------------------
+2026-12-16T19:31:56.1229467Z Starting tests in: pluginval / Open plugin (warm)...
+2026-12-16T19:31:56.1291233Z Running tests 1 times
+2026-12-16T19:31:56.2792425Z Completed tests in pluginval / Open plugin (warm)
+2026-12-16T19:31:56.2793015Z -----------------------------------------------------------------
+2026-12-16T19:31:56.2793545Z Starting tests in: pluginval / Plugin info...
+2026-12-16T19:31:56.2794313Z 
+2026-12-16T19:31:56.2794545Z Plugin name: Stromvoice
+2026-12-16T19:31:56.2795099Z Alternative names: Stromvoice
+2026-12-16T19:31:56.2795705Z SupportsDoublePrecision: yes
+2026-12-16T19:31:56.2796247Z Reported latency: 0
+2026-12-16T19:31:56.2796715Z Reported taillength: 2
+2026-12-16T19:31:56.2797233Z Completed tests in pluginval / Plugin info
+2026-12-16T19:31:56.2797726Z -----------------------------------------------------------------
+2026-12-16T19:31:56.2798292Z Starting tests in: pluginval / Plugin programs...
+2026-12-16T19:31:56.2798841Z Num programs: 0
+2026-12-16T19:31:56.2799208Z All program names checked
+2026-12-16T19:31:56.2799665Z Completed tests in pluginval / Plugin programs
+2026-12-16T19:31:56.2800166Z -----------------------------------------------------------------
+2026-12-16T19:31:56.2800653Z Starting tests in: pluginval / Editor...
+2026-12-16T19:31:56.3366582Z Completed tests in pluginval / Editor
+2026-12-16T19:31:56.3367336Z -----------------------------------------------------------------
+2026-12-16T19:31:56.3368131Z Starting tests in: pluginval / Open editor whilst processing...
+2026-12-16T19:31:56.3449478Z Completed tests in pluginval / Open editor whilst processing
+2026-12-16T19:31:56.3450145Z -----------------------------------------------------------------
+2026-12-16T19:31:56.3450733Z Starting tests in: pluginval / Audio processing...
+2026-12-16T19:31:56.3451099Z Testing with sample rate [44100] and block size [64]
+2026-12-16T19:31:56.3485903Z Testing with sample rate [44100] and block size [128]
+2026-12-16T19:31:56.3592213Z Testing with sample rate [44100] and block size [256]
+2026-12-16T19:31:56.3699304Z Testing with sample rate [44100] and block size [512]
+2026-12-16T19:31:56.3810446Z Testing with sample rate [44100] and block size [1024]
+2026-12-16T19:31:56.3928479Z Testing with sample rate [48000] and block size [64]
+2026-12-16T19:31:56.4008387Z Testing with sample rate [48000] and block size [128]
+2026-12-16T19:31:56.4113993Z Testing with sample rate [48000] and block size [256]
+2026-12-16T19:31:56.4221019Z Testing with sample rate [48000] and block size [512]
+2026-12-16T19:31:56.4331623Z Testing with sample rate [48000] and block size [1024]
+2026-12-16T19:31:56.4448763Z Testing with sample rate [96000] and block size [64]
+2026-12-16T19:31:56.4535641Z Testing with sample rate [96000] and block size [128]
+2026-12-16T19:31:56.4643315Z Testing with sample rate [96000] and block size [256]
+2026-12-16T19:31:56.4752942Z Testing with sample rate [96000] and block size [512]
+2026-12-16T19:31:56.4867148Z Testing with sample rate [96000] and block size [1024]
+2026-12-16T19:31:56.4986461Z Completed tests in pluginval / Audio processing
+2026-12-16T19:31:56.4987041Z -----------------------------------------------------------------
+2026-12-16T19:31:56.4987690Z Starting tests in: pluginval / Non-releasing audio processing...
+2026-12-16T19:31:56.5063998Z Testing with sample rate [44100] and block size [64]
+2026-12-16T19:31:56.5066934Z Testing with sample rate [44100] and block size [128]
+2026-12-16T19:31:56.5171518Z Testing with sample rate [44100] and block size [256]
+2026-12-16T19:31:56.5278567Z Testing with sample rate [44100] and block size [512]
+2026-12-16T19:31:56.5388283Z Testing with sample rate [44100] and block size [1024]
+2026-12-16T19:31:56.5504335Z Testing with sample rate [48000] and block size [64]
+2026-12-16T19:31:56.5583852Z Testing with sample rate [48000] and block size [128]
+2026-12-16T19:31:56.5689242Z Testing with sample rate [48000] and block size [256]
+2026-12-16T19:31:56.5796730Z Testing with sample rate [48000] and block size [512]
+2026-12-16T19:31:56.5907780Z Testing with sample rate [48000] and block size [1024]
+2026-12-16T19:31:56.6024231Z Testing with sample rate [96000] and block size [64]
+2026-12-16T19:31:56.6105190Z Testing with sample rate [96000] and block size [128]
+2026-12-16T19:31:56.6213968Z Testing with sample rate [96000] and block size [256]
+2026-12-16T19:31:56.6323894Z Testing with sample rate [96000] and block size [512]
+2026-12-16T19:31:56.6437188Z Testing with sample rate [96000] and block size [1024]
+2026-12-16T19:31:56.6556637Z Completed tests in pluginval / Non-releasing audio processing
+2026-12-16T19:31:56.6557233Z -----------------------------------------------------------------
+2026-12-16T19:31:56.6557737Z Starting tests in: pluginval / Plugin state...
+2026-12-16T19:31:56.6560217Z Completed tests in pluginval / Plugin state
+2026-12-16T19:31:56.6560805Z -----------------------------------------------------------------
+2026-12-16T19:31:56.6561458Z Starting tests in: pluginval / Plugin state restoration...
+2026-12-16T19:31:56.6569471Z Completed tests in pluginval / Plugin state restoration
+2026-12-16T19:31:56.6570012Z -----------------------------------------------------------------
+2026-12-16T19:31:56.6570507Z Starting tests in: pluginval / Automation...
+2026-12-16T19:31:56.6634719Z Testing with sample rate [44100] and block size [64] and sub-block size [32]
+2026-12-16T19:31:56.6739341Z Testing with sample rate [44100] and block size [128] and sub-block size [32]
+2026-12-16T19:31:56.6844143Z Testing with sample rate [44100] and block size [256] and sub-block size [32]
+2026-12-16T19:31:56.6948598Z Testing with sample rate [44100] and block size [512] and sub-block size [32]
+2026-12-16T19:31:56.7054060Z Testing with sample rate [44100] and block size [1024] and sub-block size [32]
+2026-12-16T19:31:56.7160785Z Testing with sample rate [48000] and block size [64] and sub-block size [32]
+2026-12-16T19:31:56.7261044Z Testing with sample rate [48000] and block size [128] and sub-block size [32]
+2026-12-16T19:31:56.7366396Z Testing with sample rate [48000] and block size [256] and sub-block size [32]
+2026-12-16T19:31:56.7471272Z Testing with sample rate [48000] and block size [512] and sub-block size [32]
+2026-12-16T19:31:56.7577304Z Testing with sample rate [48000] and block size [1024] and sub-block size [32]
+2026-12-16T19:31:56.7682787Z Testing with sample rate [96000] and block size [64] and sub-block size [32]
+2026-12-16T19:31:56.7786896Z Testing with sample rate [96000] and block size [128] and sub-block size [32]
+2026-12-16T19:31:56.7894096Z Testing with sample rate [96000] and block size [256] and sub-block size [32]
+2026-12-16T19:31:56.8001976Z Testing with sample rate [96000] and block size [512] and sub-block size [32]
+2026-12-16T19:31:56.8110721Z Testing with sample rate [96000] and block size [1024] and sub-block size [32]
+2026-12-16T19:31:56.8217857Z Completed tests in pluginval / Automation
+2026-12-16T19:31:56.8218729Z -----------------------------------------------------------------
+2026-12-16T19:31:56.8219588Z Starting tests in: pluginval / Editor Automation...
+2026-12-16T19:32:06.8934064Z Completed tests in pluginval / Editor Automation
+2026-12-16T19:32:06.8934706Z -----------------------------------------------------------------
+2026-12-16T19:32:06.8935466Z Starting tests in: pluginval / Automatable Parameters...
+2026-12-16T19:32:06.8939596Z Completed tests in pluginval / Automatable Parameters
+2026-12-16T19:32:06.8940505Z -----------------------------------------------------------------
+2026-12-16T19:32:06.8941363Z Starting tests in: pluginval / Parameters...
+2026-12-16T19:32:06.8945337Z Completed tests in pluginval / Parameters
+2026-12-16T19:32:06.8945900Z -----------------------------------------------------------------
+2026-12-16T19:32:06.8946607Z Starting tests in: pluginval / Background thread state...
+2026-12-16T19:32:08.9128115Z Completed tests in pluginval / Background thread state
+2026-12-16T19:32:08.9129094Z -----------------------------------------------------------------
+2026-12-16T19:32:08.9130209Z Starting tests in: pluginval / Parameter thread safety...
+2026-12-16T19:32:08.9256410Z Completed tests in pluginval / Parameter thread safety
+2026-12-16T19:32:08.9257188Z -----------------------------------------------------------------
+2026-12-16T19:32:08.9257797Z Starting tests in: pluginval / auval...
+2026-12-16T19:32:08.9258388Z Completed tests in pluginval / auval
+2026-12-16T19:32:08.9258841Z -----------------------------------------------------------------
+2026-12-16T19:32:08.9259359Z Starting tests in: pluginval / vst3 validator...
+2026-12-16T19:32:08.9259925Z INFO: Skipping vst3 validator as validator path hasn't been set
+2026-12-16T19:32:08.9260470Z Completed tests in pluginval / vst3 validator
+2026-12-16T19:32:08.9260959Z -----------------------------------------------------------------
+2026-12-16T19:32:08.9261445Z Starting tests in: pluginval / Basic bus...
+2026-12-16T19:32:08.9304173Z Completed tests in pluginval / Basic bus
+2026-12-16T19:32:08.9304767Z -----------------------------------------------------------------
+2026-12-16T19:32:08.9305432Z Starting tests in: pluginval / Listing available buses...
+2026-12-16T19:32:08.9319254Z Inputs:
+2026-12-16T19:32:08.9319607Z 	Named layouts: Mono, Stereo
+2026-12-16T19:32:08.9320037Z 	Discrete layouts: Discrete #1
+2026-12-16T19:32:08.9334509Z Outputs:
+2026-12-16T19:32:08.9335126Z 	Named layouts: Mono, Stereo
+2026-12-16T19:32:08.9335830Z 	Discrete layouts: Discrete #1
+2026-12-16T19:32:08.9336534Z Main bus num input channels: 2
+2026-12-16T19:32:08.9337222Z Main bus num output channels: 2
+2026-12-16T19:32:08.9338049Z Completed tests in pluginval / Listing available buses
+2026-12-16T19:32:08.9339439Z -----------------------------------------------------------------
+2026-12-16T19:32:08.9340406Z Starting tests in: pluginval / Enabling all buses...
+2026-12-16T19:32:08.9341311Z Completed tests in pluginval / Enabling all buses
+2026-12-16T19:32:08.9342210Z -----------------------------------------------------------------
+2026-12-16T19:32:08.9343307Z Starting tests in: pluginval / Disabling non-main busses...
+2026-12-16T19:32:08.9344577Z Completed tests in pluginval / Disabling non-main busses
+2026-12-16T19:32:08.9345575Z -----------------------------------------------------------------
+2026-12-16T19:32:08.9346607Z Starting tests in: pluginval / Restoring default layout...
+2026-12-16T19:32:08.9347544Z Main bus num input channels: 2
+2026-12-16T19:32:08.9348216Z Main bus num output channels: 2
+2026-12-16T19:32:08.9349035Z Completed tests in pluginval / Restoring default layout
+2026-12-16T19:32:08.9349858Z -----------------------------------------------------------------
+2026-12-16T19:32:08.9350567Z Starting tests in: pluginval / Fuzz parameters...
+2026-12-16T19:32:09.0989759Z Completed tests in pluginval / Fuzz parameters
+2026-12-16T19:32:09.0990606Z SUCCESS
+2026-12-16T19:32:09.1945240Z pluginval completed successfully
+2026-12-16T19:32:09.2043054Z ##[group]Run actions/upload-artifact@v4
+2026-12-16T19:32:09.2043371Z with:
+2026-12-16T19:32:09.2043953Z   name: Stromvoice-0.5-DEV-Linux-validation
+2026-12-16T19:32:09.2044482Z   path: test-results.txt
+build/mouse-evidence*/
+pluginval-logs/
+docs/Stromvoice-0.5-DEV-*.png
+
+2026-12-16T19:32:09.2044955Z   if-no-files-found: warn
+2026-12-16T19:32:09.2045191Z   compression-level: 6
+2026-12-16T19:32:09.2045409Z   overwrite: false
+2026-12-16T19:32:09.2045821Z   include-hidden-files: false
+2026-12-16T19:32:09.2046057Z ##[endgroup]
+2026-12-16T19:32:09.3792604Z (node:4962) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-16T19:32:09.3793796Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-16T19:32:09.3942139Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-16T19:32:09.3947762Z The least common ancestor is /home/runner/work/Stromvoice-vst/Stromvoice-vst. This will be the root directory of the artifact
+2026-12-16T19:32:09.3949136Z With the provided path, there will be 9 files uploaded
+2026-12-16T19:32:09.3954109Z Artifact name is valid!
+2026-12-16T19:32:09.3958768Z Root directory input is valid!
+2026-12-16T19:32:09.6122851Z Beginning upload of artifact content to blob storage
+2026-12-16T19:32:09.6949265Z (node:4962) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-16T19:32:09.7920822Z Uploaded bytes 1122844
+2026-12-16T19:32:09.8071346Z Finished uploading artifact content to blob storage!
+2026-12-16T19:32:09.8072722Z SHA256 digest of uploaded artifact zip is 36ed8f11d60dd01a6d73a60a6528084d128cd07df8659caedc3fa9e0b90f9ec6
+2026-12-16T19:32:09.8075184Z Finalizing artifact upload
+2026-12-16T19:32:10.1319052Z Artifact Stromvoice-0.5-DEV-Linux-validation.zip successfully finalized. Artifact ID 17039649898
+2026-12-16T19:32:10.1321124Z Artifact Stromvoice-0.5-DEV-Linux-validation has been successfully uploaded! Final size is 1122844 bytes. Artifact ID is 17039649898
+2026-12-16T19:32:10.1326770Z Artifact download URL: https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/49884046300/artifacts/17039649898
+2026-12-16T19:32:10.1562675Z Post job cleanup.
+2026-12-16T19:32:10.2427498Z [command]/usr/bin/git version
+2026-12-16T19:32:10.2477033Z git version 2.56.1
+2026-12-16T19:32:10.2518043Z Temporarily overriding HOME='/home/runner/work/_temp/ef8338b9-9c0b-41f4-91a4-5e39bb74817b' before making global git config changes
+2026-12-16T19:32:10.2519764Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T19:32:10.2523970Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Stromvoice-vst/Stromvoice-vst
+2026-12-16T19:32:10.2563782Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T19:32:10.2600703Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T19:32:10.2946367Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T19:32:10.2980105Z http.https://github.com/.extraheader
+2026-12-16T19:32:10.3003309Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-16T19:32:10.3033535Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T19:32:10.3382307Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T19:32:10.3417498Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T19:32:10.3882256Z Cleaning up orphan processes
+2026-12-16T19:32:10.4338762Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

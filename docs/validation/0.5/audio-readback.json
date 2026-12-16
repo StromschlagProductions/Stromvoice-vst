@@ -1,0 +1,2870 @@
+[
+  {
+    "archive": "Stromvoice-0.5-DEV-Hoervergleich-Echo31.zip",
+    "bytes": 41750990,
+    "files": [
+      {
+        "file": "1320-echo31/00-WET-DE-REVERB-0.wav",
+        "sha256": "11937a5ff6797bfc39192606fa0a2316ca4a991cfead796d897fbb42a6108273",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.0044667450269047,
+        "lufs": -20.19720038498891
+      },
+      {
+        "file": "1320-echo31/FULL-V04-C25-E50-D40-DR100.wav",
+        "sha256": "800dbc925918e9caa9193268bd3fa2ba823b910c00af00b86d31191a9454d457",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.996368033517209,
+        "lufs": -20.197200387651275
+      },
+      {
+        "file": "1320-echo31/FULL-V05-C25-E50-D40-DR100.wav",
+        "sha256": "2fb3f521eff018718529b973dc1616cb425647cdf73e81b061c2f203c3c8b698",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.2587094043827833,
+        "lufs": -20.197200394990787
+      },
+      {
+        "file": "1320-echo31/KNOWN-DRY-REFERENCE.wav",
+        "sha256": "b6234ec2c4573cd41b3b25d87dd9a15c33b8918aff6372debd22d02c62869a7a",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.7251885500830488,
+        "lufs": -20.197200387334203
+      },
+      {
+        "file": "1320-echo31/REMOVED-FULL-OUTPUT-RAW.wav",
+        "sha256": "afd57c236f1e8a3923f552126527cec52984a4786e82a49f71f4ea2a76d0bf7e",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.263144574931228,
+        "lufs": -27.807001996424102
+      },
+      {
+        "file": "1320-echo31/V04-DE-REVERB-100.wav",
+        "sha256": "ad856068694f070b845514fe3f30e7452fbfd10a67e9e435490c157dd5ebe534",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -0.9999997091320568,
+        "lufs": -20.197200389047445
+      },
+      {
+        "file": "1320-echo31/V05-DE-REVERB-100.wav",
+        "sha256": "5be35d0d5ad48e05d796bca87d89c02a430109128a2e2879b06ec46f307b8d02",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.729310511790843,
+        "lufs": -20.19720038815871
+      },
+      {
+        "file": "1320-echo31/V05-DE-REVERB-25.wav",
+        "sha256": "91504e7ecc0e2f27e01f43cf3ee7b64a6ba62ddcdd9e27e1a5a89ea9d0589fbf",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.113480548189945,
+        "lufs": -20.197200392579152
+      },
+      {
+        "file": "1320-echo31/V05-DE-REVERB-50.wav",
+        "sha256": "38e44b96e22fa132da3a122af02340108caa2894763f127554cfd47a9a705753",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.3270503610972022,
+        "lufs": -20.197200390975244
+      },
+      {
+        "file": "1320-echo31/V05-DE-REVERB-75.wav",
+        "sha256": "d87a451da5b12b0f3ed6eba349283df9ba2eb31eef7706b77d718d63f195093f",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.6784329015028356,
+        "lufs": -20.197200388324895
+      },
+      {
+        "file": "260-echo31/00-WET-DE-REVERB-0.wav",
+        "sha256": "a586f60122be77e7d0dd15b6f7122d5cecec06c0eebf57c04e2a5592a1d2c0ac",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.785997383491228,
+        "lufs": -22.049342547382206
+      },
+      {
+        "file": "260-echo31/FULL-V04-C25-E50-D40-DR100.wav",
+        "sha256": "852d06116a9ee97aded879baa10d5f6772fe38cba9ee96a4ce32129e30adbb75",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.064540939536272,
+        "lufs": -22.04934256961026
+      },
+      {
+        "file": "260-echo31/FULL-V05-C25-E50-D40-DR100.wav",
+        "sha256": "47cf3390bdc17f248d9be607dc56723e91c3b2e7c71a0c060951064e70e79fa8",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -4.45786383549121,
+        "lufs": -22.049342574227083
+      },
+      {
+        "file": "260-echo31/KNOWN-DRY-REFERENCE.wav",
+        "sha256": "eb9f868adacbcc5e8662ed768157a9e149bf69030632c8d8e2597a112b5ea5ea",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.476367899777314,
+        "lufs": -22.049342574303726
+      },
+      {
+        "file": "260-echo31/REMOVED-FULL-OUTPUT-RAW.wav",
+        "sha256": "a7d5a23c0e847a77c9627df22c6c2dae62365ffa4e085d0a9b1655520052b2b9",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -14.023958319153891,
+        "lufs": -29.559529105832237
+      },
+      {
+        "file": "260-echo31/V04-DE-REVERB-100.wav",
+        "sha256": "47eb1414c815eee90be82f10ae1916661618f5a985f25e77f80fcc377cd9859c",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.783525758113624,
+        "lufs": -22.0493425759763
+      },
+      {
+        "file": "260-echo31/V05-DE-REVERB-100.wav",
+        "sha256": "85c853e222a7978013b030fe9c12270ce0a021b314f658998d93d6b8e517fdd5",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.559789515640554,
+        "lufs": -22.049342563838948
+      },
+      {
+        "file": "260-echo31/V05-DE-REVERB-25.wav",
+        "sha256": "c9ed5a4d4da8cc7fc03f34f53b405fb0a8d9790d83850727de14141ad66070dd",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.156430950149043,
+        "lufs": -22.049342570648324
+      },
+      {
+        "file": "260-echo31/V05-DE-REVERB-50.wav",
+        "sha256": "f9c471c57363019b94deeae15a16a72abab0ee04b4593757a87367341832f103",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.903608501516086,
+        "lufs": -22.049342567949502
+      },
+      {
+        "file": "260-echo31/V05-DE-REVERB-75.wav",
+        "sha256": "1f3fb429a36516aa135a39c21e3668980c0485a0cd8db233bf65f4e71750c362",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.680316232735663,
+        "lufs": -22.049342563565638
+      },
+      {
+        "file": "5639-echo31/00-WET-DE-REVERB-0.wav",
+        "sha256": "7acf1a220fc42c317a92941e2adb432bf8fa8097fdc921e1ab4a701b40c481f9",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.684348723650244,
+        "lufs": -30.439905643947586
+      },
+      {
+        "file": "5639-echo31/FULL-V04-C25-E50-D40-DR100.wav",
+        "sha256": "7ca27bf7586fcbc5ef4fe4098dfd3e49fd830c73c208c84d0d0c0226151ffdc6",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -11.815132532737092,
+        "lufs": -30.439905703097512
+      },
+      {
+        "file": "5639-echo31/FULL-V05-C25-E50-D40-DR100.wav",
+        "sha256": "10097421ad97c3c4f5e357ec8838932f844a0537ec4f51ed0ded3d5d229bdc46",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.94519723569599,
+        "lufs": -30.43990566339801
+      },
+      {
+        "file": "5639-echo31/KNOWN-DRY-REFERENCE.wav",
+        "sha256": "a800299afb0fba4a75a39294e96860c46b09187c3c752b291ed2d77eab684516",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -11.911459837927652,
+        "lufs": -30.439905665867407
+      },
+      {
+        "file": "5639-echo31/REMOVED-FULL-OUTPUT-RAW.wav",
+        "sha256": "16877d048050b9a6e5e7902d04bc2ebe3bc442baf43f2a66319b51ab692800dd",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -19.23026728094532,
+        "lufs": -37.53757659916491
+      },
+      {
+        "file": "5639-echo31/V04-DE-REVERB-100.wav",
+        "sha256": "5345b331cfa7810cc70ac75baf8601b8bff188f06139d2ff95edbd05d9205a15",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.68362957295955,
+        "lufs": -30.439905701163184
+      },
+      {
+        "file": "5639-echo31/V05-DE-REVERB-100.wav",
+        "sha256": "783dc9a9fa7973c86b0ffcdb65d715b0d6b27ca5bed0ae3124ec8b17802abc27",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -11.954257804356507,
+        "lufs": -30.43990564498182
+      },
+      {
+        "file": "5639-echo31/V05-DE-REVERB-25.wav",
+        "sha256": "ad37a06b6f51346e88048357b24eec057655e9d3d720f2b18c12f8768fcc4d7d",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -11.092996755680407,
+        "lufs": -30.439905669321963
+      },
+      {
+        "file": "5639-echo31/V05-DE-REVERB-50.wav",
+        "sha256": "0da4ff0ba504b81effb690785757335780fea03fad1ce4b53df931aad4c42423",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -11.664197863395929,
+        "lufs": -30.439905652309108
+      },
+      {
+        "file": "5639-echo31/V05-DE-REVERB-75.wav",
+        "sha256": "b9a609ce8ea3c49cb56b0afeb04460bc69943afbabac9371dfb4230b2e9b31db",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -12.134737918991199,
+        "lufs": -30.439905683658946
+      },
+      {
+        "file": "6930-echo31/00-WET-DE-REVERB-0.wav",
+        "sha256": "392c1c3845cf03ff39344a1fdcb8b5ad2e82fda973592185dd32769f481e7710",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.530153820586658,
+        "lufs": -24.353186217309265
+      },
+      {
+        "file": "6930-echo31/FULL-V04-C25-E50-D40-DR100.wav",
+        "sha256": "745916e8139943e6a0e5dec99439358c0c64080a30a3a0cfb8635dc955d70dd3",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.169926987811755,
+        "lufs": -24.353186164033243
+      },
+      {
+        "file": "6930-echo31/FULL-V05-C25-E50-D40-DR100.wav",
+        "sha256": "bdfd9428eb0899f9eaefa0b4ba7213d0f3b79136f0ee70c8d007df91e2646b5b",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -4.86078504770979,
+        "lufs": -24.353186167387445
+      },
+      {
+        "file": "6930-echo31/KNOWN-DRY-REFERENCE.wav",
+        "sha256": "a17b1f305a83f854f70d6f62fd4b32a7816d22d99b1435eec8cb13edbdc283bd",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.106563566181887,
+        "lufs": -24.35318618931473
+      },
+      {
+        "file": "6930-echo31/REMOVED-FULL-OUTPUT-RAW.wav",
+        "sha256": "e1f1adc5ca0829dd9e544f5f48b4ddbebb0df133e4bfac21adc5fcf7bccbdb9f",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -13.708067399968886,
+        "lufs": -31.962985306846722
+      },
+      {
+        "file": "6930-echo31/V04-DE-REVERB-100.wav",
+        "sha256": "a6a72ab40ae7b8df492fefd6f9419b5cadc7ddafbc83972a41ef9d970dbfc7e0",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.653871562244959,
+        "lufs": -24.353186195068247
+      },
+      {
+        "file": "6930-echo31/V05-DE-REVERB-100.wav",
+        "sha256": "9c12fcde767b97c6fa939571c217ed8deaae7445458bf0bcc53b1f62abbd79fb",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.114498060636117,
+        "lufs": -24.353186179556637
+      },
+      {
+        "file": "6930-echo31/V05-DE-REVERB-25.wav",
+        "sha256": "6b31560e3ab85e8e378fe2ae31f34bce891517ef61a906f5b57c4e6711c2bda6",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.839978352031761,
+        "lufs": -24.35318619846429
+      },
+      {
+        "file": "6930-echo31/V05-DE-REVERB-50.wav",
+        "sha256": "e638a240b53fbd12c548db8ee533e1f0f81a575e21f30f09ef26a35b977edc09",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.283617288917127,
+        "lufs": -24.353186193868755
+      },
+      {
+        "file": "6930-echo31/V05-DE-REVERB-75.wav",
+        "sha256": "4d01dd4a8874d392bc2b7ab7bf99e8f9d25f1eb51e32814d7b36bf14dcd04876",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.205370450355536,
+        "lufs": -24.353186171949922
+      }
+    ]
+  },
+  {
+    "archive": "Stromvoice-0.5-DEV-Hoervergleich-Echo65.zip",
+    "bytes": 41953739,
+    "files": [
+      {
+        "file": "1320-echo65/00-WET-DE-REVERB-0.wav",
+        "sha256": "f3c485d3ff7b2994ce860229699cbe7a2354c05c5e13d0cce6da9371ad829066",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.0780105799311674,
+        "lufs": -19.73080269263472
+      },
+      {
+        "file": "1320-echo65/FULL-V04-C25-E50-D40-DR100.wav",
+        "sha256": "22c8f56371f80daaca9173b03d806c76ef3f8a6c664f5207c09708535ec6b689",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.8518974276215439,
+        "lufs": -19.73080269324466
+      },
+      {
+        "file": "1320-echo65/FULL-V05-C25-E50-D40-DR100.wav",
+        "sha256": "af8de05c35090d7a41af983696b540d0038b24f9f766d49b193324c1da30d3c7",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.0389029771523735,
+        "lufs": -19.730802678120188
+      },
+      {
+        "file": "1320-echo65/KNOWN-DRY-REFERENCE.wav",
+        "sha256": "502806237258f65a39680b3afe9fe8cb496dad7b971ae844183d9fa75dd4f0aa",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.2587919912576198,
+        "lufs": -19.73080268198366
+      },
+      {
+        "file": "1320-echo65/REMOVED-FULL-OUTPUT-RAW.wav",
+        "sha256": "5617330b6377040f61397585fdc2763421f596bab31302741113461b95f83386",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.561382339490608,
+        "lufs": -27.134389605652967
+      },
+      {
+        "file": "1320-echo65/V04-DE-REVERB-100.wav",
+        "sha256": "feb0325d9f3667195b9c1cb968757a3f3f30ba5d8feecdf4ac6868a0c1f46e0f",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.0763355780899595,
+        "lufs": -19.730802684281358
+      },
+      {
+        "file": "1320-echo65/V05-DE-REVERB-100.wav",
+        "sha256": "4b0477ecf3d6c83c8c20c4ac0ff7fc709b49a405143c7b6a5e7ea8e3c7c9cdd6",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.2523394156484358,
+        "lufs": -19.730802687141026
+      },
+      {
+        "file": "1320-echo65/V05-DE-REVERB-25.wav",
+        "sha256": "c1e4a78124a1944c8422a2a17485c89dc3b12aa1b660ac94be79ae455fe63b39",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -0.9999997091320568,
+        "lufs": -19.730802684377682
+      },
+      {
+        "file": "1320-echo65/V05-DE-REVERB-50.wav",
+        "sha256": "f99ff505e920aa23525087f6ef6247b6680faa260917e4ac7d854bd864796d54",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.0160913357541084,
+        "lufs": -19.73080269858633
+      },
+      {
+        "file": "1320-echo65/V05-DE-REVERB-75.wav",
+        "sha256": "51938b0cd6f9b41c7714cac9a7d654e79a2be68a0d252433e873860b4d55fa1d",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.145807363343511,
+        "lufs": -19.730802696789546
+      },
+      {
+        "file": "260-echo65/00-WET-DE-REVERB-0.wav",
+        "sha256": "6340db59390d600a0bc9e2cb0c37add5a8a4d7477d863479e748c326c96f46bc",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.002835466861357,
+        "lufs": -21.645545478125506
+      },
+      {
+        "file": "260-echo65/FULL-V04-C25-E50-D40-DR100.wav",
+        "sha256": "43a15a7dd5c14f8d3868771ca12d9974b035ed6cc7d51d555e5fdf20dba5f79f",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.342098954787535,
+        "lufs": -21.645545492900393
+      },
+      {
+        "file": "260-echo65/FULL-V05-C25-E50-D40-DR100.wav",
+        "sha256": "686733c74251f6836d6c9a588e31c2153d6abfeefc48d78eb2854bbb3c9c000b",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -4.35805931455206,
+        "lufs": -21.645545505016766
+      },
+      {
+        "file": "260-echo65/KNOWN-DRY-REFERENCE.wav",
+        "sha256": "885afeb22a44a80289e80b7c7f0e9635deae9baa839c8104054287067a27430c",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.072570507477058,
+        "lufs": -21.645545491652843
+      },
+      {
+        "file": "260-echo65/REMOVED-FULL-OUTPUT-RAW.wav",
+        "sha256": "22650d9d328fe46da460a204e370b02cfce59bc9d18f962924fff6f39499820a",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -12.944005859000988,
+        "lufs": -28.43076911259926
+      },
+      {
+        "file": "260-echo65/V04-DE-REVERB-100.wav",
+        "sha256": "5f085a933283589f6017ce9afc6ce8ca8b16c10323eadcc7d007548ffa9590ac",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.998738273499825,
+        "lufs": -21.64554549243666
+      },
+      {
+        "file": "260-echo65/V05-DE-REVERB-100.wav",
+        "sha256": "9be93b846ab1d1012c694e0546b8d72bfc306e1b3de51dce15782a69b6fe407c",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.07320177194101,
+        "lufs": -21.645545494114405
+      },
+      {
+        "file": "260-echo65/V05-DE-REVERB-25.wav",
+        "sha256": "50d4433b1ae4d1110bc5e8015483b80308f479a7baf9d7465e15b83188a4642e",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.302603454798451,
+        "lufs": -21.645545489077314
+      },
+      {
+        "file": "260-echo65/V05-DE-REVERB-50.wav",
+        "sha256": "a5317e6ff463b54ea0cd0a6718f68da8eea60583f8e2b6faf7c27f0977211e67",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.391470299751316,
+        "lufs": -21.64554550086963
+      },
+      {
+        "file": "260-echo65/V05-DE-REVERB-75.wav",
+        "sha256": "12f99a47ddb8cd852c77189699308889ef8b7624dad4fe56a36907a81e4aa21d",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.222416151993322,
+        "lufs": -21.64554549661779
+      },
+      {
+        "file": "5639-echo65/00-WET-DE-REVERB-0.wav",
+        "sha256": "9198112057e78d83596773f0bbe2a87073daf00e8ec2dbae7db57f0fb4c79a66",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -12.789258756355363,
+        "lufs": -30.23247210380118
+      },
+      {
+        "file": "5639-echo65/FULL-V04-C25-E50-D40-DR100.wav",
+        "sha256": "37bfe1166687a380a1f7dfa307dcce69d440cc5c8b58df5368ebec4d8dd70224",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -11.681748525598623,
+        "lufs": -30.23247215894185
+      },
+      {
+        "file": "5639-echo65/FULL-V05-C25-E50-D40-DR100.wav",
+        "sha256": "2095e57066d82f34eb1c35ca73fc41fe4ca9efbfdcc24bc2c2148b2f98be021a",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.641660784523875,
+        "lufs": -30.232472148771794
+      },
+      {
+        "file": "5639-echo65/KNOWN-DRY-REFERENCE.wav",
+        "sha256": "65db45cdb59fcc0e9524b4849628871ad7cfc5abf1ba980aac21a82528cbfc5b",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -11.791412888819835,
+        "lufs": -30.23247214019784
+      },
+      {
+        "file": "5639-echo65/REMOVED-FULL-OUTPUT-RAW.wav",
+        "sha256": "aa0d753bdb11359767035a7645ff2be3803f9e745e50dc898578885635e00b92",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -18.65778928837988,
+        "lufs": -36.91820216733941
+      },
+      {
+        "file": "5639-echo65/V04-DE-REVERB-100.wav",
+        "sha256": "937ab605f6b839955f51d2d44f66a91270eec6ca0a65a6de0510d4ebb01abb32",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -12.787218546819616,
+        "lufs": -30.2324721592778
+      },
+      {
+        "file": "5639-echo65/V05-DE-REVERB-100.wav",
+        "sha256": "9c6ab38afadb1eb22852482eaeaffe815142220413308a082261055ca3f33088",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -11.794810099065828,
+        "lufs": -30.232472148504446
+      },
+      {
+        "file": "5639-echo65/V05-DE-REVERB-25.wav",
+        "sha256": "0964503691090776a0382610a4d0ca63e43747d3b64088ecf34e73b145b419fe",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -12.443136975352804,
+        "lufs": -30.232472149205382
+      },
+      {
+        "file": "5639-echo65/V05-DE-REVERB-50.wav",
+        "sha256": "5532108bc4ea5ed62520ec8689e9690ff30333a5d6165dc1c1b1f908068a8a1b",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -12.104921959107344,
+        "lufs": -30.232472153853614
+      },
+      {
+        "file": "5639-echo65/V05-DE-REVERB-75.wav",
+        "sha256": "47ef323ecc0f5b45dc19cc1dcc6da651cc6d13351a90e968afe5ab45b06d817f",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -11.882212223599248,
+        "lufs": -30.232472151294584
+      },
+      {
+        "file": "6930-echo65/00-WET-DE-REVERB-0.wav",
+        "sha256": "f29e09143c407cd51bf68e68628d4e773a78319ba8b676833328b96de8410bba",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.8689033563294855,
+        "lufs": -24.337335939572526
+      },
+      {
+        "file": "6930-echo65/FULL-V04-C25-E50-D40-DR100.wav",
+        "sha256": "ea7dfd48bf7f4ebb699780ec1e72eb32594c8086c1e08efd4c4d2085ac41e7fb",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.1581596377450953,
+        "lufs": -24.337335920742657
+      },
+      {
+        "file": "6930-echo65/FULL-V05-C25-E50-D40-DR100.wav",
+        "sha256": "c4a7ab983f4c0fd375b405cf2adcf741f80aae7ccb933565218c177d850b4f59",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -4.979657116404774,
+        "lufs": -24.33733590718165
+      },
+      {
+        "file": "6930-echo65/KNOWN-DRY-REFERENCE.wav",
+        "sha256": "542eefc7638b782b2d55425ed492874492c0d94d2766a977c8c50873f810a3ea",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.0907789186166035,
+        "lufs": -24.33733591200588
+      },
+      {
+        "file": "6930-echo65/REMOVED-FULL-OUTPUT-RAW.wav",
+        "sha256": "8264670fe7cecaaa8e907652360506c903e8af02b75f02195f4f2fe4ff521caf",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -14.151441004921734,
+        "lufs": -32.38593326897991
+      },
+      {
+        "file": "6930-echo65/V04-DE-REVERB-100.wav",
+        "sha256": "a74ab3992a9077adff89bf341e5c03e1c895e683f5ec179261fc2de83204174a",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.865129823902488,
+        "lufs": -24.33733590989056
+      },
+      {
+        "file": "6930-echo65/V05-DE-REVERB-100.wav",
+        "sha256": "ddcba4810293e675a88daae9d3d44f497f8a776860ff945e566b8065c31a2e8c",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.113985196214332,
+        "lufs": -24.337335888627592
+      },
+      {
+        "file": "6930-echo65/V05-DE-REVERB-25.wav",
+        "sha256": "5d95e7ef0ddf19093a94c8e3c5be62b971a12df03a38afb9be0c45a64f5e11d1",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.706777017453012,
+        "lufs": -24.33733592275902
+      },
+      {
+        "file": "6930-echo65/V05-DE-REVERB-50.wav",
+        "sha256": "90f3e3448abb4cffa10a47f7169afba50436f354afcf34567581a40ce9f3a094",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.4833916562393075,
+        "lufs": -24.337335926050415
+      },
+      {
+        "file": "6930-echo65/V05-DE-REVERB-75.wav",
+        "sha256": "d10286a035064a56ece9dc00e1806148a50b25bb832d5e2e5ecb79707e2ef160",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.281756165270352,
+        "lufs": -24.33733591787823
+      }
+    ]
+  },
+  {
+    "archive": "Stromvoice-0.5-DEV-Hoervergleich-DeEsser.zip",
+    "bytes": 75156479,
+    "files": [
+      {
+        "file": "1320/BOTH-100.wav",
+        "sha256": "01d7e82c158f0621e5a455aeca8dc5c385b767fa46c202bb10a5e5d80be4a8fa",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.010763996898394,
+        "lufs": -23.57229296288496
+      },
+      {
+        "file": "1320/BOTH-25.wav",
+        "sha256": "bcf7c6e195022efc5a8c76f2f4b6f74723526b0c73b77ace59bc9675aa3b3af8",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.131451040875508,
+        "lufs": -23.572292957898622
+      },
+      {
+        "file": "1320/BOTH-50.wav",
+        "sha256": "8f3656f2948e6a04ec80025ce5c29e1de3c6a78aa66d8acf104162f2addccb5a",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.016216151115668,
+        "lufs": -23.572292945799585
+      },
+      {
+        "file": "1320/BOTH-75.wav",
+        "sha256": "112da9c56d920ecbb785c3ccb097a44c383e0523e960246f62c5322b7c00e2f1",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.99198509940396,
+        "lufs": -23.57229298101253
+      },
+      {
+        "file": "1320/DEESS-100.wav",
+        "sha256": "85be4e3d0d51291e94eb8db9787a3afb7061e07147fe15220c3ea45e370b5431",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.787908545711497,
+        "lufs": -23.572292959307106
+      },
+      {
+        "file": "1320/DEESS-25.wav",
+        "sha256": "937dca2951d6b98dd89fa2b0de2fa9e194eb0490da171a8445480bbc5f188df3",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.824446024907724,
+        "lufs": -23.572292966264314
+      },
+      {
+        "file": "1320/DEESS-50.wav",
+        "sha256": "6a17fcd52d6dbbd6e5d37dd25dce0d5d90f5d6f4a4264a47b33afbf90a5aaf49",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.805640485805201,
+        "lufs": -23.57229295571464
+      },
+      {
+        "file": "1320/DEESS-75.wav",
+        "sha256": "3b8c3fb215af7aca1d408944553e6d5820ca16787e39247111b9047bd55415ab",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.795023396950606,
+        "lufs": -23.57229297342135
+      },
+      {
+        "file": "1320/ENHANCE-0.wav",
+        "sha256": "a44cc73741a2d5d4b90a82d082b4efca5bcf3761007082e5779143e1b9f007c1",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.927222917912488,
+        "lufs": -23.57229289582906
+      },
+      {
+        "file": "1320/EQ-100.wav",
+        "sha256": "24657e47713fa0bf999bb5851bd175b3cae43c394f49906c510cc5534199b047",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.3446985923489,
+        "lufs": -23.57229299020995
+      },
+      {
+        "file": "1320/EQ-25.wav",
+        "sha256": "88ca8d61d940f5f65b135fc683f1833ed8212a7eacc9c10cb2dff0f872bbeb08",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.272575625944755,
+        "lufs": -23.57229300090717
+      },
+      {
+        "file": "1320/EQ-50.wav",
+        "sha256": "d61d1925d7c4f2f15f0543e94e72ea7660ded244f6f44ea7037e4c9f5ab98236",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.222756799564735,
+        "lufs": -23.57229296085178
+      },
+      {
+        "file": "1320/EQ-75.wav",
+        "sha256": "26f5cae96eb44a63e28d4da82564357d06e010db8e2d1b5222f798c65b3b4ebb",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.261771925614168,
+        "lufs": -23.572292971194305
+      },
+      {
+        "file": "1320/REMOVED-DEESS-100.wav",
+        "sha256": "54ec830ea76fbf12d9c41f67f62cc1286fc142cbe688ecdcb43636da85326513",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -14.234480583092562,
+        "lufs": -35.30803206375957
+      },
+      {
+        "file": "1320/V04-BOTH-100.wav",
+        "sha256": "1454514ecf4a19282a40a2b3ac5e8fff2158c20f2b2fad9f58cb9288c6e047f4",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.218080231675625,
+        "lufs": -23.572292902881085
+      },
+      {
+        "file": "1320/V04-BOTH-25.wav",
+        "sha256": "ab43ee8ef28b539f3d9898b98eb81ca7937de5fd3f90b8f83ed81498b88f6b6d",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.229772369931766,
+        "lufs": -23.572292905881124
+      },
+      {
+        "file": "1320/V04-BOTH-50.wav",
+        "sha256": "6cecad1b7cca50d882dbda9fb702a339f82fb2d2842468860425c9f07ab284a2",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.142424238249781,
+        "lufs": -23.572292905324144
+      },
+      {
+        "file": "1320/V04-BOTH-75.wav",
+        "sha256": "fc6bca4ffbd5d2ea615fb546c80afd787c489a638a94f4482f205adc82c89896",
+        "sample_rate": 48000,
+        "samples": 120000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.143659029002956,
+        "lufs": -23.572292906017488
+      },
+      {
+        "file": "260/BOTH-100.wav",
+        "sha256": "8412f12c0593c50885ee31b85c35052182baf5206736a64686fd074ab0e4b386",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -4.8101725984126,
+        "lufs": -24.396013552025686
+      },
+      {
+        "file": "260/BOTH-25.wav",
+        "sha256": "ae77f48ef0117e7aa88725ff1084e023991367ce88eeefd5f29e9099cf03208e",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.825865031470231,
+        "lufs": -24.396013538048532
+      },
+      {
+        "file": "260/BOTH-50.wav",
+        "sha256": "b1e883c056d8a6dea036fdd1a6f037d90f5237613e97828830ecb8b83732a62c",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.800672553936716,
+        "lufs": -24.396013538328315
+      },
+      {
+        "file": "260/BOTH-75.wav",
+        "sha256": "89376e7a6afae6a7fcc9492892e00a545cf59125eda940a5d27963ad93c4d4d4",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.2517883372417025,
+        "lufs": -24.396013550691286
+      },
+      {
+        "file": "260/DEESS-100.wav",
+        "sha256": "9184e409a67203ea7879dbfac54dc6f0d61b0650ce957a23db9d0a16e902cf47",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.7800618151218055,
+        "lufs": -24.39601353256099
+      },
+      {
+        "file": "260/DEESS-25.wav",
+        "sha256": "e6d84f77adc3aeaea528fb0363da320cf9e0b1a229f7fedcf8c53516c991a03f",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.809072035661372,
+        "lufs": -24.396013531072317
+      },
+      {
+        "file": "260/DEESS-50.wav",
+        "sha256": "c156eb87bad5cb169f88350f5950c8aa80c42666f6e4d2facaf11e934d4fab2e",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.793211143395876,
+        "lufs": -24.39601354479502
+      },
+      {
+        "file": "260/DEESS-75.wav",
+        "sha256": "eb16d004cf3f6e445bf1c87d2533d3f4ed6e5d0e36c4ad4c4a3c7577d512871d",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.770507130813247,
+        "lufs": -24.39601354019016
+      },
+      {
+        "file": "260/ENHANCE-0.wav",
+        "sha256": "a9d4b26a122987fc7421e290c6819899aa25651d9ed2a8e6c8ae82a7932f0594",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.938618867786182,
+        "lufs": -24.39601348242209
+      },
+      {
+        "file": "260/EQ-100.wav",
+        "sha256": "514b995533eca11f409d40e92a2227c77eb7ceb05b013f8b24685b11b1b4c367",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.304076144761547,
+        "lufs": -24.396013541264896
+      },
+      {
+        "file": "260/EQ-25.wav",
+        "sha256": "6a4bd6d3c242399601e110b46c23d9798d44365d9a41107c3d2c8e7e6211b606",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.0437832348917775,
+        "lufs": -24.396013539243754
+      },
+      {
+        "file": "260/EQ-50.wav",
+        "sha256": "64f07e667ac3d3e91e2a4ddbd173463a7dbfbfe92fe0c73cdcd0af17e061e924",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.140406726868393,
+        "lufs": -24.396013540453538
+      },
+      {
+        "file": "260/EQ-75.wav",
+        "sha256": "16d62688f55aea3ba1f8124f72c7c733d8a2d202dadf5119e05c678ddc543420",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.705085190628405,
+        "lufs": -24.396013541004457
+      },
+      {
+        "file": "260/REMOVED-DEESS-100.wav",
+        "sha256": "b4d9ede0cae259cf643a7d90ac8be3c63679a6303b636603b93d9c3605676537",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -11.890898828012347,
+        "lufs": -32.234947850868274
+      },
+      {
+        "file": "260/V04-BOTH-100.wav",
+        "sha256": "a27f4285df934aaedcfee82a9f37105269b18d30df197132001150cd843b02d1",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.248886877989522,
+        "lufs": -24.39601347958744
+      },
+      {
+        "file": "260/V04-BOTH-25.wav",
+        "sha256": "227d9098602b69cef97d1e4e2f96c407cd517f86577f2e42f574a23e705ce0e2",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.955249258110625,
+        "lufs": -24.396013493566826
+      },
+      {
+        "file": "260/V04-BOTH-50.wav",
+        "sha256": "bb4c926f7ec280f6a4412eaa3f93e046d854c08a7b6adcc308dd4af1eb88868d",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.960703827572257,
+        "lufs": -24.396013483953144
+      },
+      {
+        "file": "260/V04-BOTH-75.wav",
+        "sha256": "8240b57272989c55117849b142125ab1d15b93952949dea78a949226ba996b50",
+        "sample_rate": 48000,
+        "samples": 889920,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.609641539169349,
+        "lufs": -24.39601348711579
+      },
+      {
+        "file": "5639/BOTH-100.wav",
+        "sha256": "a35d63740019d028b23ca858943a648bf33fc953967f32b18009bd4613d489ea",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.1332001129017,
+        "lufs": -31.086742893231058
+      },
+      {
+        "file": "5639/BOTH-25.wav",
+        "sha256": "5bee5c2ab6c68595160172c884d2c456ed8087f008477846f0eb73833592031e",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.286512248196976,
+        "lufs": -31.086742904419363
+      },
+      {
+        "file": "5639/BOTH-50.wav",
+        "sha256": "1535d11a970eff9b442517fadc978956b95a511836dbaf76e88fd5abf36458e1",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.256352100013064,
+        "lufs": -31.086742920170213
+      },
+      {
+        "file": "5639/BOTH-75.wav",
+        "sha256": "3b08d44948952afb3773e49a32864461be245a7934c75b6f0278c9029cdce7b7",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.336636886263626,
+        "lufs": -31.08674288738674
+      },
+      {
+        "file": "5639/DEESS-100.wav",
+        "sha256": "a9b36e51654109b7017aef5d469f506f53a95f089b7c482c506740f33f5b1a05",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.16000947523022,
+        "lufs": -31.086742874879373
+      },
+      {
+        "file": "5639/DEESS-25.wav",
+        "sha256": "2f8e154def6946824938dfcb70b342b9d2e7a80a01bab49009c7c0bbc9b037b9",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.329929185651041,
+        "lufs": -31.086742873205235
+      },
+      {
+        "file": "5639/DEESS-50.wav",
+        "sha256": "2bd57eaeb79fb648d3d622de8ef781668e16e5e328ed22d01d96d3cd008bb520",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.243938520210177,
+        "lufs": -31.08674288054414
+      },
+      {
+        "file": "5639/DEESS-75.wav",
+        "sha256": "45e8dba9f80b5e0e6fb092089550f6f4bd5b77dde3ea1e6a2d4303c6fcc1d267",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.194144521011223,
+        "lufs": -31.086742899080658
+      },
+      {
+        "file": "5639/ENHANCE-0.wav",
+        "sha256": "30caaf35a87512498dc956080657320f81d74e1be3240d9e5087941b396e29f7",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.735988518554233,
+        "lufs": -31.086742843856097
+      },
+      {
+        "file": "5639/EQ-100.wav",
+        "sha256": "3beb71299b1e37a94b18770dd468fff774985001c491104bbf3eb1aef7c75e73",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.853619096870228,
+        "lufs": -31.08674287176659
+      },
+      {
+        "file": "5639/EQ-25.wav",
+        "sha256": "c1ed984af14198af55d7ffad2cda01706749fe065d766ba6ebe42fa36c44ac41",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.733266841381235,
+        "lufs": -31.08674289338567
+      },
+      {
+        "file": "5639/EQ-50.wav",
+        "sha256": "1f4475b8369545c2acda8842e1e8c750622cf12f2d1f699a452479703ef8d1c8",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.830054455533624,
+        "lufs": -31.086742869450855
+      },
+      {
+        "file": "5639/EQ-75.wav",
+        "sha256": "50e8cdf792b2565ba79a3164ed46886597f1af014c12eac7234934408158335f",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.994958212401727,
+        "lufs": -31.08674290103316
+      },
+      {
+        "file": "5639/REMOVED-DEESS-100.wav",
+        "sha256": "7e6e04b79c87ba533e3f70bda6ac962805feafcb5b3ffa189c47cf94785dd042",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -17.846873113724296,
+        "lufs": -36.70901517618713
+      },
+      {
+        "file": "5639/V04-BOTH-100.wav",
+        "sha256": "633f909245e42591628439228be8f2bb9ae666b506d6a2a825275c183e8789d1",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.439726831324913,
+        "lufs": -31.086742835576665
+      },
+      {
+        "file": "5639/V04-BOTH-25.wav",
+        "sha256": "4d6ae16fb5e5c554513098c8eb20e43e5b3101a432c22ae7e4f31f0d7b0d7976",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.551810202355508,
+        "lufs": -31.086742854590536
+      },
+      {
+        "file": "5639/V04-BOTH-50.wav",
+        "sha256": "5d63f4e50edaa26f3ee9722b4a0081aa515fb4ac7efb6a8763bbf46aaa466719",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.541824560688813,
+        "lufs": -31.0867428479748
+      },
+      {
+        "file": "5639/V04-BOTH-75.wav",
+        "sha256": "7a0f988089a741440190fb4d1bbd094122dd329d9a698dc977b287a8bdb46a45",
+        "sample_rate": 48000,
+        "samples": 492962,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.633062358586296,
+        "lufs": -31.086742839215674
+      },
+      {
+        "file": "6930/BOTH-100.wav",
+        "sha256": "17a46a7533a3954dd41a4d2ad3e79904500d9db2c9246c23d43ae5b8887ad806",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.6592310770053975,
+        "lufs": -21.075850084776913
+      },
+      {
+        "file": "6930/BOTH-25.wav",
+        "sha256": "a06c182e091db4ad9f6fcc6db36c22751308c47944885b1bafdefa88d3aa995c",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -2.539765610888513,
+        "lufs": -21.075850082273877
+      },
+      {
+        "file": "6930/BOTH-50.wav",
+        "sha256": "f3154a0259f09fe04d8c3189cdfa9aa1b2fd17b415ae12d1a42ab3ca6149afd4",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -2.101445246466924,
+        "lufs": -21.07585009351374
+      },
+      {
+        "file": "6930/BOTH-75.wav",
+        "sha256": "5ae1789c7fe6069f87772b84bc22f0040fcb5b15afe882797b15955c6a5958e2",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.8343879852417437,
+        "lufs": -21.075850066309588
+      },
+      {
+        "file": "6930/DEESS-100.wav",
+        "sha256": "7ee63468ed7e77bea635fdd30febea797238ab118b7fc2b3c599850232e26936",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.6784969660601436,
+        "lufs": -21.075850074733086
+      },
+      {
+        "file": "6930/DEESS-25.wav",
+        "sha256": "55dfd415d2634c1d524b3c787e99731616996af2122ac43c6ccbd87986740766",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -2.5928026704225067,
+        "lufs": -21.075850127722788
+      },
+      {
+        "file": "6930/DEESS-50.wav",
+        "sha256": "c0d20e5e547fb14f11d53e091668fb28bcf119b824fb1a550309b507b9fa8275",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -2.1682601676206046,
+        "lufs": -21.07585006652393
+      },
+      {
+        "file": "6930/DEESS-75.wav",
+        "sha256": "c713c204ccf3fe206545c5b8eaa476b8929357f74152c020dcbd75e6f418ec93",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.8883621111935656,
+        "lufs": -21.075850120291314
+      },
+      {
+        "file": "6930/ENHANCE-0.wav",
+        "sha256": "c28e6f55a8c376eab9b4adae10485ce060f5ec4aebd64b7d96bab53cb81a2d34",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -4.454335583814311,
+        "lufs": -21.075850061567255
+      },
+      {
+        "file": "6930/EQ-100.wav",
+        "sha256": "aa22ce8fc91256533a54286b53d29b131297c2c71bb416260d6f224dd93fef34",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -4.485817025371962,
+        "lufs": -21.07585008743287
+      },
+      {
+        "file": "6930/EQ-25.wav",
+        "sha256": "58eafd804049f60dfba0a28b0cfa2a2acb358ccf0f80b4c86949b033a2cf17a3",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -4.422290739600682,
+        "lufs": -21.075850057940954
+      },
+      {
+        "file": "6930/EQ-50.wav",
+        "sha256": "d1bb5edd52462911022094c2c58ad19220b3759e3b2574165fce5c1d40b5877f",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -4.430100329542482,
+        "lufs": -21.075850111057626
+      },
+      {
+        "file": "6930/EQ-75.wav",
+        "sha256": "d6843860e9c2a7fbcf79c244d9890c07ab33e0fd31d1cdf6e2fe10ae6046dcc5",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -4.4612481526362755,
+        "lufs": -21.07585007813562
+      },
+      {
+        "file": "6930/REMOVED-DEESS-100.wav",
+        "sha256": "496e79997f07d1d24f81805d6be401b27989268f5d5cc942b842a47facdf9529",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.225805985913596,
+        "lufs": -20.879173596215715
+      },
+      {
+        "file": "6930/V04-BOTH-100.wav",
+        "sha256": "b0ebd4a547b2398a9ebfdd2452841a93d91924bd42251c483dcff30d05254861",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.882239962785077,
+        "lufs": -21.075850065443433
+      },
+      {
+        "file": "6930/V04-BOTH-25.wav",
+        "sha256": "34f9808049d86c5304f881486ecd32dc8bd25b0b07033fbcaeafd27c7430fef5",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -4.113584999330354,
+        "lufs": -21.075850090850597
+      },
+      {
+        "file": "6930/V04-BOTH-50.wav",
+        "sha256": "05e6be974849da1962be556784ae48372fa91651592833882800d3959ac4b6ef",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.9639924734210026,
+        "lufs": -21.075850092881716
+      },
+      {
+        "file": "6930/V04-BOTH-75.wav",
+        "sha256": "5433d321b4a66acb006136f073bba05d0389946c05e2c0bd4c75c42720468b16",
+        "sample_rate": 48000,
+        "samples": 82560,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.8984154844487584,
+        "lufs": -21.075850079521256
+      }
+    ]
+  },
+  {
+    "archive": "Stromvoice-0.5-DEV-Hoervergleich-Clean.zip",
+    "bytes": 55990304,
+    "files": [
+      {
+        "file": "1320/INPUT-RAW.wav",
+        "sha256": "a0e7ec61e0014879cb875b89d01f8c37f2ba777c909462090181b1d169a30d8f",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.563786548317986,
+        "lufs": -23.076116815831263
+      },
+      {
+        "file": "1320/REMOVED-V05-C100-RAW.wav",
+        "sha256": "2f80965530469af3fd4b914a7162df720eea006fc92c68ccd5b25a2810dc9927",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -37.26120083532031,
+        "lufs": -53.155926684679365
+      },
+      {
+        "file": "1320/V04-CLEAN-0.wav",
+        "sha256": "14093dff73fa05074045e02dc4b1b99514cc952149b98e903e69eee5482ca105",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.7710105196012984,
+        "lufs": -23.26725824519376
+      },
+      {
+        "file": "1320/V04-CLEAN-100.wav",
+        "sha256": "aedf3c2107c6679f2888fc244ef9478994d545b1db12eaee3c7f6d6f1ad19973",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.8309830091292154,
+        "lufs": -23.267258127938607
+      },
+      {
+        "file": "1320/V04-CLEAN-25.wav",
+        "sha256": "1e8cd681e23e3dd0e1cc630eaee7c2f11edf35fce518ba55fc78a79e3d9a6d8b",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.7708075300989345,
+        "lufs": -23.267258123644396
+      },
+      {
+        "file": "1320/V04-CLEAN-50.wav",
+        "sha256": "9da7053478ca47a6a7e92bc28720b80c5dc8565c73cf201515b9342d2c50f4cc",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.770786751913584,
+        "lufs": -23.26725812688667
+      },
+      {
+        "file": "1320/V04-CLEAN-75.wav",
+        "sha256": "50f2edf764dc779dfac2e88292ce7a2430192bd9d63372d9bba332367129c48d",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.8309830091292154,
+        "lufs": -23.267258127342846
+      },
+      {
+        "file": "1320/V05-CLEAN-0.wav",
+        "sha256": "14093dff73fa05074045e02dc4b1b99514cc952149b98e903e69eee5482ca105",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.7710105196012984,
+        "lufs": -23.26725824519376
+      },
+      {
+        "file": "1320/V05-CLEAN-100.wav",
+        "sha256": "7d424dd6416c68c8cce061dc73834f4415a96ae6b30a6596cf8b7c3a72c2d15e",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.8309089754150283,
+        "lufs": -23.267258116236082
+      },
+      {
+        "file": "1320/V05-CLEAN-25.wav",
+        "sha256": "8a243ccfdadd5f4e73b200d20734f1dfcde4481fca740d2e220138e93f8d4e49",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.7707739653626895,
+        "lufs": -23.267258119525113
+      },
+      {
+        "file": "1320/V05-CLEAN-50.wav",
+        "sha256": "b4708bb4cb3d8a0b872138c8457db08f34a56feccaecad7443e5c3cb2114b3c6",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.770735605822943,
+        "lufs": -23.26725813468276
+      },
+      {
+        "file": "1320/V05-CLEAN-75.wav",
+        "sha256": "c5f743bb147d8d0770cf6d6551b8b00e9890499582f2099a10cca71885df6784",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.830920241374307,
+        "lufs": -23.267258134147816
+      },
+      {
+        "file": "260/INPUT-RAW.wav",
+        "sha256": "3c32722595bd080dfbdce2b2148f3acfd61fc84d106040a60f4b29884b94fc64",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.722319350599202,
+        "lufs": -22.75164379874219
+      },
+      {
+        "file": "260/REMOVED-V05-C100-RAW.wav",
+        "sha256": "69551f7800637e3a49eb95a80fb3560694ca06e1a77a2a92b07087daf7cd3ffb",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -38.57400092825432,
+        "lufs": -55.30635095287129
+      },
+      {
+        "file": "260/V04-CLEAN-0.wav",
+        "sha256": "d0a0febd3fa27dda111acd29e907210e5b866cb7008058829271a203a18ca7b0",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.446532831572338,
+        "lufs": -22.756869029860034
+      },
+      {
+        "file": "260/V04-CLEAN-100.wav",
+        "sha256": "cdd559f348a5113295efe444ca2516fec4d1081737ec7dd523ae1ad7568670be",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.514042056991773,
+        "lufs": -22.75686905881748
+      },
+      {
+        "file": "260/V04-CLEAN-25.wav",
+        "sha256": "7ecef8f9ff7d500b4ccbfef23bd55be693946581c81412bdacfcc05d5ae35af5",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.446365361353941,
+        "lufs": -22.756869055847588
+      },
+      {
+        "file": "260/V04-CLEAN-50.wav",
+        "sha256": "6b913dbbc1ec39d0149386d2c04ec1b2f03ede96c94d1286049b498d6e858ec3",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.446341437300612,
+        "lufs": -22.75686907265467
+      },
+      {
+        "file": "260/V04-CLEAN-75.wav",
+        "sha256": "1a405f8199e69b4b728980a05a8a9b0f41dcd8669a2412c638c940affa2ce492",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.5140464408511525,
+        "lufs": -22.756869061636284
+      },
+      {
+        "file": "260/V05-CLEAN-0.wav",
+        "sha256": "d0a0febd3fa27dda111acd29e907210e5b866cb7008058829271a203a18ca7b0",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.446532831572338,
+        "lufs": -22.756869029860034
+      },
+      {
+        "file": "260/V05-CLEAN-100.wav",
+        "sha256": "96aad40991984661b040156936625c5cd5ff10b1eb9c2028306b21fe82768e0f",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.513976299366603,
+        "lufs": -22.756869062608708
+      },
+      {
+        "file": "260/V05-CLEAN-25.wav",
+        "sha256": "3b6aa6ef2affeace4a6691cea87adbb4bd11ad3e21b4e709514e73980d7ac2c9",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.446332737661193,
+        "lufs": -22.756869065227498
+      },
+      {
+        "file": "260/V05-CLEAN-50.wav",
+        "sha256": "ef4023925113b2f6f2247cdf81d9bae8dd41a55280f090e79f8b1292271cab94",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.514009178116959,
+        "lufs": -22.756869066981814
+      },
+      {
+        "file": "260/V05-CLEAN-75.wav",
+        "sha256": "90bd5a0d9829b61f259311daba5028c815edbcbcc165e65f53c2101ed9a11aaa",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.513991642767948,
+        "lufs": -22.756869054602205
+      },
+      {
+        "file": "5639/INPUT-RAW.wav",
+        "sha256": "d0b9e3e7697a1a6cb877540a94ade7b516fbfd281438d01f7265ef988d46cf8d",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -9.324744275364127,
+        "lufs": -29.13205741604534
+      },
+      {
+        "file": "5639/REMOVED-V05-C100-RAW.wav",
+        "sha256": "b293d57a10688e67b5c0cc5c9dfe4ce95a9d85adb56ac14e915d1fea84675b6e",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -46.156479632060254,
+        "lufs": -63.559797445806055
+      },
+      {
+        "file": "5639/V04-CLEAN-0.wav",
+        "sha256": "2933509feebb460e2eab389fdef0b689cf376f751b122b429e688c00bd627e91",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.68140549184241,
+        "lufs": -29.147117839840593
+      },
+      {
+        "file": "5639/V04-CLEAN-100.wav",
+        "sha256": "165ce0cc8e9db6712a0806f107436d724fcc1512778b5dff42d7c49245093985",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.681281713613773,
+        "lufs": -29.14711789794447
+      },
+      {
+        "file": "5639/V04-CLEAN-25.wav",
+        "sha256": "e1f41f899296f69dc6adc50a44c8a03bd51303d651148ea37ffd533d14f9214e",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.681318284270464,
+        "lufs": -29.147117853589315
+      },
+      {
+        "file": "5639/V04-CLEAN-50.wav",
+        "sha256": "54bfa67a4e4bb54043996ba5a120bf22502ccbab6f9efee16f676f85b0b5f1e9",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.681301405486703,
+        "lufs": -29.147117885252076
+      },
+      {
+        "file": "5639/V04-CLEAN-75.wav",
+        "sha256": "b0bf1a362940f0a8e42375e55f3c3ec884cc1b5679e7f81e09806e7d576e107e",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.681290152982418,
+        "lufs": -29.14711786331713
+      },
+      {
+        "file": "5639/V05-CLEAN-0.wav",
+        "sha256": "2933509feebb460e2eab389fdef0b689cf376f751b122b429e688c00bd627e91",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.68140549184241,
+        "lufs": -29.147117839840593
+      },
+      {
+        "file": "5639/V05-CLEAN-100.wav",
+        "sha256": "8fa3418c6b1679aa9f512fe1184e6af75fee485c10838ca0415ed2aeb197cc7b",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.681138245601334,
+        "lufs": -29.147117868520112
+      },
+      {
+        "file": "5639/V05-CLEAN-25.wav",
+        "sha256": "4035edcbb1027ff7c7f30eabc3dd5785ebaa0af6a5b9e64e9060af09d09e1006",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.681200133472927,
+        "lufs": -29.147117862748356
+      },
+      {
+        "file": "5639/V05-CLEAN-50.wav",
+        "sha256": "a014927d2ec8e06d5b0c556b78cd8ec3d4db3ed3b1044c3b8fadfef4d8bec625",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.681163563313689,
+        "lufs": -29.147117883723237
+      },
+      {
+        "file": "5639/V05-CLEAN-75.wav",
+        "sha256": "05fa68438651f63c5c5912ba1e6f4cba593453ed085b477340cd1aa77b3d046c",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.681146684830585,
+        "lufs": -29.14711788627966
+      },
+      {
+        "file": "6930/INPUT-RAW.wav",
+        "sha256": "24362908bac6563fd6b2f9a54767432cc1dc7c3a488a88bac98abe030cfa2633",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.366613934087097,
+        "lufs": -28.799306981707627
+      },
+      {
+        "file": "6930/REMOVED-V05-C100-RAW.wav",
+        "sha256": "572bf9f6cdde5652f2099367426073cf60dd811ed01d9707f4b486ceccbdd7c8",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -31.135892257472307,
+        "lufs": -60.769031571445865
+      },
+      {
+        "file": "6930/V04-CLEAN-0.wav",
+        "sha256": "9b1b823500a58289eef806c1c62be491a34f90d7f19271d07b0e7fa51c735ef7",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.982215018096954,
+        "lufs": -28.80875567576001
+      },
+      {
+        "file": "6930/V04-CLEAN-100.wav",
+        "sha256": "4b3ada116d37fdb4a41bbb09ab9326b41c152c4a3cac2751e68f4c7f218982b9",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.982189062291598,
+        "lufs": -28.80875567021103
+      },
+      {
+        "file": "6930/V04-CLEAN-25.wav",
+        "sha256": "c75d43a7222cb134f5c0af695647262518dce6f38ee6ff1f14180e5961c6bae1",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.982204635765504,
+        "lufs": -28.808755638039216
+      },
+      {
+        "file": "6930/V04-CLEAN-50.wav",
+        "sha256": "63a136bb568171b33f9de80a2412bdb9b78b3d8e6d7f6b11da8358557dd5eb17",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.982199444604433,
+        "lufs": -28.808755641281437
+      },
+      {
+        "file": "6930/V04-CLEAN-75.wav",
+        "sha256": "c746e7ffe27912e4aadbb879af00e999c0780182438bf7734c6e7cb5c82b9fd6",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.982194253446464,
+        "lufs": -28.808755662176033
+      },
+      {
+        "file": "6930/V05-CLEAN-0.wav",
+        "sha256": "9b1b823500a58289eef806c1c62be491a34f90d7f19271d07b0e7fa51c735ef7",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.982215018096954,
+        "lufs": -28.80875567576001
+      },
+      {
+        "file": "6930/V05-CLEAN-100.wav",
+        "sha256": "cefa2c3dbf79ee6b7ecaba91013dd33c5dad9423623306643579b7d0321e6d1c",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.044226334013393,
+        "lufs": -28.80875563305506
+      },
+      {
+        "file": "6930/V05-CLEAN-25.wav",
+        "sha256": "35dbb2ecda623e6a790ff02831cc59463e780b90ccd9eefbaea25f6ec872f7a6",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.982116386449233,
+        "lufs": -28.80875566757514
+      },
+      {
+        "file": "6930/V05-CLEAN-50.wav",
+        "sha256": "9f9188d3436f241cb35129066804c9d3982d78c8b2410d07094869b92a6de8d0",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.04425247586692,
+        "lufs": -28.808755640072267
+      },
+      {
+        "file": "6930/V05-CLEAN-75.wav",
+        "sha256": "43442261bd01416a0451ba38c81c45c7517c7b81ff3c00005df9392a30dd59ea",
+        "sample_rate": 48000,
+        "samples": 480000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.044236790745362,
+        "lufs": -28.80875564972396
+      }
+    ]
+  },
+  {
+    "archive": "Stromvoice-0.5-DEV-Hoervergleich-Voice.zip",
+    "bytes": 61325982,
+    "files": [
+      {
+        "file": "1320/VOICE/01-ALL-MACROS-0-MATCHED.wav",
+        "sha256": "246c9dd15a38b50bb9e77ae4b988c4acfc7ea9d3bd16d50be45f330fc3a59362",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.390063462890431,
+        "lufs": -23.531936371352725
+      },
+      {
+        "file": "1320/VOICE/02-ENHANCE-25-MATCHED.wav",
+        "sha256": "c6856e2d274b0b5f440b4943e431adc17ab0f6a73240a952ec3c703c81294213",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.27242028349022,
+        "lufs": -23.53193636482423
+      },
+      {
+        "file": "1320/VOICE/03-ENHANCE-50-MATCHED.wav",
+        "sha256": "87dfd392ceadc8e5934e6ec8f8ef03df1c0dccba43673f176536ab5ade1cdfde",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.305132375883904,
+        "lufs": -23.53193636378948
+      },
+      {
+        "file": "1320/VOICE/04-ENHANCE-75-MATCHED.wav",
+        "sha256": "04ce525b2cf6696b6d827f71e6c9a4a70c260e32f529d8b226a9f7a9518032a0",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.4334277209438016,
+        "lufs": -23.53193636719859
+      },
+      {
+        "file": "1320/VOICE/05-ENHANCE-100-MATCHED.wav",
+        "sha256": "3cd42434f2238a2e34495484cdd60e4819c8ee98a113e162b019942cfce246b9",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.499760235015146,
+        "lufs": -23.53193637232849
+      },
+      {
+        "file": "1320/VOICE/06-DYNAMICS-25-MATCHED.wav",
+        "sha256": "9c3a9b9efca8a5a80f1617f553bd0006581bd72aeb48715bc7309d5e54a022c9",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.214960629587169,
+        "lufs": -23.531936375867335
+      },
+      {
+        "file": "1320/VOICE/07-DYNAMICS-50-MATCHED.wav",
+        "sha256": "3bd5e965aded404f71d10603c169eae3fd9cb80916464113d8b9a95b77ebeab3",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.007697579822891,
+        "lufs": -23.531936378276146
+      },
+      {
+        "file": "1320/VOICE/08-DYNAMICS-75-MATCHED.wav",
+        "sha256": "3babd1b307600a139cf3ac47692f05d5e4a315117afb006999f94c2d49300cb7",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.195720122685195,
+        "lufs": -23.531936371005383
+      },
+      {
+        "file": "1320/VOICE/09-DYNAMICS-100-MATCHED.wav",
+        "sha256": "77530da341ca274accf53cd0ea09881d6b7d04c590fbfc400f096af15afaaede",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.8977910450464766,
+        "lufs": -23.531936371467328
+      },
+      {
+        "file": "1320/VOICE/10-COMBINED-MATCHED.wav",
+        "sha256": "8f411b43fd68c4fe73389bb27640a2d9fc6b4c261d6a6585df6aca2be4d586b4",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.498918560840236,
+        "lufs": -23.53193637153671
+      },
+      {
+        "file": "260/VOICE/01-ALL-MACROS-0-MATCHED.wav",
+        "sha256": "fef92ac0b4d95e48419e44b958ff32409d217273c565e3db35fd9ae68941d0de",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.991719214440732,
+        "lufs": -29.89957229289715
+      },
+      {
+        "file": "260/VOICE/02-ENHANCE-25-MATCHED.wav",
+        "sha256": "4c5c9d36ad15485be24148de652386978fc407fed2a1f1a1610b524c46882565",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.66301563734114,
+        "lufs": -29.899572288438993
+      },
+      {
+        "file": "260/VOICE/03-ENHANCE-50-MATCHED.wav",
+        "sha256": "78c9007233c24cd98da0512f6e88027d93a96b1d0d9e3e1bf2db7e8824a702b1",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.466717116843592,
+        "lufs": -29.899572298622004
+      },
+      {
+        "file": "260/VOICE/04-ENHANCE-75-MATCHED.wav",
+        "sha256": "d6b5acb75f0c928982f0f545f656909d599864425df2912492404937d3b573b1",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.320392827769833,
+        "lufs": -29.899572304918102
+      },
+      {
+        "file": "260/VOICE/05-ENHANCE-100-MATCHED.wav",
+        "sha256": "d1b0b3564b5d85538d8fd0e0f04d372377d4d454345b24fd566bb7fe2c21b6fa",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.221002557008259,
+        "lufs": -29.899572290167765
+      },
+      {
+        "file": "260/VOICE/06-DYNAMICS-25-MATCHED.wav",
+        "sha256": "4ea7562da985f71de71c897dc13e5c13f6ccd2bee5880fe2aa73b70db0049266",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -11.449060995051497,
+        "lufs": -29.899572285398566
+      },
+      {
+        "file": "260/VOICE/07-DYNAMICS-50-MATCHED.wav",
+        "sha256": "48ea128364ab78374a2fde723c80a1c885f1413045c8c54b2b8bcd3c522b54c5",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.954946527883955,
+        "lufs": -29.899572324429478
+      },
+      {
+        "file": "260/VOICE/08-DYNAMICS-75-MATCHED.wav",
+        "sha256": "79f7ab83ec4846227e4cb66090cc297e9bf44a6ae4b58f8823ec71352478789c",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.031406258706886,
+        "lufs": -29.899572310069136
+      },
+      {
+        "file": "260/VOICE/09-DYNAMICS-100-MATCHED.wav",
+        "sha256": "b8ab9a9b1f9afa87f37f0409d0f2816ef6a29c49801ef285e3233ff597d8fb49",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.319356349787919,
+        "lufs": -29.899572289551724
+      },
+      {
+        "file": "260/VOICE/10-COMBINED-MATCHED.wav",
+        "sha256": "47e2f762aca874f33e82ae32a6c7667d68df9be84d62e6fe7bc7310e13066808",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.457518796965156,
+        "lufs": -29.89957227515132
+      },
+      {
+        "file": "5639/VOICE/01-ALL-MACROS-0-MATCHED.wav",
+        "sha256": "48ab9af0bbaa8ba5fd7dced9e9734a97c168ee154d7652b5e05797f194440096",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.658313989522041,
+        "lufs": -28.213763825998967
+      },
+      {
+        "file": "5639/VOICE/02-ENHANCE-25-MATCHED.wav",
+        "sha256": "3c422986bfc1ebec4e6784aed4579b3c692e3ca346ecfc29ace90e65822b91bd",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.403129229733676,
+        "lufs": -28.213763814584155
+      },
+      {
+        "file": "5639/VOICE/03-ENHANCE-50-MATCHED.wav",
+        "sha256": "a2bf9704411eb8e93dceaba710569202ea079273ae4c11c2dc7914552165b6dc",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.2016185374922115,
+        "lufs": -28.21376380708109
+      },
+      {
+        "file": "5639/VOICE/04-ENHANCE-75-MATCHED.wav",
+        "sha256": "a8ad31cf97b2898bd91c9e5c747d89a466fd582323113ea376693bf76190f67e",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.134204506919513,
+        "lufs": -28.213763844711682
+      },
+      {
+        "file": "5639/VOICE/05-ENHANCE-100-MATCHED.wav",
+        "sha256": "2954eded2723f8ee232e09c0549b6411cbe9ec99a1f96025ebaf4d0ebb765e8c",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.06144653316732,
+        "lufs": -28.213763813253323
+      },
+      {
+        "file": "5639/VOICE/06-DYNAMICS-25-MATCHED.wav",
+        "sha256": "f73d0d5f61841394ac96bdf740ca645aa5b9e203fbedbf1832b11ff3603ee6e4",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -8.824344480498524,
+        "lufs": -28.213763806792993
+      },
+      {
+        "file": "5639/VOICE/07-DYNAMICS-50-MATCHED.wav",
+        "sha256": "6f4105a6841b754f6d014bb4be4b8ef6c76606eaf0104abd0af5884806a65933",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.61375858590204,
+        "lufs": -28.213763826770116
+      },
+      {
+        "file": "5639/VOICE/08-DYNAMICS-75-MATCHED.wav",
+        "sha256": "a0004ec7d2524a306195af0be2644198f46d548a3cb1229a2a0e0f8cba1ea2de",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.276288220549375,
+        "lufs": -28.213763814391875
+      },
+      {
+        "file": "5639/VOICE/09-DYNAMICS-100-MATCHED.wav",
+        "sha256": "f9753389323f97a4752cdaec706b4334777b3cbf4f51b96392f7e6eeb102f9a1",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.287370629477355,
+        "lufs": -28.21376381940988
+      },
+      {
+        "file": "5639/VOICE/10-COMBINED-MATCHED.wav",
+        "sha256": "c5db83af9f1633a454e17b46fbc4a68f5652d9b930179c7206f58e2d8e1aa937",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.713886445379387,
+        "lufs": -28.213763834091193
+      },
+      {
+        "file": "6930/VOICE/01-ALL-MACROS-0-MATCHED.wav",
+        "sha256": "f9a600334c16459720852863768c5ad3b2c15e6e3c9c7854d195eea70aaa8e97",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.028385884389125,
+        "lufs": -27.230295084044254
+      },
+      {
+        "file": "6930/VOICE/02-ENHANCE-25-MATCHED.wav",
+        "sha256": "936eddb08cc14136dcb1635d323cc933b8a60b0d634c902a1dbcdea1cfcbd627",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.490923886102794,
+        "lufs": -27.230295117199653
+      },
+      {
+        "file": "6930/VOICE/03-ENHANCE-50-MATCHED.wav",
+        "sha256": "a7180443c780675ba182430e14607980d5d301f23200b252bd0ac0c344aff2b2",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.350714783923481,
+        "lufs": -27.230295111988543
+      },
+      {
+        "file": "6930/VOICE/04-ENHANCE-75-MATCHED.wav",
+        "sha256": "5fff824184b91654facab0aa0677757cf41364ade18ccb7cdaa8b3d740f3df26",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.294463276156574,
+        "lufs": -27.23029512599131
+      },
+      {
+        "file": "6930/VOICE/05-ENHANCE-100-MATCHED.wav",
+        "sha256": "404c63aa7a64d1a879e97881786f54292cd7f623085d396ee75e20b4527296f7",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.25074992998634,
+        "lufs": -27.230295127488805
+      },
+      {
+        "file": "6930/VOICE/06-DYNAMICS-25-MATCHED.wav",
+        "sha256": "a393a5b64598c3ba257466a9abb119e2037d4bbffab76d212a731d23816bc1e6",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.006564497362804,
+        "lufs": -27.230295115032995
+      },
+      {
+        "file": "6930/VOICE/07-DYNAMICS-50-MATCHED.wav",
+        "sha256": "c6dc51dcef8b4af033ed29ba792c9035c08d52e8c1c2f26670d444b98aa428f9",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -4.095729760507619,
+        "lufs": -27.230295103053052
+      },
+      {
+        "file": "6930/VOICE/08-DYNAMICS-75-MATCHED.wav",
+        "sha256": "e39c7be296cd8c33673d53feb85c25b41cadd98712dacc7f4ad2fc4efd4f68b6",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -2.9999995180030155,
+        "lufs": -27.230295100205307
+      },
+      {
+        "file": "6930/VOICE/09-DYNAMICS-100-MATCHED.wav",
+        "sha256": "c959bbc338cd0e7e964f7d4869b0eda73a352ebb0428b918fe0ee4874a4c96cd",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.0500516164748777,
+        "lufs": -27.230295110193662
+      },
+      {
+        "file": "6930/VOICE/10-COMBINED-MATCHED.wav",
+        "sha256": "750860e2d2f604407daa66ff92d122dcd6dacbf8d4f1439984a76825327dd0ee",
+        "sample_rate": 48000,
+        "samples": 576000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.514643278303052,
+        "lufs": -27.23029508987819
+      }
+    ]
+  },
+  {
+    "archive": "Stromvoice-0.5-DEV-Hoervergleich-Limits.zip",
+    "bytes": 56513186,
+    "files": [
+      {
+        "file": "changed-room-coefficient-changed/DE-REVERB-0.wav",
+        "sha256": "40c64cd65bc984b14aada06a6079c257d7ef1c37362fe4bd91c1e722235632d1",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.048938663070547,
+        "lufs": -25.12828042820362
+      },
+      {
+        "file": "changed-room-coefficient-changed/DE-REVERB-100.wav",
+        "sha256": "cc333d97751afb1da2066da9f7514948aa3d1ce1f49e5de34426892e7c344a77",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.257897954545999,
+        "lufs": -25.128280390650037
+      },
+      {
+        "file": "changed-room-coefficient-changed/DE-REVERB-25.wav",
+        "sha256": "72bc3b51b126bf2a183164ea6841fa936a34d1246ef1b584666054b8e0d4df63",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.913744865982714,
+        "lufs": -25.12828039439626
+      },
+      {
+        "file": "changed-room-coefficient-changed/DE-REVERB-50.wav",
+        "sha256": "1a8c7622ab4b3ade785b19a5667d9ff9bae9808f4e8b6def4393a4e19b98dd16",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.965429107693671,
+        "lufs": -25.128280395008336
+      },
+      {
+        "file": "changed-room-coefficient-changed/DE-REVERB-75.wav",
+        "sha256": "96bf1f39a09e364f5d62d507dfab84600d8e15d0a7a48c12ce91f050495f03ba",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.0788685969666885,
+        "lufs": -25.1282803696639
+      },
+      {
+        "file": "changed-room-coefficient-changed/KNOWN-DRY.wav",
+        "sha256": "d808d4c45a8fdf4e6d5530f47c8f5b0992996828ecc709db9e4ffe8d69587dec",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.881658291072551,
+        "lufs": -25.128280384849987
+      },
+      {
+        "file": "changed-room-coefficient-changed/REMOVED-RAW.wav",
+        "sha256": "c426d8a28d5576054006999579b839999226e8aa72a1b98a0400540000def93b",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -13.638237817619112,
+        "lufs": -31.586041576921506
+      },
+      {
+        "file": "changed-room-delay-changed-65ms/DE-REVERB-0.wav",
+        "sha256": "0b1a35c87176f285247fd58939c83271de7c0771df129fa3c33bba1017262e91",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.868992406838819,
+        "lufs": -24.337078421832448
+      },
+      {
+        "file": "changed-room-delay-changed-65ms/DE-REVERB-100.wav",
+        "sha256": "63153aaacd4fbf175e3c3e4b0eaf790f85bc3863f6b7d718f26034251b882f83",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.706882350282088,
+        "lufs": -24.33707838918943
+      },
+      {
+        "file": "changed-room-delay-changed-65ms/DE-REVERB-25.wav",
+        "sha256": "cfc7f915278754e0d20a26c6346d1ec252e594d8dd3310d7585fa24a0db6b6f3",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.894963292677083,
+        "lufs": -24.33707837103203
+      },
+      {
+        "file": "changed-room-delay-changed-65ms/DE-REVERB-50.wav",
+        "sha256": "77810925115e7ee7325132cea504c003abef0f6d86bcae25a23af21a32fee988",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.060728323202592,
+        "lufs": -24.337078371483006
+      },
+      {
+        "file": "changed-room-delay-changed-65ms/DE-REVERB-75.wav",
+        "sha256": "e19906a92c0d070f9d2343b2d3fc0208fed9e7fa2d04e28de55551cda6407851",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.896830002646885,
+        "lufs": -24.33707839247899
+      },
+      {
+        "file": "changed-room-delay-changed-65ms/KNOWN-DRY.wav",
+        "sha256": "6ee5e213cac6ede117077a8528103a259eff5c23fb71a9a01a923aac6f57e531",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.090455334674786,
+        "lufs": -24.33707837524058
+      },
+      {
+        "file": "changed-room-delay-changed-65ms/REMOVED-RAW.wav",
+        "sha256": "94785d1ab21697d98294dda124bc9c427faf829497691f89cbb0f721defc8307",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -12.462014400018244,
+        "lufs": -30.040937886814334
+      },
+      {
+        "file": "changed-room-delay-moved-0.2ms/DE-REVERB-0.wav",
+        "sha256": "44d1036fb038fb854fbbe3b5ce8edf4e0746a12bef2e9944fdb08d06267bfb2d",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.168029368127124,
+        "lufs": -24.25295134994856
+      },
+      {
+        "file": "changed-room-delay-moved-0.2ms/DE-REVERB-100.wav",
+        "sha256": "6be6261c9492c7512f9b9864bebc0f7014b846fdf77be5817a99b82c8ef0c1e9",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.202794646375795,
+        "lufs": -24.252951306305885
+      },
+      {
+        "file": "changed-room-delay-moved-0.2ms/DE-REVERB-25.wav",
+        "sha256": "b2fd81a5cc73cf85e4c33358c9566e6995350ba1f2fac618fa02455119f554f6",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.694435715023303,
+        "lufs": -24.252951292612313
+      },
+      {
+        "file": "changed-room-delay-moved-0.2ms/DE-REVERB-50.wav",
+        "sha256": "d28dd2e11998bd200c24f98ce0f20ecffe6499761e687d87e2a3305141593317",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.391339970379912,
+        "lufs": -24.25295129370246
+      },
+      {
+        "file": "changed-room-delay-moved-0.2ms/DE-REVERB-75.wav",
+        "sha256": "a5769e8824eb6823fa38823db30fcebdcbdaef4055fa0e23d1393b238ce1ea31",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.236934979138238,
+        "lufs": -24.25295129642852
+      },
+      {
+        "file": "changed-room-delay-moved-0.2ms/KNOWN-DRY.wav",
+        "sha256": "a4fc4426381a568537b2096bb63bbf2e271c84bba70974213db0e18ce30b58cf",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.006328801700194,
+        "lufs": -24.252951286835657
+      },
+      {
+        "file": "changed-room-delay-moved-0.2ms/REMOVED-RAW.wav",
+        "sha256": "e8f6dc02797d719134e0c72312bbeeedf535728d2bf842b1c818658c54ce7929",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.865665400044682,
+        "lufs": -30.051641585437185
+      },
+      {
+        "file": "changed-room-dry-after-learn/DE-REVERB-0.wav",
+        "sha256": "4b2b392d8cdb54a8000de79b1182d53d907ab9e8a83776e07d1f6a0c9bef76c6",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.033187345601651,
+        "lufs": -25.27980991738646
+      },
+      {
+        "file": "changed-room-dry-after-learn/DE-REVERB-100.wav",
+        "sha256": "41905b78de6c7a36aeddb5661df1755153c167ae209d4d89713ead2e03c847b7",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.063429554113519,
+        "lufs": -25.279809862464038
+      },
+      {
+        "file": "changed-room-dry-after-learn/DE-REVERB-25.wav",
+        "sha256": "13a2fa174598ac76c187fe2431475473761e0dd50147681de24d2b9fecdd40db",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.167221332747592,
+        "lufs": -25.279809878147855
+      },
+      {
+        "file": "changed-room-dry-after-learn/DE-REVERB-50.wav",
+        "sha256": "f84aef15b2625be77593d3c1c804689d8ae891b3cc00212acd5bcda04cdc4076",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.370629229653648,
+        "lufs": -25.279809861915695
+      },
+      {
+        "file": "changed-room-dry-after-learn/DE-REVERB-75.wav",
+        "sha256": "02e0d33c80c3f5c657b4841a8b10c5050e6de9b33816e320358cc525aac2277e",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.318076097173466,
+        "lufs": -25.279809852777046
+      },
+      {
+        "file": "changed-room-dry-after-learn/KNOWN-DRY.wav",
+        "sha256": "4b2b392d8cdb54a8000de79b1182d53d907ab9e8a83776e07d1f6a0c9bef76c6",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.033187345601651,
+        "lufs": -25.27980991738646
+      },
+      {
+        "file": "changed-room-dry-after-learn/REMOVED-RAW.wav",
+        "sha256": "03ef84b5dc1931c8de109576de68f5a85d811174a229e3c4f592abcf03397f42",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -12.666564871419308,
+        "lufs": -30.95625258320714
+      },
+      {
+        "file": "changed-room-physical-room-heldout/REMOVED-RAW.wav",
+        "sha256": "9658dab603d90b33d3d2badf65c8c40565319aea617b21d5760c06de37729e57",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -600.0,
+        "lufs": null
+      },
+      {
+        "file": "changed-room-physical-room-heldout/V04-DE-REVERB-100.wav",
+        "sha256": "ab2d686ad22d3d6d2d536887803cd42d1edb5cfd6e1d1b85ff70a68b97bb61fd",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -24.571873119968835,
+        "lufs": -40.16606232928537
+      },
+      {
+        "file": "changed-room-physical-room-heldout/V05-DE-REVERB-0.wav",
+        "sha256": "be6804cd471c49973d0bd20c04e2853fac5b65a586b6ab8af163501d17f4e5b9",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -24.58002719778266,
+        "lufs": -40.16606223833447
+      },
+      {
+        "file": "changed-room-physical-room-heldout/V05-DE-REVERB-100.wav",
+        "sha256": "be6804cd471c49973d0bd20c04e2853fac5b65a586b6ab8af163501d17f4e5b9",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -24.58002719778266,
+        "lufs": -40.16606223833447
+      },
+      {
+        "file": "changed-room-physical-room-heldout/V05-DE-REVERB-25.wav",
+        "sha256": "be6804cd471c49973d0bd20c04e2853fac5b65a586b6ab8af163501d17f4e5b9",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -24.58002719778266,
+        "lufs": -40.16606223833447
+      },
+      {
+        "file": "changed-room-physical-room-heldout/V05-DE-REVERB-50.wav",
+        "sha256": "be6804cd471c49973d0bd20c04e2853fac5b65a586b6ab8af163501d17f4e5b9",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -24.58002719778266,
+        "lufs": -40.16606223833447
+      },
+      {
+        "file": "changed-room-physical-room-heldout/V05-DE-REVERB-75.wav",
+        "sha256": "be6804cd471c49973d0bd20c04e2853fac5b65a586b6ab8af163501d17f4e5b9",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -24.58002719778266,
+        "lufs": -40.16606223833447
+      },
+      {
+        "file": "fixed-room-6930-dry/00-WET-DE-REVERB-0.wav",
+        "sha256": "4b2b392d8cdb54a8000de79b1182d53d907ab9e8a83776e07d1f6a0c9bef76c6",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.033187345601651,
+        "lufs": -25.27980991738646
+      },
+      {
+        "file": "fixed-room-6930-dry/KNOWN-DRY-REFERENCE.wav",
+        "sha256": "4b2b392d8cdb54a8000de79b1182d53d907ab9e8a83776e07d1f6a0c9bef76c6",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.033187345601651,
+        "lufs": -25.27980991738646
+      },
+      {
+        "file": "fixed-room-6930-dry/REMOVED-FULL-OUTPUT-RAW.wav",
+        "sha256": "9658dab603d90b33d3d2badf65c8c40565319aea617b21d5760c06de37729e57",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -600.0,
+        "lufs": null
+      },
+      {
+        "file": "fixed-room-6930-dry/V04-DE-REVERB-100.wav",
+        "sha256": "c671485625bc301280c21b588500a35979abb8c6db7e7cd8344aff0e3c4c5fc7",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.278932300599985,
+        "lufs": -25.27980987194538
+      },
+      {
+        "file": "fixed-room-6930-dry/V05-DE-REVERB-100.wav",
+        "sha256": "4b2b392d8cdb54a8000de79b1182d53d907ab9e8a83776e07d1f6a0c9bef76c6",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -7.033187345601651,
+        "lufs": -25.27980991738646
+      },
+      {
+        "file": "fixed-room-6930-early/00-WET-DE-REVERB-0.wav",
+        "sha256": "d24afc8ffaf577dca0fc07e06619cafd8c242abc1622e0125c33795b6ec837db",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.423551014931272,
+        "lufs": -23.788292672879837
+      },
+      {
+        "file": "fixed-room-6930-early/KNOWN-DRY-REFERENCE.wav",
+        "sha256": "54e17d001547a51d0484e09b1cea3e78204dc449d212b545a06a762567d59778",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.5416697047864405,
+        "lufs": -23.78829262675789
+      },
+      {
+        "file": "fixed-room-6930-early/REMOVED-FULL-OUTPUT-RAW.wav",
+        "sha256": "9658dab603d90b33d3d2badf65c8c40565319aea617b21d5760c06de37729e57",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -600.0,
+        "lufs": null
+      },
+      {
+        "file": "fixed-room-6930-early/V04-DE-REVERB-100.wav",
+        "sha256": "7a192f6e1709f5cebb4dd0667bd0db6b29c057190ff0450922e70ecb67a6b76d",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.420118131204296,
+        "lufs": -23.788292650159935
+      },
+      {
+        "file": "fixed-room-6930-early/V05-DE-REVERB-100.wav",
+        "sha256": "d24afc8ffaf577dca0fc07e06619cafd8c242abc1622e0125c33795b6ec837db",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.423551014931272,
+        "lufs": -23.788292672879837
+      },
+      {
+        "file": "fixed-room-6930-echo7/00-WET-DE-REVERB-0.wav",
+        "sha256": "a89c806c279a661ce934819351d0c22a057869beba67732f632120cb80031b60",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.682592142685632,
+        "lufs": -24.26528763372988
+      },
+      {
+        "file": "fixed-room-6930-echo7/KNOWN-DRY-REFERENCE.wav",
+        "sha256": "4b0f5d006413467f50d7810c0703e453dd5c2d1b3edf749fd614c17078f688a3",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -6.018663858635119,
+        "lufs": -24.265287605561216
+      },
+      {
+        "file": "fixed-room-6930-echo7/REMOVED-FULL-OUTPUT-RAW.wav",
+        "sha256": "9658dab603d90b33d3d2badf65c8c40565319aea617b21d5760c06de37729e57",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -600.0,
+        "lufs": null
+      },
+      {
+        "file": "fixed-room-6930-echo7/V04-DE-REVERB-100.wav",
+        "sha256": "4d168de3a73891f1bb28b3be3a51817fb04240404935184885a9f62d74a1646b",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.678683044468743,
+        "lufs": -24.26528760230104
+      },
+      {
+        "file": "fixed-room-6930-echo7/V05-DE-REVERB-100.wav",
+        "sha256": "a89c806c279a661ce934819351d0c22a057869beba67732f632120cb80031b60",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.682592142685632,
+        "lufs": -24.26528763372988
+      },
+      {
+        "file": "fixed-room-6930-hall/00-WET-DE-REVERB-0.wav",
+        "sha256": "e5838fbf03ad795ccd32152bbbcb7060b7465dcc733fccdf0d3a071084aad88b",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.677114265453917,
+        "lufs": -19.704343870686056
+      },
+      {
+        "file": "fixed-room-6930-hall/KNOWN-DRY-REFERENCE.wav",
+        "sha256": "4ed3c752d373c0694f471a17e9b5160b6dc59abb8feb6293fda44b7ea36241e6",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -1.4577217164710845,
+        "lufs": -19.70434386314345
+      },
+      {
+        "file": "fixed-room-6930-hall/REMOVED-FULL-OUTPUT-RAW.wav",
+        "sha256": "9658dab603d90b33d3d2badf65c8c40565319aea617b21d5760c06de37729e57",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -600.0,
+        "lufs": null
+      },
+      {
+        "file": "fixed-room-6930-hall/V04-DE-REVERB-100.wav",
+        "sha256": "7c7defa6e55a1cc76e5c73d6a195315bdaf7a3e8fec8889fe7fbe912eb25865c",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.6600417084234365,
+        "lufs": -19.704343874852462
+      },
+      {
+        "file": "fixed-room-6930-hall/V05-DE-REVERB-100.wav",
+        "sha256": "e5838fbf03ad795ccd32152bbbcb7060b7465dcc733fccdf0d3a071084aad88b",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.677114265453917,
+        "lufs": -19.704343870686056
+      },
+      {
+        "file": "fixed-room-6930-office/00-WET-DE-REVERB-0.wav",
+        "sha256": "2b374347890d2078b4bd1dc760c6654db67c28bc688df0886619a0b7424b86f5",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.388814897774069,
+        "lufs": -21.607781827433076
+      },
+      {
+        "file": "fixed-room-6930-office/KNOWN-DRY-REFERENCE.wav",
+        "sha256": "1bfec77f832574d0ad0e6613c15b02eac7f96b90c9ac39effb39b52295ef7635",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.3614148813314615,
+        "lufs": -21.607781789743772
+      },
+      {
+        "file": "fixed-room-6930-office/REMOVED-FULL-OUTPUT-RAW.wav",
+        "sha256": "9658dab603d90b33d3d2badf65c8c40565319aea617b21d5760c06de37729e57",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -600.0,
+        "lufs": null
+      },
+      {
+        "file": "fixed-room-6930-office/V04-DE-REVERB-100.wav",
+        "sha256": "e1fe139847493d79a5773c3a8a45449def3a98dd2b515c6a2f81c452b5a9168f",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.3747772828567295,
+        "lufs": -21.60778180415828
+      },
+      {
+        "file": "fixed-room-6930-office/V05-DE-REVERB-100.wav",
+        "sha256": "2b374347890d2078b4bd1dc760c6654db67c28bc688df0886619a0b7424b86f5",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -3.388814897774069,
+        "lufs": -21.607781827433076
+      },
+      {
+        "file": "rejected-continuous/6930-dry-original.wav",
+        "sha256": "b8bab80ed03b77cb59c45b10061cd9ac7e93e37f2ea7ba34d51068f56789fabf",
+        "sample_rate": 16000,
+        "samples": 96400,
+        "subtype": "FLOAT",
+        "peak_dbfs": -6.365042149438298,
+        "lufs": -25.803981204993956
+      },
+      {
+        "file": "rejected-continuous/6930-dry-sparse.wav",
+        "sha256": "57f489a8b321197b44e3cd3c9ad01de7a4b16b42a616b9e130c40f92214dfe28",
+        "sample_rate": 16000,
+        "samples": 96400,
+        "subtype": "FLOAT",
+        "peak_dbfs": -5.94001497374842,
+        "lufs": -25.56860383621302
+      }
+    ]
+  },
+  {
+    "archive": "Stromvoice-0.5-DEV-Hoervergleich-Chain.zip",
+    "bytes": 10713233,
+    "files": [
+      {
+        "file": "1320-fullchain/REMOVED-OLD-MINUS-NEW-RAW.wav",
+        "sha256": "d2e8d34fcb4fc92f6835c99a2cf7b12d2cc95264d7d7f15f5e2a55ce2d5b603b",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -21.009630404595256,
+        "lufs": -40.08336409012082
+      },
+      {
+        "file": "1320-fullchain/V04-C25-E50-D40-DR0.wav",
+        "sha256": "5c15e032295e836aa00cad15521a226e56a898a005e483dbf7dcd53417ccaaef",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.3023620096472825,
+        "lufs": -23.7832462845116
+      },
+      {
+        "file": "1320-fullchain/V05-C25-E50-D40-DR0.wav",
+        "sha256": "7d0200fdf8f531c179b55b699ed88076e242fc5ac1e158ed7bcaa9f646f60f39",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.134577318069726,
+        "lufs": -23.783246193133056
+      },
+      {
+        "file": "260-fullchain/REMOVED-OLD-MINUS-NEW-RAW.wav",
+        "sha256": "c209e728543ef404bef33ecd84b0b55407a2a72fbe230205ebebd1769423dca4",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -20.29132482572965,
+        "lufs": -45.47672597636131
+      },
+      {
+        "file": "260-fullchain/V04-C25-E50-D40-DR0.wav",
+        "sha256": "be09b0805a101370d3c6631e38cf96f261637b012dedcda9008c7f46965f7132",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.982276019771293,
+        "lufs": -22.987946310998712
+      },
+      {
+        "file": "260-fullchain/V05-C25-E50-D40-DR0.wav",
+        "sha256": "a67797df3d36373fdd853c121e84793e0261ef32baae59e7a4fd689dab15bb91",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.903036058271342,
+        "lufs": -22.987946310655563
+      },
+      {
+        "file": "5639-fullchain/REMOVED-OLD-MINUS-NEW-RAW.wav",
+        "sha256": "7ca0e3c95786248cc7f1d42bf3ba62c72634db8ed4ff71e294f0ebbef5245065",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -30.614937158630124,
+        "lufs": -47.87946200087348
+      },
+      {
+        "file": "5639-fullchain/V04-C25-E50-D40-DR0.wav",
+        "sha256": "2a2ec2e0294e74d892c27372b846d45a7418e9691c2e9be804a0520fd1793acc",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.627560091077253,
+        "lufs": -29.838094393188985
+      },
+      {
+        "file": "5639-fullchain/V05-C25-E50-D40-DR0.wav",
+        "sha256": "45b2bd564bcf5cb75c4c3710cf34d2a999a573c4ac5d6fcaf2eeb71a71048202",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.565641473982732,
+        "lufs": -29.83809448392432
+      },
+      {
+        "file": "6930-fullchain/REMOVED-OLD-MINUS-NEW-RAW.wav",
+        "sha256": "42a8a91799f5cd8f3d90ea23a3839a78f53b0fd48d5a6f6a0d48713addcd2e5c",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -10.837004316061122,
+        "lufs": -38.35520148279716
+      },
+      {
+        "file": "6930-fullchain/V04-C25-E50-D40-DR0.wav",
+        "sha256": "b9ff3a7aa5a8e85fbe899e49977cc715997948c3d46d4e3fbbcb2cb179282458",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -2.966373790840955,
+        "lufs": -25.15084093501812
+      },
+      {
+        "file": "6930-fullchain/V05-C25-E50-D40-DR0.wav",
+        "sha256": "4a3e907d7049387ff32a588199773904203c92a7eb36daed7ff36b7dccaed1c4",
+        "sample_rate": 48000,
+        "samples": 384000,
+        "subtype": "PCM_24",
+        "peak_dbfs": -5.989497244098377,
+        "lufs": -25.150840905019454
+      }
+    ]
+  }
+]

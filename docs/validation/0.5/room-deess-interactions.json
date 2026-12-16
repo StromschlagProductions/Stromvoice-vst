@@ -1,0 +1,1131 @@
+{
+  "human_listening": false,
+  "notes": [
+    "Four24kHz real voices, known31ms/.5reflection, held-out utterance.",
+    "Not a semantic quiet-word/S-F-SH annotation; active/quiet masks are signal-derived.",
+    "Worker de-esser reference uses full echo inverse; actual room amount varies.",
+    "Maximum controls diagnose extra CLEAN loss; no claim that max settings are preferred."
+  ],
+  "cases": [
+    {
+      "speaker": "6930",
+      "de_reverb": 0,
+      "enhance": 100,
+      "model": {
+        "deess": -33.96520329,
+        "deessHz": 4800,
+        "deessRatio": 0.4079830212,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.5245953093,
+        "echoConfidence": 0.9722222222
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -4.817296597024711,
+      "deess_voiced_broadband_vs_EQ_only_db": -1.3651501780283065e-11,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": -0.07719490393905899,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": -0.0078082768400698594,
+      "gain_reduction": [
+        {
+          "mean": 2.014369373,
+          "p50": 0,
+          "p90": 6.917821407,
+          "max": 27.93922043
+        },
+        {
+          "mean": 8.119183329,
+          "p50": 7.551520824,
+          "p90": 14.63441753,
+          "max": 15.79319
+        },
+        {
+          "mean": 0.0008757852992,
+          "p50": 0,
+          "p90": 8.943477042e-06,
+          "max": 0.05232036486
+        },
+        {
+          "mean": 0.002335191326,
+          "p50": 3.023640856e-19,
+          "p90": 2.387556378e-05,
+          "max": 0.1386242211
+        },
+        {
+          "mean": 9.26366211,
+          "p50": 12.79978466,
+          "p90": 12.80004215,
+          "max": 12.80004597
+        },
+        {
+          "mean": 0,
+          "p50": 0,
+          "p90": 0,
+          "max": 0
+        }
+      ]
+    },
+    {
+      "speaker": "6930",
+      "de_reverb": 25,
+      "enhance": 100,
+      "model": {
+        "deess": -33.96520329,
+        "deessHz": 4800,
+        "deessRatio": 0.4079830212,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.5245953093,
+        "echoConfidence": 0.9722222222
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -4.813205131733305,
+      "deess_voiced_broadband_vs_EQ_only_db": -3.238404498191323e-11,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": -0.07777347830106555,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": -0.008618584815558765,
+      "gain_reduction": [
+        {
+          "mean": 2.494835433,
+          "p50": 0,
+          "p90": 8.863084793,
+          "max": 29.06706238
+        },
+        {
+          "mean": 8.119183329,
+          "p50": 7.551520824,
+          "p90": 14.63441753,
+          "max": 15.79319
+        },
+        {
+          "mean": 0.0008773315064,
+          "p50": 0,
+          "p90": 8.557156434e-06,
+          "max": 0.05159622431
+        },
+        {
+          "mean": 0.002325048651,
+          "p50": 3.010507813e-19,
+          "p90": 2.377186138e-05,
+          "max": 0.1380221248
+        },
+        {
+          "mean": 9.26366211,
+          "p50": 12.79978466,
+          "p90": 12.80004215,
+          "max": 12.80004597
+        },
+        {
+          "mean": 0.5160347103,
+          "p50": 0.4609954953,
+          "p90": 1.011515856,
+          "max": 2.511616707
+        }
+      ]
+    },
+    {
+      "speaker": "6930",
+      "de_reverb": 50,
+      "enhance": 100,
+      "model": {
+        "deess": -33.96520329,
+        "deessHz": 4800,
+        "deessRatio": 0.4079830212,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.5245953093,
+        "echoConfidence": 0.9722222222
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -4.801030739116236,
+      "deess_voiced_broadband_vs_EQ_only_db": -5.418459601850066e-11,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": -0.07839409470356795,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": -0.009213231660631403,
+      "gain_reduction": [
+        {
+          "mean": 2.537345918,
+          "p50": 0,
+          "p90": 9.065393448,
+          "max": 29.12722969
+        },
+        {
+          "mean": 8.119183329,
+          "p50": 7.551520824,
+          "p90": 14.63441753,
+          "max": 15.79319
+        },
+        {
+          "mean": 0.0008724059907,
+          "p50": 0,
+          "p90": 8.01882743e-06,
+          "max": 0.05035910383
+        },
+        {
+          "mean": 0.002298372904,
+          "p50": 2.975967852e-19,
+          "p90": 2.349912211e-05,
+          "max": 0.1364385635
+        },
+        {
+          "mean": 9.26366211,
+          "p50": 12.79978466,
+          "p90": 12.80004215,
+          "max": 12.80004597
+        },
+        {
+          "mean": 0.916315486,
+          "p50": 0.7417577505,
+          "p90": 1.84337616,
+          "max": 5.899937153
+        }
+      ]
+    },
+    {
+      "speaker": "6930",
+      "de_reverb": 75,
+      "enhance": 100,
+      "model": {
+        "deess": -33.96520329,
+        "deessHz": 4800,
+        "deessRatio": 0.4079830212,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.5245953093,
+        "echoConfidence": 0.9722222222
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -4.785002592074112,
+      "deess_voiced_broadband_vs_EQ_only_db": -4.072403107646952e-11,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": -0.07905647521282637,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": -0.009476041383142555,
+      "gain_reduction": [
+        {
+          "mean": 2.546269208,
+          "p50": 0,
+          "p90": 9.118704796,
+          "max": 29.14308548
+        },
+        {
+          "mean": 8.119183329,
+          "p50": 7.551520824,
+          "p90": 14.63441753,
+          "max": 15.79319
+        },
+        {
+          "mean": 0.0008654224036,
+          "p50": 0,
+          "p90": 7.418630958e-06,
+          "max": 0.04894673079
+        },
+        {
+          "mean": 0.002267565484,
+          "p50": 2.936077843e-19,
+          "p90": 2.318414045e-05,
+          "max": 0.134609744
+        },
+        {
+          "mean": 9.26366211,
+          "p50": 12.79978466,
+          "p90": 12.80004215,
+          "max": 12.80004597
+        },
+        {
+          "mean": 1.178307881,
+          "p50": 0.7789625525,
+          "p90": 2.125839233,
+          "max": 10.65063
+        }
+      ]
+    },
+    {
+      "speaker": "6930",
+      "de_reverb": 100,
+      "enhance": 100,
+      "model": {
+        "deess": -33.96520329,
+        "deessHz": 4800,
+        "deessRatio": 0.4079830212,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.5245953093,
+        "echoConfidence": 0.9722222222
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -4.769169403376214,
+      "deess_voiced_broadband_vs_EQ_only_db": -3.222155580379779e-11,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": -0.07976052553752978,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": -0.009353832467745295,
+      "gain_reduction": [
+        {
+          "mean": 2.540333467,
+          "p50": 0,
+          "p90": 9.12110424,
+          "max": 29.14379883
+        },
+        {
+          "mean": 8.119183329,
+          "p50": 7.551520824,
+          "p90": 14.63441753,
+          "max": 15.79319
+        },
+        {
+          "mean": 0.0008568966547,
+          "p50": 0,
+          "p90": 6.883489277e-06,
+          "max": 0.0475063026
+        },
+        {
+          "mean": 0.002234058484,
+          "p50": 2.892692478e-19,
+          "p90": 2.284155562e-05,
+          "max": 0.1326206625
+        },
+        {
+          "mean": 9.26366211,
+          "p50": 12.79978466,
+          "p90": 12.80004215,
+          "max": 12.80004597
+        },
+        {
+          "mean": 1.106129007,
+          "p50": 0.7329254746,
+          "p90": 2.775545359,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "speaker": "1320",
+      "de_reverb": 0,
+      "enhance": 100,
+      "model": {
+        "deess": -51.86562266,
+        "deessHz": 4800,
+        "deessRatio": 0.1,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.4780238403,
+        "echoConfidence": 0.9487179487
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -7.091935413838798,
+      "deess_voiced_broadband_vs_EQ_only_db": -0.0002721299200019824,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": -0.07990985852055243,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": -0.0009662354794258991,
+      "gain_reduction": [
+        {
+          "mean": 0.214552803,
+          "p50": 0,
+          "p90": 0,
+          "max": 10.8422966
+        },
+        {
+          "mean": 9.439047945,
+          "p50": 10.03694725,
+          "p90": 14.8526783,
+          "max": 17.36347961
+        },
+        {
+          "mean": 0.2749953688,
+          "p50": 7.330412388e-10,
+          "p90": 0.5527206063,
+          "max": 4.425721645
+        },
+        {
+          "mean": 0.9647458534,
+          "p50": 4.853007704e-05,
+          "p90": 4.75569582,
+          "max": 9
+        },
+        {
+          "mean": 10.89234213,
+          "p50": 12.03032494,
+          "p90": 12.03036785,
+          "max": 12.0303688
+        },
+        {
+          "mean": 0,
+          "p50": 0,
+          "p90": 0,
+          "max": 0
+        }
+      ]
+    },
+    {
+      "speaker": "1320",
+      "de_reverb": 25,
+      "enhance": 100,
+      "model": {
+        "deess": -51.86562266,
+        "deessHz": 4800,
+        "deessRatio": 0.1,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.4780238403,
+        "echoConfidence": 0.9487179487
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -7.102059044941821,
+      "deess_voiced_broadband_vs_EQ_only_db": -0.0002529151315485045,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": -0.08035831189514414,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": -0.0010790370276321122,
+      "gain_reduction": [
+        {
+          "mean": 0.2397114614,
+          "p50": 0,
+          "p90": 0,
+          "max": 11.48242188
+        },
+        {
+          "mean": 9.439047945,
+          "p50": 10.03694725,
+          "p90": 14.8526783,
+          "max": 17.36347961
+        },
+        {
+          "mean": 0.2784365683,
+          "p50": 9.536629264e-10,
+          "p90": 0.7561243176,
+          "max": 4.479523659
+        },
+        {
+          "mean": 0.9644483652,
+          "p50": 4.673132207e-05,
+          "p90": 4.658723831,
+          "max": 9
+        },
+        {
+          "mean": 10.89234213,
+          "p50": 12.03032494,
+          "p90": 12.03036785,
+          "max": 12.0303688
+        },
+        {
+          "mean": 0.6291080608,
+          "p50": 0.499499023,
+          "p90": 1.603608966,
+          "max": 2.856487036
+        }
+      ]
+    },
+    {
+      "speaker": "1320",
+      "de_reverb": 50,
+      "enhance": 100,
+      "model": {
+        "deess": -51.86562266,
+        "deessHz": 4800,
+        "deessRatio": 0.1,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.4780238403,
+        "echoConfidence": 0.9487179487
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -7.119034674465961,
+      "deess_voiced_broadband_vs_EQ_only_db": -0.00024026148741598685,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": -0.08068686319670648,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": -0.0011810267021241418,
+      "gain_reduction": [
+        {
+          "mean": 0.2716271567,
+          "p50": 0,
+          "p90": 0,
+          "max": 12.50290489
+        },
+        {
+          "mean": 9.439047945,
+          "p50": 10.03694725,
+          "p90": 14.8526783,
+          "max": 17.36347961
+        },
+        {
+          "mean": 0.2795260416,
+          "p50": 1.015283524e-09,
+          "p90": 0.7113077044,
+          "max": 4.516033649
+        },
+        {
+          "mean": 0.9563493522,
+          "p50": 4.190766049e-05,
+          "p90": 4.622276306,
+          "max": 9
+        },
+        {
+          "mean": 10.89234213,
+          "p50": 12.03032494,
+          "p90": 12.03036785,
+          "max": 12.0303688
+        },
+        {
+          "mean": 1.248357102,
+          "p50": 0.9116871953,
+          "p90": 3.238544941,
+          "max": 7.095879555
+        }
+      ]
+    },
+    {
+      "speaker": "1320",
+      "de_reverb": 75,
+      "enhance": 100,
+      "model": {
+        "deess": -51.86562266,
+        "deessHz": 4800,
+        "deessRatio": 0.1,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.4780238403,
+        "echoConfidence": 0.9487179487
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -7.142504239140336,
+      "deess_voiced_broadband_vs_EQ_only_db": -0.00023458901964363215,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": -0.08089250349603619,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": -0.0012591667432524222,
+      "gain_reduction": [
+        {
+          "mean": 0.2851724101,
+          "p50": 0,
+          "p90": 0,
+          "max": 12.92943954
+        },
+        {
+          "mean": 9.439047945,
+          "p50": 10.03694725,
+          "p90": 14.8526783,
+          "max": 17.36347961
+        },
+        {
+          "mean": 0.2812157346,
+          "p50": 1.051646326e-09,
+          "p90": 0.7621852756,
+          "max": 4.534088612
+        },
+        {
+          "mean": 0.9536141646,
+          "p50": 4.401188562e-05,
+          "p90": 5.010654926,
+          "max": 9
+        },
+        {
+          "mean": 10.89234213,
+          "p50": 12.03032494,
+          "p90": 12.03036785,
+          "max": 12.0303688
+        },
+        {
+          "mean": 1.818165557,
+          "p50": 1.166248202,
+          "p90": 4.56635046,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "speaker": "1320",
+      "de_reverb": 100,
+      "enhance": 100,
+      "model": {
+        "deess": -51.86562266,
+        "deessHz": 4800,
+        "deessRatio": 0.1,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.4780238403,
+        "echoConfidence": 0.9487179487
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -7.163007073610288,
+      "deess_voiced_broadband_vs_EQ_only_db": -0.00023832234102926715,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": -0.08097348092900647,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": -0.0012988097985373035,
+      "gain_reduction": [
+        {
+          "mean": 0.2953415069,
+          "p50": 0,
+          "p90": 0,
+          "max": 13.29012012
+        },
+        {
+          "mean": 9.439047945,
+          "p50": 10.03694725,
+          "p90": 14.8526783,
+          "max": 17.36347961
+        },
+        {
+          "mean": 0.2862720052,
+          "p50": 1.805635641e-10,
+          "p90": 0.8129649162,
+          "max": 4.531239986
+        },
+        {
+          "mean": 0.9691346925,
+          "p50": 5.00828246e-05,
+          "p90": 4.945739746,
+          "max": 9
+        },
+        {
+          "mean": 10.89234213,
+          "p50": 12.03032494,
+          "p90": 12.03036785,
+          "max": 12.0303688
+        },
+        {
+          "mean": 2.072841335,
+          "p50": 1.15478003,
+          "p90": 5.719292164,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "speaker": "260",
+      "de_reverb": 0,
+      "enhance": 100,
+      "model": {
+        "deess": -48.85637607,
+        "deessHz": 4800,
+        "deessRatio": 0.1,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.4601749192,
+        "echoConfidence": 0.7142857143
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -7.093666030762197,
+      "deess_voiced_broadband_vs_EQ_only_db": -0.000883039405256938,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": -9.640900609018548e-07,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": -3.6556690613616364e-05,
+      "gain_reduction": [
+        {
+          "mean": 1.304046815,
+          "p50": 0,
+          "p90": 0,
+          "max": 29.99998093
+        },
+        {
+          "mean": 7.644737871,
+          "p50": 7.545022964,
+          "p90": 14.08162975,
+          "max": 18.91557312
+        },
+        {
+          "mean": 0.9642621072,
+          "p50": 6.291934085e-09,
+          "p90": 5.546266079,
+          "max": 8.322441101
+        },
+        {
+          "mean": 1.66984353,
+          "p50": 5.050657364e-06,
+          "p90": 9,
+          "max": 9
+        },
+        {
+          "mean": 10.46484515,
+          "p50": 11.74838638,
+          "p90": 11.74838638,
+          "max": 11.74838638
+        },
+        {
+          "mean": 0,
+          "p50": 0,
+          "p90": 0,
+          "max": 0
+        }
+      ]
+    },
+    {
+      "speaker": "260",
+      "de_reverb": 25,
+      "enhance": 100,
+      "model": {
+        "deess": -48.85637607,
+        "deessHz": 4800,
+        "deessRatio": 0.1,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.4601749192,
+        "echoConfidence": 0.7142857143
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -7.272637877493606,
+      "deess_voiced_broadband_vs_EQ_only_db": -0.0007277096663879906,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": -1.0222078267678383e-06,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": -4.087449462658864e-05,
+      "gain_reduction": [
+        {
+          "mean": 1.371515881,
+          "p50": 0,
+          "p90": 0,
+          "max": 29.99998474
+        },
+        {
+          "mean": 7.644737871,
+          "p50": 7.545022964,
+          "p90": 14.08162975,
+          "max": 18.91557312
+        },
+        {
+          "mean": 0.9608673155,
+          "p50": 2.092937823e-09,
+          "p90": 5.518000126,
+          "max": 8.34902668
+        },
+        {
+          "mean": 1.6587166,
+          "p50": 3.074016831e-06,
+          "p90": 9,
+          "max": 9
+        },
+        {
+          "mean": 10.46484515,
+          "p50": 11.74838638,
+          "p90": 11.74838638,
+          "max": 11.74838638
+        },
+        {
+          "mean": 0.5667680799,
+          "p50": 0.4317659736,
+          "p90": 1.519414067,
+          "max": 2.870702744
+        }
+      ]
+    },
+    {
+      "speaker": "260",
+      "de_reverb": 50,
+      "enhance": 100,
+      "model": {
+        "deess": -48.85637607,
+        "deessHz": 4800,
+        "deessRatio": 0.1,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.4601749192,
+        "echoConfidence": 0.7142857143
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -7.4530358549267115,
+      "deess_voiced_broadband_vs_EQ_only_db": -0.0005939955963042627,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": -1.0856508018089304e-06,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": -4.4756577002369634e-05,
+      "gain_reduction": [
+        {
+          "mean": 1.423742299,
+          "p50": 0,
+          "p90": 0,
+          "max": 29.99999046
+        },
+        {
+          "mean": 7.644737871,
+          "p50": 7.545022964,
+          "p90": 14.08162975,
+          "max": 18.91557312
+        },
+        {
+          "mean": 0.9536487295,
+          "p50": 1.482244549e-09,
+          "p90": 5.449904442,
+          "max": 8.382608414
+        },
+        {
+          "mean": 1.639995417,
+          "p50": 2.917609663e-06,
+          "p90": 9,
+          "max": 9
+        },
+        {
+          "mean": 10.46484515,
+          "p50": 11.74838638,
+          "p90": 11.74838638,
+          "max": 11.74838638
+        },
+        {
+          "mean": 1.104366066,
+          "p50": 0.7639229894,
+          "p90": 3.030662775,
+          "max": 6.593857288
+        }
+      ]
+    },
+    {
+      "speaker": "260",
+      "de_reverb": 75,
+      "enhance": 100,
+      "model": {
+        "deess": -48.85637607,
+        "deessHz": 4800,
+        "deessRatio": 0.1,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.4601749192,
+        "echoConfidence": 0.7142857143
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -7.576075069262077,
+      "deess_voiced_broadband_vs_EQ_only_db": -0.0004971108375476364,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": -1.1483362372272536e-06,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": -4.75541103242533e-05,
+      "gain_reduction": [
+        {
+          "mean": 1.467027245,
+          "p50": 0,
+          "p90": 0,
+          "max": 29.99999237
+        },
+        {
+          "mean": 7.644737871,
+          "p50": 7.545022964,
+          "p90": 14.08162975,
+          "max": 18.91557312
+        },
+        {
+          "mean": 0.9411556564,
+          "p50": 2.136204325e-09,
+          "p90": 5.419524193,
+          "max": 8.409752846
+        },
+        {
+          "mean": 1.602252806,
+          "p50": 3.953680334e-06,
+          "p90": 9,
+          "max": 9
+        },
+        {
+          "mean": 10.46484515,
+          "p50": 11.74838638,
+          "p90": 11.74838638,
+          "max": 11.74838638
+        },
+        {
+          "mean": 1.575119809,
+          "p50": 0.9898015261,
+          "p90": 4.286550045,
+          "max": 10.74211693
+        }
+      ]
+    },
+    {
+      "speaker": "260",
+      "de_reverb": 100,
+      "enhance": 100,
+      "model": {
+        "deess": -48.85637607,
+        "deessHz": 4800,
+        "deessRatio": 0.1,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.4601749192,
+        "echoConfidence": 0.7142857143
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -7.625048172373998,
+      "deess_voiced_broadband_vs_EQ_only_db": -0.0004482920307706284,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": -1.2167943845373146e-06,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": -4.8664046250371595e-05,
+      "gain_reduction": [
+        {
+          "mean": 1.473679659,
+          "p50": 0,
+          "p90": 0,
+          "max": 29.99999237
+        },
+        {
+          "mean": 7.644737871,
+          "p50": 7.545022964,
+          "p90": 14.08162975,
+          "max": 18.91557312
+        },
+        {
+          "mean": 0.9312392536,
+          "p50": 1.325126786e-09,
+          "p90": 5.456296444,
+          "max": 8.424107552
+        },
+        {
+          "mean": 1.583536284,
+          "p50": 3.326064416e-06,
+          "p90": 9,
+          "max": 9
+        },
+        {
+          "mean": 10.46484515,
+          "p50": 11.74838638,
+          "p90": 11.74838638,
+          "max": 11.74838638
+        },
+        {
+          "mean": 1.825956271,
+          "p50": 1.072608948,
+          "p90": 4.983827114,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "speaker": "5639",
+      "de_reverb": 0,
+      "enhance": 100,
+      "model": {
+        "deess": -62.85406956,
+        "deessHz": 7500,
+        "deessRatio": 0.1,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.5090481245,
+        "echoConfidence": 0.8571428571
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -6.285735978827873,
+      "deess_voiced_broadband_vs_EQ_only_db": -0.00158416080230856,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": 0.0,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": 1.1835673160580493e-10,
+      "gain_reduction": [
+        {
+          "mean": 0.2789308135,
+          "p50": 0,
+          "p90": 0,
+          "max": 29.12088394
+        },
+        {
+          "mean": 10.88753652,
+          "p50": 10.57623386,
+          "p90": 17.45147896,
+          "max": 23.74311829
+        },
+        {
+          "mean": 0.8751287957,
+          "p50": 2.455834425e-09,
+          "p90": 4.993925571,
+          "max": 8.506599426
+        },
+        {
+          "mean": 1.967279676,
+          "p50": 5.781522486e-05,
+          "p90": 9,
+          "max": 9
+        },
+        {
+          "mean": 12.91893704,
+          "p50": 13.59579849,
+          "p90": 13.59579849,
+          "max": 13.59579849
+        },
+        {
+          "mean": 0,
+          "p50": 0,
+          "p90": 0,
+          "max": 0
+        }
+      ]
+    },
+    {
+      "speaker": "5639",
+      "de_reverb": 25,
+      "enhance": 100,
+      "model": {
+        "deess": -62.85406956,
+        "deessHz": 7500,
+        "deessRatio": 0.1,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.5090481245,
+        "echoConfidence": 0.8571428571
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -6.28839130938527,
+      "deess_voiced_broadband_vs_EQ_only_db": -0.0010386998937086465,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": 0.0,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": 1.3195760619368054e-10,
+      "gain_reduction": [
+        {
+          "mean": 0.3313303708,
+          "p50": 0,
+          "p90": 0,
+          "max": 29.15983391
+        },
+        {
+          "mean": 10.88753652,
+          "p50": 10.57623386,
+          "p90": 17.45147896,
+          "max": 23.74311829
+        },
+        {
+          "mean": 0.8794821759,
+          "p50": 1.448338893e-09,
+          "p90": 4.964532375,
+          "max": 8.430298805
+        },
+        {
+          "mean": 1.930607489,
+          "p50": 5.037244046e-05,
+          "p90": 9,
+          "max": 9
+        },
+        {
+          "mean": 12.91893704,
+          "p50": 13.59579849,
+          "p90": 13.59579849,
+          "max": 13.59579849
+        },
+        {
+          "mean": 0.5964248015,
+          "p50": 0.4364774227,
+          "p90": 1.674916863,
+          "max": 2.764277697
+        }
+      ]
+    },
+    {
+      "speaker": "5639",
+      "de_reverb": 50,
+      "enhance": 100,
+      "model": {
+        "deess": -62.85406956,
+        "deessHz": 7500,
+        "deessRatio": 0.1,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.5090481245,
+        "echoConfidence": 0.8571428571
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -6.295169022664004,
+      "deess_voiced_broadband_vs_EQ_only_db": -0.0005942819318767017,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": 0.0,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": 1.423058042369371e-10,
+      "gain_reduction": [
+        {
+          "mean": 0.3372963093,
+          "p50": 0,
+          "p90": 0,
+          "max": 29.18212128
+        },
+        {
+          "mean": 10.88753652,
+          "p50": 10.57623386,
+          "p90": 17.45147896,
+          "max": 23.74311829
+        },
+        {
+          "mean": 0.8809693174,
+          "p50": 5.538383641e-10,
+          "p90": 4.887407303,
+          "max": 8.418966293
+        },
+        {
+          "mean": 1.897116933,
+          "p50": 5.195791528e-05,
+          "p90": 9,
+          "max": 9
+        },
+        {
+          "mean": 12.91893704,
+          "p50": 13.59579849,
+          "p90": 13.59579849,
+          "max": 13.59579849
+        },
+        {
+          "mean": 1.169564291,
+          "p50": 0.7586172223,
+          "p90": 3.380916119,
+          "max": 6.48402071
+        }
+      ]
+    },
+    {
+      "speaker": "5639",
+      "de_reverb": 75,
+      "enhance": 100,
+      "model": {
+        "deess": -62.85406956,
+        "deessHz": 7500,
+        "deessRatio": 0.1,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.5090481245,
+        "echoConfidence": 0.8571428571
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -6.296014058350257,
+      "deess_voiced_broadband_vs_EQ_only_db": -0.00031338228216170813,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": 0.0,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": 1.471660146682037e-10,
+      "gain_reduction": [
+        {
+          "mean": 0.340558833,
+          "p50": 0,
+          "p90": 0,
+          "max": 29.19575119
+        },
+        {
+          "mean": 10.88753652,
+          "p50": 10.57623386,
+          "p90": 17.45147896,
+          "max": 23.74311829
+        },
+        {
+          "mean": 0.8708585524,
+          "p50": 4.881609006e-10,
+          "p90": 4.869878292,
+          "max": 8.599482536
+        },
+        {
+          "mean": 1.868965731,
+          "p50": 3.670179649e-05,
+          "p90": 9,
+          "max": 9
+        },
+        {
+          "mean": 12.91893704,
+          "p50": 13.59579849,
+          "p90": 13.59579849,
+          "max": 13.59579849
+        },
+        {
+          "mean": 1.694374102,
+          "p50": 0.9168060422,
+          "p90": 5.006164074,
+          "max": 12
+        }
+      ]
+    },
+    {
+      "speaker": "5639",
+      "de_reverb": 100,
+      "enhance": 100,
+      "model": {
+        "deess": -62.85406956,
+        "deessHz": 7500,
+        "deessRatio": 0.1,
+        "deessRelearn": 0,
+        "echoMs": 31,
+        "echoGain": 0.5090481245,
+        "echoConfidence": 0.8571428571
+      },
+      "deess_sibilant_hf_vs_EQ_only_db": -6.29054448575002,
+      "deess_voiced_broadband_vs_EQ_only_db": -0.00023226043875323974,
+      "max_chain_extra_clean_on_quiet_active_frames_p01_db": 0.0,
+      "max_chain_extra_clean_on_quiet_active_frames_mean_db": 1.45142855643443e-10,
+      "gain_reduction": [
+        {
+          "mean": 0.3295306153,
+          "p50": 0,
+          "p90": 0,
+          "max": 29.19979668
+        },
+        {
+          "mean": 10.88753652,
+          "p50": 10.57623386,
+          "p90": 17.45147896,
+          "max": 23.74311829
+        },
+        {
+          "mean": 0.8296501412,
+          "p50": 1.738074962e-10,
+          "p90": 4.492986202,
+          "max": 8.67087841
+        },
+        {
+          "mean": 1.846271369,
+          "p50": 3.388097321e-05,
+          "p90": 9,
+          "max": 9
+        },
+        {
+          "mean": 12.91893704,
+          "p50": 13.59579849,
+          "p90": 13.59579849,
+          "max": 13.59579849
+        },
+        {
+          "mean": 1.843811028,
+          "p50": 0.9428162575,
+          "p90": 5.667134285,
+          "max": 12
+        }
+      ]
+    }
+  ]
+}

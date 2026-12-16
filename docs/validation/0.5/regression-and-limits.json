@@ -1,0 +1,2504 @@
+{
+  "version": "0.5.0",
+  "human_listening": false,
+  "cases": [
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "6930",
+      "input_level_db": 0,
+      "dynamics": 0,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -26.60897843597216,
+      "sample_peak_dbfs": -5.4702886879306964
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "6930",
+      "input_level_db": 0,
+      "dynamics": 25,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -26.5773282786557,
+      "sample_peak_dbfs": -4.912324812075231
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "6930",
+      "input_level_db": 0,
+      "dynamics": 50,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -26.571235029144976,
+      "sample_peak_dbfs": -3.17684504200976
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "6930",
+      "input_level_db": 0,
+      "dynamics": 75,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -26.533625569136863,
+      "sample_peak_dbfs": -2.191710775214245
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "6930",
+      "input_level_db": 0,
+      "dynamics": 100,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -26.50253133928253,
+      "sample_peak_dbfs": -2.2219186860495497
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "6930",
+      "input_level_db": -12,
+      "dynamics": 0,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -38.6089784378203,
+      "sample_peak_dbfs": -17.47028767824325
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "6930",
+      "input_level_db": -12,
+      "dynamics": 25,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -38.57732640930333,
+      "sample_peak_dbfs": -16.9123249925805
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "6930",
+      "input_level_db": -12,
+      "dynamics": 50,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -38.57123149448653,
+      "sample_peak_dbfs": -15.176844763922084
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "6930",
+      "input_level_db": -12,
+      "dynamics": 75,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -38.53362054182928,
+      "sample_peak_dbfs": -14.191710895970681
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "6930",
+      "input_level_db": -12,
+      "dynamics": 100,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -38.5025243883078,
+      "sample_peak_dbfs": -14.22191868897726
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "6930",
+      "input_level_db": -24,
+      "dynamics": 0,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -50.60897843578127,
+      "sample_peak_dbfs": -29.47028767531487
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "6930",
+      "input_level_db": -24,
+      "dynamics": 25,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -50.57732454908225,
+      "sample_peak_dbfs": -28.91232556873502
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "6930",
+      "input_level_db": -24,
+      "dynamics": 50,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -50.57122797113011,
+      "sample_peak_dbfs": -27.176845292625345
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "6930",
+      "input_level_db": -24,
+      "dynamics": 75,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -50.53361552620888,
+      "sample_peak_dbfs": -26.191710807360554
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "6930",
+      "input_level_db": -24,
+      "dynamics": 100,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -50.50251744779629,
+      "sample_peak_dbfs": -26.221919129966864
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "6930",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 0,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.4592414525,
+      "confidence": 0.972972973,
+      "heldout_error_db": -6.0460870150711905
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "6930",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 25,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.4592414525,
+      "confidence": 0.972972973,
+      "heldout_error_db": -8.310558597593559
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "6930",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 50,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.4592414525,
+      "confidence": 0.972972973,
+      "heldout_error_db": -11.37764010502103
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "6930",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 75,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.4592414525,
+      "confidence": 0.972972973,
+      "heldout_error_db": -16.13773405278285
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "6930",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 100,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.4592414525,
+      "confidence": 0.972972973,
+      "heldout_error_db": -26.7710683742515
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "6930",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 0,
+      "echo_ms": 31,
+      "coefficient": 0.463855752,
+      "confidence": 0.9189189189,
+      "heldout_error_db": -6.046089807505912
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "6930",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 25,
+      "echo_ms": 31,
+      "coefficient": 0.463855752,
+      "confidence": 0.9189189189,
+      "heldout_error_db": -8.336811383141605
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "6930",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 50,
+      "echo_ms": 31,
+      "coefficient": 0.463855752,
+      "confidence": 0.9189189189,
+      "heldout_error_db": -11.453379694699073
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "6930",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 75,
+      "echo_ms": 31,
+      "coefficient": 0.463855752,
+      "confidence": 0.9189189189,
+      "heldout_error_db": -16.340330086624018
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "6930",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 100,
+      "echo_ms": 31,
+      "coefficient": 0.463855752,
+      "confidence": 0.9189189189,
+      "heldout_error_db": -27.79019895707416
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "dry-after-learn",
+      "amount": 0,
+      "heldout_error_db": -271.34647673581776,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "dry-after-learn",
+      "amount": 25,
+      "heldout_error_db": -17.66452275550594,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "dry-after-learn",
+      "amount": 50,
+      "heldout_error_db": -11.643922843135186,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "dry-after-learn",
+      "amount": 75,
+      "heldout_error_db": -8.122097664060732,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "dry-after-learn",
+      "amount": 100,
+      "heldout_error_db": -5.623322932946213,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "delay-moved-0.2ms",
+      "amount": 0,
+      "heldout_error_db": -6.046123725285209,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "delay-moved-0.2ms",
+      "amount": 25,
+      "heldout_error_db": -5.926367207607032,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "delay-moved-0.2ms",
+      "amount": 50,
+      "heldout_error_db": -5.181151162041042,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "delay-moved-0.2ms",
+      "amount": 75,
+      "heldout_error_db": -4.0670293115103675,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "delay-moved-0.2ms",
+      "amount": 100,
+      "heldout_error_db": -2.8267290330541424,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "delay-changed-65ms",
+      "amount": 0,
+      "heldout_error_db": -6.055478640749582,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "delay-changed-65ms",
+      "amount": 25,
+      "heldout_error_db": -5.755976757826538,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "delay-changed-65ms",
+      "amount": 50,
+      "heldout_error_db": -4.873749537407496,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "delay-changed-65ms",
+      "amount": 75,
+      "heldout_error_db": -3.6901612237782606,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "delay-changed-65ms",
+      "amount": 100,
+      "heldout_error_db": -2.4284615750558167,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "coefficient-changed",
+      "amount": 0,
+      "heldout_error_db": -14.004888847742606,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "coefficient-changed",
+      "amount": 25,
+      "heldout_error_db": -20.87275361557081,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "coefficient-changed",
+      "amount": 50,
+      "heldout_error_db": -22.36835081079006,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "coefficient-changed",
+      "amount": 75,
+      "heldout_error_db": -14.865558520678285,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "stale-room-model-failure",
+      "label": "coefficient-changed",
+      "amount": 100,
+      "heldout_error_db": -10.523652193007436,
+      "warning": "Fixed qualified model learned on a different room; re-learn or use0%. Can add coloration/echo."
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "1320",
+      "input_level_db": 0,
+      "dynamics": 0,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -22.92072212201615,
+      "sample_peak_dbfs": -1.9092709602619742
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "1320",
+      "input_level_db": 0,
+      "dynamics": 25,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -23.647150519209667,
+      "sample_peak_dbfs": -4.484713341284174
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "1320",
+      "input_level_db": 0,
+      "dynamics": 50,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -23.95611855647012,
+      "sample_peak_dbfs": -3.5338702453461353
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "1320",
+      "input_level_db": 0,
+      "dynamics": 75,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -24.13179057903723,
+      "sample_peak_dbfs": -2.189794663050641
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "1320",
+      "input_level_db": 0,
+      "dynamics": 100,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -24.175381097759658,
+      "sample_peak_dbfs": -0.477914158333837
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "1320",
+      "input_level_db": -12,
+      "dynamics": 0,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -34.920722121416,
+      "sample_peak_dbfs": -13.909271403010404
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "1320",
+      "input_level_db": -12,
+      "dynamics": 25,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -35.64714563619602,
+      "sample_peak_dbfs": -16.48471400450745
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "1320",
+      "input_level_db": -12,
+      "dynamics": 50,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -35.95610932354564,
+      "sample_peak_dbfs": -15.533870477604403
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "1320",
+      "input_level_db": -12,
+      "dynamics": 75,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -36.13177735406254,
+      "sample_peak_dbfs": -14.189794567737142
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "1320",
+      "input_level_db": -12,
+      "dynamics": 100,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -36.17536502638802,
+      "sample_peak_dbfs": -12.47791417959325
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "1320",
+      "input_level_db": -24,
+      "dynamics": 0,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -46.91028235770098,
+      "sample_peak_dbfs": -25.90927083484162
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "1320",
+      "input_level_db": -24,
+      "dynamics": 25,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -47.64714075265695,
+      "sample_peak_dbfs": -28.48471406999346
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "1320",
+      "input_level_db": -24,
+      "dynamics": 50,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -47.956100086900484,
+      "sample_peak_dbfs": -27.533870317118982
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "1320",
+      "input_level_db": -24,
+      "dynamics": 75,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -48.121650432776896,
+      "sample_peak_dbfs": -26.189794308049784
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "1320",
+      "input_level_db": -24,
+      "dynamics": 100,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -48.175348936571154,
+      "sample_peak_dbfs": -24.477914179469952
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "1320",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 0,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.4763442526,
+      "confidence": 0.9142857143,
+      "heldout_error_db": -6.048053272427118
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "1320",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 25,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.4763442526,
+      "confidence": 0.9142857143,
+      "heldout_error_db": -8.41011912505695
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "1320",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 50,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.4763442526,
+      "confidence": 0.9142857143,
+      "heldout_error_db": -11.663106887220835
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "1320",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 75,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.4763442526,
+      "confidence": 0.9142857143,
+      "heldout_error_db": -16.912835995645374
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "1320",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 100,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.4763442526,
+      "confidence": 0.9142857143,
+      "heldout_error_db": -31.404240394543375
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "1320",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 0,
+      "echo_ms": 31,
+      "coefficient": 0.4652409843,
+      "confidence": 0.9428571429,
+      "heldout_error_db": -6.0480529331355495
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "1320",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 25,
+      "echo_ms": 31,
+      "coefficient": 0.4652409843,
+      "confidence": 0.9428571429,
+      "heldout_error_db": -8.346554967236703
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "1320",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 50,
+      "echo_ms": 31,
+      "coefficient": 0.4652409843,
+      "confidence": 0.9428571429,
+      "heldout_error_db": -11.477871733895961
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "1320",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 75,
+      "echo_ms": 31,
+      "coefficient": 0.4652409843,
+      "confidence": 0.9428571429,
+      "heldout_error_db": -16.40315328150756
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "1320",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 100,
+      "echo_ms": 31,
+      "coefficient": 0.4652409843,
+      "confidence": 0.9428571429,
+      "heldout_error_db": -28.1212431110577
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "260",
+      "input_level_db": 0,
+      "dynamics": 0,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -23.703495120221206,
+      "sample_peak_dbfs": -5.583134631358757
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "260",
+      "input_level_db": 0,
+      "dynamics": 25,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -23.928389375037053,
+      "sample_peak_dbfs": -6.347649472804622
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "260",
+      "input_level_db": 0,
+      "dynamics": 50,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -24.11266863033656,
+      "sample_peak_dbfs": -3.764317563779046
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "260",
+      "input_level_db": 0,
+      "dynamics": 75,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -24.299823069351724,
+      "sample_peak_dbfs": -0.8272959302284555
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "260",
+      "input_level_db": 0,
+      "dynamics": 100,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -24.471794363947122,
+      "sample_peak_dbfs": 1.8972521044970978
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "260",
+      "input_level_db": -12,
+      "dynamics": 0,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -35.67855965192656,
+      "sample_peak_dbfs": -17.583134106022797
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "260",
+      "input_level_db": -12,
+      "dynamics": 25,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -35.91621809649402,
+      "sample_peak_dbfs": -18.347649908032867
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "260",
+      "input_level_db": -12,
+      "dynamics": 50,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -36.11266420907437,
+      "sample_peak_dbfs": -15.764317466518351
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "260",
+      "input_level_db": -12,
+      "dynamics": 75,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -36.288000989448804,
+      "sample_peak_dbfs": -12.827296195131426
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "260",
+      "input_level_db": -12,
+      "dynamics": 100,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -36.47178814250772,
+      "sample_peak_dbfs": -10.102747751348542
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "260",
+      "input_level_db": -24,
+      "dynamics": 0,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -47.66605948486132,
+      "sample_peak_dbfs": -29.58313400307926
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "260",
+      "input_level_db": -24,
+      "dynamics": 25,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -47.90405373618711,
+      "sample_peak_dbfs": -30.347649939832237
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "260",
+      "input_level_db": -24,
+      "dynamics": 50,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -48.11265978135792,
+      "sample_peak_dbfs": -27.76431727694822
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "260",
+      "input_level_db": -24,
+      "dynamics": 75,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -48.276196575090594,
+      "sample_peak_dbfs": -24.827296349552668
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "260",
+      "input_level_db": -24,
+      "dynamics": 100,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -48.47178190582691,
+      "sample_peak_dbfs": -22.10274754740373
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "260",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 0,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.5431020052,
+      "confidence": 0.8484848485,
+      "heldout_error_db": -5.99051402498892
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "260",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 25,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.5431020052,
+      "confidence": 0.8484848485,
+      "heldout_error_db": -8.752553508665805
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "260",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 50,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.5431020052,
+      "confidence": 0.8484848485,
+      "heldout_error_db": -12.813822501263793
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "260",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 75,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.5431020052,
+      "confidence": 0.8484848485,
+      "heldout_error_db": -20.526372451270205
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "260",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 100,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.5431020052,
+      "confidence": 0.8484848485,
+      "heldout_error_db": -25.364830996083455
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "260",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 0,
+      "echo_ms": 31,
+      "coefficient": 0.4639857067,
+      "confidence": 0.8787878788,
+      "heldout_error_db": -5.9905127261875215
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "260",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 25,
+      "echo_ms": 31,
+      "coefficient": 0.4639857067,
+      "confidence": 0.8787878788,
+      "heldout_error_db": -8.27430776066323
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "260",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 50,
+      "echo_ms": 31,
+      "coefficient": 0.4639857067,
+      "confidence": 0.8787878788,
+      "heldout_error_db": -11.377727149128141
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "260",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 75,
+      "echo_ms": 31,
+      "coefficient": 0.4639857067,
+      "confidence": 0.8787878788,
+      "heldout_error_db": -16.230427226499465
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "260",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 100,
+      "echo_ms": 31,
+      "coefficient": 0.4639857067,
+      "confidence": 0.8787878788,
+      "heldout_error_db": -27.440595783322802
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "5639",
+      "input_level_db": 0,
+      "dynamics": 0,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -30.79697768806552,
+      "sample_peak_dbfs": -6.677531632315715
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "5639",
+      "input_level_db": 0,
+      "dynamics": 25,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -30.27690538172602,
+      "sample_peak_dbfs": -7.817950125116946
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "5639",
+      "input_level_db": 0,
+      "dynamics": 50,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -29.853776584227862,
+      "sample_peak_dbfs": -6.8835490179248735
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "5639",
+      "input_level_db": 0,
+      "dynamics": 75,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -29.436876545771945,
+      "sample_peak_dbfs": -5.272158033702093
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "5639",
+      "input_level_db": 0,
+      "dynamics": 100,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -29.096506221237142,
+      "sample_peak_dbfs": -3.537788963697728
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "5639",
+      "input_level_db": -12,
+      "dynamics": 0,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -42.791249086057334,
+      "sample_peak_dbfs": -18.677531597799167
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "5639",
+      "input_level_db": -12,
+      "dynamics": 25,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -42.265945922500826,
+      "sample_peak_dbfs": -19.817949521350407
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "5639",
+      "input_level_db": -12,
+      "dynamics": 50,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -41.85377209801459,
+      "sample_peak_dbfs": -18.88354924382447
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "5639",
+      "input_level_db": -12,
+      "dynamics": 75,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -41.436872073622155,
+      "sample_peak_dbfs": -17.27215745419053
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "5639",
+      "input_level_db": -12,
+      "dynamics": 100,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -41.09650155568273,
+      "sample_peak_dbfs": -15.53778923203849
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "5639",
+      "input_level_db": -24,
+      "dynamics": 0,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -54.751058957956715,
+      "sample_peak_dbfs": -30.677531916714337
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "5639",
+      "input_level_db": -24,
+      "dynamics": 25,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -54.2604704156169,
+      "sample_peak_dbfs": -31.817950419570078
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "5639",
+      "input_level_db": -24,
+      "dynamics": 50,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -53.83774038108531,
+      "sample_peak_dbfs": -30.883549125560343
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "5639",
+      "input_level_db": -24,
+      "dynamics": 75,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -53.43161526898691,
+      "sample_peak_dbfs": -29.272157536382476
+    },
+    {
+      "test": "real-voice-dynamics-regression",
+      "speaker": "5639",
+      "input_level_db": -24,
+      "dynamics": 100,
+      "byte_identical_float32": true,
+      "calibration_fields_unchanged": [
+        "comp",
+        "noise",
+        "noiseMeasured",
+        "activity",
+        "makeup25",
+        "makeup50",
+        "makeup75",
+        "makeup100"
+      ],
+      "lufs": -53.09649689118902,
+      "sample_peak_dbfs": -27.53778901934805
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "5639",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 0,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.4896832265,
+      "confidence": 0.8181818182,
+      "heldout_error_db": -6.019788629360008
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "5639",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 25,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.4896832265,
+      "confidence": 0.8181818182,
+      "heldout_error_db": -8.458433871583749
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "5639",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 50,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.4896832265,
+      "confidence": 0.8181818182,
+      "heldout_error_db": -11.860857466229435
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "5639",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 75,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.4896832265,
+      "confidence": 0.8181818182,
+      "heldout_error_db": -17.530069298677855
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "5639",
+      "sample_rate": 44100,
+      "input_attenuation_db": -12,
+      "amount": 100,
+      "echo_ms": 30.99773243,
+      "coefficient": 0.4896832265,
+      "confidence": 0.8181818182,
+      "heldout_error_db": -38.460568544870966
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "5639",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 0,
+      "echo_ms": 31,
+      "coefficient": 0.4862198903,
+      "confidence": 0.8181818182,
+      "heldout_error_db": -6.019734782587686
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "5639",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 25,
+      "echo_ms": 31,
+      "coefficient": 0.4862198903,
+      "confidence": 0.8181818182,
+      "heldout_error_db": -8.438250845567282
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "5639",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 50,
+      "echo_ms": 31,
+      "coefficient": 0.4862198903,
+      "confidence": 0.8181818182,
+      "heldout_error_db": -11.801099706503509
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "5639",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 75,
+      "echo_ms": 31,
+      "coefficient": 0.4862198903,
+      "confidence": 0.8181818182,
+      "heldout_error_db": -17.356968973173558
+    },
+    {
+      "test": "echo-sample-rate-input-level",
+      "speaker": "5639",
+      "sample_rate": 96000,
+      "input_attenuation_db": -12,
+      "amount": 100,
+      "echo_ms": 31,
+      "coefficient": 0.4862198903,
+      "confidence": 0.8181818182,
+      "heldout_error_db": -35.9645210175016
+    },
+    {
+      "test": "physical-room-no-dry-reference",
+      "amount": 0,
+      "calibration": {
+        "hp": 90,
+        "body": 4.8,
+        "presence": 4.268478286,
+        "air": 2.9370252,
+        "comp": -41.19248718,
+        "noise": -51.95506128,
+        "deess": -58.03820139,
+        "deessHz": 4800,
+        "reference": 0,
+        "speech": -40.86631206,
+        "peak": -17.52500788,
+        "noiseMeasured": -64.06640141,
+        "dynamic": 27.12003445,
+        "confidence": 0.6080035742,
+        "valid": 1,
+        "resonanceHz": 386.1395458,
+        "resonanceDb": 0,
+        "mud": -2.8,
+        "fastComp": -30.14373133,
+        "rms50": -36.19248718,
+        "rms90": -31.99023328,
+        "peak80": -31.14373133,
+        "expNoise": -60.6898881,
+        "presenceHz": 2700,
+        "bodyHz": 260,
+        "airHz": 8000,
+        "relearn": 0,
+        "mudHz": 557.9486079,
+        "activity": -53.55833215,
+        "deessRatio": 0.1696008272,
+        "makeup25": 2.844844818,
+        "makeup50": 5.781787872,
+        "makeup75": 9.213695526,
+        "makeup100": 13.03658676,
+        "deessRelearn": 0,
+        "echoMs": 0,
+        "echoGain": 0,
+        "echoConfidence": 0
+      },
+      "training_seconds": 25,
+      "heldout_start_seconds": 27,
+      "lufs": -39.8199017536013,
+      "sample_peak_dbfs": -22.040928118577575,
+      "note": "No corresponding dry reference; no hall-removal or speech-transparency verdict."
+    },
+    {
+      "test": "physical-room-no-dry-reference",
+      "amount": 25,
+      "calibration": {
+        "hp": 90,
+        "body": 4.8,
+        "presence": 4.268478286,
+        "air": 2.9370252,
+        "comp": -41.19248718,
+        "noise": -51.95506128,
+        "deess": -58.03820139,
+        "deessHz": 4800,
+        "reference": 0,
+        "speech": -40.86631206,
+        "peak": -17.52500788,
+        "noiseMeasured": -64.06640141,
+        "dynamic": 27.12003445,
+        "confidence": 0.6080035742,
+        "valid": 1,
+        "resonanceHz": 386.1395458,
+        "resonanceDb": 0,
+        "mud": -2.8,
+        "fastComp": -30.14373133,
+        "rms50": -36.19248718,
+        "rms90": -31.99023328,
+        "peak80": -31.14373133,
+        "expNoise": -60.6898881,
+        "presenceHz": 2700,
+        "bodyHz": 260,
+        "airHz": 8000,
+        "relearn": 0,
+        "mudHz": 557.9486079,
+        "activity": -53.55833215,
+        "deessRatio": 0.1696008272,
+        "makeup25": 2.844844818,
+        "makeup50": 5.781787872,
+        "makeup75": 9.213695526,
+        "makeup100": 13.03658676,
+        "deessRelearn": 0,
+        "echoMs": 0,
+        "echoGain": 0,
+        "echoConfidence": 0
+      },
+      "training_seconds": 25,
+      "heldout_start_seconds": 27,
+      "lufs": -39.8199017536013,
+      "sample_peak_dbfs": -22.040928118577575,
+      "note": "No corresponding dry reference; no hall-removal or speech-transparency verdict."
+    },
+    {
+      "test": "physical-room-no-dry-reference",
+      "amount": 50,
+      "calibration": {
+        "hp": 90,
+        "body": 4.8,
+        "presence": 4.268478286,
+        "air": 2.9370252,
+        "comp": -41.19248718,
+        "noise": -51.95506128,
+        "deess": -58.03820139,
+        "deessHz": 4800,
+        "reference": 0,
+        "speech": -40.86631206,
+        "peak": -17.52500788,
+        "noiseMeasured": -64.06640141,
+        "dynamic": 27.12003445,
+        "confidence": 0.6080035742,
+        "valid": 1,
+        "resonanceHz": 386.1395458,
+        "resonanceDb": 0,
+        "mud": -2.8,
+        "fastComp": -30.14373133,
+        "rms50": -36.19248718,
+        "rms90": -31.99023328,
+        "peak80": -31.14373133,
+        "expNoise": -60.6898881,
+        "presenceHz": 2700,
+        "bodyHz": 260,
+        "airHz": 8000,
+        "relearn": 0,
+        "mudHz": 557.9486079,
+        "activity": -53.55833215,
+        "deessRatio": 0.1696008272,
+        "makeup25": 2.844844818,
+        "makeup50": 5.781787872,
+        "makeup75": 9.213695526,
+        "makeup100": 13.03658676,
+        "deessRelearn": 0,
+        "echoMs": 0,
+        "echoGain": 0,
+        "echoConfidence": 0
+      },
+      "training_seconds": 25,
+      "heldout_start_seconds": 27,
+      "lufs": -39.8199017536013,
+      "sample_peak_dbfs": -22.040928118577575,
+      "note": "No corresponding dry reference; no hall-removal or speech-transparency verdict."
+    },
+    {
+      "test": "physical-room-no-dry-reference",
+      "amount": 75,
+      "calibration": {
+        "hp": 90,
+        "body": 4.8,
+        "presence": 4.268478286,
+        "air": 2.9370252,
+        "comp": -41.19248718,
+        "noise": -51.95506128,
+        "deess": -58.03820139,
+        "deessHz": 4800,
+        "reference": 0,
+        "speech": -40.86631206,
+        "peak": -17.52500788,
+        "noiseMeasured": -64.06640141,
+        "dynamic": 27.12003445,
+        "confidence": 0.6080035742,
+        "valid": 1,
+        "resonanceHz": 386.1395458,
+        "resonanceDb": 0,
+        "mud": -2.8,
+        "fastComp": -30.14373133,
+        "rms50": -36.19248718,
+        "rms90": -31.99023328,
+        "peak80": -31.14373133,
+        "expNoise": -60.6898881,
+        "presenceHz": 2700,
+        "bodyHz": 260,
+        "airHz": 8000,
+        "relearn": 0,
+        "mudHz": 557.9486079,
+        "activity": -53.55833215,
+        "deessRatio": 0.1696008272,
+        "makeup25": 2.844844818,
+        "makeup50": 5.781787872,
+        "makeup75": 9.213695526,
+        "makeup100": 13.03658676,
+        "deessRelearn": 0,
+        "echoMs": 0,
+        "echoGain": 0,
+        "echoConfidence": 0
+      },
+      "training_seconds": 25,
+      "heldout_start_seconds": 27,
+      "lufs": -39.8199017536013,
+      "sample_peak_dbfs": -22.040928118577575,
+      "note": "No corresponding dry reference; no hall-removal or speech-transparency verdict."
+    },
+    {
+      "test": "physical-room-no-dry-reference",
+      "amount": 100,
+      "calibration": {
+        "hp": 90,
+        "body": 4.8,
+        "presence": 4.268478286,
+        "air": 2.9370252,
+        "comp": -41.19248718,
+        "noise": -51.95506128,
+        "deess": -58.03820139,
+        "deessHz": 4800,
+        "reference": 0,
+        "speech": -40.86631206,
+        "peak": -17.52500788,
+        "noiseMeasured": -64.06640141,
+        "dynamic": 27.12003445,
+        "confidence": 0.6080035742,
+        "valid": 1,
+        "resonanceHz": 386.1395458,
+        "resonanceDb": 0,
+        "mud": -2.8,
+        "fastComp": -30.14373133,
+        "rms50": -36.19248718,
+        "rms90": -31.99023328,
+        "peak80": -31.14373133,
+        "expNoise": -60.6898881,
+        "presenceHz": 2700,
+        "bodyHz": 260,
+        "airHz": 8000,
+        "relearn": 0,
+        "mudHz": 557.9486079,
+        "activity": -53.55833215,
+        "deessRatio": 0.1696008272,
+        "makeup25": 2.844844818,
+        "makeup50": 5.781787872,
+        "makeup75": 9.213695526,
+        "makeup100": 13.03658676,
+        "deessRelearn": 0,
+        "echoMs": 0,
+        "echoGain": 0,
+        "echoConfidence": 0
+      },
+      "training_seconds": 25,
+      "heldout_start_seconds": 27,
+      "lufs": -39.8199017536013,
+      "sample_peak_dbfs": -22.040928118577575,
+      "note": "No corresponding dry reference; no hall-removal or speech-transparency verdict."
+    }
+  ],
+  "exports": [
+    {
+      "file": "audio/6930-fullchain/V04-C25-E50-D40-DR0.wav",
+      "match_db": 0.0,
+      "shared_headroom_db": 0.0,
+      "lufs": -25.15084093501812,
+      "sha256": "b9ff3a7aa5a8e85fbe899e49977cc715997948c3d46d4e3fbbcb2cb179282458"
+    },
+    {
+      "file": "audio/6930-fullchain/V05-C25-E50-D40-DR0.wav",
+      "match_db": 0.0051381336377218645,
+      "shared_headroom_db": 0.0,
+      "lufs": -25.150840905019454,
+      "sha256": "4a3e907d7049387ff32a588199773904203c92a7eb36daed7ff36b7dccaed1c4"
+    },
+    {
+      "file": "audio/6930-fullchain/REMOVED-OLD-MINUS-NEW-RAW.wav",
+      "match_db": 0,
+      "shared_headroom_db": 0.0,
+      "lufs": -38.35520148279716,
+      "sha256": "42a8a91799f5cd8f3d90ea23a3839a78f53b0fd48d5a6f6a0d48713addcd2e5c"
+    },
+    {
+      "file": "audio/dry-after-learn/DE-REVERB-0.wav",
+      "match_db": 0.0,
+      "shared_headroom_db": 0.0,
+      "lufs": -25.27980991738646,
+      "sha256": "4b2b392d8cdb54a8000de79b1182d53d907ab9e8a83776e07d1f6a0c9bef76c6"
+    },
+    {
+      "file": "audio/dry-after-learn/DE-REVERB-25.wav",
+      "match_db": -0.14217218884565597,
+      "shared_headroom_db": 0.0,
+      "lufs": -25.279809878147855,
+      "sha256": "13a2fa174598ac76c187fe2431475473761e0dd50147681de24d2b9fecdd40db"
+    },
+    {
+      "file": "audio/dry-after-learn/DE-REVERB-50.wav",
+      "match_db": -0.36116844941803805,
+      "shared_headroom_db": 0.0,
+      "lufs": -25.279809861915695,
+      "sha256": "f84aef15b2625be77593d3c1c804689d8ae891b3cc00212acd5bcda04cdc4076"
+    },
+    {
+      "file": "audio/dry-after-learn/DE-REVERB-75.wav",
+      "match_db": -0.6998681643422842,
+      "shared_headroom_db": 0.0,
+      "lufs": -25.279809852777046,
+      "sha256": "02e0d33c80c3f5c657b4841a8b10c5050e6de9b33816e320358cc525aac2277e"
+    },
+    {
+      "file": "audio/dry-after-learn/DE-REVERB-100.wav",
+      "match_db": -1.0692104778851466,
+      "shared_headroom_db": 0.0,
+      "lufs": -25.279809862464038,
+      "sha256": "41905b78de6c7a36aeddb5661df1755153c167ae209d4d89713ead2e03c847b7"
+    },
+    {
+      "file": "audio/dry-after-learn/KNOWN-DRY.wav",
+      "match_db": 0.0,
+      "shared_headroom_db": 0.0,
+      "lufs": -25.27980991738646,
+      "sha256": "4b2b392d8cdb54a8000de79b1182d53d907ab9e8a83776e07d1f6a0c9bef76c6"
+    },
+    {
+      "file": "audio/dry-after-learn/REMOVED-RAW.wav",
+      "match_db": 0,
+      "shared_headroom_db": 0.0,
+      "lufs": -30.95625258320714,
+      "sha256": "03ef84b5dc1931c8de109576de68f5a85d811174a229e3c4f592abcf03397f42"
+    },
+    {
+      "file": "audio/delay-moved-0.2ms/DE-REVERB-0.wav",
+      "match_db": 0.0,
+      "shared_headroom_db": 0.0,
+      "lufs": -24.25295134994856,
+      "sha256": "44d1036fb038fb854fbbe3b5ce8edf4e0746a12bef2e9944fdb08d06267bfb2d"
+    },
+    {
+      "file": "audio/delay-moved-0.2ms/DE-REVERB-25.wav",
+      "match_db": -0.06373839690967742,
+      "shared_headroom_db": 0.0,
+      "lufs": -24.252951292612313,
+      "sha256": "b2fd81a5cc73cf85e4c33358c9566e6995350ba1f2fac618fa02455119f554f6"
+    },
+    {
+      "file": "audio/delay-moved-0.2ms/DE-REVERB-50.wav",
+      "match_db": -0.26666058478995325,
+      "shared_headroom_db": 0.0,
+      "lufs": -24.25295129370246,
+      "sha256": "d28dd2e11998bd200c24f98ce0f20ecffe6499761e687d87e2a3305141593317"
+    },
+    {
+      "file": "audio/delay-moved-0.2ms/DE-REVERB-75.wav",
+      "match_db": -0.590412115976573,
+      "shared_headroom_db": 0.0,
+      "lufs": -24.25295129642852,
+      "sha256": "a5769e8824eb6823fa38823db30fcebdcbdaef4055fa0e23d1393b238ce1ea31"
+    },
+    {
+      "file": "audio/delay-moved-0.2ms/DE-REVERB-100.wav",
+      "match_db": -1.0094723274315776,
+      "shared_headroom_db": 0.0,
+      "lufs": -24.252951306305885,
+      "sha256": "6be6261c9492c7512f9b9864bebc0f7014b846fdf77be5817a99b82c8ef0c1e9"
+    },
+    {
+      "file": "audio/delay-moved-0.2ms/KNOWN-DRY.wav",
+      "match_db": 1.0268585712373195,
+      "shared_headroom_db": 0.0,
+      "lufs": -24.252951286835657,
+      "sha256": "a4fc4426381a568537b2096bb63bbf2e271c84bba70974213db0e18ce30b58cf"
+    },
+    {
+      "file": "audio/delay-moved-0.2ms/REMOVED-RAW.wav",
+      "match_db": 0,
+      "shared_headroom_db": 0.0,
+      "lufs": -30.051641585437185,
+      "sha256": "e8f6dc02797d719134e0c72312bbeeedf535728d2bf842b1c818658c54ce7929"
+    },
+    {
+      "file": "audio/delay-changed-65ms/DE-REVERB-0.wav",
+      "match_db": 0.0,
+      "shared_headroom_db": 0.0,
+      "lufs": -24.337078421832448,
+      "sha256": "0b1a35c87176f285247fd58939c83271de7c0771df129fa3c33bba1017262e91"
+    },
+    {
+      "file": "audio/delay-changed-65ms/DE-REVERB-25.wav",
+      "match_db": -0.07123326726109624,
+      "shared_headroom_db": 0.0,
+      "lufs": -24.33707837103203,
+      "sha256": "cfc7f915278754e0d20a26c6346d1ec252e594d8dd3310d7585fa24a0db6b6f3"
+    },
+    {
+      "file": "audio/delay-changed-65ms/DE-REVERB-50.wav",
+      "match_db": -0.2820258630201984,
+      "shared_headroom_db": 0.0,
+      "lufs": -24.337078371483006,
+      "sha256": "77810925115e7ee7325132cea504c003abef0f6d86bcae25a23af21a32fee988"
+    },
+    {
+      "file": "audio/delay-changed-65ms/DE-REVERB-75.wav",
+      "match_db": -0.5518214370913554,
+      "shared_headroom_db": 0.0,
+      "lufs": -24.33707839247899,
+      "sha256": "e19906a92c0d070f9d2343b2d3fc0208fed9e7fa2d04e28de55551cda6407851"
+    },
+    {
+      "file": "audio/delay-changed-65ms/DE-REVERB-100.wav",
+      "match_db": -0.917211115146852,
+      "shared_headroom_db": 0.0,
+      "lufs": -24.33707838918943,
+      "sha256": "63153aaacd4fbf175e3c3e4b0eaf790f85bc3863f6b7d718f26034251b882f83"
+    },
+    {
+      "file": "audio/delay-changed-65ms/KNOWN-DRY.wav",
+      "match_db": 0.942731494327095,
+      "shared_headroom_db": 0.0,
+      "lufs": -24.33707837524058,
+      "sha256": "6ee5e213cac6ede117077a8528103a259eff5c23fb71a9a01a923aac6f57e531"
+    },
+    {
+      "file": "audio/delay-changed-65ms/REMOVED-RAW.wav",
+      "match_db": 0,
+      "shared_headroom_db": 0.0,
+      "lufs": -30.040937886814334,
+      "sha256": "94785d1ab21697d98294dda124bc9c427faf829497691f89cbb0f721defc8307"
+    },
+    {
+      "file": "audio/coefficient-changed/DE-REVERB-0.wav",
+      "match_db": 0.0,
+      "shared_headroom_db": 0.0,
+      "lufs": -25.12828042820362,
+      "sha256": "40c64cd65bc984b14aada06a6079c257d7ef1c37362fe4bd91c1e722235632d1"
+    },
+    {
+      "file": "audio/coefficient-changed/DE-REVERB-25.wav",
+      "match_db": 0.1266180047774732,
+      "shared_headroom_db": 0.0,
+      "lufs": -25.12828039439626,
+      "sha256": "72bc3b51b126bf2a183164ea6841fa936a34d1246ef1b584666054b8e0d4df63"
+    },
+    {
+      "file": "audio/coefficient-changed/DE-REVERB-50.wav",
+      "match_db": 0.06636359139579184,
+      "shared_headroom_db": 0.0,
+      "lufs": -25.128280395008336,
+      "sha256": "1a8c7622ab4b3ade785b19a5667d9ff9bae9808f4e8b6def4393a4e19b98dd16"
+    },
+    {
+      "file": "audio/coefficient-changed/DE-REVERB-75.wav",
+      "match_db": -0.05563553178944858,
+      "shared_headroom_db": 0.0,
+      "lufs": -25.1282803696639,
+      "sha256": "96bf1f39a09e364f5d62d507dfab84600d8e15d0a7a48c12ce91f050495f03ba"
+    },
+    {
+      "file": "audio/coefficient-changed/DE-REVERB-100.wav",
+      "match_db": -0.29200248440357157,
+      "shared_headroom_db": 0.0,
+      "lufs": -25.128280390650037,
+      "sha256": "cc333d97751afb1da2066da9f7514948aa3d1ce1f49e5de34426892e7c344a77"
+    },
+    {
+      "file": "audio/coefficient-changed/KNOWN-DRY.wav",
+      "match_db": 0.15152948728254145,
+      "shared_headroom_db": 0.0,
+      "lufs": -25.128280384849987,
+      "sha256": "d808d4c45a8fdf4e6d5530f47c8f5b0992996828ecc709db9e4ffe8d69587dec"
+    },
+    {
+      "file": "audio/coefficient-changed/REMOVED-RAW.wav",
+      "match_db": 0,
+      "shared_headroom_db": 0.0,
+      "lufs": -31.586041576921506,
+      "sha256": "c426d8a28d5576054006999579b839999226e8aa72a1b98a0400540000def93b"
+    },
+    {
+      "file": "audio/1320-fullchain/V04-C25-E50-D40-DR0.wav",
+      "match_db": 0.0,
+      "shared_headroom_db": 0.0,
+      "lufs": -23.7832462845116,
+      "sha256": "5c15e032295e836aa00cad15521a226e56a898a005e483dbf7dcd53417ccaaef"
+    },
+    {
+      "file": "audio/1320-fullchain/V05-C25-E50-D40-DR0.wav",
+      "match_db": 0.1677824558083465,
+      "shared_headroom_db": 0.0,
+      "lufs": -23.783246193133056,
+      "sha256": "7d0200fdf8f531c179b55b699ed88076e242fc5ac1e158ed7bcaa9f646f60f39"
+    },
+    {
+      "file": "audio/1320-fullchain/REMOVED-OLD-MINUS-NEW-RAW.wav",
+      "match_db": 0,
+      "shared_headroom_db": 0.0,
+      "lufs": -40.08336409012082,
+      "sha256": "d2e8d34fcb4fc92f6835c99a2cf7b12d2cc95264d7d7f15f5e2a55ce2d5b603b"
+    },
+    {
+      "file": "audio/260-fullchain/V04-C25-E50-D40-DR0.wav",
+      "match_db": 0.0,
+      "shared_headroom_db": 0.0,
+      "lufs": -22.987946310998712,
+      "sha256": "be09b0805a101370d3c6631e38cf96f261637b012dedcda9008c7f46965f7132"
+    },
+    {
+      "file": "audio/260-fullchain/V05-C25-E50-D40-DR0.wav",
+      "match_db": 0.04176818289776918,
+      "shared_headroom_db": 0.0,
+      "lufs": -22.987946310655563,
+      "sha256": "a67797df3d36373fdd853c121e84793e0261ef32baae59e7a4fd689dab15bb91"
+    },
+    {
+      "file": "audio/260-fullchain/REMOVED-OLD-MINUS-NEW-RAW.wav",
+      "match_db": 0,
+      "shared_headroom_db": 0.0,
+      "lufs": -45.47672597636131,
+      "sha256": "c209e728543ef404bef33ecd84b0b55407a2a72fbe230205ebebd1769423dca4"
+    },
+    {
+      "file": "audio/5639-fullchain/V04-C25-E50-D40-DR0.wav",
+      "match_db": 0.0,
+      "shared_headroom_db": 0.0,
+      "lufs": -29.838094393188985,
+      "sha256": "2a2ec2e0294e74d892c27372b846d45a7418e9691c2e9be804a0520fd1793acc"
+    },
+    {
+      "file": "audio/5639-fullchain/V05-C25-E50-D40-DR0.wav",
+      "match_db": 0.061919923860266124,
+      "shared_headroom_db": 0.0,
+      "lufs": -29.83809448392432,
+      "sha256": "45b2bd564bcf5cb75c4c3710cf34d2a999a573c4ac5d6fcaf2eeb71a71048202"
+    },
+    {
+      "file": "audio/5639-fullchain/REMOVED-OLD-MINUS-NEW-RAW.wav",
+      "match_db": 0,
+      "shared_headroom_db": 0.0,
+      "lufs": -47.87946200087348,
+      "sha256": "7ca0e3c95786248cc7f1d42bf3ba62c72634db8ed4ff71e294f0ebbef5245065"
+    },
+    {
+      "file": "audio/physical-room-heldout/V05-DE-REVERB-0.wav",
+      "match_db": 0.0,
+      "shared_headroom_db": 0.0,
+      "lufs": -40.16606223833447,
+      "sha256": "be6804cd471c49973d0bd20c04e2853fac5b65a586b6ab8af163501d17f4e5b9"
+    },
+    {
+      "file": "audio/physical-room-heldout/V05-DE-REVERB-25.wav",
+      "match_db": 0.0,
+      "shared_headroom_db": 0.0,
+      "lufs": -40.16606223833447,
+      "sha256": "be6804cd471c49973d0bd20c04e2853fac5b65a586b6ab8af163501d17f4e5b9"
+    },
+    {
+      "file": "audio/physical-room-heldout/V05-DE-REVERB-50.wav",
+      "match_db": 0.0,
+      "shared_headroom_db": 0.0,
+      "lufs": -40.16606223833447,
+      "sha256": "be6804cd471c49973d0bd20c04e2853fac5b65a586b6ab8af163501d17f4e5b9"
+    },
+    {
+      "file": "audio/physical-room-heldout/V05-DE-REVERB-75.wav",
+      "match_db": 0.0,
+      "shared_headroom_db": 0.0,
+      "lufs": -40.16606223833447,
+      "sha256": "be6804cd471c49973d0bd20c04e2853fac5b65a586b6ab8af163501d17f4e5b9"
+    },
+    {
+      "file": "audio/physical-room-heldout/V05-DE-REVERB-100.wav",
+      "match_db": 0.0,
+      "shared_headroom_db": 0.0,
+      "lufs": -40.16606223833447,
+      "sha256": "be6804cd471c49973d0bd20c04e2853fac5b65a586b6ab8af163501d17f4e5b9"
+    },
+    {
+      "file": "audio/physical-room-heldout/V04-DE-REVERB-100.wav",
+      "match_db": 0.008166164087548111,
+      "shared_headroom_db": 0.0,
+      "lufs": -40.16606232928537,
+      "sha256": "ab2d686ad22d3d6d2d536887803cd42d1edb5cfd6e1d1b85ff70a68b97bb61fd"
+    },
+    {
+      "file": "audio/physical-room-heldout/REMOVED-RAW.wav",
+      "match_db": 0,
+      "shared_headroom_db": 0.0,
+      "lufs": null,
+      "sha256": "9658dab603d90b33d3d2badf65c8c40565319aea617b21d5760c06de37729e57"
+    }
+  ],
+  "source_attribution": [
+    {
+      "file": "6930/75918/6930-75918-0000.flac",
+      "sha256": "9ce35224156f071ab58eb7feb8a5ceae600f6f9f353da2a6cbf797b6b1ac8a23",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "6930/75918/6930-75918-0002.flac",
+      "sha256": "74ecfd628f49dca71995972c075fcc9904df804d49a4eb5b11fb712b3584f789",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "6930/75918/6930-75918-0004.flac",
+      "sha256": "e1c4755c2febfc6b77fde418821c57e2e980d84d4c79a73ff60c6e6dfc794eac",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "6930/75918/6930-75918-0005.flac",
+      "sha256": "ccc0da025ef4f4596a4e70fbde291527d140364166d19d9bb516a48407b3491e",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "6930/75918/6930-75918-0006.flac",
+      "sha256": "4bed112ebfdba58ec061abd3fe013f89946863e9c51e8a83b50a5eb7afb9ce65",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "6930/75918/6930-75918-0007.flac",
+      "sha256": "059969de8f6b780e1a4982805e977c3e73e40d3759c8fa8cb0cb8fabd9eb5b27",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "1320/122617/1320-122617-0002.flac",
+      "sha256": "c567f708d614c54f20e4727cdcb3cf81aaf434277bb180e878edc2118f5e4abc",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "1320/122617/1320-122617-0003.flac",
+      "sha256": "bbe9ef85bbe228c73a414f064c9bd992c94135d73f9900b33104ad93c07d0594",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "1320/122617/1320-122617-0012.flac",
+      "sha256": "6b5cd2c31ee61665ea0d81f2c76a1f2c32cb4f46e5ec5861bd9157e262785252",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "1320/122617/1320-122617-0022.flac",
+      "sha256": "9c4d285c536c8562a3b9add558d159b84c5b3d8c27922669906ae8da831fc25c",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "1320/122617/1320-122617-0025.flac",
+      "sha256": "f4ced0ed4c93b6419b189fa02344e85c629f697581f62bde20c89b74b6cb6391",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "1320/122617/1320-122617-0026.flac",
+      "sha256": "8e46137d386c181c23a97932fb560a1fffa0b8e635bfe38c81c6f0791dbbe9ed",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "260/123440/260-123440-0001.flac",
+      "sha256": "449a66d0f644eb6ff82a52fc4c45b3dbf96daf10d4cef97877e7789b46f42346",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "260/123440/260-123440-0002.flac",
+      "sha256": "f5497179cc011bb2d0a131789b68d322ef332a5c2da600df679873e7d981430e",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "260/123440/260-123440-0004.flac",
+      "sha256": "288d22f60ab2527ac2e4035a16c9095438c71deed8becde769d91a964234d139",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "260/123440/260-123440-0006.flac",
+      "sha256": "2f3da7ce72594375ef4aa623e444fe3fa6c04b0b51a1b2acfd9f6a98c3d13392",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "260/123440/260-123440-0007.flac",
+      "sha256": "87cb8fbcddb28a25deeb6ce7a889312eaede1ef07d26ebfdafe86c2a400ab493",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "260/123440/260-123440-0018.flac",
+      "sha256": "a80d66d866b8f9114094301a965a7b6d0a62d9467c96885ff1098a27f5b02cb4",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "5639/40744/5639-40744-0001.flac",
+      "sha256": "1ebdee7e694543ec03aaee954ce90a7b27911c24423b1a67f872cd82a426f59d",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "5639/40744/5639-40744-0002.flac",
+      "sha256": "111c6b8b19d093736570bced344035b48f75c770aacc60103da9d9a20f904fb2",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "5639/40744/5639-40744-0023.flac",
+      "sha256": "dd277d4b42ef738b14b59fa1d835988e71ec031e2f01d024279202edc26ad9c0",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "5639/40744/5639-40744-0030.flac",
+      "sha256": "c7f95b2f012ab8f4629d15c8c78e78bf17b3445c96e5a9b0c525b0743e50d9c5",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "5639/40744/5639-40744-0032.flac",
+      "sha256": "ecba1c65406f3d2fdfe383a22385dfe19cc117b71b126817f5e20df791f22a50",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "file": "5639/40744/5639-40744-0033.flac",
+      "sha256": "3cf3d1325b9a643f43f503a3be74b29e081e2a233774f39a48fe40e0040258cf",
+      "license": "CC BY4.0",
+      "source": "https://openslr.org/12"
+    },
+    {
+      "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/4446/2275/4446-2275-0022.v00.wav",
+      "local": "4446-2275-0022.v00.wav",
+      "sha256": "2ba29f3697b7b510bba301c4054abd7e39250b486c6ee04599bb397f87615200",
+      "bytes": 105032,
+      "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+    },
+    {
+      "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/4446/2275/4446-2275-0033.v00.wav",
+      "local": "4446-2275-0033.v00.wav",
+      "sha256": "6d5ec6466d6960c8fd4516df916ad3aa28e2059fb1226da16e2495f90f3c041a",
+      "bytes": 225996,
+      "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+    },
+    {
+      "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/8463/294828/8463-294828-0017.v00.wav",
+      "local": "8463-294828-0017.v00.wav",
+      "sha256": "bfaee1cb6024d7d1feb911ba5d142002d233428af3472db8ea63c22ce1ebde97",
+      "bytes": 297676,
+      "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+    },
+    {
+      "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/8463/294828/8463-294828-0019.v00.wav",
+      "local": "8463-294828-0019.v00.wav",
+      "sha256": "885f1ee260c82db025d2e469f3477c3f1050f990e163a7f22d98948314e13767",
+      "bytes": 145022,
+      "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+    },
+    {
+      "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/1188/133604/1188-133604-0004.v00.wav",
+      "local": "1188-133604-0004.v00.wav",
+      "sha256": "7eb703ba403a8ce42c2e2d8757308d905fb5c75c04620b25bed0b2874c966e58",
+      "bytes": 340878,
+      "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+    },
+    {
+      "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/1188/133604/1188-133604-0016.v00.wav",
+      "local": "1188-133604-0016.v00.wav",
+      "sha256": "e930082f8f4420846c11a866bf4ebc8b6a386814a2dc23c8bbd4381a572b94ad",
+      "bytes": 531284,
+      "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+    },
+    {
+      "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/4992/41797/4992-41797-0003.v00.wav",
+      "local": "4992-41797-0003.v00.wav",
+      "sha256": "f708cb70154a5b93cf21d159e61f3ff42d7a5b6f50f4697622b14b65b3749d8c",
+      "bytes": 90952,
+      "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+    },
+    {
+      "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/4992/41797/4992-41797-0000.v00.wav",
+      "local": "4992-41797-0000.v00.wav",
+      "sha256": "43619c67bfc11fcc3693d5a351c424f2fc2aa0a71104222e5951e6e40c802472",
+      "bytes": 175754,
+      "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+    }
+  ]
+}
