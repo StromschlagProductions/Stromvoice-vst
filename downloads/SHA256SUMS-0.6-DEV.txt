@@ -1,0 +1,2 @@
+3d4ce315c50db4113314e4e0a140777eeca62c4605e092b5adafa3549280f10b  Stromvoice-0.6-DEV-Source.zip
+813f7aafb4a206badcb0bc92af1542c633284b020bd6705d0602e7861d08d8a2  Stromvoice-0.6-DEV-Windows-x64-VST3.zip
