@@ -1,5 +1,7 @@
 # Stromvoice De-Reverb · R1 DEV · isolierte Untersuchung
 
+**Zusätzliche Hörhilfe:** Für direkte Mikrofonversuche gibt es jetzt eine [separate experimentelle LAB-VST3](../dereverb-lab/README.md). Die Entscheidung gegen eine Integration in die reguläre Stromvoice-Oberfläche bleibt bestehen.
+
 **R1 wird als Prototyp mit Hörvergleichen ausgeliefert. Die Funktion ist noch nicht in Stromvoice integriert.** Die tatsächliche Zusatzlatenz der breitbandigen Bearbeitung ist 0 Samples. Der Sprachschutz reicht für eine automatische Plugin-Integration noch nicht aus: Einzelne sehr leise Sprachabschnitte werden trotz Schutzlogik um fast 6 dB zusätzlich abgesenkt, auch bei trockener Sprache. Die bisherige Stromvoice-v0.3-DEV-Ausgabe bleibt unverändert.
 
 Grundlage ist der neueste Entwicklungsstand beim Arbeitsbeginn, `dev/0.3`, Commit `1f058778ec45f12c22422a0560ebf41ed3adefba`. Die Nachbesserungen an CLEAN, De-Esser, DYNAMICS und Input/Output bleiben enthalten. Kein offizielles Release, kein Tag. Nach dieser R1-Auslieferung Entwicklungsstopp bis zur praktischen Rückmeldung.

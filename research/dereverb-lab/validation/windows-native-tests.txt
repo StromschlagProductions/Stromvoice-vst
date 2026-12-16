@@ -1,0 +1,29 @@
+UpdateCTestConfiguration  from :D:/a/Stromvoice-vst/Stromvoice-vst/build-lab/DartConfiguration.tcl
+Parse Config file:D:/a/Stromvoice-vst/Stromvoice-vst/build-lab/DartConfiguration.tcl
+Test project D:/a/Stromvoice-vst/Stromvoice-vst/build-lab
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: LabProcessor
+
+1: Test command: D:\a\Stromvoice-vst\Stromvoice-vst\build-lab\LabTests_artefacts\Release\LabTests.exe "D:/a/Stromvoice-vst/Stromvoice-vst/build-lab/screenshots"
+1: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build-lab
+1: Test timeout computed to be: 1500
+1: PASS 170053 LAB checks
+1/2 Test #1: LabProcessor .....................   Passed    0.30 sec
+test 2
+    Start 2: NativeLabVST3
+
+2: Test command: D:\a\Stromvoice-vst\Stromvoice-vst\build-lab\LabNativeTests_artefacts\Release\LabNativeTests.exe "--vst3" "D:/a/Stromvoice-vst/Stromvoice-vst/build-lab/StromvoiceDereverbLab_artefacts/Release/VST3/Stromvoice De-Reverb LAB R1.vst3/Contents/x86_64-win/../.."
+2: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build-lab
+2: Test timeout computed to be: 1500
+2: PASS 170047 LAB checks
+2/2 Test #2: NativeLabVST3 ....................   Passed    0.08 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   1.04 sec

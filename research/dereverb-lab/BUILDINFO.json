@@ -1,0 +1,120 @@
+{
+  "product": "Stromvoice De-Reverb LAB R1",
+  "version": "0.1.0",
+  "footer_version": "v0.1 DEV",
+  "status": "Experimental isolated hearing-test build; no official release; no main Stromvoice integration",
+  "build_commit": "09689eb07016948d8da1bd3fea73850cb064d041",
+  "base_stromvoice_commit": "1f058778ec45f12c22422a0560ebf41ed3adefba",
+  "workflow_run": 49819877896,
+  "workflow_url": "https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/49819877896",
+  "workflow_result": {
+    "windows-latest": "success",
+    "ubuntu-latest": "success"
+  },
+  "windows_artifact": {
+    "id": 17011626056,
+    "sha256": "dab824adda0d8b2fde599ef37106ac782c1711e735e054a6179ee497cc953ce9"
+  },
+  "linux_artifact": {
+    "id": 17011746001,
+    "sha256": "123960cca7205ebda8024dc55fbe19bc75b4dc3c5c857b092d1e5335959c0179"
+  },
+  "windows_binary_sha256": "c727fa005b3940f00303dc45412b38dff486bc612e512690998268e04c8b6d9e",
+  "vst3_classes": [
+    {
+      "CID": "ABCDEF019182FAEB5374726D44724C31",
+      "Category": "Audio Module Class",
+      "Name": "Stromvoice De-Reverb LAB R1",
+      "Vendor": "Stromschlag Audio",
+      "Version": "0.1.0",
+      "SDKVersion": "VST 3.7.12",
+      "Sub Categories": [
+        "Fx",
+        "Dynamics"
+      ],
+      "Class Flags": 0,
+      "Cardinality": 2147483647,
+      "Snapshots": []
+    },
+    {
+      "CID": "ABCDEF011234ABCD5374726D44724C31",
+      "Category": "Component Controller Class",
+      "Name": "Stromvoice De-Reverb LAB R1",
+      "Vendor": "Stromschlag Audio",
+      "Version": "0.1.0",
+      "SDKVersion": "VST 3.7.12",
+      "Sub Categories": [
+        "Fx",
+        "Dynamics"
+      ],
+      "Class Flags": 0,
+      "Cardinality": 2147483647,
+      "Snapshots": []
+    }
+  ],
+  "bundle_id": "audio.stromschlag.stromvoice.dereverb.lab.r1",
+  "parameter_ids": [
+    "lab_amount",
+    "lab_removed",
+    "lab_bypass"
+  ],
+  "state_root": "STROMVOICE_DEREVERB_LAB_R1",
+  "state_schema": 1,
+  "reported_additional_latency_samples": 0,
+  "actual_additional_transport_latency_samples": 0,
+  "latency_basis": "Current sample multiplied by causal scalar gain; no delayed audio path, FFT, lookahead or resynthesis. Native host tests verify the whole active output under attenuation, not just onset. Prior R1 study covers further block grids.",
+  "test_results": {
+    "processor_checks_per_os": 170053,
+    "native_vst3_checks_per_os": 170047,
+    "windows_pluginval_strictness": 8,
+    "linux_local_pluginval_strictness": 8,
+    "samplerates_neutrality_hz": [
+      8000,
+      16000,
+      22050,
+      44100,
+      48000,
+      96000,
+      192000,
+      384000
+    ],
+    "block_sizes_neutrality": [
+      1,
+      7,
+      64,
+      511,
+      2048
+    ],
+    "active_native_test_hz": 48000,
+    "active_native_test_block": 257,
+    "gui_scales_percent": [
+      75,
+      100,
+      125,
+      150,
+      200
+    ]
+  },
+  "compiled_source_sha256": {
+    "research/dereverb-lab/Editor.cpp": "24d292ba436129af6a19b05f4cb036065444dd0ce579e2369045cd45d7b6145f",
+    "research/dereverb-lab/Processor.cpp": "f8d9f8073a630a3ea64384463f15d91dec1a24b9b2434fdc24266cbe9758de47",
+    "research/dereverb-lab/Tests.cpp": "ef08eb260e8396aefe2bb44807ae4f87daacdf38d31de87ddb97213dd26f558c",
+    "research/dereverb-lab/Processor.h": "83a2bec676622efc7075d1d33e025169a308241ac7e2a1ca7e9b5be01e0fa104",
+    "research/dereverb-lab/Editor.h": "add7d935a50bf3fe32d4e413ab456716442b0379147def76d13a67adfb28de13",
+    "research/dereverb-lab/CMakeLists.txt": "112a9f8084b36e7cbbbb164c215aec2a2f4ac73e3f7f51999c276f00bac52b3c",
+    "research/dereverb/Prototype.h": "058f9a410105da61896958a45a00f9621fdfa542610527582114e3b07d64781c",
+    "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
+    "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8"
+  },
+  "main_stromvoice_source_assets_and_downloads_unchanged": true,
+  "r1_prototype_unchanged": true,
+  "manual_listening_acceptance": false,
+  "studio_one_manual_test": false,
+  "live_microphone_dropout_test": false,
+  "known_limitations": [
+    "R1 may attenuate quiet speech up to 6 dB; no transparent dereverberation claim.",
+    "Primarily sustain/tail reduction; no guaranteed removal of overlapping room reflections.",
+    "LAB has no CLEAN, ENHANCE, DYNAMICS or low cut.",
+    "CPU/stability evidence is offline; practical host, microphone and listening acceptance remain pending."
+  ]
+}

@@ -1,0 +1,29 @@
+UpdateCTestConfiguration  from :/workspace/work/dereverb-lab/build/DartConfiguration.tcl
+Parse Config file:/workspace/work/dereverb-lab/build/DartConfiguration.tcl
+Test project /workspace/work/dereverb-lab/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: LabProcessor
+
+1: Test command: /workspace/work/dereverb-lab/build/LabTests_artefacts/Release/LabTests "/workspace/work/dereverb-lab/build/screenshots"
+1: Working Directory: /workspace/work/dereverb-lab/build
+1: Test timeout computed to be: 1500
+1: PASS 170053 LAB checks
+1/2 Test #1: LabProcessor .....................   Passed    0.52 sec
+test 2
+    Start 2: NativeLabVST3
+
+2: Test command: /workspace/work/dereverb-lab/build/LabNativeTests_artefacts/Release/LabNativeTests "--vst3" "/workspace/work/dereverb-lab/build/StromvoiceDereverbLab_artefacts/Release/VST3/Stromvoice De-Reverb LAB R1.vst3/Contents/x86_64-linux/../.."
+2: Working Directory: /workspace/work/dereverb-lab/build
+2: Test timeout computed to be: 1500
+2: PASS 170047 LAB checks
+2/2 Test #2: NativeLabVST3 ....................   Passed    0.26 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.78 sec
