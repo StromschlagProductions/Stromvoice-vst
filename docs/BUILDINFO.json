@@ -12,30 +12,30 @@
     "type": "causal minimum-phase Butterworth; two SOS"
   },
   "product": "Stromvoice",
-  "version": "0.5.0",
-  "gui_footer_version": "v0.5 DEV",
+  "version": "0.6.0",
+  "gui_footer_version": "v0.6 DEV",
   "channel": "DEV hearing candidate; no official release or tag",
-  "build_commit": "a98682cafc5033a232a080d2426c4f7074ab9c5e",
-  "base_stromvoice_commit": "20391a9a301f029c8dd284c8c08fdd3de5bf24dd",
-  "validation_run": "https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/49884046300",
+  "build_commit": "66ee21fd025ca0e34d40688020823dae6feb28c0",
+  "base_stromvoice_commit": "b013624f1dd7e6f0dc5daf3932fbc1ea09189c0a",
+  "validation_run": "https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/49901309560",
   "validation_result": {
     "windows": "success",
     "linux": "success",
     "sanitizers": "success"
   },
   "platform": "Windows x64 VST3, native MSVC CI build",
-  "windows_plugin_sha256": "c0742f609442530454fbad10536066a6021521440096521d7dde29f049afa414",
-  "windows_artifact_sha256": "2e5f764bcaee8dc42eef6cf06560d4ec366709ee313ebe53ae1434199599fc2b",
-  "windows_artifact_id": 17038309394,
-  "linux_artifact_sha256": "36ed8f11d60dd01a6d73a60a6528084d128cd07df8659caedc3fa9e0b90f9ec6",
-  "linux_artifact_id": 17039649898,
+  "windows_plugin_sha256": "db4f2ee5fa4d625f29a474c3387d50298673398b7bba7dcddace5b5eacea5895",
+  "windows_artifact_sha256": "4c52e0ceac74512ac9bf40629d38cc608238ccd0e7afd958268665632b8badd2",
+  "windows_artifact_id": 17046659624,
+  "linux_artifact_sha256": "5cf268d528ec98846d67db0e2e101b1c1a5640cd525fee22cd17f3688c456b78",
+  "linux_artifact_id": 17047237513,
   "vst3_classes": [
     {
       "CID": "ABCDEF019182FAEB5374726D5374766F",
       "Category": "Audio Module Class",
       "Name": "Stromvoice",
       "Vendor": "Stromschlag Audio",
-      "Version": "0.5.0",
+      "Version": "0.6.0",
       "SDKVersion": "VST 3.7.12",
       "Sub Categories": [
         "Fx",
@@ -51,7 +51,7 @@
       "Category": "Component Controller Class",
       "Name": "Stromvoice",
       "Vendor": "Stromschlag Audio",
-      "Version": "0.5.0",
+      "Version": "0.6.0",
       "SDKVersion": "VST 3.7.12",
       "Sub Categories": [
         "Fx",
@@ -85,23 +85,23 @@
     "Assets/icons/ORIGIN.md": "25f011b41fad3268d4be0f91ba1ebef6c0d123f8971600cb5c88e14013f0ecce",
     "Assets/icons/mic.svg": "9b940cd735d1ffa270ba670c4e677d9a09400f3fa81d6b3f405b12a3b67a59a8",
     "Assets/stromschlag-logo.png": "612dd08abdb094faf7b3d4118f51420f148d6028f78a69a5dbd5bc5c512bc016",
-    "CMakeLists.txt": "635c760d3b395106d394d5a801425e2f8d3163d2bdb521fa078ac89d84f54b93",
+    "CMakeLists.txt": "082ba5673ac39fcdeba47a5fdc8a682dce5ea071d0af34bf3ae1ca9a172e7956",
     "Source/EditorGeometry.h": "dd416a9e2739c6845439266c664e1b99a9f4abec29d1939c44e5273b766d6a66",
     "Source/GainControl.h": "67aeefe90582fde7971807df69ebff508645b43cdff786160b0c1e73c43fdd3c",
     "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
-    "Source/PluginEditor.cpp": "151e626fed32c2b840b6a569b36654b68aa2d285a153a86ad55f2eb7df0b52c3",
+    "Source/PluginEditor.cpp": "9191764235ba6e73be8d2c950334b251929943581942049bd2b78b5832cda303",
     "Source/PluginEditor.h": "57d5852cbc809fed78844851c05e09577ac1dd1cc55b8eeeea7e39b1d3ef5718",
-    "Source/PluginProcessor.cpp": "dea87fa139c63b1dafbeac22a488644e7624f5f162852e222c772f7c211cbd42",
+    "Source/PluginProcessor.cpp": "1209e1a348820625b5335adc8917f59dde39e404adb87eb4ca77eb9823b7ec6f",
     "Source/PluginProcessor.h": "b468542bece47cbee9ae35bcb1a90759220dc2172345eed7cfaeec324d468f8c",
     "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8",
     "Source/ProductTypography.h": "4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc",
-    "Source/VoiceAnalysis.h": "32d7e457f965d326be88d31983e1ccb47d27f3fe2d46227a2d1a6799b25e8d54",
-    "Source/VoiceCommon.h": "643b515272b0ea923a045805595c039dbc96eefcb61ea2d1646f75b0cc308972",
+    "Source/VoiceAnalysis.h": "834e2f8a5d1c8273fcc9e39dd78e26d284574e550eb1bae1c8614ada63ca0058",
+    "Source/VoiceCommon.h": "9fd6b37a39bd8696265133ed6ab0244d64fb28e355cb00807e8334ed4c77e544",
     "Source/VoiceDereverb.h": "810469cf17dd7d33d66e5a244821ef1e4ed65971115f22d9aeea8c444ec87031",
     "Source/VoiceDynamics.h": "9ed0e40aaea1b23d084c624a0aafb4c316a158a46bd6c604e5229361475189df",
     "Source/VoiceEcho.h": "707b82972e9d55e19016d77cbffc8f9dcb00dcbdf83b30ec3ada738b2a348577",
-    "Source/VoiceEngine.h": "ff334c0ef1c5cf70372033fe766f5030aff234a9eba92bdb81378f6b1a761583",
-    "VERSION": "a0ad50640139a524f86591157145bf1d4674ea9c065bfea21558f0f7b04430c8"
+    "Source/VoiceEngine.h": "791bf9a8ef72e8133d24e5e96f2eb307621878ad55b5bab09392a4d9392f50c2",
+    "VERSION": "97a5d6e540a6120d09c39ddb667e0e8e2bac7fcc2ffef813b82e08fd60365bce"
   },
   "latency_samples": {
     "transport": 0,
@@ -109,13 +109,14 @@
   },
   "latency_proof": "Full analytical inverse impulse response; same-index dry recovery with all active echoes in core and native VST3; future-suffix independence; full-chain sample-rate/block grid. Normal filter phase distinct from constant transport delay.",
   "state_schema": 5,
-  "calibration_model": 4,
+  "calibration_model": 5,
   "old_state_compatibility": {
-    "v03": "Original IDs/values/DYNAMICS profile retained, De-Reverb0; de-esser migrated approximately and RELEARN DE-ESS",
-    "v04": "All7 parameter values retained; DYNAMICS/makeup/EQ/LC profile preserved, de-esser bridged/relearn flagged, no invented echo model",
-    "v01_v02": "Previous RELEARN migration retained",
-    "new_state_backward_readable": false,
+    "v05_model4": "All7 parameter values and all calibration except deessRatio/transition marker retained, optional conservative detector bridge",
+    "schema3_4": "Previous migration plus model4 bridge",
+    "schema1_2": "Previous global RELEARN behavior",
+    "new_model_backward_readable": false,
     "fixture_sha256": {
+      "stromvoice-v05-state.bin": "4c8e8ce4062a2dff103b91c3fd4b1b9c2a7280322c99a075d4c61c3e4dc74ff1",
       "stromvoice-v03-state.bin": "8fa3fe9e14fc8bb52f42bf2d26422d144f6226c0efdfadb43b1899fefa8dac68",
       "stromvoice-v04-state.bin": "df5fc6d3b58d66436c8200315b250531a24a20b7abddcdb3aee1bd86b5f7d301"
     }
@@ -135,14 +136,14 @@
     "at_zero": "Exact current-stage input; inverse history remains warm",
     "insertion": "After LC, before CLEAN/EQ/De-Esser/DYNAMICS",
     "removed_monitor": "Raw room-stage residual before later stages; separate offline full-output difference",
-    "quality_status": "Narrow evidenced31/65ms fixed-reflection benefit; short/multiple/diffuse/long-room failures, model mismatch damage and missing customer recording explicitly documented; manual hearing pending"
+    "quality_status": "Short/diffuse room remains unresolved. Sustain/multiband/NLMS research not integrated. No model means explicitly inactive, no new room-removal success claim."
   },
   "checks": {
     "echo_learn": 26799,
-    "feedback_integration": 11531785,
+    "feedback_v05_integration": 11531785,
     "dsp_regular": 95736,
     "dsp_sanitized": 95735,
-    "processor_gui": 209,
+    "processor_gui": 247,
     "native_vst3_wrapper": 231416,
     "windows_actual_os_mouse": [
       {
@@ -163,31 +164,23 @@
     ],
     "pluginval_strictness_windows": 8,
     "pluginval_strictness_linux": 8,
-    "dynamics_real_voice_byte_identical_cases": 60,
-    "known_reference_voices": 4,
-    "additional_physical_room_voices": 4,
-    "physical_rooms": 1,
-    "room_sweep_cases": 140,
-    "room_sample_rate_level_cases": 40,
-    "stale_model_cases": 20,
-    "hifi_deess_modes": "eq/deess/both/old-both x25/50/75/100;0reference",
-    "room_deess_interaction_cases": 20,
-    "clean_real_curve_cases": 240,
-    "cpu_grid_cases_per_run": 40,
-    "cpu_runs": 2
+    "public_hifi_voices": 4,
+    "public_practical_levels": 60,
+    "cpu_cases": 40
   },
   "sanitizers": {
     "address": "passed",
     "undefined": "passed",
-    "scope": "Portable EchoLearn, full DSP and feedback integration; not a new whole-JUCE sanitizer proof",
-    "log": "validation/0.5/ci-sanitizers.txt"
+    "scope": "Portable full DSP/EchoLearn/v0.5 feedback integration, not a whole-JUCE sanitizer proof",
+    "log": "validation/0.6/ci-sanitizers.txt"
   },
   "manual_acceptance": {
-    "human_listening": "pending",
+    "human_listening": "not performed; active model cannot perceive audio tool input",
     "studio_one": "pending",
     "live_interface_dropout": "pending",
-    "customer_recording": "not supplied; no specific-case solution claim"
+    "private_recording": "received; all recording-specific media/profiles/metrics remain local and excluded from public artifacts"
   },
   "packaging_note": "Build commit contains exact native production source. Later commits add only reports, QA scripts, screenshots and ZIPs. Full JUCE source and required license texts included. No release/tag.",
-  "renderer_sha256": "6afcb9d13be704cb1b12a10a16b5d8fd7c104574eeeb6184f943ec36145ff9be"
+  "renderer_sha256": "5a2c811b1f91c0889b8f37f8392f520a9e9ad1d87638227d1e737d12eb06bffb",
+  "privacy": "No private audio, derived comparisons, transcripts or recording-specific profile values in public repository/downloads. Synthetic and CC-BY community fixtures are separate."
 }

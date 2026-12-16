@@ -1,64 +1,34 @@
-# Stromvoice v0.5 DEV · Testprotokoll
+# Stromvoice v0.6 DEV · Testprotokoll
 
-Ausgangsstand dev/0.4:20391a9a301f029c8dd284c8c08fdd3de5bf24dd. Finaler nativer Build **a98682cafc5033a232a080d2426c4f7074ab9c5e**. [CI49884046300](https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/49884046300): Windows, Linux und ASan/UBSan erfolgreich. Windows-x64-MSVC-VST3 direkt aus diesem Lauf, unverändert paketiert; PE32+/AMD64 und Metadaten lokal geprüft. DLL-SHA256 `c0742f609442530454fbad10536066a6021521440096521d7dde29f049afa414`. Weitere Build-/Artefakt-/Source-Hashes in [BUILDINFO.json](BUILDINFO.json).
+Build **66ee21fd025ca0e34d40688020823dae6feb28c0**, Ausgang dev/0.5 b013624f1dd7e6f0dc5daf3932fbc1ea09189c0a. [CI49901309560](https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/49901309560) vollständig erfolgreich: Windows8/8, Linux5/5, ASan/UBSan3/3. Native Windows-x64-MSVC-VST3 direkt aus diesem Lauf, PE32+/AMD64 und Metadaten geprüft. DLL-SHA256 db4f2ee5fa4d625f29a474c3387d50298673398b7bba7dcddace5b5eacea5895. [BUILDINFO.json](BUILDINFO.json).
 
-## Automatisierte native Prüfungen
-
-| Prüfung | Ergebnis |
+| Gruppe | Bestandene Checks |
 |---|---:|
-|Echo-Lernen/Schutz und vollständige Teilstellungsantworten|26.799 Checks bestanden|
-|Feedback-/Ketten-/DYNAMICS-Regression|11.531.785 bestanden|
-|DSP regulär|95.736 bestanden|
-|DSP ASan/UBSan|95.735 bestanden; Allokationsinstrumentierung im Sanitizer-Build ausgelassen|
-|Processor, Zustände, GUI|209 bestanden|
-|Native VST3-Wrapper|231.416 bestanden|
-|Windows echte OS-Maus/Tastatur|je21 bestanden bei angeforderten75/100/200 %|
-|pluginval1.0.4 Strictness8|Windows und Linux SUCCESS|
+|Echo-Lernen/Schutz/komplette Teilstellungsantworten|26.799|
+|Vollketten-/v0.5-Regression|11.531.785|
+|DSP regulär|95.736|
+|DSP ASan/UBSan|95.735; separate Allokationsinstrumentierung dort deaktiviert|
+|Processor, Zustand, GUI|247|
+|Nativer VST3-Wrapper|231.416|
+|Echte Windows-OS-Maus/Tastatur|je21 bei angeforderten75/100/200 %|
+|pluginval1.0.4 Strictness8|Windows/Linux SUCCESS|
 
-Windows8/8 CTest-Gruppen, Linux5/5, Sanitizer3/3. Logs in [validation/0.5](validation/0.5). Eine vorangegangene CI-Fassung scheiterte am versehentlich auf eine nicht existierende pluginval-Version geänderten Downloadlink; der gepinnte, SHA-geprüfte1.0.4-Link wurde wiederhergestellt. Das finale Gesamtresultat beruht auf dem vollständig grünen Lauf oben.
+Originale CIDs, sieben Parameter-IDs samt Reihenfolge/VersionHints, Werte und Automation erhalten. Genuine v0.3/v0.4/v0.5-Zustandsbytes geprüft; v0.5-Fixture enthält ausschließlich mit öffentlichen synthetischen Testsignalen erzeugte Kalibrierung, keine persönliche Aufnahme. Migration behält DYNAMICS-/Makeup-/CLEAN-/Low-Cut-/EQ-/Echofelder. Modell5-De-Esser-Brücke ändert nur Ratio/Übergangsmarker. Schema5 bleibt erhalten. Neue Modell5-Zustände nicht in alte Binärversionen zurückladen.
 
-Die nativen Mausprüfungen senden tatsächlich OS-Klicks, Gedrückthalten, Loslassen und Tastatureingaben.±0,5 dB pro Klick, Wiederholung, Stopp beim Loslassen und direkte Punkt-/Komma-Eingabe werden an den Plugin-Parametern geprüft. Die verfügbare Windows-CI-Bildschirmfläche begrenzt die tatsächliche Fensterbreite bei allen drei angeforderten Größen auf495 px; daher **keine physische200-%-Mausprüfung behauptet**. GUI-Komponenten-/Layoutprüfungen und tatsächliche Editor-PNGs decken zusätzlich495/660/825/990/1320 px und die drei passiven Echo-Statuszeilen ab. Windows100-%- und Linux75-/100-%-Screenshots wurden visuell geprüft. LIVE-SERIES-Logo, Palette, Schrift, v-Präfix und bisherige Gain-Bedienung bleiben erhalten.
+Die eingefrorene vollständige v0.5-Engine liegt als Testfixture/RenderBaseline05 bei. DYNAMICS wird bei gleichen Profilen/Parametern samplegenau über Reglerbereich, Sampleraten und Blockgrößen verglichen. Weitere Tests prüfen gleiche Kompressor-/Makeup-Steuerung trotz aktiver vorgelagerter Stufen. Zusätzliche Realstimmenprüfung bewertet ausdrücklich auch geänderte Datenmengen durch frühes LEARN; [early-dynamics.json](validation/0.6/early-dynamics.json). Dabei nur kleine zusätzliche Abweichung im getesteten unabhängigen späteren Ausschnitt, keine perfekte zukünftige Lautheitskonstanz behauptet.
 
-## Identität und Zustände
+0 Samples tatsächlicher Transport: vollständiger analytischer Echo-Inversverlauf, gleiche Sampleindizes bei vollständiger Direkt-plus-Echo-Rückgewinnung auch im nativen VST3, Future-Suffix-Unabhängigkeit und aktive Vollketten-Blockunabhängigkeit über8/16/44,1/48/96/192/384 kHz und1/7/64/511/2048-Sample-Blöcke. Nicht nur Hostmeldung oder erster Dry-Impulsanteil. Normale frequenzabhängige Filterphase und2-s-Tailreserve sind keine konstante Transportlatenz. Globaler Bypass liefert nach Überblendung Original einschließlich Umgehung beider Gains und aller Filter/Diagnosepfade.
 
-Produkt/Bundle weiterhin Stromvoice / Stromvoice.vst3, Hersteller Stromschlag Audio. CIDs, Bundle-ID, Strm/Stvo, sieben Parameter-IDs samt Reihenfolge/VersionHints unverändert. Kein neuer Automationsparameter. IDs und originale Zahlenwerte werden über den nativen Wrapper geprüft.
+Windows-Mausprüfungen senden tatsächliche Klicks/Halten/Loslassen/Tastatur. Die CI-Bildschirmfläche begrenzt alle drei angeforderten Skalierungen auf495 px; keine physische200-%-Mausprüfung behauptet. Komponentenlayout und echte Editor-PNGs zusätzlich495/660/825/990/1320 px. Neue Inaktiv-/Optional-Texte geprüft; Windows100-%- und Linux75-/100-%-Ansicht visuell kontrolliert. LIVE-SERIES-Assets/Font/Logo/Gain-Bedienung/v-Präfix bleiben erhalten.
 
-Genuine v0.3-/v0.4-Statefixtures werden geladen. Alte Regler, Fenstergröße, Low-Cut-/EQ-/DYNAMICS-/Makeup-Kalibrierung bleiben erhalten; v0.3-DE0 und v0.4-DE-Wert korrekt übernommen. Näherungsweise De-Esser-Brücke mit RELEARN DE-ESS, kein erfundenes Echo-Modell. Neues Schema5/Modell4 speichert die zusätzlichen internen Profilwerte und lädt sie deterministisch; unvollständige, widersprüchliche, doppelte und nicht endliche Werte werden verworfen. Rückladen neuer Zustände in alte Binärversionen ist nicht vorgesehen; Projektkopie vor Update. Der neue Signalweg verändert absichtlich CLEAN-/De-Esser-/DE-Wirkung, keine Behauptung vollständiger Klanggleichheit alter Projekte.
+Vier reale öffentliche16-kHz-Stimmen, drei Eingangspegel, alle0/25/50/75/100-Stellungen, tatsächliche Audiopegel, K-gewichtete Sprachlautheit, Sample-/4×-Peakschätzung, Pausenrauschen, leise Enden und ausdrücklich synthetischer Atem-Proxy: [practical-results.json](validation/0.6/practical-results.json). Zusätzlich vier24-kHz-Stimmen mit getrennten Trainings-/Prüfäußerungen, EQ-only/De-Esser-only/Kombination: [deess-24k.json](validation/0.6/deess-24k.json). Spektrale Masken sind keine manuelle Phonemannotation.
 
-## 0 Samples tatsächlicher Transport
+Neue Sustain-/Mehrband-/NLMS-Hallprototypen isoliert geprüft und wegen unzureichender Trennung beziehungsweise Sprachveränderung **nicht integriert**. Keine erneute Hall-Erfolgsmeldung aus synthetischen Einzelechos. Kurzer/diffuser Raumhall bleibt offen. Details/Rohmatrizen in [WIRKSAMKEIT.md](WIRKSAMKEIT.md) und research/feedback-0.6. Forschungscode ist nicht im Produkt-Audiopfad verknüpft.
 
-Der Nachweis kombiniert Code-/Übertragungsfunktion und vollständige Ausgangsverläufe:
+Der private Diagnosefall wurde am unveränderten Stand reproduziert und mit der tatsächlich ausgelieferten v0.5-Windows-DLL verglichen. Die neue v0.6-Windows-DLL wurde ebenfalls lokal mit kontrolliertem Profil geprüft. Testhost Wine10/Win64, keine persönliche Audioübertragung an öffentliche CI. Damit ist nicht die aktuelle Studio-One-Installation oder deren Parameter-/Lernzustand ausgelesen. Vollständige Aufnahme-/Profil-/Messdetails und Vergleiche ausschließlich im lokalen privaten Paket; keine privaten Audiodateien, Transkripte oder daraus erzeugten Profile im öffentlichen Repository/Download.
 
-- Audio verarbeitet den aktuellen Sampleindex; kein FFT-/Fensterwarten oder verzögerter Wet-Pfad. CausalEcho verwendet ausschließlich vergangene inverse Samples als Filterzustand.
-- Analytische **vollständige** Impulsantwort der Inverse einschließlich weiterer Echoordnungen und aller Teilstellungen; nicht nur ein erster unverzögerter Impulsanteil.
-- Bekanntes Direkt-plus-Reflexion-Signal gegen Rückgewinnung jedes Direkt-Samples am **gleichen Index**. Zusätzlich zwei native VST3-Instanzen: trockene Referenz versus aktive31-ms/.5-Inverse mit gegensinnigem Stereo; vollständiges Ausgangssignal stimmt bis zur numerischen Grenze überein. Alle Regler-/Profilvoraussetzungen explizit in Tests/VST3Tests.cpp.
-- Vollketten-Blockunabhängigkeit bei aktiver qualifizierter Hallstufe über8/16/44,1/48/96/192/384 kHz und Blöcke1/7/64/511/2048, Future-Suffix-Unabhängigkeit: identische Vergangenheit erzeugt identischen Ausgang, auch wenn zukünftige Samples verschieden sind.
-- Gemeldete native Hostlatenz0; globale Bypass-Rückkehr zum samplegenauen Original einschließlich Umgehung von Gains/Low Cut/Hall/Diagnosemodus.
+CPU-Rohdaten:40 Stereo-Fälle,44,1/48/96/192 kHz, Blöcke1/7/64/511/2048, qualifiziertes31-ms/.5-Modell, übrige Makros100. Vorbereitung/Warmup, Eingangserzeugung und Clock-Aufruf außerhalb process(). [cpu.csv](validation/0.6/cpu.csv). Geteilte Cloud, niedrige Mittelwerte, einzelne Callback-Ausreißer über kleinem Blockbudget. Keine garantierte Geräte-/Treiber-/Zielhost-Dropout-Freiheit. Kein Audio-Lock/Datei-/Netz-/FFT-Zugriff oder dynamische Allokation im Callback; Lernstatistik ausschließlich Worker. Sanitizer/Allokations-/Überlastungs-/Abbruchtests bestehen.
 
-Normale frequenzabhängige Filterphase und Gruppenlaufzeit sind keine konstante Transportlatenz. Tail-Meldung2 s ist eine Ausklingreserve, keine zusätzliche Verzögerung. Keine Behauptung, Interface/Host/Gesamtsystem hätten0 ms.
+**Direktes Abhören war technisch nicht verfügbar.** Keine menschliche oder modellseitige Hörfreigabe, keine bestätigte S-/F-/Sch-Annotation, keine behauptete Natürlichkeits-/Lispel-/Pump-Abnahme. Automatische lokale Transkription ausdrücklich nur Hypothese. Praktische Hör-/Studio-One-/Live-Abnahme beim Auftraggeber offen. Unbegrenzte Float-Spitzen und nötiger Headroom werden getrennt von Sprachlautheit dokumentiert; kein Limiter.
 
-## Reale Stimmen und Wirksamkeit
-
-[WIRKSAMKEIT.md](WIRKSAMKEIT.md) enthält Messwerte, Abbildungen und sieben Hörpakete. Rohdaten/Profilwerte,10-ms-Metertraces über die reproduzierbaren Renderer und Audioquellen/Hashes sind verfügbar. Die statistischen Masken sind keine manuelle Phonemannotation.
-
-- Vier reale Referenzstimmen, drei Eingangspegel, fünf Makrostellungen. Neues und eingefrorenes v0.4-DYNAMICS bei60 Fällen byteidentisch, einschließlich unveränderter gelernter Kompressor-/Makeup-Felder. Zusätzlich samplegenaue technische Vergleiche bei unterschiedlichen Raten/Blöcken sowie gleiche Steuerung bei aktiven vorgelagerten Stufen.
-- Sibilante24-kHz-Äußerungen getrennt vom Lernmaterial:0-Referenz und25/50/75/100 für nurEQ, nurDe-Esser, beides und v0.4-Kombination. Kontrollmessung im tatsächlichen Ausgang, getrennte stimmhafte Frames und echter HF-Inhalt oberhalb8 kHz.20 zusätzliche qualifizierte Echo-/De-Esser-/Maximalkettenfälle prüfen die LEARN-/Reglerabweichung.
-- CLEAN: tatsächliche Audioenergie im Burst-/dauerhaften Hintergrundtest, jeweils fünf Stellungen isoliert und in der Kette;240 reale verrauschte Pausenverläufe alte/neue Version, leise Enden und ausdrücklich synthetischer Atem-Proxy. Die lokale Atem-Mitabsenkung wird benannt und ist hörbar bereitgestellt.
--140 bekannte Raumfälle: vier Stimmen×sieben RIR-Typen×fünf Stellungen. LEARN/Prüfmaterial zeitlich getrennt; trockene Referenz niemals Eingabe des Schätzers.40 weitere Raten-/−12-dB-Fälle,20 bewusst falsche/veraltete Raumprofile und ein echter Raum-Replay mit vier weiteren Stimmen. Kurze/diffuse und nachträglich geänderte Räume bleiben erfolglos beziehungsweise können schaden.
-- Removed-Modus: roher Anteil direkt an der Hallstufe, bevor CLEAN/EQ/DYNAMICS ihn verändern könnten. Zusätzlich Offline-Differenzen vollständiger Ausgänge. Bei0 % stumm, globaler Bypass maßgeblich. Keine neue UI/Host-ID.
-
-Alle Hördateien werden vor Paketierung aus dem gespeicherten PCM zurückgelesen, auf Samplerate/Länge/endliche Werte/Headroom geprüft und gehasht. [audio-readback.json](validation/0.5/audio-readback.json) enthält die tatsächlich paketierten Tracks, Messwerte und Hashes. Matching-Gains und gemeinsamer Headroom stehen in den jeweiligen QA-Exportmanifesten. Unangepasste Sprachlautheit und Spitzen bleiben separat dokumentiert; DYNAMICS kann unverändert oberhalb0 dBFS ausgeben, kein Limiter.
-
-## CPU und Audiostabilität
-
-Zwei vollständige40-Fall-CSV-Durchläufe mit Stereo, qualifiziertem31-ms/.5-Echoprofil, Raum0/100, anderen Makros100,44,1/48/96/192 kHz, Blöcken1/7/64/511/2048. Vor jedem Test2 s Zustandswarmup; Eingangserzeugung und Clock-Aufruf außerhalb process(). Der zweite Lauf erfolgte ohne zusätzliche lokale Build-/QA-Prozesse. [Erster Lauf](validation/0.5/cpu-qualified.csv), [zweiter Lauf](validation/0.5/cpu-qualified-idle.csv), [Umgebung](validation/0.5/cpu-environment.json). Geteilte Cloud, keine reservierte Echtzeit-CPU.
-
-Bei Blöcken≥64 im zweiten Lauf durchschnittlich4,24 % Kernzeit pro Audiosekunde, maximal12,27 % im einzelnen Fall. Ungünstige Einzelcallbacks bleiben sichtbar:6,27 ms im zweiten,15,35 ms im ersten Lauf. Mehrere überschreiten das nominelle Blockbudget. Die Messung belegt somit geringe mittlere Rechenlast, **keine garantierte Audiostabilität am Gerät**. Keine weitere Messwiederholung zur Schönung von Ausreißern.
-
-Audiocode enthält keine blockierenden Locks/Datei-/Netzzugriffe, keine Audio-FFT oder dynamische Allokation. Echo-Ringspeicher nur in prepare; Fenster/LPC/Schätzung/Neulernen ausschließlich im Worker. Callback wartet nicht auf Auswertung. Bestehende Überlastungs-/Abbruch-/Restore-/Blocktests und Sanitizer bestehen. Kein neues externes Modell oder Hintergrunddienst erforderlich.
-
-## Offene Abnahme und Liefergrenzen
-
-Keine manuelle Studio-One-/Live-Interface-/XRUN-Prüfung, keine behauptete Hör-/Sprachverständlichkeit-/Lispel-/Pump-Abnahme. Die unbearbeitete konkrete Auftraggeberaufnahme fehlt. Sehr leise Anschlüsse/Atem bei CLEAN100, individuelle Sibilanz, ENHANCE-Klanggeschmack und veränderte Raumposition bleiben besonders zu prüfen. Kurze/diffuse Hallentfernung ungelöst; kein Herstellervergleich als bestanden behauptet.
-
-Windows-x64-VST3, vollständiges Quellpaket einschließlich JUCE, Prüfsummen, Änderungsbericht, Rohmessungen und Hörpakete werden als **v0.5 DEV zur Hörabnahme** geliefert. Kein offizielles Release/Tag; veröffentlichte Stromclip-Dateien und bisherige Downloadpakete unverändert. Anschließend Entwicklungsstopp bis zur praktischen Rückmeldung.
+DEV-Ausgabe mit vollständiger Quelle/JUCE, nativer Windows-VST3, Prüfsummen, Berichten und separatem lokalem privatem Hörpaket. Keine Änderung bisheriger Binärpakete oder veröffentlichter Stromclip-Dateien. Kein offizielles Release/Tag; danach Entwicklungsstopp bis zur praktischen Rückmeldung.

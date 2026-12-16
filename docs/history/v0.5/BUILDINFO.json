@@ -1,0 +1,193 @@
+{
+  "juce_commit": "f72bad64d29715216226685810c5196bd0d79d77",
+  "juce_archive_sha256": "53c9fc200c129a62bb6227d4951f324c8253a2f6743394ea9834aca6040e8cfb",
+  "reference_tag": "v1.0",
+  "reference_commit": "1dbd5a908664a2178f76e49331c991c08dc03e85",
+  "low_cut": {
+    "default_hz": 90,
+    "learn_min_hz": 85,
+    "learn_max_hz": 100,
+    "order": 4,
+    "slope_db_octave": 24,
+    "type": "causal minimum-phase Butterworth; two SOS"
+  },
+  "product": "Stromvoice",
+  "version": "0.5.0",
+  "gui_footer_version": "v0.5 DEV",
+  "channel": "DEV hearing candidate; no official release or tag",
+  "build_commit": "a98682cafc5033a232a080d2426c4f7074ab9c5e",
+  "base_stromvoice_commit": "20391a9a301f029c8dd284c8c08fdd3de5bf24dd",
+  "validation_run": "https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/49884046300",
+  "validation_result": {
+    "windows": "success",
+    "linux": "success",
+    "sanitizers": "success"
+  },
+  "platform": "Windows x64 VST3, native MSVC CI build",
+  "windows_plugin_sha256": "c0742f609442530454fbad10536066a6021521440096521d7dde29f049afa414",
+  "windows_artifact_sha256": "2e5f764bcaee8dc42eef6cf06560d4ec366709ee313ebe53ae1434199599fc2b",
+  "windows_artifact_id": 17038309394,
+  "linux_artifact_sha256": "36ed8f11d60dd01a6d73a60a6528084d128cd07df8659caedc3fa9e0b90f9ec6",
+  "linux_artifact_id": 17039649898,
+  "vst3_classes": [
+    {
+      "CID": "ABCDEF019182FAEB5374726D5374766F",
+      "Category": "Audio Module Class",
+      "Name": "Stromvoice",
+      "Vendor": "Stromschlag Audio",
+      "Version": "0.5.0",
+      "SDKVersion": "VST 3.7.12",
+      "Sub Categories": [
+        "Fx",
+        "Dynamics",
+        "EQ"
+      ],
+      "Class Flags": 0,
+      "Cardinality": 2147483647,
+      "Snapshots": []
+    },
+    {
+      "CID": "ABCDEF011234ABCD5374726D5374766F",
+      "Category": "Component Controller Class",
+      "Name": "Stromvoice",
+      "Vendor": "Stromschlag Audio",
+      "Version": "0.5.0",
+      "SDKVersion": "VST 3.7.12",
+      "Sub Categories": [
+        "Fx",
+        "Dynamics",
+        "EQ"
+      ],
+      "Class Flags": 0,
+      "Cardinality": 2147483647,
+      "Snapshots": []
+    }
+  ],
+  "bundle": "Stromvoice.vst3",
+  "bundle_id": "audio.stromschlag.stromvoice",
+  "manufacturer_code": "Strm",
+  "plugin_code": "Stvo",
+  "existing_identity_preserved": true,
+  "parameter_ids": [
+    "sv_input",
+    "sv_clean",
+    "sv_enhance",
+    "sv_dynamics",
+    "sv_output",
+    "sv_bypass",
+    "sv_dereverb"
+  ],
+  "source_sha256": {
+    "Assets/LUCIDE-LICENSE": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "Assets/fonts/OFL.txt": "77b7c2506d4efb22e09c8ccf10159f4956eab3ef7c007fef95de136bcf45300c",
+    "Assets/fonts/ORIGIN.md": "84d6ec44b21914583f148a1a564d6453fe13d0f251a7f85a11b11fad84cc2a4b",
+    "Assets/fonts/selawkb.ttf": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904",
+    "Assets/icons/ORIGIN.md": "25f011b41fad3268d4be0f91ba1ebef6c0d123f8971600cb5c88e14013f0ecce",
+    "Assets/icons/mic.svg": "9b940cd735d1ffa270ba670c4e677d9a09400f3fa81d6b3f405b12a3b67a59a8",
+    "Assets/stromschlag-logo.png": "612dd08abdb094faf7b3d4118f51420f148d6028f78a69a5dbd5bc5c512bc016",
+    "CMakeLists.txt": "635c760d3b395106d394d5a801425e2f8d3163d2bdb521fa078ac89d84f54b93",
+    "Source/EditorGeometry.h": "dd416a9e2739c6845439266c664e1b99a9f4abec29d1939c44e5273b766d6a66",
+    "Source/GainControl.h": "67aeefe90582fde7971807df69ebff508645b43cdff786160b0c1e73c43fdd3c",
+    "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
+    "Source/PluginEditor.cpp": "151e626fed32c2b840b6a569b36654b68aa2d285a153a86ad55f2eb7df0b52c3",
+    "Source/PluginEditor.h": "57d5852cbc809fed78844851c05e09577ac1dd1cc55b8eeeea7e39b1d3ef5718",
+    "Source/PluginProcessor.cpp": "dea87fa139c63b1dafbeac22a488644e7624f5f162852e222c772f7c211cbd42",
+    "Source/PluginProcessor.h": "b468542bece47cbee9ae35bcb1a90759220dc2172345eed7cfaeec324d468f8c",
+    "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8",
+    "Source/ProductTypography.h": "4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc",
+    "Source/VoiceAnalysis.h": "32d7e457f965d326be88d31983e1ccb47d27f3fe2d46227a2d1a6799b25e8d54",
+    "Source/VoiceCommon.h": "643b515272b0ea923a045805595c039dbc96eefcb61ea2d1646f75b0cc308972",
+    "Source/VoiceDereverb.h": "810469cf17dd7d33d66e5a244821ef1e4ed65971115f22d9aeea8c444ec87031",
+    "Source/VoiceDynamics.h": "9ed0e40aaea1b23d084c624a0aafb4c316a158a46bd6c604e5229361475189df",
+    "Source/VoiceEcho.h": "707b82972e9d55e19016d77cbffc8f9dcb00dcbdf83b30ec3ada738b2a348577",
+    "Source/VoiceEngine.h": "ff334c0ef1c5cf70372033fe766f5030aff234a9eba92bdb81378f6b1a761583",
+    "VERSION": "a0ad50640139a524f86591157145bf1d4674ea9c065bfea21558f0f7b04430c8"
+  },
+  "latency_samples": {
+    "transport": 0,
+    "reported": 0
+  },
+  "latency_proof": "Full analytical inverse impulse response; same-index dry recovery with all active echoes in core and native VST3; future-suffix independence; full-chain sample-rate/block grid. Normal filter phase distinct from constant transport delay.",
+  "state_schema": 5,
+  "calibration_model": 4,
+  "old_state_compatibility": {
+    "v03": "Original IDs/values/DYNAMICS profile retained, De-Reverb0; de-esser migrated approximately and RELEARN DE-ESS",
+    "v04": "All7 parameter values retained; DYNAMICS/makeup/EQ/LC profile preserved, de-esser bridged/relearn flagged, no invented echo model",
+    "v01_v02": "Previous RELEARN migration retained",
+    "new_state_backward_readable": false,
+    "fixture_sha256": {
+      "stromvoice-v03-state.bin": "8fa3fe9e14fc8bb52f42bf2d26422d144f6226c0efdfadb43b1899fefa8dac68",
+      "stromvoice-v04-state.bin": "df5fc6d3b58d66436c8200315b250531a24a20b7abddcdb3aee1bd86b5f7d301"
+    }
+  },
+  "dereverb": {
+    "method": "Qualified fixed single-echo causal inverse; no Sustain/gate fallback",
+    "worker_search_ms": [
+      20,
+      120
+    ],
+    "coefficient_limit": 0.55,
+    "default_percent": 0,
+    "range_percent": [
+      0,
+      100
+    ],
+    "at_zero": "Exact current-stage input; inverse history remains warm",
+    "insertion": "After LC, before CLEAN/EQ/De-Esser/DYNAMICS",
+    "removed_monitor": "Raw room-stage residual before later stages; separate offline full-output difference",
+    "quality_status": "Narrow evidenced31/65ms fixed-reflection benefit; short/multiple/diffuse/long-room failures, model mismatch damage and missing customer recording explicitly documented; manual hearing pending"
+  },
+  "checks": {
+    "echo_learn": 26799,
+    "feedback_integration": 11531785,
+    "dsp_regular": 95736,
+    "dsp_sanitized": 95735,
+    "processor_gui": 209,
+    "native_vst3_wrapper": 231416,
+    "windows_actual_os_mouse": [
+      {
+        "requested_scale": 75,
+        "checks": 21,
+        "actual_editor_width": 495
+      },
+      {
+        "requested_scale": 100,
+        "checks": 21,
+        "actual_editor_width": 495
+      },
+      {
+        "requested_scale": 200,
+        "checks": 21,
+        "actual_editor_width": 495
+      }
+    ],
+    "pluginval_strictness_windows": 8,
+    "pluginval_strictness_linux": 8,
+    "dynamics_real_voice_byte_identical_cases": 60,
+    "known_reference_voices": 4,
+    "additional_physical_room_voices": 4,
+    "physical_rooms": 1,
+    "room_sweep_cases": 140,
+    "room_sample_rate_level_cases": 40,
+    "stale_model_cases": 20,
+    "hifi_deess_modes": "eq/deess/both/old-both x25/50/75/100;0reference",
+    "room_deess_interaction_cases": 20,
+    "clean_real_curve_cases": 240,
+    "cpu_grid_cases_per_run": 40,
+    "cpu_runs": 2
+  },
+  "sanitizers": {
+    "address": "passed",
+    "undefined": "passed",
+    "scope": "Portable EchoLearn, full DSP and feedback integration; not a new whole-JUCE sanitizer proof",
+    "log": "validation/0.5/ci-sanitizers.txt"
+  },
+  "manual_acceptance": {
+    "human_listening": "pending",
+    "studio_one": "pending",
+    "live_interface_dropout": "pending",
+    "customer_recording": "not supplied; no specific-case solution claim"
+  },
+  "packaging_note": "Build commit contains exact native production source. Later commits add only reports, QA scripts, screenshots and ZIPs. Full JUCE source and required license texts included. No release/tag.",
+  "renderer_sha256": "6afcb9d13be704cb1b12a10a16b5d8fd7c104574eeeb6184f943ec36145ff9be"
+}

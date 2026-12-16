@@ -13,3 +13,5 @@
 - NumPy (BSD), SciPy (BSD), SoundFile (BSD), pyloudnorm (MIT) und pystoi (MIT) sind ausschließlich externe Offline-Prüfwerkzeuge; sie werden nicht in das Plugin eingebunden oder in den Downloadpaketen als Bibliotheken verteilt.
 
 - v0.5-Hörprüfung zusätzlich LibriTTS / OpenSLR60, Heiga Zen et al., Google LLC2019, CC BY4.0; Original-Lizenz/README und konkrete Quelldatei-Hashes in research/feedback-0.5/sources/libritts. Gleiche vier Referenzstimmen, weitere24-kHz-Aufnahmen; getrenntes Hörpaket, keine Audio-Laufzeitdaten. BUT ReverbDB, BUT Speech@FIT2018, Apache2.0 plus LibriSpeech-Attribution für das Sprachmaterial; Originaltexte in research/dereverb/fixtures. Bearbeitung/Quellen und zusätzliche vier Stimmen aus einem physischen Raum in research/feedback-0.5/README.md.
+
+- v0.6-Forschung: eigenständige kausale Hüllkurven-/komplementäre Filter-/normalisierte LMS-Implementierungen; isolierte, verworfene Prototypen nicht in der Produktverarbeitung verknüpft. Persönliche Diagnosedaten und lokale Transkription werden nicht öffentlich verteilt und sind keine Plugin-Laufzeitdaten. Öffentliche Sprachquellen/Attribution wie oben und in den QA-Manifesten.

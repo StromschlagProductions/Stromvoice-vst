@@ -1,0 +1,13 @@
+# Stromvoice v0.6 DEV · Änderungen und ungelöste Punkte
+
+Die bisherige Präsenzanhebung konnte die wahrgenommene Schärfe verstärken. ENHANCE begrenzt den Präsenz-Bell jetzt auf2,2 dB bei Q0,9 und den Air-Shelf auf2 dB. Der De-Esser nutzt einen breiteren Q1,5-Detektor und eine zum gemessenen Hintergrund passende zusätzliche absolute Ansprechbedingung. Die maximale selektive Absenkung bleibt9 dB. Lern- und Laufzeitdetektor verwenden dieselben Filter und Zeitkonstanten; kein neues Expertenbedienelement.
+
+Die Kalibrierung ist optional. Werkseinstellungen bearbeiten sofort. LEARN kann bei ausreichenden, wiederholt stabilen normalen Sprachdaten früher abschließen; maximal25 s. Der endgültige Test mit vier realen Stimmen beendet zweimal nach18 s und zweimal nach25 s. Die kürzere Dauer wird nicht erzwungen. Bisherige gültige Profile bleiben bei Fehler/Abbruch erhalten.
+
+CLEAN-Zeitsteuerung aus v0.5 bleibt erhalten. DYNAMICS und dessen Makeup-Implementierung bleiben unverändert; echte v0.5-Profilfelder und Automation werden erhalten. Kalibriermodell5 im bisherigen Zustandsschema5, konservative De-Esser-Brücke für alte Modell4-Profile; optionale neue Kalibrierung statt Pflichtlernen. Neue Modell5-Zustände nicht in ältere Binärversionen zurückladen, daher Projektkopie vor Update.
+
+**DE-REVERB: kurzer und diffuser Raumhall weiterhin ungelöst.** Breitbandige/mehrbandige Sustain-Varianten und kausale Zeitbereichsvorhersage wurden isoliert geprüft. Weniger Hallfahne beziehungsweise bessere Rekonstruktionsfehler reichen bei gleichzeitig veränderter trockener Stimme nicht zum Einbau. Diese Prototypen sind ausschließlich Forschungscode, nicht im Plugin verknüpft. Die vorhandene enge Einzelecho-Inverse bleibt bei unpassendem Modell neutral; die GUI zeigt ausdrücklich INACTIVE: NO MODEL. Weiteres Anlernen allein behebt diese Einschränkung nicht. Keine neue Hall-Erfolgsmeldung.
+
+Plugin weiterhin Stromvoice / Stromvoice.vst3 mit denselben sieben IDs und Automationszuordnungen. Tatsächliche und gemeldete zusätzliche Transportlatenz0 Samples. LIVE-SERIES-Gestaltung mit v0.6 DEV, Gain-Klickbedienung und Low Cut unverändert. Kein Limiter; Ausgangsheadroom weiterhin prüfen.
+
+Persönliche Aufnahme, Transkription, Profile und abgeleitete Vergleiche bleiben ausschließlich im lokalen privaten Arbeitsbereich. Öffentliche Quell-/Binärpakete enthalten diese Daten nicht. Technische Messung, direktes Hören und praktische Anwenderabnahme sind getrennt: direkte Audiowahrnehmung war in dieser Sitzung nicht verfügbar; keine Klangfreigabe behauptet. Kein offizielles Release/Tag. Entwicklungsstopp nach Auslieferung bis zur praktischen Rückmeldung.

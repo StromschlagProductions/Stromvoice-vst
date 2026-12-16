@@ -1,0 +1,258 @@
+[
+  {
+    "speaker": "6930",
+    "version": "v05",
+    "dynamics": 25,
+    "learn_seconds": 25,
+    "speech_change_db": -0.29997003654343735,
+    "sample_peak_dbfs": -4.836015618447204
+  },
+  {
+    "speaker": "6930",
+    "version": "v05",
+    "dynamics": 50,
+    "learn_seconds": 25,
+    "speech_change_db": -0.5779356470599798,
+    "sample_peak_dbfs": -2.64817874230644
+  },
+  {
+    "speaker": "6930",
+    "version": "v05",
+    "dynamics": 75,
+    "learn_seconds": 25,
+    "speech_change_db": -0.7267035551591847,
+    "sample_peak_dbfs": -0.2710261432978299
+  },
+  {
+    "speaker": "6930",
+    "version": "v05",
+    "dynamics": 100,
+    "learn_seconds": 25,
+    "speech_change_db": -0.7117081822099997,
+    "sample_peak_dbfs": 2.0838072849214444
+  },
+  {
+    "speaker": "6930",
+    "version": "early",
+    "dynamics": 25,
+    "learn_seconds": 18,
+    "speech_change_db": -0.3166140948419266,
+    "sample_peak_dbfs": -4.850031010342078
+  },
+  {
+    "speaker": "6930",
+    "version": "early",
+    "dynamics": 50,
+    "learn_seconds": 18,
+    "speech_change_db": -0.6023143482177586,
+    "sample_peak_dbfs": -2.6467223590072217
+  },
+  {
+    "speaker": "6930",
+    "version": "early",
+    "dynamics": 75,
+    "learn_seconds": 18,
+    "speech_change_db": -0.734787594016853,
+    "sample_peak_dbfs": -0.2190435890152458
+  },
+  {
+    "speaker": "6930",
+    "version": "early",
+    "dynamics": 100,
+    "learn_seconds": 18,
+    "speech_change_db": -0.6910575718775698,
+    "sample_peak_dbfs": 2.212244232922472
+  },
+  {
+    "speaker": "1320",
+    "version": "v05",
+    "dynamics": 25,
+    "learn_seconds": 25,
+    "speech_change_db": -2.371625924317425,
+    "sample_peak_dbfs": -5.75704755489982
+  },
+  {
+    "speaker": "1320",
+    "version": "v05",
+    "dynamics": 50,
+    "learn_seconds": 25,
+    "speech_change_db": -3.577266277030402,
+    "sample_peak_dbfs": -4.200779668868572
+  },
+  {
+    "speaker": "1320",
+    "version": "v05",
+    "dynamics": 75,
+    "learn_seconds": 25,
+    "speech_change_db": -4.27355973195112,
+    "sample_peak_dbfs": -2.1899159065781024
+  },
+  {
+    "speaker": "1320",
+    "version": "v05",
+    "dynamics": 100,
+    "learn_seconds": 25,
+    "speech_change_db": -4.472938626112227,
+    "sample_peak_dbfs": -0.4780667736559314
+  },
+  {
+    "speaker": "1320",
+    "version": "early",
+    "dynamics": 25,
+    "learn_seconds": 18,
+    "speech_change_db": -2.442378611403791,
+    "sample_peak_dbfs": -5.827325154414696
+  },
+  {
+    "speaker": "1320",
+    "version": "early",
+    "dynamics": 50,
+    "learn_seconds": 18,
+    "speech_change_db": -3.6684465204954675,
+    "sample_peak_dbfs": -4.3343500637920265
+  },
+  {
+    "speaker": "1320",
+    "version": "early",
+    "dynamics": 75,
+    "learn_seconds": 18,
+    "speech_change_db": -4.362896175816349,
+    "sample_peak_dbfs": -2.317038376321455
+  },
+  {
+    "speaker": "1320",
+    "version": "early",
+    "dynamics": 100,
+    "learn_seconds": 18,
+    "speech_change_db": -4.551544727602611,
+    "sample_peak_dbfs": -0.5947048897138124
+  },
+  {
+    "speaker": "260",
+    "version": "v05",
+    "dynamics": 25,
+    "learn_seconds": 25,
+    "speech_change_db": -0.07780058580380811,
+    "sample_peak_dbfs": -6.458091725809628
+  },
+  {
+    "speaker": "260",
+    "version": "v05",
+    "dynamics": 50,
+    "learn_seconds": 25,
+    "speech_change_db": -0.21570172965453704,
+    "sample_peak_dbfs": -5.007161811843368
+  },
+  {
+    "speaker": "260",
+    "version": "v05",
+    "dynamics": 75,
+    "learn_seconds": 25,
+    "speech_change_db": -0.39163848601547857,
+    "sample_peak_dbfs": -3.080777258147245
+  },
+  {
+    "speaker": "260",
+    "version": "v05",
+    "dynamics": 100,
+    "learn_seconds": 25,
+    "speech_change_db": -0.6694825820532619,
+    "sample_peak_dbfs": -2.2484586093670518
+  },
+  {
+    "speaker": "260",
+    "version": "early",
+    "dynamics": 25,
+    "learn_seconds": 25,
+    "speech_change_db": -0.07780058580380811,
+    "sample_peak_dbfs": -6.458091725809628
+  },
+  {
+    "speaker": "260",
+    "version": "early",
+    "dynamics": 50,
+    "learn_seconds": 25,
+    "speech_change_db": -0.21570172965453704,
+    "sample_peak_dbfs": -5.007161811843368
+  },
+  {
+    "speaker": "260",
+    "version": "early",
+    "dynamics": 75,
+    "learn_seconds": 25,
+    "speech_change_db": -0.39163848601547857,
+    "sample_peak_dbfs": -3.080777258147245
+  },
+  {
+    "speaker": "260",
+    "version": "early",
+    "dynamics": 100,
+    "learn_seconds": 25,
+    "speech_change_db": -0.6694825820532619,
+    "sample_peak_dbfs": -2.2484586093670518
+  },
+  {
+    "speaker": "5639",
+    "version": "v05",
+    "dynamics": 25,
+    "learn_seconds": 25,
+    "speech_change_db": 1.1741162142646917,
+    "sample_peak_dbfs": -11.434350700346041
+  },
+  {
+    "speaker": "5639",
+    "version": "v05",
+    "dynamics": 50,
+    "learn_seconds": 25,
+    "speech_change_db": 1.732344887250569,
+    "sample_peak_dbfs": -10.834187916675155
+  },
+  {
+    "speaker": "5639",
+    "version": "v05",
+    "dynamics": 75,
+    "learn_seconds": 25,
+    "speech_change_db": 2.080053726516235,
+    "sample_peak_dbfs": -9.242174636811846
+  },
+  {
+    "speaker": "5639",
+    "version": "v05",
+    "dynamics": 100,
+    "learn_seconds": 25,
+    "speech_change_db": 2.324059463107109,
+    "sample_peak_dbfs": -7.260764525403401
+  },
+  {
+    "speaker": "5639",
+    "version": "early",
+    "dynamics": 25,
+    "learn_seconds": 25,
+    "speech_change_db": 1.1741162142646917,
+    "sample_peak_dbfs": -11.434350700346041
+  },
+  {
+    "speaker": "5639",
+    "version": "early",
+    "dynamics": 50,
+    "learn_seconds": 25,
+    "speech_change_db": 1.732344887250569,
+    "sample_peak_dbfs": -10.834187916675155
+  },
+  {
+    "speaker": "5639",
+    "version": "early",
+    "dynamics": 75,
+    "learn_seconds": 25,
+    "speech_change_db": 2.080053726516235,
+    "sample_peak_dbfs": -9.242174636811846
+  },
+  {
+    "speaker": "5639",
+    "version": "early",
+    "dynamics": 100,
+    "learn_seconds": 25,
+    "speech_change_db": 2.324059463107109,
+    "sample_peak_dbfs": -7.260764525403401
+  }
+]

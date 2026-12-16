@@ -48,20 +48,20 @@ def write_zip(path, entries, generated=None):
 common = [(p.name, p) for p in (root / 'README.md', root / 'LICENSE', root / 'THIRD_PARTY.md')]
 common += [(p.relative_to(root).as_posix(), p) for p in (root / 'docs').rglob('*') if p.is_file()]
 common += [(p.relative_to(root).as_posix(), p) for p in (root / 'Assets').rglob('*') if p.is_file()]
-common += [(n, root / n) for n in subprocess.check_output(['git', 'ls-files', 'research/dereverb', 'research/feedback-0.5'], cwd=root, text=True).splitlines()]
+common += [(n, root / n) for n in subprocess.check_output(['git', 'ls-files', 'research/dereverb', 'research/feedback-0.5', 'research/feedback-0.6'], cwd=root, text=True).splitlines()]
 common += [('JUCE-LICENSE.md', root / 'third_party/JUCE/LICENSE.md')]
 common += [('ThirdPartyLicenses/JUCE/' + p.relative_to(root / 'third_party/JUCE').as_posix(), p)
            for p in (root / 'third_party/JUCE').rglob('*')
            if p.is_file() and p.name.upper().startswith(('LICENSE', 'COPYING', 'NOTICE'))]
 windows = [(f'Stromvoice.vst3/{p.relative_to(bundle).as_posix()}', p) for p in bundle.rglob('*') if p.is_file()]
-write_zip(output / 'Stromvoice-0.5-DEV-Windows-x64-VST3.zip', windows + common)
+write_zip(output / 'Stromvoice-0.6-DEV-Windows-x64-VST3.zip', windows + common)
 tracked = subprocess.check_output(['git', 'ls-files', '-z'], cwd=root).split(b'\0')
 source = [(n.decode(), root / n.decode()) for n in tracked if n and not n.decode().startswith('downloads/')]
 juce = root / 'third_party/JUCE'
 assert (juce / 'CMakeLists.txt').is_file()
 source += [(p.relative_to(root).as_posix(), p) for p in juce.rglob('*') if p.is_file() and '.git' not in p.parts]
-write_zip(output / 'Stromvoice-0.5-DEV-Source.zip', source, {'SOURCE-COMMIT.txt': source_commit + '\n', 'BUILD-COMMIT.txt': manifest['build_commit'] + '\n'})
-paths = sorted(output.glob('Stromvoice-0.5-DEV-*.zip'))
-(output / 'SHA256SUMS-0.5-DEV.txt').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.name + '\n' for p in paths), encoding='ascii')
+write_zip(output / 'Stromvoice-0.6-DEV-Source.zip', source, {'SOURCE-COMMIT.txt': source_commit + '\n', 'BUILD-COMMIT.txt': manifest['build_commit'] + '\n'})
+paths = sorted(output.glob('Stromvoice-0.6-DEV-*.zip'))
+(output / 'SHA256SUMS-0.6-DEV.txt').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.name + '\n' for p in paths), encoding='ascii')
 for p in paths:
     print(p.name, p.stat().st_size, hashlib.sha256(p.read_bytes()).hexdigest())
