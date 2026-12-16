@@ -1,0 +1,9 @@
+2bc67798de62c7dc590aefa07cee6b6dd8c17ee750bcda9af4f732b7aacca846  Stromvoice-0.5-DEV-Hoervergleich-Chain.zip
+d0429bec0ee2e259e6359be29c7accd9e799a7b5791a2a82c6c9158fc9b929ad  Stromvoice-0.5-DEV-Hoervergleich-Clean.zip
+c8fae52f2162d1f8a09668e6ba04213d969c70eec4b19325ee9aaaea848c3247  Stromvoice-0.5-DEV-Hoervergleich-DeEsser.zip
+3c51a3bf56527074cc0591625a38e18a1e745e1194648b1a8dfc38f631c9a7b0  Stromvoice-0.5-DEV-Hoervergleich-Echo31.zip
+8d72683a0569dc910977d38c7faee57649d4a95ee74017409e7eb7144e21876f  Stromvoice-0.5-DEV-Hoervergleich-Echo65.zip
+e81c678098897163b786b8e375f861366f30c5a38e2c5f17a25eaf7d42922fd3  Stromvoice-0.5-DEV-Hoervergleich-Limits.zip
+6fd9c245fc0a04fc711cff266ddeb44394263d3c8237384bbad996731b52e4bf  Stromvoice-0.5-DEV-Hoervergleich-Voice.zip
+5b6610a610a90ef9126075ddc740b840e3ffb55c6fe792a73a1ae11d406412c1  Stromvoice-0.5-DEV-Source.zip
+fe8164b1e0827e01f6d92716a5b0db2740e0df9e0290e3175a807cf31e8d2106  Stromvoice-0.5-DEV-Windows-x64-VST3.zip
