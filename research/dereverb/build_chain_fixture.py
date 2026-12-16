@@ -6,7 +6,9 @@ here=pathlib.Path(__file__).resolve().parent
 root=here.parents[1]
 manifest=json.loads((here/'base-source-sha256.json').read_text(encoding='utf-8'))
 for name,digest in manifest.items():
-    assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest, 'Baseline changed: '+name
+    # Git on Windows may materialize CRLF; pin the logical LF source, not checkout EOL settings.
+    source=(root/name).read_bytes().replace(b'\r\n',b'\n')
+    assert hashlib.sha256(source).hexdigest()==digest, 'Baseline changed: '+name
 text=(root/'Source/VoiceEngine.h').read_text(encoding='utf-8')
 needle='    Monitor monitor;'
 assert text.count(needle)==1
