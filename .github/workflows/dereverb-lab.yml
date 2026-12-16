@@ -1,0 +1,46 @@
+name: De-Reverb LAB R1 VST3
+on:
+  push:
+    branches: ['research/dereverb-lab-r1']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest,ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libx11-dev libxext-dev libxrandr-dev libxinerama-dev libxcursor-dev libfreetype-dev libfontconfig1-dev libgl1-mesa-dev xvfb
+      - run: cmake -S research/dereverb-lab -B build-lab -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build-lab --config Release --parallel 3
+      - if: runner.os == 'Windows'
+        run: ctest --test-dir build-lab -C Release --output-on-failure -V --output-log lab-tests.txt
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a ctest --test-dir build-lab --output-on-failure -V --output-log lab-tests.txt
+      - if: runner.os == 'Windows'
+        name: pluginval native Windows
+        shell: pwsh
+        run: |
+          curl.exe -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip
+          if ((Get-FileHash pluginval.zip -Algorithm SHA256).Hash.ToLower() -ne 'c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab') { throw 'pluginval checksum mismatch' }
+          Expand-Archive pluginval.zip -DestinationPath pluginval
+          New-Item -ItemType Directory -Force pluginval-logs | Out-Null
+          $bundle = (Resolve-Path 'build-lab/StromvoiceDereverbLab_artefacts/Release/VST3/Stromvoice De-Reverb LAB R1.vst3').Path
+          $logs = (Resolve-Path pluginval-logs).Path
+          $process = Start-Process -FilePath (Resolve-Path pluginval/pluginval.exe).Path -ArgumentList @('--strictness-level','8','--output-dir',('"'+$logs+'"'),'--validate',('"'+$bundle+'"')) -Wait -PassThru -NoNewWindow -RedirectStandardOutput "$logs/stdout.txt" -RedirectStandardError "$logs/stderr.txt"
+          if ($process.ExitCode -ne 0) { throw 'pluginval failed' }
+          python tools/check_pluginval.py pluginval-logs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: De-Reverb-LAB-R1-${{ matrix.os }}
+          path: |
+            build-lab/StromvoiceDereverbLab_artefacts/Release/VST3/
+            build-lab/screenshots/
+            lab-tests.txt
+            pluginval-logs/
