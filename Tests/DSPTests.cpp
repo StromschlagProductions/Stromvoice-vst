@@ -216,7 +216,7 @@ int main()
         while (e->monitor.pop(f))
             gr = std::max(gr, f.deesser);
         std::cout << "De-esser 6.8kHz maximum reduction: " << gr << " dB\n";
-        check(gr > 1 && gr <= 6.01, "sibilant dynamic attenuation capped");
+        check(gr > 4 && gr <= 9.01, "sibilant dynamic attenuation capped");
         e = make();
         e->monitor.enabled.store(true);
         tone(*e, 500, .1, .4, de);
@@ -275,8 +275,8 @@ int main()
         }
         check(release.size() == 100, "10ms telemetry cadence");
         check(release[4].expander < .05, "expander hold preserves a 50ms breath pause");
-        check(release[49].expander < 6 && release.back().expander > 25 && release.back().expander <= 30.01,
-              "expander closes gently during a sustained pause");
+        check(release[9].expander < .05 && release[39].expander > 20 && release[49].expander > 28 && release.back().expander > 29 && release.back().expander <= 30.01,
+              "expander protects short gaps and reaches deep attenuation promptly");
         check(release[9].compressor > release.back().compressor && release.back().compressor < 1,
               "compressor releases without stuck gain reduction");
         std::cout << "Burst response: comp first/last attack=" << attack.front().compressor << "/"

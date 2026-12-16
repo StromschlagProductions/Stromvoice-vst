@@ -1,7 +1,6 @@
 // Copyright (C) 2026 Stromschlag Audio · AGPL-3.0. Causal narration DSP; no analysis work in process().
 #pragma once
 #include "VoiceAnalysis.h"
-#include "VoiceDereverb.h"
 namespace voice
 {
 class Engine
@@ -9,6 +8,8 @@ class Engine
   public:
     // Diagnostic only, deliberately not a host parameter or delivered UI control.
     std::atomic<bool> auditionRemoved{false};
+    std::atomic<bool> eqEnabled{true}, deessEnabled{true};
+    std::atomic<int> echoState{0}; // 0=learn needed, 1=qualified, 2=no reliable echo
     Monitor monitor;
     Analysis analysis;
     ProfileExchange restored, published;
@@ -44,7 +45,10 @@ class Engine
         dynamics.prepare(sr, 30, controls.dynamics / 100);
         dereverbAmount.prepare(sr, 30, controls.dereverb);
         removedMix.prepare(sr, 5, auditionRemoved.load() ? 1 : 0);
-        dereverbStage.prepare(sr, 2, dereverb::Method::ProtectedSustain);
+        echoStage.prepare(sr, profile.v[Profile::EchoMs], profile.v[Profile::EchoGain]);
+        echoState.store(profile.v[Profile::EchoConfidence] > 0                                    ? 1
+                        : profile.v[Profile::Valid] > .5 && profile.v[Profile::DeessRelearn] < .5 ? 2
+                                                                                                  : 0);
         wet.prepare(sr, 5, controls.bypass ? 0 : 1);
         hp.prepare(sr, 250, profile.v[Profile::HP]);
         body.prepare(sr, 250, profile.v[Profile::Body]);
@@ -65,7 +69,8 @@ class Engine
         presenceHz.prepare(sr, 250, profile.v[Profile::PresenceHz]);
         airHz.prepare(sr, 250, profile.v[Profile::AirHz]);
         fastEnv = rmsEnv = expEnv = deEnv = expReduction = deReduction = 0;
-        shortEnv = deFullEnv = makeupActivity = deBefore = deAfter = 0;
+        shortEnv = deFullEnv = makeupActivity = deBefore = deAfter = roomBefore = roomAfter = cleanEnv =
+            cleanShort = 0;
         pauseSamples = 0;
         compression.prepare(sr);
         activityFloor.prepare(sr, 250, profile.v[Profile::Activity]);
@@ -79,20 +84,23 @@ class Engine
         rmsR = pole(100, sr);
         peakA = pole(.25, sr);
         peakR = pole(45, sr);
-        expA = pole(100, sr);
+        expA = pole(25, sr);
         expR = pole(.25, sr);
-        deA = pole(.6, sr);
-        deR = pole(35, sr);
-        deEnvA = pole(1.2, sr);
-        deEnvR = pole(18, sr);
+        deA = pole(.35, sr);
+        deR = pole(15, sr);
+        deEnvA = pole(.7, sr);
+        deEnvR = pole(6, sr);
         shortA = pole(1, sr);
         shortR = pole(18, sr);
+        cleanShortR = pole(6, sr);
         makeupA = pole(1.5, sr);
         makeupR = pole(50, sr);
         fastGainA = pole(.35, sr);
         status.store(profile.v[Profile::Relearn] > .5 ? LearnStatus::Relearn
-                     : profile.v[Profile::Valid] > .5 ? LearnStatus::Calibrated
-                                                      : LearnStatus::Ready);
+                     : profile.v[Profile::Valid] > .5
+                         ? (profile.v[Profile::DeessRelearn] > .5 ? LearnStatus::RelearnDeess
+                                                                  : LearnStatus::Calibrated)
+                         : LearnStatus::Ready);
         progress.store(0);
         updateFilters();
     }
@@ -161,7 +169,7 @@ class Engine
             airHz.tick();
             if ((phase++ % 32) == 0)
                 updateFilters();
-            std::array<double, 2> raw{}, x{}, hf{};
+            std::array<double, 2> raw{}, x{};
             double detector = 0, hfDetector = 0, power = 0, postPower = 0;
             for (int c = 0; c < channels; ++c)
             {
@@ -172,12 +180,7 @@ class Engine
                 x[size_t(c)] = f[1].tick(f[0].tick(pre));
                 detector = std::max(detector, std::abs(x[size_t(c)]));
                 power += x[size_t(c)] * x[size_t(c)] / channels;
-                for (int k = 2; k < eqStages; ++k)
-                    x[size_t(c)] = f[size_t(k)].tick(x[size_t(c)]);
-                hf[size_t(c)] = f[eqStages].tick(x[size_t(c)]);
-                const double high = deDetectors[size_t(c)].tick(x[size_t(c)]);
-                hfDetector += high * high / channels;
-                postPower += x[size_t(c)] * x[size_t(c)] / channels;
+
                 if (capture)
                 {
                     packet.audio[size_t(c)][size_t(packetCount)] = std::abs(pre) < 1e10 ? float(pre) : 0;
@@ -185,6 +188,26 @@ class Engine
                         ++packet.clipped;
                 }
             }
+            // Main audio order: LC -> De-Reverb -> CLEAN -> EQ/De-Esser -> DYNAMICS -> Output.
+            // CLEAN observes this actual post-room signal. De-esser observes it before CLEAN/EQ,
+            // matching worker replay; DYNAMICS keeps its original post-LC sidechain for compatibility.
+            std::array<double, 2> roomInput = x, roomOutput{};
+            if (channels == 1)
+                roomInput[1] = roomInput[0];
+            const double roomAmount = dereverbAmount.tick(), removed = removedMix.tick();
+            echoStage.tick(roomInput.data(), roomOutput.data(), roomAmount);
+            double cleanDetector = 0;
+            for (int c = 0; c < channels; ++c)
+            {
+                const double v = roomOutput[size_t(c)], high = deDetectors[size_t(c)].tick(v);
+                cleanDetector = std::max(cleanDetector, std::abs(v));
+                hfDetector += high * high / channels;
+                postPower += v * v / channels;
+                roomBefore += roomInput[size_t(c)] * roomInput[size_t(c)] / channels;
+                roomAfter += v * v / channels;
+            }
+            cleanEnv = follow(cleanEnv, cleanDetector, expDetA, expDetR);
+            cleanShort = follow(cleanShort, postPower, shortA, cleanShortR);
             // Exactly these envelopes are captured for LEARN, after the actual fourth-order low cut.
             expEnv = follow(expEnv, detector, expDetA, expDetR);
             rmsEnv = follow(rmsEnv, detector * detector, rmsA, rmsR);
@@ -197,9 +220,10 @@ class Engine
             const double offset = (inDb - reference.value) * calibratedMix.value;
             const double expThreshold = noiseThreshold.value + offset;
             const double shortLevel = db(std::sqrt(shortEnv)), floor = activityFloor.value + offset;
-            if (shortLevel > floor || detector > gain(floor + 8))
+            const double cleanLevel = db(std::sqrt(cleanShort));
+            if (cleanLevel > floor || cleanDetector > gain(floor + 8))
             {
-                hold = int(sr * .25);
+                hold = int(sr * .14);
                 pauseSamples = 0;
             }
             else if (hold > 0)
@@ -207,10 +231,10 @@ class Engine
             else
                 pauseSamples = std::min(pauseSamples + 1, int(sr * 2));
             const double established =
-                shortLevel < floor - 2 ? std::clamp((pauseSamples / sr - .18) / .25, 0.0, 1.0) : 0;
+                cleanLevel < floor - 2 ? std::clamp((pauseSamples / sr - .015) / .09, 0.0, 1.0) : 0;
             const double expTarget =
                 hold > 0 ? 0
-                         : std::max(std::min(12.0, kneeAbove(-db(expEnv), -expThreshold, 8) * .9),
+                         : std::max(std::min(12.0, kneeAbove(-db(cleanEnv), -expThreshold, 8) * .9),
                                     30 * established) *
                                cl;
             expReduction = follow(expReduction, expTarget, expA, expR);
@@ -220,9 +244,11 @@ class Engine
             const double relativeDb = 10 * std::log10(std::max(1e-12, hfRatio) / deRatio.value);
             // Absolute and relative criteria both refer to the real, post-EQ detector.
             const double deTarget =
-                std::min(8.0, std::min(kneeAbove(hfLevel, deThreshold.value + offset, 4) * .85,
-                                       kneeAbove(relativeDb, 0, 3) * 1.5)) *
-                en;
+                deessEnabled.load(std::memory_order_relaxed)
+                    ? std::min(9.0, std::min(kneeAbove(hfLevel, deThreshold.value + offset, 4),
+                                             kneeAbove(relativeDb, 0, 2) * 2.5)) *
+                          std::sqrt(en)
+                    : 0;
             deReduction = follow(deReduction, deTarget, deA, deR);
             makeupActivity = follow(makeupActivity, activityFraction(shortLevel, floor), makeupA, makeupR);
             const double at = std::clamp(dy * 4, 0.0, 4.0);
@@ -231,31 +257,23 @@ class Engine
             const double right = lo >= 4 ? left : makeupCurve[size_t(lo)].value;
             const double learnedMakeup = left + (right - left) * (at - lo);
             const double makeup = std::clamp(learnedMakeup * makeupActivity, 0.0, 14.0);
-            const double amplitude = gain(-expReduction - compressorReduction + makeup) * outGain,
-                         highGain = gain(-deReduction);
-            // The whole current de-essed sample passes through the causal gain stage. Original
-            // CLEAN/DYNAMICS detectors and LEARN input stay unchanged, as in the R1 chain study.
-            std::array<double, 2> roomInput{}, roomOutput{};
-            for (int c = 0; c < channels; ++c)
-                roomInput[size_t(c)] = x[size_t(c)] + (highGain - 1) * hf[size_t(c)];
-            if (channels == 1)
-                roomInput[1] = roomInput[0]; // identical mono detector scaling
-            const double roomAmount = dereverbAmount.tick(), removed = removedMix.tick();
-            dereverbStage.setAmount(roomAmount);
-            dereverbStage.tick(roomInput.data(), roomOutput.data());
-            meter.dereverb =
-                std::max(meter.dereverb, float(-db(roomAmount == 0 ? 1 : dereverbStage.gains()[0]) * mix));
+            const double cleanGain = gain(-expReduction),
+                         amplitude = gain(-compressorReduction + makeup) * outGain;
             for (int c = 0; c < channels; ++c)
             {
-                const double deProcessed = x[size_t(c)] + (highGain - 1) * hf[size_t(c)];
-                deBefore += x[size_t(c)] * x[size_t(c)] / channels;
+                double selected = roomOutput[size_t(c)];
+                selected *= cleanGain;
+                auto &f = filters[size_t(c)];
+                for (int k = 2; k < eqStages; ++k)
+                    selected = f[size_t(k)].tick(selected);
+                deBefore += selected * selected / channels;
+                const double deProcessed = f[eqStages].tick(selected);
                 deAfter += deProcessed * deProcessed / channels;
-                const double attenuated = roomOutput[size_t(c)];
-                const double residual = deProcessed - attenuated;
-                const double selected = removed == 0   ? attenuated
-                                        : removed == 1 ? residual
-                                                       : attenuated + removed * (residual - attenuated);
-                const double processed = selected * amplitude;
+                const double normal = deProcessed * amplitude;
+                const double residual = roomInput[size_t(c)] - roomOutput[size_t(c)];
+                const double processed = removed == 0   ? normal
+                                         : removed == 1 ? residual
+                                                        : normal + removed * (residual - normal);
                 const double result = mix == 0   ? raw[size_t(c)]
                                       : mix == 1 ? processed
                                                  : raw[size_t(c)] + mix * (processed - raw[size_t(c)]);
@@ -296,14 +314,16 @@ class Engine
         presenceHz, airHz, mudHz, activityFloor, deRatio;
     std::array<Smooth, 4> makeupCurve;
     Compression compression;
-    dereverb::Prototype dereverbStage;
     Smooth dereverbAmount, removedMix;
+    CausalEcho echoStage;
     uint64_t phase = 0, restoredRevision = 0, sessionCounter = 0, activeToken = 0;
     int frameSamples = 480, frameCount = 0, packetCount = 0, hold = 0, pauseSamples = 0;
     AnalysisPacket packet;
     MeterFrame meter;
     double rmsEnv = 0, expEnv = 0, fastEnv = 0, deEnv = 0, expReduction = 0, deReduction = 0;
-    double shortEnv = 0, deFullEnv = 0, makeupActivity = 0, deBefore = 0, deAfter = 0;
+    double shortEnv = 0, deFullEnv = 0, makeupActivity = 0, deBefore = 0, deAfter = 0, roomBefore = 0,
+           roomAfter = 0;
+    double cleanEnv = 0, cleanShort = 0, cleanShortR = 0;
     double shortA = 0, shortR = 0, makeupA = 0, makeupR = 0;
     double expDetA = 0, expDetR = 0, rmsA = 0, rmsR = 0, peakA = 0, peakR = 0, expA = 0, expR = 0, compA = 0,
            compR = 0, fastGainA = 0, fastGainR = 0, deA = 0, deR = 0, deEnvA = 0, deEnvR = 0;
@@ -322,6 +342,11 @@ class Engine
         if (profile.v[Profile::Valid] < .5 && p.v[Profile::Valid] > .5)
             reference.value = p.v[Profile::Reference];
         profile = p;
+        echoState.store(p.v[Profile::EchoConfidence] > 0                              ? 1
+                        : p.v[Profile::Valid] > .5 && p.v[Profile::DeessRelearn] < .5 ? 2
+                                                                                      : 0,
+                        std::memory_order_relaxed);
+        echoStage.configure(p.v[Profile::EchoMs], p.v[Profile::EchoGain]);
         calibratedMix.target = p.v[Profile::Valid];
         activityFloor.target = p.v[Profile::Activity];
         deRatio.target = p.v[Profile::DeessRatio];
@@ -357,8 +382,10 @@ class Engine
             apply(p);
             consumedRestore.store(revision, std::memory_order_release);
             stopLearn(p.v[Profile::Relearn] > .5 ? LearnStatus::Relearn
-                      : p.v[Profile::Valid] > .5 ? LearnStatus::Calibrated
-                                                 : LearnStatus::Ready);
+                      : p.v[Profile::Valid] > .5
+                          ? (profile.v[Profile::DeessRelearn] > .5 ? LearnStatus::RelearnDeess
+                                                                   : LearnStatus::Calibrated)
+                          : LearnStatus::Ready);
         }
         const int cmd = command.exchange(0, std::memory_order_acq_rel);
         if (cmd == 1)
@@ -399,7 +426,7 @@ class Engine
     double learnInput = 0;
     void updateFilters() noexcept
     {
-        const double en = std::pow(enhance.value, .85);
+        const double en = eqEnabled.load(std::memory_order_relaxed) ? std::pow(enhance.value, .85) : 0;
         const std::array<Coeff, eqStages + 1> c{highpass(sr, hp.value, hpQ1),
                                                 highpass(sr, hp.value, hpQ2),
                                                 shelf(sr, bodyHz.value, body.value * en, false),
@@ -407,12 +434,12 @@ class Engine
                                                 peak(sr, presenceHz.value, presence.value * en, .7),
                                                 shelf(sr, airHz.value, air.value * en, true),
                                                 peak(sr, resHz.value, resDb.value * en, 2),
-                                                selectiveHighpass(sr, deHz.value * .95)};
+                                                shelf(sr, deHz.value * .65, -deReduction, true)};
         for (size_t channel = 0; channel < filters.size(); ++channel)
         {
             for (size_t i = 0; i < c.size(); ++i)
                 filters[channel][i].c = c[i];
-            deDetectors[channel].c = bandpass(sr, deHz.value, .75);
+            deDetectors[channel].c = bandpass(sr, deHz.value, 3.0);
         }
     }
     void finishPacket(int channels) noexcept
@@ -442,10 +469,15 @@ class Engine
     {
         meter.deesser =
             deBefore > 1e-20
-                ? float(std::clamp(10 * std::log10(deBefore / std::max(1e-24, deAfter)), 0.0, 8.0) *
+                ? float(std::clamp(10 * std::log10(deBefore / std::max(1e-24, deAfter)), 0.0, 12.0) *
                         wet.value)
                 : 0;
-        deBefore = deAfter = 0;
+        meter.dereverb =
+            roomBefore > 1e-24
+                ? float(std::clamp(10 * std::log10(roomBefore / std::max(1e-24, roomAfter)), -12., 12.) *
+                        wet.value)
+                : 0;
+        deBefore = deAfter = roomBefore = roomAfter = 0;
         if (monitor.enabled.load(std::memory_order_relaxed))
         {
             for (size_t i = 0; i < eqStages; ++i)

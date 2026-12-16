@@ -1,5 +1,5 @@
 // Stromvoice causal R1 sustain processing. Copyright (C) 2026 Stromschlag Audio. AGPL-3.0.
-// R1 algorithm preserved; production selects ProtectedSustain only. No delayed audio path.
+// Legacy v0.4 reference only; current Stromvoice uses VoiceEcho.h. No code change to this R1 reference.
 #pragma once
 #include <algorithm>
 #include <array>

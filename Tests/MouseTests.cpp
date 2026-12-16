@@ -118,7 +118,7 @@ class MouseApplication final : public juce::JUCEApplication
     }
     const juce::String getApplicationVersion() override
     {
-        return "0.4.0";
+        return "0.5.0";
     }
     void initialise(const juce::String &) override
     {

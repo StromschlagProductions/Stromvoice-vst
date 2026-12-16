@@ -1,4 +1,4 @@
-name: Stromvoice 0.4 DEV validation
+name: Stromvoice 0.5 DEV validation
 on:
   push:
     branches: ['dev/**']
@@ -27,7 +27,7 @@ jobs:
         shell: pwsh
         timeout-minutes: 15
         run: |
-          curl.exe -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip
+          curl.exe -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.5/pluginval_Windows.zip
           if ((Get-FileHash pluginval.zip -Algorithm SHA256).Hash.ToLower() -ne 'c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab') { throw 'pluginval checksum mismatch' }
           Expand-Archive pluginval.zip -DestinationPath pluginval
           New-Item -ItemType Directory -Force pluginval-logs | Out-Null
@@ -44,17 +44,17 @@ jobs:
         run: |
           $bundle = 'build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3'
           $m = Get-Content "$bundle/Contents/Resources/moduleinfo.json" -Raw | ConvertFrom-Json
-          if ($m.Version -ne '0.4.0' -or $m.'Factory Info'.Vendor -ne 'Stromschlag Audio' -or $m.Name -ne 'Stromvoice') { throw 'Metadata mismatch' }
+          if ($m.Version -ne '0.5.0' -or $m.'Factory Info'.Vendor -ne 'Stromschlag Audio' -or $m.Name -ne 'Stromvoice') { throw 'Metadata mismatch' }
           $cids = @($m.Classes | ForEach-Object { $_.CID })
           if ($cids.Count -ne 2 -or $cids -notcontains 'ABCDEF019182FAEB5374726D5374766F' -or $cids -notcontains 'ABCDEF011234ABCD5374726D5374766F') { throw 'Existing Stromvoice VST3 IDs changed' }
           if (-not (Test-Path "$bundle/Contents/x86_64-win/Stromvoice.vst3")) { throw 'Missing x64 VST3 binary' }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Stromvoice-0.4-DEV-Windows-x64
+          name: Stromvoice-0.5-DEV-Windows-x64
           path: |
             build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3/
-            docs/Stromvoice-0.4-DEV-*.png
+            docs/Stromvoice-0.5-DEV-*.png
             docs/screenshots.json
             test-results.txt
             build/mouse-evidence*/
@@ -72,7 +72,7 @@ jobs:
       - run: xvfb-run -a ./build/StromvoiceScreenshot_artefacts/Release/StromvoiceScreenshot "$PWD/docs"
       - name: pluginval Strictness 8 (Linux)
         run: |
-          curl -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Linux.zip
+          curl -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.5/pluginval_Linux.zip
           echo 'c01c49d8063965c4c2dea8324468336768f5c9139e0b1caebde14c2400b55352  pluginval.zip' | sha256sum --check
           unzip -q pluginval.zip -d pluginval
           chmod +x pluginval/pluginval
@@ -82,12 +82,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Stromvoice-0.4-DEV-Linux-validation
+          name: Stromvoice-0.5-DEV-Linux-validation
           path: |
             test-results.txt
             build/mouse-evidence*/
             pluginval-logs/
-            docs/Stromvoice-0.4-DEV-*.png
+            docs/Stromvoice-0.5-DEV-*.png
   sanitizers:
     runs-on: ubuntu-latest
     timeout-minutes: 15

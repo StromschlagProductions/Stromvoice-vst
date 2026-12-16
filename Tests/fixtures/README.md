@@ -5,3 +5,9 @@
 `stromvoice-v03-state.bin`: actual raw processor state saved by the prior v0.3 `ProcessorTests` executable in `build-linux/calibration-fixture.bin` before the v0.4 rebuild. Contains the six original parameters, schema3/model3 calibration and UI width, without a De-Reverb parameter. Tests load these bytes in both the new processor and native VST3, after setting the new parameter nonzero, to verify explicit zero-default migration and preservation of old values/calibration.
 
 No speech audio is stored in either fixture. AGPL-3.0, same authorship/license as Stromvoice.
+
+## v0.4 reference
+
+`v04/BaselineVoice{Common,Dynamics,Analysis,Engine}.h` freeze the complete portable engine at `20391a9a301f029c8dd284c8c08fdd3de5bf24dd`. Only namespace/include names changed. The identical legacy R1 helper in Source/VoiceDereverb.h is shared solely by reference tests/renderer, not by the new plugin. `tools/render_v04.cpp` reproduces the old offline CLI. DYNAMICS comparisons use this independent frozen implementation.
+
+`stromvoice-v04-state.bin` is the actual v0.4 ProcessorTests state saved before the v0.5 rebuild (schema4/model3; existing De-Reverb value73). It is loaded as bytes to verify retained automation, DYNAMICS calibration and safe absence of an invented echo model.

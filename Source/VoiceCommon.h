@@ -171,30 +171,59 @@ struct Profile
         Makeup50,
         Makeup75,
         Makeup100,
+        DeessRelearn,
+        EchoMs,
+        EchoGain,
+        EchoConfidence,
         Count
     };
     static constexpr std::array<const char *, Count> names{
-        "hp",       "body",        "presence",    "air",      "comp",          "noise",    "deess",
-        "deessHz",  "reference",   "speech",      "peak",     "noiseMeasured", "dynamic",  "confidence",
-        "valid",    "resonanceHz", "resonanceDb", "mud",      "fastComp",      "rms50",    "rms90",
-        "peak80",   "expNoise",    "presenceHz",  "bodyHz",   "airHz",         "relearn",  "mudHz",
-        "activity", "deessRatio",  "makeup25",    "makeup50", "makeup75",      "makeup100"};
-    std::array<double, Count> v{90,  3.2,  4, 3.5,  -27, -55,  -28, 6000, 0,   -22, -10, -70,
+        "hp",       "body",        "presence",      "air",      "comp",          "noise",     "deess",
+        "deessHz",  "reference",   "speech",        "peak",     "noiseMeasured", "dynamic",   "confidence",
+        "valid",    "resonanceHz", "resonanceDb",   "mud",      "fastComp",      "rms50",     "rms90",
+        "peak80",   "expNoise",    "presenceHz",    "bodyHz",   "airHz",         "relearn",   "mudHz",
+        "activity", "deessRatio",  "makeup25",      "makeup50", "makeup75",      "makeup100", "deessRelearn",
+        "echoMs",   "echoGain",    "echoConfidence"};
+    std::array<double, Count> v{90,  3.2,  4, 3.5,  -27, -55,  -42, 6000, 0,   -22, -10, -70,
                                 25,  0,    0, 1000, 0,   -2.5, -13, -22,  -18, -12, -65, 2800,
-                                170, 7500, 0, 500,  -55, .16,  1,   2,    3,   4};
+                                170, 7500, 0, 500,  -55, .12,  1,   2,    3,   4,   0};
     static constexpr std::array<double, Count> low{
-        85, -3,   -2,   -2,   -110, -115, -110, 4000, -24,  -110, -120, -130, 0,   0, 0, 180, -5,
-        -5, -105, -110, -110, -110, -130, 2000, 120,  6000, 0,    250,  -120, .06, 0, 0, 0,   0};
-    static constexpr std::array<double, Count> high{100, 5,     5, 4.5,  12, -20, 10, 8500, 24, 20, 40,  -15,
-                                                    100, 1,     1, 4800, 0,  2,   24, 20,   24, 30, -15, 3800,
-                                                    300, 10000, 1, 850,  10, .45, 14, 14,   14, 14};
+        85,   -3,   -2,   -2,   -110, -115, -110, 4000, -24, -110, -120, -130, 0, 0, 0, 180, -5, -5,   -105,
+        -110, -110, -110, -130, 2000, 120,  6000, 0,    250, -120, .06,  0,    0, 0, 0, 0,   0,  -.55, 0};
+    static constexpr std::array<double, Count> high{
+        100, 5,  5,  4.5, 12,   -20, 10,    8500, 24,  20, 40,  -15, 100, 1,  1,  4800, 0,   2,   24,
+        20,  24, 30, -15, 3800, 300, 10000, 1,    850, 10, .45, 14,  14,  14, 14, 1,    120, .55, 1};
+    void migrateModel3() noexcept
+    {
+        // Old de-esser learned after EQ100; the new detector is pre-EQ. Keep all DYNAMICS fields.
+        if (v[Valid] < .5)
+        {
+            v[Deess] = -42;
+            v[DeessRatio] = .12;
+            v[DeessHz] = 6000;
+            return;
+        }
+        const double previousRatio = v[DeessRatio];
+        const double hz = v[DeessHz], rate = 48000;
+        double response = shelf(rate, v[BodyHz], v[Body], false).magnitude(hz, rate) *
+                          peak(rate, v[MudHz], v[Mud], .8).magnitude(hz, rate) *
+                          peak(rate, v[PresenceHz], v[Presence], .7).magnitude(hz, rate) *
+                          shelf(rate, v[AirHz], v[Air], true).magnitude(hz, rate) *
+                          peak(rate, v[ResonanceHz], v[ResonanceDb], 2).magnitude(hz, rate);
+        v[Deess] = std::clamp(v[Deess] - std::clamp(db(response), 0., 9.), -110., 10.);
+        v[DeessRatio] = std::clamp(previousRatio * 1.5, .10, .45);
+        v[DeessRelearn] = v[Valid]; // approximate bridge; UI explicitly asks for a new DE-ESS learning pass
+    }
     bool plausible() const noexcept
     {
         for (size_t i = 0; i < v.size(); ++i)
             if (!std::isfinite(v[i]) || v[i] < low[i] || v[i] > high[i])
                 return false;
         return (v[Valid] == 0 || v[Valid] == 1) && (v[Relearn] == 0 || v[Relearn] == 1) &&
-               !(v[Valid] > .5 && v[Relearn] > .5);
+               !(v[Valid] > .5 && v[Relearn] > .5) && (v[DeessRelearn] == 0 || v[DeessRelearn] == 1) &&
+               ((v[EchoMs] == 0 && v[EchoGain] == 0 && v[EchoConfidence] == 0) ||
+                (v[EchoMs] >= 20 && v[EchoMs] <= 120 && std::abs(v[EchoGain]) >= .01 &&
+                 v[EchoConfidence] >= .25));
     }
 };
 struct ProfileExchange
@@ -244,7 +273,8 @@ enum class LearnStatus : int
     InputChanged,
     Cancelled,
     AnalysisOverload,
-    Relearn
+    Relearn,
+    RelearnDeess
 };
 struct MeterFrame
 {

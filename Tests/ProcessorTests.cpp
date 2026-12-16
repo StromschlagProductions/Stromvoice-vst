@@ -144,11 +144,37 @@ int main(int argc, char **argv)
                         check(compatibility->parameters.getRawParameterValue(id)->load() ==
                                   float(child->getDoubleAttribute("value")),
                               "genuine v0.3 parameter preserved");
-            for (size_t i = 0; i < voice::Profile::Count; ++i)
-                check(std::abs(compatibility->currentProfile().v[i] -
-                               original03->getChildByName("CALIBRATION")
-                                   ->getDoubleAttribute(voice::Profile::names[i])) < 1e-9,
-                      "genuine v0.3 calibration unchanged, no relearn");
+            check(compatibility->currentProfile().v[voice::Profile::DeessRelearn] == 1,
+                  "old valid profile requests DE-ESS learning without discarding DYNAMICS");
+            for (size_t i = 0; i < 34; ++i)
+                if (i != voice::Profile::Deess && i != voice::Profile::DeessRatio)
+                    check(std::abs(compatibility->currentProfile().v[i] -
+                                   original03->getChildByName("CALIBRATION")
+                                       ->getDoubleAttribute(voice::Profile::names[i])) < 1e-9,
+                          "genuine v0.3 DYNAMICS/EQ calibration preserved");
+        }
+        if (argc > 1)
+        {
+            juce::MemoryBlock old04;
+            check(juce::File(juce::String::fromUTF8(argv[1]))
+                      .getSiblingFile("calibration-v04.bin")
+                      .loadFileAsData(old04),
+                  "genuine v0.4 state fixture");
+            auto oldXml = juce::AudioProcessor::getXmlFromBinary(old04.getData(), int(old04.getSize()));
+            check(oldXml && oldXml->getIntAttribute("schema") == 4, "fixture is original v0.4 schema4");
+            auto migrated04 = std::make_unique<StromvoiceProcessor>(false);
+            migrated04->setStateInformation(old04.getData(), int(old04.getSize()));
+            check(migrated04->parameters.getRawParameterValue("sv_dereverb")->load() == 73,
+                  "v0.4 De-Reverb value retained");
+            for (auto field : {voice::Profile::Comp, voice::Profile::FastComp, voice::Profile::Activity,
+                               voice::Profile::Makeup25, voice::Profile::Makeup50, voice::Profile::Makeup75,
+                               voice::Profile::Makeup100})
+                check(std::abs(migrated04->currentProfile().v[size_t(field)] -
+                               oldXml->getChildByName("CALIBRATION")
+                                   ->getDoubleAttribute(voice::Profile::names[size_t(field)])) < 1e-9,
+                      "v0.4 learned DYNAMICS retained");
+            check(migrated04->currentProfile().v[voice::Profile::EchoMs] == 0,
+                  "old project gets no invented echo model");
         }
         // A genuine model2-shaped state preserves automation but requires new detector/makeup learning.
         auto v2xml = juce::AudioProcessor::getXmlFromBinary(state.getData(), int(state.getSize()));
@@ -208,9 +234,9 @@ int main(int argc, char **argv)
         migrated->getStateInformation(oldState);
         auto migratedXml =
             juce::AudioProcessor::getXmlFromBinary(oldState.getData(), int(oldState.getSize()));
-        check(migratedXml->getIntAttribute("schema") == 4 &&
-                  migratedXml->getChildByName("CALIBRATION")->getIntAttribute("model") == 3,
-              "migration is saved as schema4/model3");
+        check(migratedXml->getIntAttribute("schema") == 5 &&
+                  migratedXml->getChildByName("CALIBRATION")->getIntAttribute("model") == 4,
+              "migration is saved as schema5/model4");
         auto asynchronous = std::make_unique<StromvoiceProcessor>();
         asynchronous->prepareToPlay(48000, 512);
         std::unique_ptr<juce::AudioProcessorEditor> asyncEditor(asynchronous->createEditor());
@@ -289,8 +315,12 @@ int main(int argc, char **argv)
         {
             const int w = 660 * scale / 100;
             editor->setSize(w, live::EditorGeometry::heightFor(w));
-            check(actual->layoutProblems().isEmpty(),
-                  actual->layoutProblems().joinIntoString("; ").toStdString());
+            for (int state : {0, 1, 2})
+            {
+                restored->engine.echoState.store(state);
+                check(actual->layoutProblems().isEmpty(),
+                      actual->layoutProblems().joinIntoString("; ").toStdString());
+            }
             check(std::abs(actual->contentScale() - float(scale) / 100) < .002f, "uniform GUI scale");
         }
         check(live::EditorGeometry::fitToScreen(1320, 1280, 900) == 698, "screen fit preserves aspect");

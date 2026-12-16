@@ -13,7 +13,7 @@ int main(int argc, char **argv)
     if (argc < 9 || argc > 11)
     {
         std::cerr << "input.f32 output.f32 samplerate clean enhance dynamics learn|factory|PROFILE "
-                     "METRICS.json [DEREVERB_PERCENT [removed]]\n";
+                     "METRICS.json [DEREVERB_PERCENT [both|eq|deess|off|removed]]\n";
         return 1;
     }
     std::ifstream input(argv[1], std::ios::binary | std::ios::ate);
@@ -71,15 +71,24 @@ int main(int argc, char **argv)
     else if (mode != "factory")
     {
         std::ifstream state(mode);
-        for (auto &v : profile.v)
-            if (!(state >> v))
-                return 5;
+        std::vector<double> values;
+        double value;
+        while (state >> value)
+            values.push_back(value);
+        if (values.size() != 34 && values.size() != Profile::Count)
+            return 5;
+        std::copy(values.begin(), values.end(), profile.v.begin());
+        if (values.size() == 34)
+            profile.migrateModel3();
         if (!profile.plausible())
             return 5;
         learnStatus = profile.v[Profile::Valid] > .5 ? LearnStatus::Calibrated : LearnStatus::Ready;
     }
     auto engine = std::make_unique<Engine>();
-    engine->auditionRemoved.store(argc > 10 && std::string(argv[10]) == "removed");
+    const std::string diagnostic = argc > 10 ? argv[10] : "both";
+    engine->auditionRemoved.store(diagnostic == "removed");
+    engine->eqEnabled.store(diagnostic != "deess" && diagnostic != "off");
+    engine->deessEnabled.store(diagnostic != "eq" && diagnostic != "off");
     engine->prepare(sr);
     engine->restored.store(profile);
     engine->monitor.enabled.store(true);
@@ -96,6 +105,7 @@ int main(int argc, char **argv)
     }
     std::vector<float> audio = original;
     std::array<std::vector<double>, 6> reductions;
+    std::vector<std::array<double, 8>> trace;
     uint64_t frameCount = 0;
     MeterFrame f;
     for (size_t i = 0; i < audio.size(); i += 256)
@@ -106,6 +116,8 @@ int main(int argc, char **argv)
         while (engine->monitor.pop(f))
         {
             ++frameCount;
+            trace.push_back({frameCount * .01, f.expander, f.compressor, f.makeup, f.deesser,
+                             f.deesserControl, f.dereverb, f.output});
             if (frameCount > 50)
             {
                 reductions[0].push_back(f.expander);
@@ -121,8 +133,22 @@ int main(int argc, char **argv)
     output.write(reinterpret_cast<const char *>(audio.data()), std::streamsize(audio.size() * 4));
     if (!output)
         return 3;
+    std::ofstream timeline(std::string(argv[8]) + ".trace.csv");
+    timeline << "seconds,clean_db,compressor_db,makeup_db,deess_measured_db,deess_control_db,room_energy_db,"
+                "output_peak\n";
+    timeline << std::setprecision(12);
+    for (auto row : trace)
+    {
+        for (size_t k = 0; k < row.size(); ++k)
+        {
+            if (k)
+                timeline << ',';
+            timeline << row[k];
+        }
+        timeline << '\n';
+    }
     std::ofstream metrics(argv[8]);
-    metrics << std::setprecision(10) << "{\"model\":3,\"learn_status\":" << int(learnStatus)
+    metrics << std::setprecision(10) << "{\"model\":4,\"learn_status\":" << int(learnStatus)
             << ",\"render_seconds\":"
             << std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count()
             << ",\"audio_seconds\":" << audio.size() / sr << ",\"macros\":[" << controls.clean << ','

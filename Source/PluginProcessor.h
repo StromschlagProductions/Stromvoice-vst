@@ -51,7 +51,7 @@ class StromvoiceProcessor final : public juce::AudioProcessor, private juce::Tim
     }
     double getTailLengthSeconds() const override
     {
-        return 0;
+        return 2;
     }
     int getNumPrograms() override
     {

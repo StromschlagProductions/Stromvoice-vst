@@ -30,6 +30,8 @@ juce::String learnText(voice::LearnStatus s)
     {
     case S::Relearn:
         return "RELEARN VOICE";
+    case S::RelearnDeess:
+        return "RELEARN DE-ESS";
     case S::AnalysisOverload:
         return "ANALYSIS OVERLOAD";
     case S::Ready:
@@ -68,19 +70,21 @@ StromvoiceEditor::StromvoiceEditor(StromvoiceProcessor &p) : AudioProcessorEdito
         svg->setAttribute("stroke", "#E0AA5A");
         productIcon = juce::Drawable::createFromSVG(*svg);
     }
-    const std::array<const char *, 4> names{"CLEAN", "ENHANCE", "DYNAMICS", "DE-REVERB"};
+    const std::array<const char *, 4> names{"DE-REVERB", "CLEAN", "ENHANCE", "DYNAMICS"};
     const std::array<const char *, 4> tooltips{
+        "Kausale Reduktion stabiler einzelner Echoanteile nach LEARN VOICE. Bei unsicherer Schätzung "
+        "bleibt diese Stufe neutral. Kurze Reflexionen und diffuser Hall können bestehen bleiben. "
+        "0 % ist neutral. Mit 25–50 % beginnen.",
+
         "Sanfte Hintergrundabsenkung in Pausen. Maximal 30 dB in etablierten Pausen bei 100 %. 0 % "
         "deaktiviert den Expander. Keine "
         "KI-Rauschunterdrückung.",
         "Stimmabhängige Sprach-EQ-Korrektur und dynamischer De-Esser. 0 % deaktiviert beides. Der schützende "
         "Low Cut bleibt aktiv.",
         "Musikalische Sprachkompression mit begrenzter Pegelkompensation. 0 % deaktiviert Kompression und "
-        "Makeup. Kein Limiter.",
-        "Experimentelle kausale Hallfahnen-/Sustain-Absenkung. 0 % ist neutral. Leise Silben und "
-        "Wortenden können mit abgesenkt werden. Mit 25–50 % beginnen und gegen 0 % vergleichen."};
-    const std::array<const char *, 4> ids{"sv_clean", "sv_enhance", "sv_dynamics", "sv_dereverb"};
-    const std::array<double, 4> defaults{25, 50, 40, 0};
+        "Makeup. Kein Limiter."};
+    const std::array<const char *, 4> ids{"sv_dereverb", "sv_clean", "sv_enhance", "sv_dynamics"};
+    const std::array<double, 4> defaults{0, 25, 50, 40};
     for (size_t i = 0; i < 4; ++i)
     {
         auto &s = macro[i];
@@ -325,14 +329,20 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
         {"−108", {590, 310, 42, 18}, 13, live::input},
         {"EQ · dB", {42, 351, 150, 22}, 12.5f, gold},
         {"INPUT FFT · dBFS / BIN", {316, 351, 296, 22}, 12.5f, live::input, right},
-        {"CLEAN", {24, 389, 144, 22}, 15, text, centre, true},
-        {"ENHANCE", {180, 389, 144, 22}, 15, text, centre, true},
-        {"DYNAMICS", {336, 389, 144, 22}, 15, text, centre, true},
-        {"DE-REVERB", {492, 389, 144, 22}, 15, text, centre, true},
-        {"EXPERIMENTAL", {492, 414, 144, 18}, 12, gold, centre},
-        {"PAUSES", {24, 414, 144, 18}, 13, secondary, centre},
-        {"TONE + DE-ESS", {180, 414, 144, 18}, 13, secondary, centre},
-        {"SPEECH CONTROL", {336, 414, 144, 18}, 13, secondary, centre},
+        {"CLEAN", {180, 389, 144, 22}, 15, text, centre, true},
+        {"ENHANCE", {336, 389, 144, 22}, 15, text, centre, true},
+        {"DYNAMICS", {492, 389, 144, 22}, 15, text, centre, true},
+        {"DE-REVERB", {24, 389, 144, 22}, 15, text, centre, true},
+        {processor.engine.echoState.load() == 1   ? "ECHO LEARNED"
+         : processor.engine.echoState.load() == 2 ? "NO RELIABLE ECHO"
+                                                  : "LEARN REQUIRED",
+         {24, 414, 144, 18},
+         12,
+         gold,
+         centre},
+        {"PAUSES", {180, 414, 144, 18}, 13, secondary, centre},
+        {"TONE + DE-ESS", {336, 414, 144, 18}, 13, secondary, centre},
+        {"SPEECH CONTROL", {492, 414, 144, 18}, 13, secondary, centre},
         {"INPUT", {28, 590, 72, 30}, 14, secondary, left, true},
         {"OUTPUT", {336, 590, 80, 30}, 14, secondary, left, true},
         {clipFrames > 0 ? "CLIP" : "PEAK",
@@ -357,7 +367,7 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
          true},
         {"25 s · SPEAK WITH PAUSES", {326, 728, 296, 22}, 13, secondary, right},
         {"LIVE SERIES", {24, 765, 140, 22}, 12.5f, gold, left, true},
-        {"v0.4 DEV", {232, 765, 190, 22}, 12.5f, secondary, centre},
+        {"v0.5 DEV", {232, 765, 190, 22}, 12.5f, secondary, centre},
         {"VST3", {523, 765, 100, 22}, 13, secondary, right}};
     const double upper = std::min(20000.0, double(frame.sampleRate) / 2);
     for (double hz : {20., 100., 1000., 10000.})
