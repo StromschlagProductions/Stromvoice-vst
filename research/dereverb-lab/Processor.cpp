@@ -36,7 +36,8 @@ void LabProcessor::prepareToPlay(double sr, int)
     if (!std::isfinite(sr) || sr < 8000 || sr > 384000)
         sr = 48000;
     stage.prepare(sr, std::clamp(getTotalNumInputChannels(), 1, 2), dereverb::Method::ProtectedSustain);
-    amount.prepare(sr, 30, amountRaw->load());
+    const double requested = amountRaw->load();
+    amount.prepare(sr, 30, std::isfinite(requested) ? std::clamp(requested, 0., 100.) : 0);
     removed.prepare(sr, 5, removedRaw->load() > .5f ? 1 : 0);
     bypass.prepare(sr, 5, bypassRaw->load() > .5f ? 0 : 1);
     reduction.store(0);

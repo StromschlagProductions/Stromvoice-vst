@@ -138,7 +138,8 @@ int main(int argc, char **argv)
             check(argc == 3, "bundle argument");
             juce::VST3PluginFormat format;
             juce::OwnedArray<juce::PluginDescription> types;
-            format.findAllTypesForFile(types, juce::String::fromUTF8(argv[2]));
+            const auto bundle = std::filesystem::canonical(argv[2]).u8string();
+            format.findAllTypesForFile(types, juce::String::fromUTF8(bundle.c_str()));
             check(types.size() == 1, "scan native bundle");
             juce::String error;
             auto p = format.createInstanceFromDescription(*types[0], 48000, 257, error);
@@ -159,7 +160,6 @@ int main(int argc, char **argv)
             {
                 e.setSize(width, juce::roundToInt(width * 420.0 / 660));
                 check(e.layoutProblems().isEmpty(), e.layoutProblems().joinIntoString(";").toRawUTF8());
-                e.createComponentSnapshot(e.getLocalBounds()).createCopy();
                 auto file = directory.getChildFile("LAB-" + juce::String(width) + ".png");
                 juce::FileOutputStream stream(file);
                 juce::PNGImageFormat png;

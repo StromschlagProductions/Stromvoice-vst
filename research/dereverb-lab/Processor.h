@@ -90,7 +90,8 @@ class LabProcessor final : public juce::AudioProcessor
         const int channels = std::min(2, std::min(getTotalNumInputChannels(), b.getNumChannels()));
         for (int c = channels; c < b.getNumChannels(); ++c)
             b.clear(c, 0, b.getNumSamples());
-        amount.target = std::clamp(double(amountRaw->load()), 0., 100.);
+        const double requested = amountRaw->load();
+        amount.target = std::isfinite(requested) ? std::clamp(requested, 0., 100.) : 0;
         removed.target = removedRaw->load() > .5f ? 1 : 0;
         bypass.target = hostBypass || bypassRaw->load() > .5f ? 0 : 1;
         float peak = 0;
