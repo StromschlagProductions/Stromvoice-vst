@@ -36,11 +36,13 @@ int main(int argc, char **argv)
     const std::string mode = argv[7];
     Profile profile;
     LearnStatus learnStatus = LearnStatus::Ready;
+    double trainedSeconds = 0;
     const auto start = std::chrono::steady_clock::now();
-    if (mode == "learn")
+    if (mode == "learn" || mode == "learn-full")
     {
         auto learner = std::make_unique<Engine>();
         learner->prepare(sr);
+        learner->analysis.allowEarlyFinish.store(mode != "learn-full");
         learner->command.store(1);
         std::array<float, 256> block{};
         float *p[]{block.data()};
@@ -58,6 +60,7 @@ int main(int argc, char **argv)
         learner->process(p, 1, 1, controls);
         learnStatus = learner->status.load();
         learner->published.load(profile);
+        trainedSeconds = learner->analysis.completedSeconds.load();
         std::ofstream state(std::string(argv[8]) + ".profile");
         state << std::setprecision(17);
         for (double v : profile.v)
@@ -79,7 +82,10 @@ int main(int argc, char **argv)
             return 5;
         std::copy(values.begin(), values.end(), profile.v.begin());
         if (values.size() == 34)
+        {
             profile.migrateModel3();
+            profile.migrateModel4();
+        }
         if (!profile.plausible())
             return 5;
         learnStatus = profile.v[Profile::Valid] > .5 ? LearnStatus::Calibrated : LearnStatus::Ready;
@@ -148,8 +154,8 @@ int main(int argc, char **argv)
         timeline << '\n';
     }
     std::ofstream metrics(argv[8]);
-    metrics << std::setprecision(10) << "{\"model\":4,\"learn_status\":" << int(learnStatus)
-            << ",\"render_seconds\":"
+    metrics << std::setprecision(10) << "{\"model\":5,\"learn_status\":" << int(learnStatus)
+            << ",\"learn_seconds\":" << trainedSeconds << ",\"render_seconds\":"
             << std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count()
             << ",\"audio_seconds\":" << audio.size() / sr << ",\"macros\":[" << controls.clean << ','
             << controls.enhance << ',' << controls.dynamics << "],\"dereverb_percent\":" << controls.dereverb

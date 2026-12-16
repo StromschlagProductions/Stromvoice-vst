@@ -80,6 +80,8 @@ class Analysis
 {
   public:
     Spsc<AnalysisPacket, 2048> queue;
+    std::atomic<bool> allowEarlyFinish{true};
+    std::atomic<float> completedSeconds{0};
     SpectrumExchange spectrum;
     ProfileExchange result;
     std::atomic<uint64_t> requestedToken{0}, completedToken{0};
@@ -116,6 +118,9 @@ class Analysis
         workerToken = finishedToken = 0;
         write = filled = hop = 0;
         sampleCount = clipCount = totalCount = 0;
+        nextEarlyCheck = 0;
+        earlyMatches = 0;
+        completedSeconds.store(0);
         serial = 0;
         SpectrumFrame empty;
         empty.db.fill(-120);
@@ -145,6 +150,9 @@ class Analysis
                 learnedChannels = p.channels;
                 spectral.clear();
                 sampleCount = clipCount = totalCount = 0;
+                nextEarlyCheck = 0;
+                earlyMatches = 0;
+                completedSeconds.store(0);
                 reference = p.targetInput;
                 write = filled = hop = 0;
             }
@@ -172,10 +180,23 @@ class Analysis
                     analyse(p.channels, p.hp, learn, p.feature.rmsDb);
                 }
             }
-            if (learn && sampleCount >= uint64_t(std::ceil(25 * sr)))
+            const bool maximum = learn && sampleCount >= uint64_t(std::ceil(25 * sr));
+            bool early = false;
+            if (learn && !maximum && allowEarlyFinish.load() && sampleCount >= uint64_t(12 * sr) &&
+                sampleCount >= nextEarlyCheck)
+            {
+                nextEarlyCheck = sampleCount + uint64_t(2 * sr);
+                earlyMatches = enoughForEarly() ? earlyMatches + 1 : 0;
+                early = earlyMatches >= 2;
+            }
+            if (maximum || early)
             {
                 Profile candidate;
-                const auto state = finish(candidate);
+                const auto state = finish(candidate, maximum ? 8. : 4.);
+                if (!maximum && state != LearnStatus::Calibrated)
+                    continue;
+                completedSeconds.store(float(sampleCount / sr));
+                progress.store(1);
                 if (requestedToken.load(std::memory_order_acquire) == workerToken)
                 {
                     if (state == LearnStatus::Calibrated)
@@ -197,6 +218,8 @@ class Analysis
   private:
     double sr = 48000, reference = 0;
     int fftSize = 8192, write = 0, filled = 0, hop = 0;
+    uint64_t nextEarlyCheck = 0;
+    int earlyMatches = 0;
     uint64_t workerToken = 0, finishedToken = 0, sampleCount = 0, clipCount = 0, totalCount = 0, serial = 0;
     RadixFFT fft;
     std::array<std::vector<double>, 2> ring;
@@ -335,7 +358,7 @@ class Analysis
             for (int j = 0; j < eqStages; ++j)
                 eq[size_t(c)][size_t(j)].c = coeff[size_t(j)];
             for (int j = 0; j < 4; ++j)
-                hf[size_t(c)][size_t(j)].c = bandpass(sr, centers[size_t(j)], 3.0);
+                hf[size_t(c)][size_t(j)].c = bandpass(sr, centers[size_t(j)], 1.5);
             kweight[size_t(c)][0].c = shelf(sr, 1682, 4, true);
             kweight[size_t(c)][1].c = highpass(sr, 38.135, .500327);
         }
@@ -436,7 +459,7 @@ class Analysis
             if (db(std::sqrt(f.power)) > gate)
                 scratch.push_back(f.sibRatio[size_t(selected)]);
         std::sort(scratch.begin(), scratch.end());
-        const double relative = std::clamp(scratch[size_t(.6 * (scratch.size() - 1))] * 1.8, .10, .45);
+        const double relative = std::clamp(scratch[size_t(.6 * (scratch.size() - 1))] * 1.8, .18, .55);
         p.v[Profile::DeessRatio] = relative;
         p.v[Profile::DeessHz] = centers[size_t(selected)];
         scratch.clear();
@@ -480,7 +503,76 @@ class Analysis
             p.v[size_t(Profile::Makeup25 + knot - 1)] = (lo + hi) * .5;
         }
     }
-    LearnStatus finish(Profile &p)
+    bool enoughForEarly() const
+    {
+        if (features.size() < 100 || spectral.size() < 40 || totalCount == 0 ||
+            double(clipCount) / totalCount > .005)
+            return false;
+        auto quant = [](std::vector<double> x, double q)
+        {
+            if (x.empty())
+                return -200.;
+            std::sort(x.begin(), x.end());
+            return x[size_t(q * (x.size() - 1))];
+        };
+        std::vector<double> all;
+        for (auto &f : features)
+            all.push_back(db(std::sqrt(std::max(0., f.power))));
+        const double noise = quant(all, .1), speech = quant(all, .7), gate = std::max(noise + 8, speech - 13);
+        if (speech < -72 || speech - noise < 8)
+            return false;
+        std::array<std::vector<double>, 2> levels, active, peaks;
+        size_t pauses = 0;
+        for (size_t n = 0; n < features.size(); ++n)
+        {
+            int half = n < features.size() / 2 ? 0 : 1;
+            double level = all[n];
+            levels[half].push_back(level);
+            if (level > gate)
+            {
+                active[half].push_back(level);
+                peaks[half].push_back(db(features[n].peak));
+            }
+            pauses += level < speech - 10;
+        }
+        if ((active[0].size() + active[1].size()) * analysisChunk / sr < 4 ||
+            std::min(active[0].size(), active[1].size()) * analysisChunk / sr < 1.5 ||
+            pauses * analysisChunk / sr < .7)
+            return false;
+        if (std::abs(quant(active[0], .5) - quant(active[1], .5)) > 1 ||
+            std::abs(quant(peaks[0], .8) - quant(peaks[1], .8)) > 2 ||
+            std::abs(quant(levels[0], .1) - quant(levels[1], .1)) > 6)
+            return false;
+        std::array<std::array<double, 3>, 2> energy{};
+        std::array<int, 2> count{};
+        for (size_t n = 0; n < spectral.size(); ++n)
+        {
+            auto &f = spectral[n];
+            if (f.level <= gate)
+                continue;
+            int half = n < spectral.size() / 2 ? 0 : 1;
+            ++count[half];
+            for (int b = 0; b < analysisBands; ++b)
+            {
+                double hz = center(b);
+                if (hz < 150 || hz > 10000 || hz >= sr * .5)
+                    continue;
+                int region = hz < 650 ? 0 : hz < 2500 ? 1 : 2;
+                energy[half][region] += f.energy[size_t(b)];
+            }
+        }
+        if (std::min(count[0], count[1]) < 10)
+            return false;
+        for (int band : {0, 2})
+        {
+            double a = 10 * std::log10(std::max(1e-24, energy[0][band]) / std::max(1e-24, energy[0][1]));
+            double b = 10 * std::log10(std::max(1e-24, energy[1][band]) / std::max(1e-24, energy[1][1]));
+            if (std::abs(a - b) > 4)
+                return false;
+        }
+        return true;
+    }
+    LearnStatus finish(Profile &p, double minimumActive = 8)
     {
         if (features.size() < 100 || spectral.size() < 20)
             return LearnStatus::Insufficient;
@@ -508,7 +600,7 @@ class Analysis
                 ++pauses;
             peak = std::max(peak, db(f.peak));
         }
-        if (double(active) * analysisChunk / sr < 8)
+        if (double(active) * analysisChunk / sr < minimumActive)
             return LearnStatus::Insufficient;
         if (double(pauses) * analysisChunk / sr < .7)
             return LearnStatus::NoPauses;

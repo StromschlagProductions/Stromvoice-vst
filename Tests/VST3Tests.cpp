@@ -96,7 +96,8 @@ int main(int argc, char **argv)
         const double dry = tone(0, 0), enhanced = tone(1, 0), compressed = tone(0, 1);
         std::cout << "Native VST3 enhance gain at 2.8kHz: " << voice::db(enhanced / dry)
                   << " dB; compression net: " << voice::db(compressed / dry) << " dB\n";
-        check(voice::db(enhanced / dry) > 3, "actual wrapper ENHANCE has substantial response");
+        check(voice::db(enhanced / dry) > 1.5 && voice::db(enhanced / dry) < 3,
+              "actual wrapper ENHANCE has bounded presence response");
         check(voice::db(compressed / dry) < -8, "actual wrapper DYNAMICS compresses");
         // A genuine LEARN result from ProcessorTests is recalled through the delivered VST3 state API.
         juce::MemoryBlock state;
@@ -104,7 +105,7 @@ int main(int argc, char **argv)
         auto xml = processorXml(state);
         check(xml && xml->getIntAttribute("schema") == 5, "native wrapper state schema5");
         auto *c = xml->getChildByName("CALIBRATION");
-        check(c && c->getIntAttribute("model") == 4, "native calibration model4");
+        check(c && c->getIntAttribute("model") == 5, "native calibration model5");
         juce::MemoryBlock learnedState;
         check(juce::File(juce::String::fromUTF8(argv[2])).loadFileAsData(learnedState),
               "read actual learned fixture");

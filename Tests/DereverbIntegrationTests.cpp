@@ -1,6 +1,6 @@
 #include "Test.h"
 #include "VoiceEngine.h"
-#include "fixtures/v04/BaselineVoiceEngine.h"
+#include "fixtures/v05/Baseline05VoiceEngine.h"
 #include <cstring>
 #include <memory>
 #include <random>
@@ -39,23 +39,23 @@ int main()
 {
     try
     {
-        // Compare actual delivered v0.4 DYNAMICS, not a reconstruction of its current formulas.
+        // Compare actual delivered v0.5 DYNAMICS, not a reconstruction of its current formulas.
         for (double sr : {16000., 44100., 48000., 96000., 192000.})
             for (double d : {0., 25., 50., 75., 100.})
                 for (int block : {1, 64, 511})
                 {
                     auto x = signal(sr, int(sr * .6));
                     auto current = std::make_unique<Engine>();
-                    auto old = std::make_unique<baseline04::Engine>();
+                    auto old = std::make_unique<baseline05::Engine>();
                     Controls c{3, 0, 0, d, -4, false, 0};
-                    baseline04::Controls before{3, 0, 0, d, -4, false, 0};
+                    baseline05::Controls before{3, 0, 0, d, -4, false, 0};
                     current->setControls(c);
                     old->setControls(before);
                     current->prepare(sr);
                     old->prepare(sr);
                     auto y = render(*current, x, block, c), ref = render(*old, x, block, before);
                     check(std::memcmp(y.data(), ref.data(), y.size() * sizeof(double)) == 0,
-                          "DYNAMICS+makeup audio byte-identical to frozen v0.4 at every macro point");
+                          "DYNAMICS+makeup audio byte-identical to frozen v0.5 at every macro point");
                 }
         // The sparse inverse is a complete minimum-phase IIR with leading current-sample coefficient 1.
         // Check its entire expected response and exact dry recovery, not just its first impulse sample.
@@ -112,14 +112,14 @@ int main()
         }
         // DYNAMICS control is unchanged even with every upstream stage active and changed main audio.
         auto e = std::make_unique<Engine>();
-        auto old = std::make_unique<baseline04::Engine>();
+        auto old = std::make_unique<baseline05::Engine>();
         e->prepare(48000);
         old->prepare(48000);
         e->monitor.enabled.store(true);
         old->monitor.enabled.store(true);
         auto x = signal(48000, 96000);
         Controls controls{0, 100, 100, 100, 0, false, 100};
-        baseline04::Controls oldControls{0, 100, 100, 100, 0, false, 100};
+        baseline05::Controls oldControls{0, 100, 100, 100, 0, false, 100};
         for (size_t n = 0; n < x.size(); n += 257)
         {
             int count = int(std::min(size_t(257), x.size() - n));
@@ -128,10 +128,10 @@ int main()
             e->process(p, 1, count, controls);
             old->process(q, 1, count, oldControls);
             MeterFrame f;
-            baseline04::MeterFrame g;
+            baseline05::MeterFrame g;
             while (e->monitor.pop(f))
             {
-                check(old->monitor.pop(g), "aligned v0.4 meter frame");
+                check(old->monitor.pop(g), "aligned v0.5 meter frame");
                 check(f.compressor == g.compressor && f.makeup == g.makeup,
                       "full-chain DYNAMICS/makeup gains unchanged");
             }

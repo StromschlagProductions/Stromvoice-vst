@@ -59,6 +59,7 @@ class Engine
         compThreshold.prepare(sr, 250, profile.v[Profile::Comp]);
         fastThreshold.prepare(sr, 250, profile.v[Profile::FastComp]);
         noiseThreshold.prepare(sr, 250, profile.v[Profile::Noise]);
+        measuredNoise.prepare(sr, 250, profile.v[Profile::NoiseMeasured]);
         deThreshold.prepare(sr, 250, profile.v[Profile::Deess]);
         deHz.prepare(sr, 250, profile.v[Profile::DeessHz]);
         reference.prepare(sr, 250, profile.v[Profile::Reference]);
@@ -158,6 +159,7 @@ class Engine
             compThreshold.tick();
             fastThreshold.tick();
             noiseThreshold.tick();
+            measuredNoise.tick();
             deThreshold.tick();
             deHz.tick();
             reference.tick();
@@ -245,7 +247,10 @@ class Engine
             // Both criteria use the actual post-room, pre-CLEAN/pre-EQ detector signal.
             const double deTarget =
                 deessEnabled.load(std::memory_order_relaxed)
-                    ? std::min(9.0, std::min(kneeAbove(hfLevel, deThreshold.value + offset, 4),
+                    ? std::min(9.0, std::min(kneeAbove(hfLevel,
+                                                       std::min(deThreshold.value, measuredNoise.value + 18) +
+                                                           offset,
+                                                       4),
                                              kneeAbove(relativeDb, 0, 2) * 2.5)) *
                           std::sqrt(en)
                     : 0;
@@ -310,8 +315,8 @@ class Engine
     std::array<std::array<Filter, eqStages + 1>, 2> filters{};
     std::array<Filter, 2> deDetectors;
     Smooth input, output, clean, enhance, dynamics, wet, hp, body, presence, air, mud, compThreshold,
-        fastThreshold, noiseThreshold, deThreshold, deHz, reference, calibratedMix, resHz, resDb, bodyHz,
-        presenceHz, airHz, mudHz, activityFloor, deRatio;
+        fastThreshold, noiseThreshold, measuredNoise, deThreshold, deHz, reference, calibratedMix, resHz,
+        resDb, bodyHz, presenceHz, airHz, mudHz, activityFloor, deRatio;
     std::array<Smooth, 4> makeupCurve;
     Compression compression;
     Smooth dereverbAmount, removedMix;
@@ -361,6 +366,7 @@ class Engine
         compThreshold.target = p.v[Profile::Comp];
         fastThreshold.target = p.v[Profile::FastComp];
         noiseThreshold.target = p.v[Profile::Noise];
+        measuredNoise.target = p.v[Profile::NoiseMeasured];
         deThreshold.target = p.v[Profile::Deess];
         deHz.target = p.v[Profile::DeessHz];
         reference.target = p.v[Profile::Reference];
@@ -427,19 +433,20 @@ class Engine
     void updateFilters() noexcept
     {
         const double en = eqEnabled.load(std::memory_order_relaxed) ? std::pow(enhance.value, .85) : 0;
-        const std::array<Coeff, eqStages + 1> c{highpass(sr, hp.value, hpQ1),
-                                                highpass(sr, hp.value, hpQ2),
-                                                shelf(sr, bodyHz.value, body.value * en, false),
-                                                peak(sr, mudHz.value, mud.value * en, .8),
-                                                peak(sr, presenceHz.value, presence.value * en, .7),
-                                                shelf(sr, airHz.value, air.value * en, true),
-                                                peak(sr, resHz.value, resDb.value * en, 2),
-                                                shelf(sr, deHz.value * .65, -deReduction, true)};
+        const std::array<Coeff, eqStages + 1> c{
+            highpass(sr, hp.value, hpQ1),
+            highpass(sr, hp.value, hpQ2),
+            shelf(sr, bodyHz.value, body.value * en, false),
+            peak(sr, mudHz.value, mud.value * en, .8),
+            peak(sr, presenceHz.value, std::min(presence.value, 2.2) * en, .9),
+            shelf(sr, airHz.value, std::min(air.value, 2.0) * en, true),
+            peak(sr, resHz.value, resDb.value * en, 2),
+            shelf(sr, deHz.value * .65, -deReduction, true)};
         for (size_t channel = 0; channel < filters.size(); ++channel)
         {
             for (size_t i = 0; i < c.size(); ++i)
                 filters[channel][i].c = c[i];
-            deDetectors[channel].c = bandpass(sr, deHz.value, 3.0);
+            deDetectors[channel].c = bandpass(sr, deHz.value, 1.5);
         }
     }
     void finishPacket(int channels) noexcept

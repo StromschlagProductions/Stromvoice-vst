@@ -275,7 +275,8 @@ int main()
         }
         check(release.size() == 100, "10ms telemetry cadence");
         check(release[4].expander < .05, "expander hold preserves a 50ms breath pause");
-        check(release[9].expander < .05 && release[39].expander > 20 && release[49].expander > 28 && release.back().expander > 29 && release.back().expander <= 30.01,
+        check(release[9].expander < .05 && release[39].expander > 20 && release[49].expander > 28 &&
+                  release.back().expander > 29 && release.back().expander <= 30.01,
               "expander protects short gaps and reaches deep attenuation promptly");
         check(release[9].compressor > release.back().compressor && release.back().compressor < 1,
               "compressor releases without stuck gain reduction");
@@ -311,9 +312,10 @@ int main()
             check(eqDb > lastEnhance - .02, "ENHANCE response monotonic");
             lastEnhance = eqDb;
             if (percent == 50)
-                check(eqDb > 1.7, "ENHANCE50 has meaningful presence correction");
+                check(eqDb > .8 && eqDb < 1.8, "ENHANCE50 has moderate presence correction");
             if (percent == 100)
-                check(eqDb > 3.5, "ENHANCE100 has strong presence correction");
+                check(eqDb > 1.5 && eqDb < 3.0,
+                      "ENHANCE100 has bounded useful presence rather than excessive lift");
             auto compEngine = make();
             Profile curve;
             curve.v[Profile::Valid] = 1;

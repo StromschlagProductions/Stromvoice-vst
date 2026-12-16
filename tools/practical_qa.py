@@ -1,4 +1,4 @@
-"""Stromvoice v0.5 quantitative checks: real voices, macro sweeps, speech/pause/peak separation.
+"""Stromvoice v0.6 quantitative checks: real voices, macro sweeps, speech/pause/peak separation.
 Usage: python tools/practical_qa.py CORPUS_DIR RENDER_EXE OUTPUT_DIR [48000]
 No human listening or semantic phoneme annotation is claimed.
 """
@@ -10,13 +10,13 @@ from scipy.signal import resample_poly,butter,sosfilt
 corpus,exe,out=pathlib.Path(sys.argv[1]),pathlib.Path(sys.argv[2]).resolve(),pathlib.Path(sys.argv[3]);out.mkdir(parents=True,exist_ok=True)
 rates=[int(sys.argv[4])] if len(sys.argv)>4 else [44100,48000]
 speakers=['6930','1320','260','5639']; percentages=[0,25,50,75,100]
-report={'version':'0.5.0','model':4,'human_listening_test':False,'source':'https://www.openslr.org/12','license':'CC BY4.0','cases':[],'levels':[],'clean':[],'sibilance':[],'method':{'speech_level':'K-weighted energy on the same reference-selected active20ms frames, dBKFS; separate from gated whole-file LUFS','peak':'sample dBFS and4x-resampled peak dBTP estimate; no limiter guarantee','sibilance':'independent20ms4–7.8kHz/200Hz–7.8kHz energy masks; compare identical E100EQ with internal diagnostic deess-disabled profile','clean':'real speech plus synthetic fan/rumble, known1.2s pauses,160ms breath-shaped intervals and quiet real utterance endings'}}
+report={'version':'0.6.0','model':5,'human_listening_test':False,'source':'https://www.openslr.org/12','license':'CC BY4.0','cases':[],'levels':[],'clean':[],'sibilance':[],'method':{'speech_level':'K-weighted energy on the same reference-selected active20ms frames, dBKFS; separate from gated whole-file LUFS','peak':'sample dBFS and4x-resampled peak dBTP estimate; no limiter guarantee','sibilance':'independent20ms4–7.8kHz/200Hz–7.8kHz energy masks; compare identical E100EQ with internal diagnostic deess-disabled profile','clean':'real speech plus synthetic fan/rumble, known1.2s pauses,160ms breath-shaped intervals and quiet real utterance endings'}}
 fields=None
 
-def run(x,sr,name,macros,profile='learn'):
+def run(x,sr,name,macros,profile='learn',diagnostic='both'):
     inp=out/(name+'.input.f32');target=out/(name+'.output.f32');metrics=out/(name+'.json')
     np.asarray(x,'<f4').tofile(inp)
-    subprocess.run([str(exe),str(inp),str(target),str(sr),*map(str,macros),str(profile),str(metrics)],check=True)
+    subprocess.run([str(exe),str(inp),str(target),str(sr),*map(str,macros),str(profile),str(metrics),'0',diagnostic],check=True)
     y=np.fromfile(target,'<f4').astype(float);assert y.shape==x.shape and np.isfinite(y).all(),name
     data=json.loads(metrics.read_text());inp.unlink();target.unlink()
     return y,data,pathlib.Path(str(metrics)+'.profile')
@@ -88,7 +88,7 @@ for speaker in speakers:
             # Identical EQ with de-esser disabled is a diagnostic reference, no extra plugin control.
             reference_profile=learn['calibration'].copy();reference_profile['deess']=10
             disabled=profile_file(reference_profile,f'{speaker}-deess-diagnostic-off')
-            eqonly,_,_=run(x,sr,f'{speaker}-E100-DEESS-OFF',[0,100,0],disabled)
+            eqonly,_,_=run(x,sr,f'{speaker}-E100-DEESS-OFF',[0,100,0],disabled,'eq')
             actual=results['ENHANCE-100']
             hf=lambda z:sosfilt(butter(3,[4000,7800],fs=sr,btype='bandpass',output='sos'),z)
             hf0=np.mean(frames(hf(eqonly),sr)**2,axis=1);hf1=np.mean(frames(hf(actual),sr)**2,axis=1)
@@ -107,7 +107,7 @@ for speaker in speakers:
                     entry['macro_sweep'].append({'enhance':0,'sibilant_hf_change_db':0.0,'vowel_change_db':0.0});continue
                 if percent==100:qref,qactual=eqonly,actual
                 else:
-                    qref,_,_=run(x,sr,f'{speaker}-E{percent}-DEESS-OFF',[0,percent,0],disabled)
+                    qref,_,_=run(x,sr,f'{speaker}-E{percent}-DEESS-OFF',[0,percent,0],disabled,'eq')
                     qactual=results[f'ENHANCE-{percent}']
                 h0=np.mean(frames(hf(qref),sr)**2,axis=1);h1=np.mean(frames(hf(qactual),sr)**2,axis=1)
                 b0=np.mean(frames(qref,sr)**2,axis=1);b1=np.mean(frames(qactual,sr)**2,axis=1)

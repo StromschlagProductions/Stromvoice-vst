@@ -31,7 +31,7 @@ juce::String learnText(voice::LearnStatus s)
     case S::Relearn:
         return "RELEARN VOICE";
     case S::RelearnDeess:
-        return "RELEARN DE-ESS";
+        return "LEARN OPTIONAL";
     case S::AnalysisOverload:
         return "ANALYSIS OVERLOAD";
     case S::Ready:
@@ -72,9 +72,9 @@ StromvoiceEditor::StromvoiceEditor(StromvoiceProcessor &p) : AudioProcessorEdito
     }
     const std::array<const char *, 4> names{"DE-REVERB", "CLEAN", "ENHANCE", "DYNAMICS"};
     const std::array<const char *, 4> tooltips{
-        "Kausale Reduktion stabiler einzelner Echoanteile nach LEARN VOICE. Bei unsicherer Schätzung "
-        "bleibt diese Stufe neutral. Kurze Reflexionen und diffuser Hall können bestehen bleiben. "
-        "0 % ist neutral. Mit 25–50 % beginnen.",
+        "Experimentelle Korrektur einzelner stabiler Echoanteile. Kurzer und diffuser Raumhall sind "
+        "weiterhin ungeloest. Ohne passendes Modell kein Eingriff, auch bei 100 %. Weiteres LEARN "
+        "allein behebt ungeeigneten Raumhall nicht. 0 % ist neutral.",
 
         "Sanfte Hintergrundabsenkung in Pausen. Maximal 30 dB in etablierten Pausen bei 100 %. 0 % "
         "deaktiviert den Expander. Keine "
@@ -106,9 +106,10 @@ StromvoiceEditor::StromvoiceEditor(StromvoiceProcessor &p) : AudioProcessorEdito
     output.attach(*p.parameters.getParameter("sv_output"), "Output Gain");
     for (auto *b : {&learn, &cancel, &reset, &bypass})
         content.addAndMakeVisible(b);
-    learn.setTooltip(
-        juce::String::fromUTF8("25 Sekunden natürlich sprechen, mit kurzen Sprechpausen. Bisherige gültige "
-                               "Kalibrierung bleibt bei Fehlern erhalten. Keine Aufnahme wird gespeichert."));
+    learn.setTooltip(juce::String::fromUTF8(
+        "Optional: bis zu 25 Sekunden normal sprechen. Bei ausreichenden stabilen Daten "
+        "endet LEARN früher. Bisherige gültige "
+        "Kalibrierung bleibt bei Fehlern erhalten. Keine Aufnahme wird gespeichert."));
     cancel.setTooltip(juce::String::fromUTF8(
         "Laufende Analyse abbrechen; bisherige gültige Kalibrierung bleibt erhalten."));
     reset.setTooltip(juce::String::fromUTF8(
@@ -334,8 +335,8 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
         {"DYNAMICS", {492, 389, 144, 22}, 15, text, centre, true},
         {"DE-REVERB", {24, 389, 144, 22}, 15, text, centre, true},
         {processor.engine.echoState.load() == 1   ? "ECHO LEARNED"
-         : processor.engine.echoState.load() == 2 ? "NO RELIABLE ECHO"
-                                                  : "LEARN REQUIRED",
+         : processor.engine.echoState.load() == 2 ? "INACTIVE: NO MODEL"
+                                                  : "INACTIVE: NO MODEL",
          {24, 414, 144, 18},
          12,
          gold,
@@ -365,9 +366,9 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
          processor.engine.status.load() == voice::LearnStatus::Calibrated ? status : secondary,
          left,
          true},
-        {"25 s · SPEAK WITH PAUSES", {326, 728, 296, 22}, 13, secondary, right},
+        {"OPTIONAL · UP TO 25 s", {326, 728, 296, 22}, 13, secondary, right},
         {"LIVE SERIES", {24, 765, 140, 22}, 12.5f, gold, left, true},
-        {"v0.5 DEV", {232, 765, 190, 22}, 12.5f, secondary, centre},
+        {"v0.6 DEV", {232, 765, 190, 22}, 12.5f, secondary, centre},
         {"VST3", {523, 765, 100, 22}, 13, secondary, right}};
     const double upper = std::min(20000.0, double(frame.sampleRate) / 2);
     for (double hz : {20., 100., 1000., 10000.})

@@ -186,13 +186,13 @@ struct Profile
         "echoMs",   "echoGain",    "echoConfidence"};
     std::array<double, Count> v{90,  3.2,  4, 3.5,  -27, -55,  -42, 6000, 0,   -22, -10, -70,
                                 25,  0,    0, 1000, 0,   -2.5, -13, -22,  -18, -12, -65, 2800,
-                                170, 7500, 0, 500,  -55, .12,  1,   2,    3,   4,   0};
+                                170, 7500, 0, 500,  -55, .18,  1,   2,    3,   4,   0};
     static constexpr std::array<double, Count> low{
         85,   -3,   -2,   -2,   -110, -115, -110, 4000, -24, -110, -120, -130, 0, 0, 0, 180, -5, -5,   -105,
         -110, -110, -110, -130, 2000, 120,  6000, 0,    250, -120, .06,  0,    0, 0, 0, 0,   0,  -.55, 0};
     static constexpr std::array<double, Count> high{
         100, 5,  5,  4.5, 12,   -20, 10,    8500, 24,  20, 40,  -15, 100, 1,  1,  4800, 0,   2,   24,
-        20,  24, 30, -15, 3800, 300, 10000, 1,    850, 10, .45, 14,  14,  14, 14, 1,    120, .55, 1};
+        20,  24, 30, -15, 3800, 300, 10000, 1,    850, 10, .55, 14,  14,  14, 14, 1,    120, .55, 1};
     void migrateModel3() noexcept
     {
         // Old de-esser learned after EQ100; the new detector is pre-EQ. Keep all DYNAMICS fields.
@@ -213,6 +213,12 @@ struct Profile
         v[Deess] = std::clamp(v[Deess] - std::clamp(db(response), 0., 9.), -110., 10.);
         v[DeessRatio] = std::clamp(previousRatio * 1.5, .10, .45);
         v[DeessRelearn] = v[Valid]; // approximate bridge; UI explicitly asks for a new DE-ESS learning pass
+    }
+    void migrateModel4() noexcept
+    {
+        // Wider detector: conservative bridge, preserve all DYNAMICS/LC/EQ/echo fields.
+        v[DeessRatio] = v[Valid] > .5 ? std::clamp(v[DeessRatio] * 1.35, .18, .55) : .18;
+        v[DeessRelearn] = v[Valid]; // optional calibration, factory processing remains usable
     }
     bool plausible() const noexcept
     {

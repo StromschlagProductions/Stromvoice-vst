@@ -176,6 +176,26 @@ int main(int argc, char **argv)
             check(migrated04->currentProfile().v[voice::Profile::EchoMs] == 0,
                   "old project gets no invented echo model");
         }
+        if (argc > 1)
+        {
+            juce::MemoryBlock old05;
+            check(juce::File(juce::String::fromUTF8(argv[1]))
+                      .getSiblingFile("calibration-v05.bin")
+                      .loadFileAsData(old05),
+                  "genuine synthetic v0.5 fixture");
+            auto old = juce::AudioProcessor::getXmlFromBinary(old05.getData(), int(old05.getSize()));
+            check(old && old->getChildByName("CALIBRATION")->getIntAttribute("model") == 4,
+                  "fixture really model4");
+            auto migrated = std::make_unique<StromvoiceProcessor>(false);
+            migrated->setStateInformation(old05.getData(), int(old05.getSize()));
+            const auto imported = migrated->currentProfile();
+            for (size_t field = 0; field < voice::Profile::Count; ++field)
+                if (field != voice::Profile::DeessRatio && field != voice::Profile::DeessRelearn)
+                    check(std::abs(imported.v[field] -
+                                   old->getChildByName("CALIBRATION")
+                                       ->getDoubleAttribute(voice::Profile::names[field])) < 1e-9,
+                          "v0.5 DYNAMICS/CLEAN/EQ/echo calibration retained");
+        }
         // A genuine model2-shaped state preserves automation but requires new detector/makeup learning.
         auto v2xml = juce::AudioProcessor::getXmlFromBinary(state.getData(), int(state.getSize()));
         v2xml->setAttribute("schema", 2);
@@ -235,8 +255,8 @@ int main(int argc, char **argv)
         auto migratedXml =
             juce::AudioProcessor::getXmlFromBinary(oldState.getData(), int(oldState.getSize()));
         check(migratedXml->getIntAttribute("schema") == 5 &&
-                  migratedXml->getChildByName("CALIBRATION")->getIntAttribute("model") == 4,
-              "migration is saved as schema5/model4");
+                  migratedXml->getChildByName("CALIBRATION")->getIntAttribute("model") == 5,
+              "migration is saved as schema5/model5");
         auto asynchronous = std::make_unique<StromvoiceProcessor>();
         asynchronous->prepareToPlay(48000, 512);
         std::unique_ptr<juce::AudioProcessorEditor> asyncEditor(asynchronous->createEditor());
