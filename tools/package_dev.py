@@ -34,12 +34,12 @@ source_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, 
 def write_zip(path, entries, generated=None):
     with zipfile.ZipFile(path, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for name, file in sorted(entries):
-            info = zipfile.ZipInfo(name, date_time=(2026, 12, 15, 0, 0, 0))
+            info = zipfile.ZipInfo(name, date_time=(2026, 12, 16, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = (0o100644 << 16)
             archive.writestr(info, file.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
         for name, data in (generated or {}).items():
-            info = zipfile.ZipInfo(name, date_time=(2026, 12, 15, 0, 0, 0))
+            info = zipfile.ZipInfo(name, date_time=(2026, 12, 16, 0, 0, 0))
             archive.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
     with zipfile.ZipFile(path) as archive:
         assert archive.testzip() is None
@@ -48,6 +48,7 @@ def write_zip(path, entries, generated=None):
 common = [(p.name, p) for p in (root / 'README.md', root / 'LICENSE', root / 'THIRD_PARTY.md')]
 common += [(p.relative_to(root).as_posix(), p) for p in (root / 'docs').rglob('*') if p.is_file()]
 common += [(p.relative_to(root).as_posix(), p) for p in (root / 'Assets').rglob('*') if p.is_file()]
+common += [(n, root / n) for n in subprocess.check_output(['git', 'ls-files', 'research/dereverb'], cwd=root, text=True).splitlines()]
 common += [('JUCE-LICENSE.md', root / 'third_party/JUCE/LICENSE.md')]
 common += [('ThirdPartyLicenses/JUCE/' + p.relative_to(root / 'third_party/JUCE').as_posix(), p)
            for p in (root / 'third_party/JUCE').rglob('*')

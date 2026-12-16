@@ -1,28 +1,30 @@
-# Stromvoice v0.3 DEV
+# Stromvoice v0.4 DEV
 
-[De-Reverb R1: isolierter Forschungsstand mit Bericht und Hörvergleichen](research/dereverb/README.md). Noch keine Plugin-Integration.
+Aktualisierung des bestehenden **Stromvoice** mit integrierter experimenteller Hallfahnen-/Sustain-Absenkung. Der Produktname, `Stromvoice.vst3`, Hersteller und beide bisherigen VST3-Klassen-IDs bleiben erhalten. Die sechs bisherigen Parameter behalten ID, Reihenfolge und Bedeutung; einzig `sv_dereverb` wird angehängt. Kein separates LAB-Plugin erforderlich.
 
-Entwicklungsversion zur Hörabnahme auf Grundlage von dev/0.2. Korrigiert die praktische Rückmeldung zu Gain-Bedienung, Pausenabsenkung, Zischlautkontrolle und Lautheitsausgleich der Sprachkompression. Unveränderte Plugin-IDs und sechs Parameter-IDs, Mono/Stereo, float32/float64, **0 Samples zusätzliche und gemeldete Transportlatenz**.
+## Download und Update
 
-- INPUT/OUTPUT: echte ±0,5-dB-Tasten, Haltewiederholung und direkte Zahleneingabe mit 0,01-dB-Parameterpräzision. Keine Ziehbedienung für Gain.
-- CLEAN: bis 30 dB in etablierten Pausen, mit eigener Sprachaktivitäts-/Schutzzeit für leise Ausklänge und schnelle Wortanfänge. Keine Rauschunterdrückung gleichzeitig mit Sprache.
-- De-Esser: tatsächlicher Detektor und Lernschwelle nach dem ENHANCE-EQ abgestimmt; selektiver Eingriff und gemessene Reduktionsanzeige.
-- DYNAMICS: vier aus LEARN berechnete, begrenzte Kompensationsstützstellen; Qualifizierung auf Sprachaktivität verhindert den Zuschlag in etablierten Pausen. Keine laufende Lautheitsnormalisierung.
+- [Windows x64 VST3](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.4/downloads/Stromvoice-0.4-DEV-Windows-x64-VST3.zip)
+- [Vollständiger Quellcode mit JUCE](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.4/downloads/Stromvoice-0.4-DEV-Source.zip)
+- [SHA256](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.4/downloads/SHA256SUMS-0.4-DEV.txt)
+- [Bedienung](docs/INSTALLATION.md) · [Testprotokoll](docs/TESTPROTOKOLL.md) · [Buildnachweis](docs/BUILDINFO.json) · [Windows-GUI](docs/Stromvoice-0.4-DEV-100.png)
 
-Low Cut unverändert: 90 Hz ab Werk, LEARN 85–100 Hz, 24 dB/Oktave, kausaler Minimum-Phase-Butterworth vierter Ordnung über zwei Biquads. Auch bei ENHANCE 0 aktiv, global vollständig umgangen, tatsächliche Kurve in Gold. Fußzeile verbindlich `v0.3 DEV`.
+DAW schließen, bisherigen **Stromvoice.vst3**-Ordner sichern und durch den vollständigen gleichnamigen Ordner aus dem ZIP ersetzen: `C:\Program Files\Common Files\VST3\Stromvoice.vst3`. Nach erneutem Scannen heißt das Plugin weiterhin **Stromvoice** von **Stromschlag Audio** und verwendet denselben Plugin-Slot/Instanztyp. Keine zweite Kopie desselben Plugins unter umbenanntem Dateinamen installieren. Das zuvor gelieferte separate LAB ist für diese Fassung nicht erforderlich.
 
-## Downloads
+v0.3-Projekte behalten Regler, Kalibrierung und Fenstergröße. Der hinzugefügte Regler **DE-REVERB steht nach dem Laden alter Projekte auf 0 %**. Bei 0 % ist die neue Stufe neutral; die vollständige Verarbeitung entspricht bytegenau v0.3. Für Zustände aus v0.1/0.2 gilt weiterhin die bisherige Aufforderung zu neuem LEARN.
 
-- [Windows x64 VST3](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.3/downloads/Stromvoice-0.3-DEV-Windows-x64-VST3.zip)
-- [Vollständiger Quellcode mit JUCE 8.0.9](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.3/downloads/Stromvoice-0.3-DEV-Source.zip)
-- Hörpakete mit allen fünf Makrostufen: [6930](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.3/downloads/Stromvoice-0.3-DEV-AB-6930.zip), [1320](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.3/downloads/Stromvoice-0.3-DEV-AB-1320.zip), [260](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.3/downloads/Stromvoice-0.3-DEV-AB-260.zip), [5639](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.3/downloads/Stromvoice-0.3-DEV-AB-5639.zip)
-- [SHA256](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.3/downloads/SHA256SUMS-0.3-DEV.txt) · [Testprotokoll](docs/TESTPROTOKOLL.md) · [Wirksamkeitsmessungen](docs/WIRKSAMKEIT.md) · [Buildnachweis](docs/BUILDINFO.json)
-- [Bedienung](docs/INSTALLATION.md) · [Technik](docs/TECHNIK.md) · [Windows-GUI](docs/Stromvoice-0.3-DEV-100.png)
+## Bedienung und Grenzen
 
-Nach einem Update aus 0.1/0.2 ist neues **LEARN VOICE** nötig; Reglerwerte und Fenstergröße bleiben erhalten. Bitte die gleichen Bedingungen wie im Einsatz verwenden und natürlich mit leisen/lauten Stellen und Pausen sprechen. Der gelernte Ausgleich ist eine feste Charakteristik. Eine spätere, stark veränderte Performance kann weiterhin vom Lernpegel abweichen. Ausgangsspitzen sind ohne Lookahead nicht absolut begrenzt: Sprachlautheit und Spitzen werden getrennt berichtet.
+CLEAN, ENHANCE einschließlich De-Esser, DYNAMICS und Input/Output bleiben vorhanden. Gain weiter ±0,5 dB pro Klick mit Haltewiederholung und direkter Zahleneingabe. Low Cut weiter 90 Hz ab Werk, LEARN 85–100 Hz, 24 dB/Oktave, kausaler Minimum-Phase-Butterworth vierter Ordnung. Auch bei ENHANCE 0 aktiv, im globalen Bypass vollständig umgangen, tatsächliche EQ-/Low-Cut-Kurve in Gold. Fußzeile `LIVE SERIES · v0.4 DEV · VST3`.
+
+**DE-REVERB 0–100 %, Standard 0 %:** eigenständig entwickelte kausale Hüllkurven-/Sustain-Bearbeitung des untersuchten breitbandigen R1-Ansatzes. Mit 25–50 % beginnen und gegen 0 % vergleichen. Hauptwirkung an ausklingenden Raumanteilen; keine garantierte Entfernung früher Reflexionen oder überlappender Raumanteile während Sprache. **Experimentell: Leise Silben und Wortenden können mit abgesenkt werden, maximal etwa 6 dB zusätzlich bei 100 %.** Besonders zusammen mit viel CLEAN prüfen. Keine Gleichwertigkeit mit Accentize oder SPL behauptet. Keine neue LEARN-Erweiterung erforderlich.
+
+Mono/Stereo, float32/64, tatsächliche und gemeldete zusätzliche Transportlatenz **0 Samples**, auch mit DE-REVERB. Keine verzögerte Wet-Verarbeitung. Globaler Bypass umgeht sämtliche Stufen und beide Gains. Diagnose des entfernten Anteils ist im Offline-Renderer verfügbar, ohne zusätzlichen Hostparameter oder UI-Schalter.
+
+[Wirksamkeitsnachweise und Hörbeispiele](docs/WIRKSAMKEIT.md), [Technik](docs/TECHNIK.md) und ursprüngliche [R1-Untersuchung](research/dereverb/BERICHT.md). Klangliche Abnahme im Zielhost und am eigenen Mikrofon bleibt beim Auftraggeber.
 
 ## Build
 
-CMake ≥ 3.22, C++17; Windows: Visual Studio 2022 x64. `cmake -S . -B build -A x64`, `cmake --build build --config Release`, `ctest --test-dir build -C Release --output-on-failure`. JUCE vollständig im Quellpaket; Git-Checkout lädt bei Bedarf den mit SHA256 fixierten Commit. Python 3 wird für die nativen Maus-/Tastaturtests auf der Windows-Auslieferungsplattform benötigt, nicht zur Plugin-Laufzeit. Die OS-Eingabeprüfungen benötigen einen freien Prüfdesktop. `-DSTROMVOICE_NATIVE_MOUSE_TESTS=ON` aktiviert diese optional auch auf Linux; dort sind ein geeignetes X-Display und XTest erforderlich. Die regulären Linux-DSP-/Prozessor-/GUI-/VST3-Tests benötigen Xvfb. `-DAUDIO_DSP_ONLY=ON` benötigt kein JUCE/GUI; `-DSTROMVOICE_SANITIZE=ON` aktiviert ASan/UBSan bei GCC/Clang.
+CMake ≥ 3.22, C++17; Windows Visual Studio 2022 x64. `cmake -S . -B build -A x64`, `cmake --build build --config Release`, `ctest --test-dir build -C Release --output-on-failure`. JUCE vollständig im Quellpaket; Git-Checkout lädt bei Bedarf den mit SHA256 fixierten Commit. Python 3 wird für die nativen Maus-/Tastaturtests auf Windows benötigt, nicht zur Plugin-Laufzeit. `-DAUDIO_DSP_ONLY=ON` baut die portablen DSP-/Integrationstests ohne GUI; `-DSTROMVOICE_SANITIZE=ON` aktiviert ASan/UBSan bei GCC/Clang. Linux-GUI-Tests benötigen ein X-Display. Siehe [Testprotokoll](docs/TESTPROTOKOLL.md).
 
-Keine offizielle Veröffentlichung und kein Tag. Keine Änderungen anderer LIVE SERIES-Plugins, des Stromclip-Releases, der Homepage oder eines bestehenden Bundles. Abschließende Hörabnahme in Studio One und mit eigenen Mikrofonen durch den Auftraggeber; anschließend praktische Rückmeldung abwarten. AGPL-3.0, siehe LICENSE und THIRD_PARTY.md.
+DEV-Ausgabe zur Hörabnahme, kein offizielles Release und kein Tag. Keine Änderung am veröffentlichten Stromclip. Nach Auslieferung Entwicklungsstopp bis zur praktischen Rückmeldung. AGPL-3.0, siehe LICENSE und THIRD_PARTY.md.

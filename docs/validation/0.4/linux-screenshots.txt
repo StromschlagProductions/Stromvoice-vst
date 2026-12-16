@@ -1,0 +1,5 @@
+Stromvoice-0.4-DEV-75.png: 495 x 593; layout passed
+Stromvoice-0.4-DEV-100.png: 660 x 790; layout passed
+Stromvoice-0.4-DEV-125.png: 825 x 988; layout passed
+Stromvoice-0.4-DEV-150.png: 990 x 1185; layout passed
+Stromvoice-0.4-DEV-200.png: 1320 x 1580; layout passed

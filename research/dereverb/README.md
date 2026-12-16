@@ -1,3 +1,5 @@
+> Aktuelle integrierte Hörtestfassung: [Stromvoice v0.4 DEV](../../README.md), gleicher Stromvoice-Name und gleiche VST3-IDs. Dieser Ordner dokumentiert den vorangegangenen isolierten Untersuchungsstand.
+
 # Stromvoice De-Reverb · R1 DEV · isolierte Untersuchung
 
 **Zusätzliche Hörhilfe:** Für direkte Mikrofonversuche gibt es jetzt eine [separate experimentelle LAB-VST3](../dereverb-lab/README.md). Die Entscheidung gegen eine Integration in die reguläre Stromvoice-Oberfläche bleibt bestehen.

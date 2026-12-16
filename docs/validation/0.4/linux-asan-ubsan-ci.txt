@@ -1,0 +1,198 @@
+sanitizers	Set up job	﻿2026-12-16T14:48:50.7823327Z Current runner version: '2.338.2'
+sanitizers	Set up job	2026-12-16T14:48:50.7883644Z ##[group]Runner Image Provisioner
+sanitizers	Set up job	2026-12-16T14:48:50.7885262Z Hosted Compute Agent
+sanitizers	Set up job	2026-12-16T14:48:50.7885822Z Version: 20261111.635
+sanitizers	Set up job	2026-12-16T14:48:50.7887362Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+sanitizers	Set up job	2026-12-16T14:48:50.7888916Z Build Date: 2026-11-11T01:49:01Z
+sanitizers	Set up job	2026-12-16T14:48:50.7890318Z Worker ID: {99cdffe0-5160-4d03-8f52-14d012909ae2}
+sanitizers	Set up job	2026-12-16T14:48:50.7891985Z Region: centralus
+sanitizers	Set up job	2026-12-16T14:48:50.7892606Z Cloud: Azure
+sanitizers	Set up job	2026-12-16T14:48:50.7893290Z ##[endgroup]
+sanitizers	Set up job	2026-12-16T14:48:50.7895135Z ##[group]Operating System
+sanitizers	Set up job	2026-12-16T14:48:50.7895751Z Ubuntu
+sanitizers	Set up job	2026-12-16T14:48:50.7896891Z 26.04.1
+sanitizers	Set up job	2026-12-16T14:48:50.7897410Z LTS
+sanitizers	Set up job	2026-12-16T14:48:50.7897947Z ##[endgroup]
+sanitizers	Set up job	2026-12-16T14:48:50.7898606Z ##[group]Runner Image
+sanitizers	Set up job	2026-12-16T14:48:50.7899188Z Image: ubuntu-26.04
+sanitizers	Set up job	2026-12-16T14:48:50.7900157Z Version: 20261129.15.1
+sanitizers	Set up job	2026-12-16T14:48:50.7902089Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+sanitizers	Set up job	2026-12-16T14:48:50.7904326Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+sanitizers	Set up job	2026-12-16T14:48:50.7905932Z ##[endgroup]
+sanitizers	Set up job	2026-12-16T14:48:50.7909113Z ##[group]GITHUB_TOKEN Permissions
+sanitizers	Set up job	2026-12-16T14:48:50.7913243Z Contents: read
+sanitizers	Set up job	2026-12-16T14:48:50.7914508Z Metadata: read
+sanitizers	Set up job	2026-12-16T14:48:50.7915105Z ##[endgroup]
+sanitizers	Set up job	2026-12-16T14:48:50.7921159Z Secret source: Actions
+sanitizers	Set up job	2026-12-16T14:48:50.7923119Z Cache mode: write
+sanitizers	Set up job	2026-12-16T14:48:50.7925120Z Prepare workflow directory
+sanitizers	Set up job	2026-12-16T14:48:50.8269963Z Prepare all required actions
+sanitizers	Set up job	2026-12-16T14:48:50.8319957Z Getting action download info
+sanitizers	Set up job	2026-12-16T14:48:51.1941055Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+sanitizers	Set up job	2026-12-16T14:48:51.3303877Z Complete job name: sanitizers
+sanitizers	Run actions/checkout@v4	﻿2026-12-16T14:48:51.3997796Z ##[group]Run actions/checkout@v4
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.3998354Z with:
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.3998696Z   repository: StromschlagProductions/Stromvoice-vst
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.4001520Z   token: ***
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.4001862Z   ssh-strict: true
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.4002147Z   ssh-user: git
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.4002441Z   persist-credentials: true
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.4002894Z   clean: true
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.4003224Z   sparse-checkout-cone-mode: true
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.4003559Z   fetch-depth: 1
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.4003839Z   fetch-tags: false
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.4004129Z   show-progress: true
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.4004431Z   lfs: false
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.4004715Z   submodules: false
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.4005011Z   set-safe-directory: true
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.4005340Z   allow-unsafe-pr-checkout: false
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.4005778Z ##[endgroup]
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6400041Z Syncing repository: StromschlagProductions/Stromvoice-vst
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6402187Z ##[group]Getting Git version info
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6402909Z Working directory is '/home/runner/work/Stromvoice-vst/Stromvoice-vst'
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6404133Z [command]/usr/bin/git version
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6420752Z git version 2.56.1
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6434480Z ##[endgroup]
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6444934Z Temporarily overriding HOME='/home/runner/work/_temp/5bdc6779-62a9-4842-9089-32866064e906' before making global git config changes
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6445767Z Adding repository directory to the temporary git global config as a safe directory
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6448555Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Stromvoice-vst/Stromvoice-vst
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6517437Z Deleting the contents of '/home/runner/work/Stromvoice-vst/Stromvoice-vst'
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6519653Z ##[group]Initializing the repository
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6523737Z [command]/usr/bin/git init /home/runner/work/Stromvoice-vst/Stromvoice-vst
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6626164Z hint: Using 'master' as the name for the initial branch. This default branch name
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6627116Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6627748Z hint: to use in all of your new repositories, which will suppress this warning,
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6628627Z hint: call:
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6628909Z hint:
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6629316Z hint: 	git config --global init.defaultBranch <name>
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6629702Z hint:
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6630065Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6630645Z hint: 'development'. The just-created branch can be renamed via this command:
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6631136Z hint:
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6631665Z hint: 	git branch -m <name>
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6631976Z hint:
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6632373Z hint: Disable this message with "git config set advice.defaultBranchName false"
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6637000Z Initialized empty Git repository in /home/runner/work/Stromvoice-vst/Stromvoice-vst/.git/
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6653888Z [command]/usr/bin/git remote add origin https://github.com/StromschlagProductions/Stromvoice-vst
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6720981Z ##[endgroup]
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6721964Z ##[group]Disabling automatic garbage collection
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6725036Z [command]/usr/bin/git config --local gc.auto 0
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6762078Z ##[endgroup]
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6762706Z ##[group]Setting up auth
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6768285Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.6804476Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.7231160Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.7261691Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.7496883Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.7530390Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.7771050Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.7808565Z ##[endgroup]
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.7809419Z ##[group]Fetching the repository
+sanitizers	Run actions/checkout@v4	2026-12-16T14:48:51.7815611Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2c208ffec884b71ca2259a14746a81b2fd0cfb8c:refs/remotes/origin/dev/0.4
+sanitizers	Run actions/checkout@v4	2026-12-16T14:49:21.2932007Z From https://github.com/StromschlagProductions/Stromvoice-vst
+sanitizers	Run actions/checkout@v4	2026-12-16T14:49:21.2932781Z  * [new ref]         2c208ffec884b71ca2259a14746a81b2fd0cfb8c -> origin/dev/0.4
+sanitizers	Run actions/checkout@v4	2026-12-16T14:49:21.2935634Z ##[endgroup]
+sanitizers	Run actions/checkout@v4	2026-12-16T14:49:21.2936187Z ##[group]Determining the checkout info
+sanitizers	Run actions/checkout@v4	2026-12-16T14:49:21.2938031Z ##[endgroup]
+sanitizers	Run actions/checkout@v4	2026-12-16T14:49:21.2942903Z [command]/usr/bin/git sparse-checkout disable
+sanitizers	Run actions/checkout@v4	2026-12-16T14:49:21.2996186Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+sanitizers	Run actions/checkout@v4	2026-12-16T14:49:21.3031618Z ##[group]Checking out the ref
+sanitizers	Run actions/checkout@v4	2026-12-16T14:49:21.3032388Z [command]/usr/bin/git checkout --progress --force -B dev/0.4 refs/remotes/origin/dev/0.4
+sanitizers	Run actions/checkout@v4	2026-12-16T14:49:22.2994982Z Switched to a new branch 'dev/0.4'
+sanitizers	Run actions/checkout@v4	2026-12-16T14:49:22.2995900Z branch 'dev/0.4' set up to track 'origin/dev/0.4'.
+sanitizers	Run actions/checkout@v4	2026-12-16T14:49:22.3148768Z ##[endgroup]
+sanitizers	Run actions/checkout@v4	2026-12-16T14:49:22.3190213Z [command]/usr/bin/git log -1 --format=%H
+sanitizers	Run actions/checkout@v4	2026-12-16T14:49:22.3214365Z 2c208ffec884b71ca2259a14746a81b2fd0cfb8c
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	﻿2026-12-16T14:49:22.3420824Z ##[group]Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:22.3421622Z [36;1mcmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo[0m
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:22.3454138Z shell: /usr/bin/bash -e {0}
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:22.3454330Z ##[endgroup]
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:22.7993173Z -- The C compiler identification is GNU 15.2.0
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:23.5798235Z -- The CXX compiler identification is GNU 15.2.0
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:23.5922539Z -- Detecting C compiler ABI info
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:23.6845809Z -- Detecting C compiler ABI info - done
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:23.6960027Z -- Check for working C compiler: /usr/bin/cc - skipped
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:23.6965334Z -- Detecting C compile features
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:23.6972749Z -- Detecting C compile features - done
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:23.7202197Z -- Detecting CXX compiler ABI info
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:23.7974959Z -- Detecting CXX compiler ABI info - done
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:23.8090714Z -- Check for working CXX compiler: /usr/bin/c++ - skipped
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:23.8093948Z -- Detecting CXX compile features
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:23.8099188Z -- Detecting CXX compile features - done
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:23.8230709Z -- Configuring done (1.4s)
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:23.8376823Z -- Generating done (0.0s)
+sanitizers	Run cmake -S . -B build -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo	2026-12-16T14:49:23.8379468Z -- Build files have been written to: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+sanitizers	Run cmake --build build --parallel 2	﻿2026-12-16T14:49:23.8448892Z ##[group]Run cmake --build build --parallel 2
+sanitizers	Run cmake --build build --parallel 2	2026-12-16T14:49:23.8449126Z [36;1mcmake --build build --parallel 2[0m
+sanitizers	Run cmake --build build --parallel 2	2026-12-16T14:49:23.8475982Z shell: /usr/bin/bash -e {0}
+sanitizers	Run cmake --build build --parallel 2	2026-12-16T14:49:23.8476144Z ##[endgroup]
+sanitizers	Run cmake --build build --parallel 2	2026-12-16T14:49:23.8651986Z [ 16%] Building CXX object CMakeFiles/DereverbIntegrationTests.dir/Tests/DereverbIntegrationTests.cpp.o
+sanitizers	Run cmake --build build --parallel 2	2026-12-16T14:49:23.8657452Z [ 33%] Building CXX object CMakeFiles/DSPTests.dir/Tests/DSPTests.cpp.o
+sanitizers	Run cmake --build build --parallel 2	2026-12-16T14:49:29.5390229Z [ 50%] Linking CXX executable DereverbIntegrationTests
+sanitizers	Run cmake --build build --parallel 2	2026-12-16T14:49:29.7183855Z [ 50%] Built target DereverbIntegrationTests
+sanitizers	Run cmake --build build --parallel 2	2026-12-16T14:49:29.7272011Z [ 66%] Building CXX object CMakeFiles/RenderSpeech.dir/tools/render.cpp.o
+sanitizers	Run cmake --build build --parallel 2	2026-12-16T14:49:33.9331139Z [ 83%] Linking CXX executable DSPTests
+sanitizers	Run cmake --build build --parallel 2	2026-12-16T14:49:33.9992000Z [ 83%] Built target DSPTests
+sanitizers	Run cmake --build build --parallel 2	2026-12-16T14:49:36.1811608Z [100%] Linking CXX executable RenderSpeech
+sanitizers	Run cmake --build build --parallel 2	2026-12-16T14:49:36.2375138Z [100%] Built target RenderSpeech
+sanitizers	Run ctest --test-dir build --output-on-failure -V	﻿2026-12-16T14:49:36.2470975Z ##[group]Run ctest --test-dir build --output-on-failure -V
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.2471285Z [36;1mctest --test-dir build --output-on-failure -V[0m
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.2500769Z shell: /usr/bin/bash -e {0}
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.2500932Z ##[endgroup]
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.7879915Z UpdateCTestConfiguration  from :/home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DartConfiguration.tcl
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.7880561Z Parse Config file:/home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DartConfiguration.tcl
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.9194080Z Test project /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.9195983Z Constructing a list of tests
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.9409377Z Done constructing a list of tests
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.9409749Z Updating test list for fixtures
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.9409965Z Added 0 tests to meet fixture requirements
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.9582443Z Checking test dependency graph...
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.9582704Z Checking test dependency graph end
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.9769247Z test 1
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.9772303Z     Start 1: DereverbIntegration
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.9772464Z 
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.9773032Z 1: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DereverbIntegrationTests
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.9773609Z 1: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:36.9774005Z 1: Test timeout computed to be: 1500
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:44.9828725Z 1: PASS 10369265 De-Reverb integration checks
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:44.9990743Z 1/2 Test #1: DereverbIntegration ..............   Passed    8.02 sec
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:45.0106445Z test 2
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:45.0106763Z     Start 2: DSP
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:45.0106899Z 
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:45.0107128Z 2: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DSPTests
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:45.0107615Z 2: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:49:45.0107978Z 2: Test timeout computed to be: 1500
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0835414Z 2: Low cut 20/1000 Hz: -52.2575 dB
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0836299Z 2: Expander quiet attenuation: -29.9968 dB
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0836598Z 2: Compressor net at -3.74 dBFS peak: -27.1465 dB
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0836899Z 2: De-esser 6.8kHz maximum reduction: 3.03551 dB
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0837359Z 2: Burst response: comp first/last attack=21.5994/26.6286 dB; exp at 50/500ms=0/5.26019 dB; comp after 1s=0.199164 dB
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0837819Z 2: Macro 0: enhance2.8k=0 dB, ratio=1, clean=0 dB
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0838182Z 2: Macro 25: enhance2.8k=1.20851 dB, ratio=1.87505, clean=-9.89526 dB
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0838588Z 2: Macro 50: enhance2.8k=2.17832 dB, ratio=2.75011, clean=-17.2286 dB
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0838952Z 2: Macro 75: enhance2.8k=3.07463 dB, ratio=3.62506, clean=-23.83 dB
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0839318Z 2: Macro 100: enhance2.8k=3.92631 dB, ratio=4.49999, clean=-29.9968 dB
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0839637Z 2: Synthetic speech learn status: 2
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0839957Z 2: Stereo 26.77s DSP + worker FFT + synthetic generator wall time: 3.62433 s
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0840288Z 2: PASS 95731 checks
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0935211Z 2/2 Test #2: DSP ..............................   Passed   19.08 sec
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0942813Z 
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0942913Z 100% tests passed out of 2
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0943003Z 
+sanitizers	Run ctest --test-dir build --output-on-failure -V	2026-12-16T14:50:04.0943072Z Total Test time (real) =  27.17 sec
+sanitizers	Post Run actions/checkout@v4	﻿2026-12-16T14:50:04.1992621Z Post job cleanup.
+sanitizers	Post Run actions/checkout@v4	2026-12-16T14:50:04.2557755Z [command]/usr/bin/git version
+sanitizers	Post Run actions/checkout@v4	2026-12-16T14:50:04.2592311Z git version 2.56.1
+sanitizers	Post Run actions/checkout@v4	2026-12-16T14:50:04.2615433Z Temporarily overriding HOME='/home/runner/work/_temp/7bdd5254-818a-415b-96b3-9448d6e17091' before making global git config changes
+sanitizers	Post Run actions/checkout@v4	2026-12-16T14:50:04.2616107Z Adding repository directory to the temporary git global config as a safe directory
+sanitizers	Post Run actions/checkout@v4	2026-12-16T14:50:04.2618556Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Stromvoice-vst/Stromvoice-vst
+sanitizers	Post Run actions/checkout@v4	2026-12-16T14:50:04.2651628Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+sanitizers	Post Run actions/checkout@v4	2026-12-16T14:50:04.2680492Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+sanitizers	Post Run actions/checkout@v4	2026-12-16T14:50:04.2937160Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+sanitizers	Post Run actions/checkout@v4	2026-12-16T14:50:04.2964917Z http.https://github.com/.extraheader
+sanitizers	Post Run actions/checkout@v4	2026-12-16T14:50:04.2974879Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+sanitizers	Post Run actions/checkout@v4	2026-12-16T14:50:04.3045842Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+sanitizers	Post Run actions/checkout@v4	2026-12-16T14:50:04.3301054Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+sanitizers	Post Run actions/checkout@v4	2026-12-16T14:50:04.3330662Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+sanitizers	Complete job	﻿2026-12-16T14:50:04.3675131Z Cleaning up orphan processes
+sanitizers	Complete job	2026-12-16T14:50:04.3957741Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

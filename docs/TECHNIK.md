@@ -1,14 +1,24 @@
-# Technik · Stromvoice v0.3 DEV
+# Technik · Stromvoice v0.4 DEV
 
 ## Identität und unveränderte Grundlagen
 
-Version 0.3.0, GUI `LIVE SERIES · v0.3 DEV · VST3`. Stromvoice / Stromschlag Audio, Bundle-ID `audio.stromschlag.stromvoice`, Codes `Strm`/`Stvo`, unveränderte VST3-Klassen-IDs und sechs Parameter-IDs. Mono→Mono und Stereo→Stereo, float32/float64. Kein MIDI und kein Instrument.
+Version 0.4.0, GUI `LIVE SERIES · v0.4 DEV · VST3`. Stromvoice / Stromschlag Audio, Bundle-ID `audio.stromschlag.stromvoice`, Codes `Strm`/`Stvo`, unveränderte VST3-Klassen-IDs und sechs bisherigen Parameter-IDs; `sv_dereverb` als siebter Parameter angehängt. Mono→Mono und Stereo→Stereo, float32/float64. Kein MIDI und kein Instrument.
 
-Signalweg: Input Gain → zwei Butterworth-Low-Cut-SOS → Body-Lowshelf → Mitten-Bell → Präsenz-Bell → Air-Highshelf → Resonanz-Bell → selektiver De-Esser → verknüpfte Expander-/Kompressorgains und qualifizierter Makeup-Gain → Output Gain. Stereo besitzt getrennte Filterzustände und gemeinsame Steuerung. Bypass liefert nach 5-ms-Überblendung exakt das Original einschließlich Umgehung beider Gains und des Low Cuts.
+Signalweg: Input Gain → zwei Butterworth-Low-Cut-SOS → Body-Lowshelf → Mitten-Bell → Präsenz-Bell → Air-Highshelf → Resonanz-Bell → selektiver De-Esser → kausale DE-REVERB-Stufe → verknüpfte Expander-/Kompressorgains und qualifizierter Makeup-Gain → Output Gain. Stereo besitzt getrennte Filterzustände und gemeinsame Steuerung. Bypass liefert nach 5-ms-Überblendung exakt das Original einschließlich Umgehung beider Gains und des Low Cuts.
 
 Kein Lookahead, keine Verzögerungsleitung, keine blockbasierte Hauptsignalpufferung, kein Linear-Phase-EQ: tatsächliche und gemeldete zusätzliche Transportlatenz 0 Samples. Kausale Filter besitzen ihre normale frequenzabhängige Phase/Gruppenlaufzeit. Analysewarteschlange und Lernfenster verzögern ausschließlich die Analyseergebnisse.
 
 Low Cut unverändert aus 0.2: Werk 90 Hz, LEARN 85–100 Hz, Butterworth vierter Ordnung mit Q 0,541196100146197 und 1,306562964876377, zwei kaskadierte Biquads, 24 dB/Oktave. Auch bei ENHANCE 0 aktiv. Keine laufende Grenzfrequenznachführung. Shelf-/Bell-Voicing aus 0.2 bleibt stimmabhängig; keine zusätzliche harmonische Klangstufe. Profilübergänge 250 ms, Gains 20 ms, Makros 30 ms geglättet, Koeffizientenupdate alle 32 Samples.
+
+## DE-REVERB und Projektkompatibilität
+
+Unveränderte R1-Variante ProtectedSustain aus der Untersuchung, in Source/VoiceDereverb.h übernommen; nur diese Variante wird ausgewählt. Breitbandige Verstärkungssteuerung aus schneller/langsamer Hüllkurve, Anlauf-/HF-Schutz und ausschließlich vergangenheitsbasierter Periodizitätskontrolle. Frequenzaufteilung und Historie dienen der Steuerung; der vollständige hörbare Ausgang dieser Stufe bleibt `y[n] = g[n] * x[n]`, maximal 6 dB Absenkung. Keine Audioresynthese oder verzögerter Audiozweig. 30-ms-Reglerglättung verändert den Gain, nicht den Audiotransport. Bei 0 % wird der aktuelle Eingang unverändert übernommen. Globale Bypass-Überblendung umfasst auch diese Stufe.
+
+CLEAN-/Kompressionsdetektoren, De-Esser und LEARN bleiben vor der neuen Stufe beziehungsweise deren Eingriff unverändert; identische Einfügestelle wie im bisherigen R1-Vollkettenexperiment. Die Verstärkungen von CLEAN, DYNAMICS und Output folgen anschließend. Ein Diagnoseflag `Engine::auditionRemoved` schaltet den tatsächlich entfernten Anteil ohne Normalisierung abhörbar; kein Hostparameter. Offline über `RenderSpeech ... METRICS.json PERCENT removed` erreichbar. Bei 0 % ist der Anteil stumm.
+
+State-Schema 4, Kalibriermodell weiterhin 3. Schema1/2 migrieren wie bisher mit RELEARN; Schema3 übernimmt die bisherige Kalibrierung unverändert und ergänzt sv_dereverb=0. Schema4 verlangt alle sieben gültigen Parameter. Alte IDs/Reihenfolge/VersionHints, VST3-CIDs, Bundle-ID und Plugin-Code bleiben unverändert. Tests laden echte v0.3-Statebytes und vergleichen die komplette Verarbeitung bei 0 % mit dem eingefrorenen v0.3-Enginepfad.
+
+Sprachschonung ist heuristisch; das bekannte Risiko einer Mitabsenkung leiser Sprache bleibt experimentell. Keine permanente Normalisierung oder laufende Erweiterung des Lernprofils.
 
 ## Gain-Bedienung
 
@@ -26,7 +36,7 @@ Das 25-s-Lernfenster wird im Analyse-Worker durch die final gewählten Low-Cut-/
 
 Audio detektiert tatsächlich nach dem Klang-EQ. Absolute und relative Kriterien müssen gemeinsam ansprechen. Selektive komplementäre Einpol-Aufteilung mit Crossover 0,95×Detektorfrequenz; Ausgang `x+(highGain−1)×highpass1(x)`. Gain-Attack 0,6 ms, Release 35 ms, HF-Zweig maximal 8×ENHANCE^0,85 dB. Die kürzere Rückkehr und selektivere Aufteilung reduzieren den Eingriff in folgende stimmhafte Laute. Keine permanente pauschale Höhenabsenkung.
 
-DE-ESS zeigt die tatsächlich gemessene Vollband-Energiereduktion vor/nach diesem Eingriff je 10-ms-Fenster, nicht die größere Sollabsenkung des isolierten HF-Zweigs. Peak-Hold etwa 250 ms. Der Offline-Renderer protokolliert beide Größen getrennt: dritte Messgruppe tatsächliche Reduktion, vierte HF-Steuergain; fünfte Gruppe angewendetes Makeup. EXP und COMP bleiben tatsächliche Gain-Reduktion vor Pegelkompensation.
+DE-ESS zeigt die tatsächlich gemessene Vollband-Energiereduktion vor/nach diesem Eingriff je 10-ms-Fenster, nicht die größere Sollabsenkung des isolierten HF-Zweigs. Peak-Hold etwa 250 ms. Der Offline-Renderer protokolliert beide Größen getrennt: dritte Messgruppe tatsächliche Reduktion, vierte HF-Steuergain; fünfte Gruppe angewendetes Makeup; sechste DE-REVERB-Gainreduktion. EXP und COMP bleiben tatsächliche Gain-Reduktion vor Pegelkompensation.
 
 ## DYNAMICS und gelernter Lautheitsausgleich
 
@@ -48,6 +58,6 @@ FFT aus 0.2: Hann/Radix 2, nächste Zweierpotenz ab sr/6 (2048…65536), bei 48 
 
 ## Zustand und Design
 
-Unveränderte IDs: `sv_input`, `sv_clean`, `sv_enhance`, `sv_dynamics`, `sv_output`, `sv_bypass`. Gains ±24 dB, Makros 0…100 %, Werk 0/25/50/40/0/aus. Schema 3/CALIBRATION.model=3 enthält 34 validierte Felder mit 17 Nachkommastellen, Parameter und Fenstergröße; keine Audiodaten. Neu: Aktivitätspegel, relativer De-Esser-Trigger und vier Makeup-Stützstellen. Schema 1/2 werden validiert; Regler/Fenstergröße übernommen, alte Kalibrierung verworfen, gegebenenfalls RELEARN VOICE. Ungültige/unvollständige Modelle, nicht endliche Werte und doppelte Parameter werden abgewiesen. Reset betrifft nur Kalibrierung.
+Unveränderte IDs: `sv_input`, `sv_clean`, `sv_enhance`, `sv_dynamics`, `sv_output`, `sv_bypass`. Gains ±24 dB, Makros 0…100 %, Werk 0/25/50/40/0/aus, zusätzlicher DE-REVERB-Standard 0 %. Schema 4/CALIBRATION.model=3 enthält 34 validierte Felder mit 17 Nachkommastellen, Parameter und Fenstergröße; keine Audiodaten. Neu: Aktivitätspegel, relativer De-Esser-Trigger und vier Makeup-Stützstellen. Schema 1/2 werden validiert; Regler/Fenstergröße übernommen, alte Kalibrierung verworfen, gegebenenfalls RELEARN VOICE. Ungültige/unvollständige Modelle, nicht endliche Werte und doppelte Parameter werden abgewiesen. Reset betrifft nur Kalibrierung.
 
 Original-Logo, Selawik Bold, Lucide-Symbol, Palette und direkt übernommene LIVE SERIES-Dateien bleiben gegenüber Stromclip v1.0 unverändert. Kein Eingriff in veröffentlichte Stromclip-Binärdateien. Skalierung 75–200 % mit Screenfit; kein zusätzliches Expertenmenü.

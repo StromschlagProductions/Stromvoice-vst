@@ -1,0 +1,27 @@
+UpdateCTestConfiguration  from :/workspace/work/v04/build/DartConfiguration.tcl
+Parse Config file:/workspace/work/v04/build/DartConfiguration.tcl
+Test project /workspace/work/v04/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 4
+    Start 4: NativeVST3
+
+4: Test command: /workspace/work/v04/build/VST3Tests_artefacts/Release/VST3Tests "/workspace/work/v04/build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3/Contents/x86_64-linux/../.." "/workspace/work/v04/build/calibration-fixture.bin"
+4: Working Directory: /workspace/work/v04/build
+4: Test timeout computed to be: 1500
+4: Native VST3 enhance gain at 2.8kHz: 3.32825 dB; compression net: -12.6682 dB
+4: Native VST3 calibrated/factory dynamics50 difference: -0.201382 dB; measured learned compressor threshold -28.8172 dBFS
+4: Native VST3 threshold effect after removing known static makeup: -2.75596 dB
+4: PASS 539806 native VST3 wrapper checks
+1/1 Test #4: NativeVST3 .......................   Passed    0.58 sec
+
+The following tests passed:
+	NativeVST3
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.59 sec

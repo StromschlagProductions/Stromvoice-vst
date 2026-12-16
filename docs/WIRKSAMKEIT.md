@@ -1,32 +1,44 @@
-# Quantitative Wirksamkeit · v0.3 DEV
+# Stromvoice v0.4 DEV – Wirksamkeit und Hörvergleich
 
-Vier reale LibriSpeech-Stimmen 6930/1320/260/5639, sechs Dateien je Stimme, insgesamt etwa 207 s, CC BY 4.0. Ausgangsrate 16 kHz, echte Bandbreite bis 8 kHz; Resampling ergänzt keine Höhen. Keine Behauptung, dieses Korpus decke reale Hörspielmikrofone, deutsche S-Laute und jeden Raum ab. Quellen/Hashes vollständig in practical-results.json.
+Integrierte Hörtestfassung des bisherigen R1-Ansatzes im vollständigen **Stromvoice**, mit unverändertem Namen und VST3-IDs. Keine neue klangliche Freigabe und kein menschliches Hörurteil. Der bekannte R1-Grenzfall leiser Sprache bleibt bestehen.
 
-120 unabhängige Makrovergleiche: CLEAN/ENHANCE/DYNAMICS je 0/25/50/75/100 %, vier Stimmen, 44,1/48 kHz. Referenz: gleiche Engine/gelernter Low Cut mit allen Makros 0. Zusätzlich 60 DYNAMICS-Varianten nach separatem LEARN bei 0/−12/−24 dB. Der neue Ausgleich wurde gegen unveränderten 0.2-Renderer aus Commit `3c9da17eae38aad4ef817981d1a904373ef501e3` verglichen. Keine menschliche Hörabnahme behauptet.
+## Material und Nachvollziehbarkeit
 
-## Sprachpegel, Zischlaute und Pausen bei 48 kHz
+168 neue Offline-Renderings: 120 Kombinationen aus vier Referenzstimmen × trocken/Office/Hall × Standard- oder Maximal-CLEAN/DYNAMICS × DE-REVERB 0/25/50/75/100; 20 zusätzliche Fälle mit um 12 dB geringerem Eingang; 20 Fälle mit vier echten Raumstimmen und fünf Reglerstellungen; acht Diagnose-/Trockenreferenzrenderings. ENHANCE jeweils 50, Standard CLEAN25/DYNAMICS40, Maximalvariante CLEAN100/DYNAMICS100. Gefrorene Modell-3-Profile aus der bisherigen Prüfung für die bekannten Referenzstimmen; echte Raumaufnahmen mit Werkprofil. Keine neue Audioanalyse im Plugin für diese Hallstufe erforderlich.
 
-| Stimme | D 100 Sprachpegel Δ 0.2 dB | D 100 Sprachpegel Δ 0.3 dB | D 100 Sample-Peak 0.3 dBFS | Zisch-HF Δ dB | stimmhafte Abschnitte Δ dB | CLEAN 100 Pause Δ dB | leise Satzenden Δ dB |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 6930 | -7.76 | 0.26 | -2.22 | -2.23 | -0.58 | -29.90 | -0.00 |
-| 1320 | -8.00 | -1.14 | -0.48 | -2.34 | -0.00 | -29.93 | 0.00 |
-| 260 | -7.38 | -0.52 | 1.90 | -2.50 | -0.00 | -29.19 | 0.00 |
-| 5639 | -5.77 | 2.08 | -3.54 | -2.25 | -0.00 | -23.52 | 0.00 |
+Die 20 Office-/Standardfälle sind sampleweise bytegleich mit den bereits ausgelieferten R1-Vollkettenrenderings, jetzt durch die integrierte Produktionsengine erzeugt. Die Übernahme ändert den Algorithmus nicht. Der Test ist kein Nachweis einer subjektiven Klangverbesserung. Werte und Quellen: [real-voice-results.json](validation/0.4/real-voice-results.json). Reproduktionsskript: `tools/dereverb_integration_qa.py`.
 
-Sprachpegel: K-gewichtete Energie in denselben anhand der Referenz ausgewählten aktiven 20-ms-Fenstern, dBKFS. Ganze-Datei-LUFS, Sample-Peaks, 4×-resampelte Peakschätzung und aktiver Dynamikumfang stehen getrennt im JSON. Die Peakschätzung ist keine True-Peak-Garantie des Plugins. Die Korpora werden länger als 25 s ausgewertet: spätere Performanceabschnitte wurden nicht gelernt. Der feste Ausgleich reduziert den alten Pegelverlust deutlich, kann bei veränderter Darbietung dennoch etwa −1,14…+2,08 dB abweichen. Keine laufende Normalisierung, um diese Abweichung künstlich zu beseitigen. Das Ausgangssignal kann ohne Limiter 0 dBFS überschreiten; Output/CLIP beachten.
+Das bekannte trockene Signal bezeichnet das unveränderte Original ohne zusätzlich synthetisch gefalteten Hall, keine anechoische Messaufnahme. Vier Stimmen aus LibriSpeech, Quellen mit echter Bandbreite bis 8 kHz. Die zusätzlichen echten Raumaufnahmen enthalten vier weitere Stimmen in derselben physischen Raumsituation; keine zugehörige trockene Referenz. Englische Leseaufnahmen, keine neuen deutschen oder tatsächlich geflüsterten Aufnahmen. Herkunft, Lizenzen und Veränderungen werden im Hörpaket mitgeliefert; ursprüngliche [Attribution](../research/dereverb/ATTRIBUTION.md).
 
-Der unabhängige Sibilanzvergleich hält den ENHANCE-EQ identisch und deaktiviert nur im internen Diagnoseprofil den De-Esser. 20-ms-Masken nutzen 4…7,8 kHz/Vollbandenergie und aktive Sprache. Das ist eine spektrale Auswahl realer Abschnitte, keine behauptete manuelle Phonemannotation. Bei ENHANCE 100 sinkt deren HF-Energie um 2,23…2,50 dB; stimmhafte Vergleichsabschnitte ändern sich um 0…−0,58 dB. Alle fünf ENHANCE-Stufen, echte Lernschwellen/Frequenzen, Steuer-GR und tatsächlich gemessene Reduktion sind dokumentiert. Natürlichkeit und fehlendes Lispeln bleiben Hörabnahmekriterien.
+## Ergebnisse nüchtern einordnen
 
-## Verrauschte Sprache, leise Ausklänge und DYNAMICS-Pausen
+Die Wirkung ist vor allem an einzelnen Ausklängen erkennbar. Bei 100 % erreicht die Steuergain-Absenkung kurzzeitig 6 dB, während die über ganze Sprach-/Pausenbereiche gemittelte Änderung in dieser Vollkette deutlich kleiner ist. Daraus folgt kein Beleg starker Hallentfernung während zusammenhängender Sprache. Mehr CLEAN kann bereits den Großteil später Raumfahnen absenken. Beide Stufen bleiben getrennt; die Detektoren und das gelernte DYNAMICS-Makeup wurden für v0.4 nicht verändert.
 
-Echte Aufnahmen wurden mit 650-Hz-gefiltertem Lüfterrauschen (3,5 % des Sprach-RMS) und 35-Hz-Rumpeln verunreinigt. Bekannte 1,2-s-Pausen und 160-ms-Atemgeräusch-Simulationen ergänzen das Material. Die letzten tatsächlich aktiven 500 ms der realen Äußerungen werden um bis 12 dB leiser ausgeblendet. Quelle, Änderungen und Masken sind reproduzierbar im Skript. Es handelt sich nicht um angeblich manuell aufgenommene Flüster-/Atemtests.
+Office/Standard, Spannweite über die vier Stimmen. Aktive Sprach-RMS und Pausen-RMS werden über aus der trockenen Referenz bestimmte 20-ms-Bereiche getrennt ausgewertet. Das ist keine Phonemannotation. Peaks sind unverstärkte Sample-Peaks vor dem Abhör-Lautheitsabgleich; LUFS wird zusätzlich über den ganzen Clip protokolliert.
 
-Die stationäre CLEAN-Prüfung bei 0/25/50/75/100 erreicht ungefähr 0/−9,9/−17,2/−23,8/−30 dB. Auf den vier verrauschten Sprachbeispielen beträgt die etablierte Pausenabsenkung bei CLEAN 100 zwischen 23,52 und 29,93 dB; die zusätzliche Vertiefung setzt nur bei sicher erkannter Pause vollständig ein. Die getesteten leisen Enden und kurzen Atemgeräusch-Proxys bleiben praktisch unverändert. Keine Behauptung einer Geräuschentfernung unter laufender Sprache. Zusätzlich DYNAMICS 50/100 ohne CLEAN auf demselben verrauschten Material: kein messbarer positiver Zuschlag in den etablierten Pausen. Diese Auswahl bewertet bewusst die etablierten Pausen; die kurzen Übergänge zur Sprache behalten ihre Schutz-/Ausblendzeit.
+| DE-REVERB | Änderung aktive Sprach-RMS dB | Änderung Pausen-RMS dB | Sample-Peak dBFS | Maximale kurze Steuergain-Absenkung dB |
+|---:|---:|---:|---:|---:|
+| 0 % | 0.000…0.000 | 0.000…0.000 | -7.716…-4.744 | 0.000…0.000 |
+| 25 % | -0.005…-0.001 | -0.089…-0.007 | -7.716…-4.744 | 1.500…1.500 |
+| 50 % | -0.010…-0.003 | -0.164…-0.013 | -7.716…-4.744 | 3.000…3.000 |
+| 75 % | -0.014…-0.004 | -0.227…-0.018 | -7.716…-4.744 | 4.500…4.500 |
+| 100 % | -0.018…-0.005 | -0.280…-0.023 | -7.716…-4.744 | 6.000…6.000 |
 
-## Hörbeispiele und Reproduktion
+Beim längeren synthetischen Hall beträgt die zusätzliche mittlere Pausenänderung bei 100 % etwa −0,391…−0,070 dB über den gesamten Referenz-Pausensatz. Kurze stärkere Eingriffe dürfen mit dieser Gesamtmittelung nicht verwechselt werden. Bei trockenem Material ist die globale Sprachenergieänderung sehr klein; die ursprüngliche detaillierte R1-Prüfung zeigt dennoch einzelne leise Sprachframes mit unerwünschter Mitabsenkung bis 6 dB. Ein kleiner Gesamtmittelwert beweist keinen Schutz jedes Wortendes. Besonders S/F/Sch-Laute, Atem, gehaltene Vokale und leise Enden sind praktisch abzuhören.
 
-Vier Stimmenpakete mit je 32 WAVs: VOICE enthält Original, alle Makros 0 als gemeinsame 0 %-Referenz, ENHANCE 25/50/75/100, DYNAMICS 25/50/75/100 und Kombination 35/60/55. NOISY enthält das eigene verrauschte Original und CLEAN 0/25/50/75/100. Jede verarbeitete Variante zusätzlich MATCHED. Alle Dateien 12 s, mono PCM24/48 kHz. VOICE-Ausschnitt wurde auf hohe Sibilanzdichte gewählt; innerhalb jedes Ordners sind Zeitpositionen identisch. NOISY hat durch eingefügte Pausen eine eigene Zeitachse.
+## Hörpaket
 
-MATCHED gleicht die BS.1770-Lautheit an das jeweilige Original an. Ein gemeinsamer fester Headroom-Abzug je Ordner schützt alle Varianten einschließlich Original vor PCM-Clipping, kein Limiter. Wieder eingelesene Dateien liegen innerhalb 0,02 LU ihres Originals. Unmarkierte Varianten bewahren ihre tatsächlichen relativen Pegel. Höhere Spitzen und Lautheitsänderungen werden nicht durch individuelle Peaknormalisierung versteckt.
+[Stromvoice v0.4 DEV – Hörbeispiele](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.4/downloads/Stromvoice-0.4-DEV-AB.zip). Acht Vergleichssets: vier bekannte Office-Referenzstimmen sowie vier echte Raumstimmen. Jeweils 0/25/50/75/100 %, mit gekennzeichnetem skalarem LUFS-Abgleich auf 0 % und gemeinsamem Headroom. Der entfernte Anteil bei 100 % bleibt ohne eigene Normalisierung; nur der für alle Spuren gleiche Headroom wird angewendet. Bekannte Trockenreferenz zusätzlich bei den Office-Sets. Die Dateien werden nach Schreiben erneut eingelesen, auf Samplerate, Länge, Peaks und Prüfsumme geprüft. Ziel-Lautheit und Abgleichfaktoren stehen im Manifest.
 
-`python tools/practical_qa.py CORPUS_DIR RENDER_EXE OUTPUT_DIR` mit tools/requirements-qa.txt. CORPUS_DIR enthält LibriSpeech/test-clean mit den sechs lexikografisch ersten FLAC-Dateien jeder Sprecher-ID. Renderer wird durch CMake gebaut. Vollständige Profile, Messdaten, Pegelvarianten, Reduktionsanzeigen, Quellen und Exportabgleiche stehen in practical-results.json; 0.2-Vergleich in comparison-0.2.json.
+Die Bearbeitung erfolgt vor der Ausschnittwahl über das vollständige Testsignal. Im Plugin gibt es keine solche Lautheitsnormalisierung. Hördateien sind zur menschlichen Beurteilung gedacht; hier wurde kein subjektives Hören oder eine praktische Mikrofonabnahme als bestanden ausgegeben. Die ursprünglichen breiteren Vergleiche und Schutzproben bleiben im [R1-Bericht](../research/dereverb/BERICHT.md) mit ihren bisherigen Downloads dokumentiert.
+
+## CPU und Echtzeitgrenzen
+
+Vollständige Stereo-Engine mit bisherigen Makros 100 %, vier Sampleraten, fünf Blockgrößen, DE-REVERB 0/100 %. Zwei Läufe mit jeweils 40 Offline-Timingfällen, jeweils 1,1 s Audiomaterial. [CSV](validation/0.4/cpu.csv), Quelle `tools/dereverb_benchmark.cpp`. Hier werden ausschließlich Process-Aufrufe zeitlich erfasst, nicht Dateizugriffe oder Signalerzeugung. Der erste Lauf erfolgte während lokaler Buildlast, der zweite nach Ende der lokalen Builds; beide ohne Isolierung oder Echtzeit-Priorität. Die folgenden Werte stammen aus dem zweiten Lauf.
+
+- DE-REVERB 0 %: mittlerer Zeitanteil je Timingfall 1.94…10.30 % der Audiozeit; längster einzelner gemessener Aufruf 9.57 ms.
+- DE-REVERB 100 %: mittlerer Zeitanteil je Timingfall 1.91…11.55 % der Audiozeit; längster einzelner gemessener Aufruf 3.03 ms.
+
+Der erste Lauf unter zusätzlicher Buildlast bleibt in [cpu-during-build.csv](validation/0.4/cpu-during-build.csv) erhalten: 2,81…20,59 % mittlerer Zeitanteil je Fall, längster einzelner Aufruf 26,20 ms. Auch die Ausreißer des zweiten Laufs überschreiten teils kleine Blockbudgets. Daraus wird ausdrücklich keine Garantie für Aussetzerfreiheit oder für eine bestimmte CPU-Last auf anderer Hardware abgeleitet. Die ursprüngliche R1-Untersuchung dokumentiert ebenfalls Timingausreißer. Native Hosttests, pluginval und allokationsfreie DSP-Prüfungen ergänzen den technischen Nachweis; ein Live-Mikrofon-/Treiber-Dropouttest auf dem Zielrechner bleibt offen.
+
+Die ausführlichen bisherigen CLEAN-/De-Esser-/DYNAMICS-Messungen bleiben als [v0.3-Nachweis](WIRKSAMKEIT-0.3.md) erhalten. Der neue neutrale Signalpfad wird zusätzlich bytegenau gegen diese Engine geprüft. Endgültige praktische Hörabnahme durch den Auftraggeber; anschließend Entwicklungsstopp.

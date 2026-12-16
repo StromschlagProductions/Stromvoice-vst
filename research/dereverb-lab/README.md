@@ -1,3 +1,5 @@
+> Aktuelle integrierte Hörtestfassung: [Stromvoice v0.4 DEV](../../README.md), gleicher Stromvoice-Name und gleiche VST3-IDs. Dieser Ordner dokumentiert den vorangegangenen isolierten Untersuchungsstand.
+
 # Stromvoice De-Reverb LAB R1 · v0.1 DEV
 
 Separate experimentelle VST3 zur direkten Hörprüfung am Mikrofon. Verwendet die breitbandige, zusätzlich sprachgeschützte R1-Variante aus der Untersuchung. **Der Algorithmus ist unverändert experimentell: Leise Sprachstellen können mit abgesenkt werden.** Die bisherige Stromvoice-v0.3-VST3 wird nicht ersetzt und bleibt unverändert. Kein offizielles Release.
