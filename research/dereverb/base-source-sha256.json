@@ -1,0 +1,15 @@
+{
+  "Source/EditorGeometry.h": "dd416a9e2739c6845439266c664e1b99a9f4abec29d1939c44e5273b766d6a66",
+  "Source/GainControl.h": "67aeefe90582fde7971807df69ebff508645b43cdff786160b0c1e73c43fdd3c",
+  "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
+  "Source/PluginEditor.cpp": "33a913bbb6365e98256e7874930f69f39fdecfddd6b225ca0e9fa719542eef47",
+  "Source/PluginEditor.h": "d26dc1ce14da82199925e737108af9cc7035c14157dc3b927efdfb9af7bd97cb",
+  "Source/PluginProcessor.cpp": "327b6c397497c310986c44f9b7d911448b77c5d537863e301ff585ed0819fc95",
+  "Source/PluginProcessor.h": "0baf6c615c444268117c16c2d210c871063386142dc167a2f8c6e5e7172b5978",
+  "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8",
+  "Source/ProductTypography.h": "4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc",
+  "Source/VoiceAnalysis.h": "5fa6c77ffacce243c73929c1c291cef0b197f83816026987424ae44949275e9b",
+  "Source/VoiceCommon.h": "d523f4ae0e0afd32d1f958db8d824ccee42cc9f94b736e78e4235738b33c5b28",
+  "Source/VoiceDynamics.h": "9ed0e40aaea1b23d084c624a0aafb4c316a158a46bd6c604e5229361475189df",
+  "Source/VoiceEngine.h": "5e9ee7e74eaba9d3b1c925d8224cddfe1d3f43ccf61d5a58ce15cb3f4894b9cb"
+}

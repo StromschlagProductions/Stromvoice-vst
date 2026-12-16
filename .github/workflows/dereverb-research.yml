@@ -1,0 +1,38 @@
+name: De-Reverb R1 isolated research
+on:
+  push:
+    branches: ['research/dereverb-zero-latency']
+    paths: ['research/dereverb/**', '.github/workflows/dereverb-research.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S research/dereverb -B build-research -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build-research --config Release --parallel 3
+      - run: ctest --test-dir build-research -C Release --output-on-failure -V --output-log research-tests.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Dereverb-R1-${{ matrix.os }}-evidence
+          path: research-tests.txt
+  sanitizers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S research/dereverb -B build-research -DDEREVERB_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - run: cmake --build build-research --parallel 3
+      - run: ctest --test-dir build-research --output-on-failure -V --output-log research-sanitizers.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Dereverb-R1-ASan-UBSan-evidence
+          path: research-sanitizers.txt
