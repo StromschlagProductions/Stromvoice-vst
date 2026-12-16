@@ -27,7 +27,7 @@ jobs:
         shell: pwsh
         timeout-minutes: 15
         run: |
-          curl.exe -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.5/pluginval_Windows.zip
+          curl.exe -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip
           if ((Get-FileHash pluginval.zip -Algorithm SHA256).Hash.ToLower() -ne 'c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab') { throw 'pluginval checksum mismatch' }
           Expand-Archive pluginval.zip -DestinationPath pluginval
           New-Item -ItemType Directory -Force pluginval-logs | Out-Null
@@ -72,7 +72,7 @@ jobs:
       - run: xvfb-run -a ./build/StromvoiceScreenshot_artefacts/Release/StromvoiceScreenshot "$PWD/docs"
       - name: pluginval Strictness 8 (Linux)
         run: |
-          curl -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.5/pluginval_Linux.zip
+          curl -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Linux.zip
           echo 'c01c49d8063965c4c2dea8324468336768f5c9139e0b1caebde14c2400b55352  pluginval.zip' | sha256sum --check
           unzip -q pluginval.zip -d pluginval
           chmod +x pluginval/pluginval

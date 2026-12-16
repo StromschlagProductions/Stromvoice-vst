@@ -91,6 +91,21 @@ int main()
                       << p.confidence << '\n';
             check(p.confidence == 0, "held voiced harmonics cannot be learned as a room echo");
         }
+        for (double amount : {25., 50., 75.})
+        {
+            CausalEcho stage;
+            stage.prepare(sr, 31, .5);
+            double x[2]{}, y[2]{};
+            int lag = int(sr * .031);
+            for (int n = 0; n < lag * 6; ++n)
+            {
+                x[0] = x[1] = n == 0 ? 1 : 0;
+                stage.tick(x, y, amount);
+                double expected = n == 0 ? 1 : n % lag == 0 ? amount * .01 * std::pow(-.5, n / lag) : 0;
+                check(std::abs(y[0] - expected) < 1e-12,
+                      "partial amount scales the current-sample inverse response without extra echoes");
+            }
+        }
         std::cout << "PASS " << checks << " echo learning checks\n";
         return 0;
     }

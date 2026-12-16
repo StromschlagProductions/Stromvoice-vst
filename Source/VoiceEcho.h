@@ -294,10 +294,12 @@ class CausalEcho
         for (int c = 0; c < 2; ++c)
         {
             double previous = lag > 0 ? past[size_t(c)][(position + length - size_t(lag)) % length] : 0;
-            double output =
-                amount == 0 ? x[c] : x[c] - std::clamp(amount * .01, 0., 1.) * coefficient * previous;
-            y[c] = safe(output);
-            past[size_t(c)][position] = y[c];
+            // Both paths use the current sample. Keep the full causal inverse warm so that
+            // amount changes scale its effect without resetting or changing feedback history.
+            const double full = safe(x[c] - coefficient * previous);
+            const double mix = std::clamp(amount * .01, 0., 1.);
+            y[c] = mix == 0 ? x[c] : mix == 1 ? full : safe(x[c] + mix * (full - x[c]));
+            past[size_t(c)][position] = full;
         }
         position = (position + 1) % length;
     }
