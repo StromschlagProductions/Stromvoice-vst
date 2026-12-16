@@ -1,0 +1,59 @@
+{
+  "research_version": "R1 DEV",
+  "product_version_unchanged": "0.3.0",
+  "decision": "isolated research delivered; not integrated because quiet speech protection is not robust enough",
+  "base_commit": "1f058778ec45f12c22422a0560ebf41ed3adefba",
+  "tested_code_commit": "472434f62c7afcf2412bc5d61093c3dd98a822c6",
+  "native_ci": "https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/49734425316",
+  "cpp_source_sha256": {
+    "research/dereverb/CMakeLists.txt": "dbf21d1776863df6b0b4f7f2056f360b5cab60f90eb37bfa6df7a8670d69f683",
+    "research/dereverb/Prototype.h": "058f9a410105da61896958a45a00f9621fdfa542610527582114e3b07d64781c",
+    "research/dereverb/benchmark.cpp": "3bae1b205da154a3962281ce36f8dae85cfea25a1cc2ed0b506350f67764a74e",
+    "research/dereverb/build_chain_fixture.py": "1e3054162147c5647c739ebabe9570896657ac4ed42261379c403a6d164b94ec",
+    "research/dereverb/chain.cpp": "e55304325c2aba6f497976e359966a67d26abee9c3232291c92a83a1b7bdccef",
+    "research/dereverb/chain_tests.cpp": "4d599dcf700e50b26d55fb7212b9ff56655554a13bbfe0a0d2eefec5d0d1935f",
+    "research/dereverb/render.cpp": "b73b2e67c7175eea24505a4de4dda5db4542363ec7b19ce52b470b82b123d8e4",
+    "research/dereverb/tests.cpp": "0d7fa578f6ee3c34a2d34d72d7086cd5a523c8b7faef4cd2f791f75aea5668e9"
+  },
+  "baseline_source_manifest": "base-source-sha256.json; LF-normalized source for Windows checkout compatibility",
+  "prototype_additional_transport_latency_samples": 0,
+  "proof": "entire broadband output is current input times scalar gain, and entire experimental DSP-chain output equals same-index unmodified-chain output times scalar gain during active attenuation",
+  "new_vst3_host_latency_test": "not applicable; no integrated VST3 version is released",
+  "native_tests": {
+    "windows": "passed",
+    "linux": "passed",
+    "asan_ubsan": "passed",
+    "isolated_assertions": 5030175,
+    "full_chain_assertions": 2758636,
+    "wrapper_partition_cases": 192,
+    "zero_neutrality_real_voice_cases": 8
+  },
+  "measurements": {
+    "known_reference_cases": 700,
+    "real_room_variants": 224,
+    "real_room_recordings": 8,
+    "dry_reference_voices": 4,
+    "additional_actual_room_voices": 4,
+    "physical_recorded_rooms": 1,
+    "interaction_cases": 160,
+    "speech_frame_detail_cases": 72,
+    "cpu_benchmark_cases": 150,
+    "listening_wavs": 262,
+    "synthetic_protection_wavs": 20,
+    "human_listening_test": false
+  },
+  "offline_timing_observations": {
+    "wall_deadline_overruns_total": 1029,
+    "note": "Offline host scheduling observations; no demonstrated live-host dropout freedom."
+  },
+  "learn_extension": false,
+  "new_plugin_parameter": false,
+  "gui_changed": false,
+  "plugin_ids_changed": false,
+  "official_release": false,
+  "manual_acceptance": {
+    "subjective_naturalness": "pending user",
+    "own_live_microphone": "pending user",
+    "studio_one": "pending user"
+  }
+}

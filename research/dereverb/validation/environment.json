@@ -1,0 +1,8 @@
+{
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "cmake": "cmake version 4.5.1",
+  "host_cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "machine_logical_cpus": 5,
+  "one_core_wall_ratio_note": "single-threaded offline workload; not a DAW CPU reading or dropout guarantee"
+}

@@ -1,0 +1,3 @@
+EXPORTED critical quiet speech 1320
+EXPORTED critical quiet speech 5639
+COMPLETE 252 PCM24 files

@@ -1,0 +1,29 @@
+UpdateCTestConfiguration  from :D:/a/Stromvoice-vst/Stromvoice-vst/build-research/DartConfiguration.tcl
+Parse Config file:D:/a/Stromvoice-vst/Stromvoice-vst/build-research/DartConfiguration.tcl
+Test project D:/a/Stromvoice-vst/Stromvoice-vst/build-research
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: DereverbPrototype
+
+1: Test command: D:\a\Stromvoice-vst\Stromvoice-vst\build-research\Release\DereverbTests.exe
+1: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build-research
+1: Test timeout computed to be: 1500
+1: PASS 5030175 isolated prototype checks; no plugin integration or listening claim
+1/2 Test #1: DereverbPrototype ................   Passed    0.57 sec
+test 2
+    Start 2: DereverbCompleteDSPChain
+
+2: Test command: D:\a\Stromvoice-vst\Stromvoice-vst\build-research\Release\DereverbChainTests.exe
+2: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build-research
+2: Test timeout computed to be: 1500
+2: PASS 2758636 complete DSP-chain checks; isolated fixture, not an integrated VST3
+2/2 Test #2: DereverbCompleteDSPChain .........   Passed    1.10 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   1.71 sec

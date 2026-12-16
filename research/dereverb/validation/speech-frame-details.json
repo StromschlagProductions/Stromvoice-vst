@@ -1,0 +1,2322 @@
+{
+  "cases": [
+    {
+      "speaker": "6930",
+      "condition": "dry",
+      "method": "sustain",
+      "amount": 50,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -0.9274210785341575,
+        -0.548180411862502,
+        -0.119869501468649,
+        0.0027237029433231047,
+        0.0027237448578538723
+      ],
+      "quiet_frame_quantiles_db": [
+        -0.9274210785341575,
+        -0.8126421968205879,
+        -0.5483743732624271,
+        0.0027237011736264633,
+        0.002723742300264588
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        3.68,
+        6.44,
+        6.48,
+        8.86,
+        8.82
+      ],
+      "match_gain_db": 0.0027237057938336307
+    },
+    {
+      "speaker": "6930",
+      "condition": "dry",
+      "method": "sustain",
+      "amount": 100,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -1.810194398632924,
+        -1.0856681340571908,
+        -0.23563882769131536,
+        0.004996008680035101,
+        0.0049960508354025554
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.810194398632924,
+        -1.5575742727680226,
+        -1.0863228335980664,
+        0.004996007151175146,
+        0.004996048277813271
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        3.68,
+        6.44,
+        6.48,
+        8.86,
+        8.84
+      ],
+      "match_gain_db": 0.004996011771382314
+    },
+    {
+      "speaker": "6930",
+      "condition": "dry",
+      "method": "protected",
+      "amount": 50,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -0.7379873314171101,
+        -0.39076987001354546,
+        0.0008592673209434614,
+        0.000859315747774283,
+        0.0008593557856186883
+      ],
+      "quiet_frame_quantiles_db": [
+        -0.7379873314171101,
+        -0.6891295870380104,
+        -0.39347994961569777,
+        0.0008593150297225505,
+        0.0008593532280294037
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        6.44,
+        6.48,
+        7.42,
+        7.44,
+        5.36
+      ],
+      "match_gain_db": 0.0008593167215984465
+    },
+    {
+      "speaker": "6930",
+      "condition": "dry",
+      "method": "protected",
+      "amount": 100,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -1.3925934440523853,
+        -0.7767694559759643,
+        0.0015633738430970417,
+        0.0015634222699278631,
+        0.0015634623077722687
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.3925934440523853,
+        -1.33020618213837,
+        -0.782187426636686,
+        0.001563421551876131,
+        0.001563459750182984
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        6.44,
+        6.48,
+        7.42,
+        7.44,
+        5.36
+      ],
+      "match_gain_db": 0.0015634232437520268
+    },
+    {
+      "speaker": "6930",
+      "condition": "dry",
+      "method": "multisustain",
+      "amount": 50,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -0.8343849986301385,
+        -0.5257829744252208,
+        -0.19837297264851486,
+        0.004886800811921985,
+        0.005074034750503735
+      ],
+      "quiet_frame_quantiles_db": [
+        -0.8343849986301385,
+        -0.6950498861538579,
+        -0.525818793432075,
+        0.00488678841338362,
+        0.004886838205685908
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        3.68,
+        6.44,
+        8.84,
+        8.88,
+        8.86
+      ],
+      "match_gain_db": 0.00488680822631693
+    },
+    {
+      "speaker": "6930",
+      "condition": "dry",
+      "method": "multisustain",
+      "amount": 100,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -1.617215075142821,
+        -1.00592021094683,
+        -0.3815414183339736,
+        0.008767706805860703,
+        0.009140817729754901
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.617215075142821,
+        -1.316030623423209,
+        -1.0060572592796184,
+        0.008767694501013985,
+        0.008767757352952318
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        3.68,
+        6.44,
+        8.88,
+        8.86,
+        8.84
+      ],
+      "match_gain_db": 0.008767714313947295
+    },
+    {
+      "speaker": "6930",
+      "condition": "office",
+      "method": "sustain",
+      "amount": 50,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -1.6144007377877352,
+        -0.4837166965723089,
+        -0.13649676981110564,
+        0.007200176562197066,
+        0.007200220281058517
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.6144007377877352,
+        -1.1729535160637437,
+        -0.4149254005571116,
+        0.0072001745923376236,
+        0.007200199012800962
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        3.68,
+        6.36,
+        7.38,
+        6.34,
+        7.32
+      ],
+      "match_gain_db": 0.007200179170755661
+    },
+    {
+      "speaker": "6930",
+      "condition": "office",
+      "method": "sustain",
+      "amount": 100,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -3.220603939080043,
+        -0.9457798130987982,
+        -0.2707146273121435,
+        0.013088183250715809,
+        0.01308822696957726
+      ],
+      "quiet_frame_quantiles_db": [
+        -3.220603939080043,
+        -2.322910980661804,
+        -0.7652343929309555,
+        0.013088181280856367,
+        0.013088205701319706
+      ],
+      "quiet_frames_below_minus3db": 1,
+      "worst_quiet_times_seconds": [
+        3.68,
+        6.36,
+        7.38,
+        6.34,
+        7.32
+      ],
+      "match_gain_db": 0.013088185859274404
+    },
+    {
+      "speaker": "6930",
+      "condition": "office",
+      "method": "protected",
+      "amount": 50,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -0.9776688830202138,
+        -0.4853425164109422,
+        -0.09992354461570706,
+        0.0047957146289083884,
+        0.004795757342206525
+      ],
+      "quiet_frame_quantiles_db": [
+        -0.9776688830202138,
+        -0.9116811639097051,
+        -0.3474911465367279,
+        0.004795714174342743,
+        0.0047957360739489694
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        3.68,
+        6.36,
+        7.38,
+        6.34,
+        7.32
+      ],
+      "match_gain_db": 0.004795716231903668
+    },
+    {
+      "speaker": "6930",
+      "condition": "office",
+      "method": "protected",
+      "amount": 100,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -1.846569708173294,
+        -0.9482137705351479,
+        -0.19473752675705838,
+        0.00879450443376918,
+        0.008794547147067316
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.846569708173294,
+        -1.7586365372463688,
+        -0.6567811186004255,
+        0.008794503979203535,
+        0.008794525878809762
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        3.68,
+        6.36,
+        7.38,
+        7.32,
+        6.44
+      ],
+      "match_gain_db": 0.00879450603676446
+    },
+    {
+      "speaker": "6930",
+      "condition": "office",
+      "method": "multisustain",
+      "amount": 50,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -1.3954974046021908,
+        -0.38147129421177267,
+        -0.17689706357155582,
+        0.011017380124821924,
+        0.01283756321741075
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.3954974046021908,
+        -0.9574076932564543,
+        -0.38196455914167793,
+        0.01044516626433966,
+        0.01159906244014593
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        3.68,
+        6.36,
+        6.34,
+        7.44,
+        7.38
+      ],
+      "match_gain_db": 0.011017389493606089
+    },
+    {
+      "speaker": "6930",
+      "condition": "office",
+      "method": "multisustain",
+      "amount": 100,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -2.70281028851712,
+        -0.6790239372651989,
+        -0.32784376087237527,
+        0.019899429620958725,
+        0.02349185209004909
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.70281028851712,
+        -1.8202925427723975,
+        -0.6797911055330469,
+        0.018756105370245784,
+        0.021051210522470755
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        3.68,
+        6.36,
+        6.34,
+        7.44,
+        7.38
+      ],
+      "match_gain_db": 0.01989943898974289
+    },
+    {
+      "speaker": "6930",
+      "condition": "hall",
+      "method": "sustain",
+      "amount": 50,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -0.6137802133922817,
+        -0.2992332671199962,
+        -0.03747168893819675,
+        0.005429041780290577,
+        0.005429074087728066
+      ],
+      "quiet_frame_quantiles_db": [
+        -0.6137802133922817,
+        -0.5224575675012894,
+        -0.13485151578282867,
+        0.005429033868045663,
+        0.0054290605161835745
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        7.38,
+        6.48,
+        6.44,
+        6.38,
+        7.42
+      ],
+      "match_gain_db": 0.005429042750581203
+    },
+    {
+      "speaker": "6930",
+      "condition": "hall",
+      "method": "sustain",
+      "amount": 100,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -1.2244967170494712,
+        -0.5932309062583868,
+        -0.0745348615340788,
+        0.010255456175060646,
+        0.010255488526793796
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.2244967170494712,
+        -1.042397566468508,
+        -0.2655559850420994,
+        0.010255448307111392,
+        0.010255474955249304
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        7.38,
+        6.48,
+        6.44,
+        6.38,
+        7.42
+      ],
+      "match_gain_db": 0.010255457189646933
+    },
+    {
+      "speaker": "6930",
+      "condition": "hall",
+      "method": "protected",
+      "amount": 50,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -0.6155199871181444,
+        -0.21866747996500396,
+        0.002597170572982282,
+        0.00368926821216683,
+        0.003689305917854467
+      ],
+      "quiet_frame_quantiles_db": [
+        -0.6155199871181444,
+        -0.524197341227152,
+        -0.13659128950869132,
+        0.003689262330266631,
+        0.0036892867903209267
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        7.38,
+        6.48,
+        6.44,
+        6.38,
+        7.42
+      ],
+      "match_gain_db": 0.0036892690247185556
+    },
+    {
+      "speaker": "6930",
+      "condition": "hall",
+      "method": "protected",
+      "amount": 100,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -1.2277584208881458,
+        -0.4323982787030719,
+        0.004811570512939126,
+        0.006993752538420573,
+        0.00699379024410821
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.2277584208881458,
+        -1.0456592703071825,
+        -0.268817688880774,
+        0.006993746656520373,
+        0.006993771116574669
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        7.38,
+        6.48,
+        6.44,
+        6.38,
+        7.42
+      ],
+      "match_gain_db": 0.006993753350972298
+    },
+    {
+      "speaker": "6930",
+      "condition": "hall",
+      "method": "multisustain",
+      "amount": 50,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -0.6922183701538712,
+        -0.39036335454603704,
+        -0.15918663289561497,
+        0.010355689241972055,
+        0.01050889897300589
+      ],
+      "quiet_frame_quantiles_db": [
+        -0.5153362272430839,
+        -0.5140358947026775,
+        -0.23194174413955254,
+        0.010355674909422876,
+        0.01050889897300589
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        7.38,
+        6.48,
+        7.42,
+        7.44,
+        6.38
+      ],
+      "match_gain_db": 0.010355695834711298
+    },
+    {
+      "speaker": "6930",
+      "condition": "hall",
+      "method": "multisustain",
+      "amount": 100,
+      "active_frames": 302,
+      "quiet_frames": 61,
+      "active_frame_quantiles_db": [
+        -1.3155218359627616,
+        -0.7456916864440163,
+        -0.31051884205205416,
+        0.019388487205709293,
+        0.019692675160464315
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.0099040941411581,
+        -1.0067019391377419,
+        -0.43466100236351374,
+        0.019388472873160114,
+        0.019692675160464315
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        7.38,
+        6.48,
+        7.42,
+        7.44,
+        6.38
+      ],
+      "match_gain_db": 0.019388493798448536
+    },
+    {
+      "speaker": "1320",
+      "condition": "dry",
+      "method": "sustain",
+      "amount": 50,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -2.5040313485260373,
+        -1.037766198593828,
+        -0.14205455871274725,
+        0.006971729099783994,
+        0.006971773549672911
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.5040313485260373,
+        -1.7874753068831337,
+        -1.0379671296716007,
+        0.006971726477622113,
+        0.006971757707211539
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        11.68,
+        11.66,
+        4.88,
+        1.56,
+        17.34
+      ],
+      "match_gain_db": 0.006971730867938675
+    },
+    {
+      "speaker": "1320",
+      "condition": "dry",
+      "method": "sustain",
+      "amount": 100,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -4.942917577760929,
+        -1.9851999889610268,
+        -0.28145253428090833,
+        0.012204025985986187,
+        0.012204070435875103
+      ],
+      "quiet_frame_quantiles_db": [
+        -4.942917577760929,
+        -3.4582261298589922,
+        -1.9861476943029162,
+        0.012204023363824305,
+        0.01220405459341373
+      ],
+      "quiet_frames_below_minus3db": 3,
+      "worst_quiet_times_seconds": [
+        11.68,
+        4.88,
+        11.66,
+        1.56,
+        17.34
+      ],
+      "match_gain_db": 0.012204027754140867
+    },
+    {
+      "speaker": "1320",
+      "condition": "dry",
+      "method": "protected",
+      "amount": 50,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -0.9615058369677183,
+        -0.0006525704701211539,
+        0.0005859172575659891,
+        0.0005859392463383736,
+        0.0005859819828449631
+      ],
+      "quiet_frame_quantiles_db": [
+        -0.16301247554035836,
+        -0.12095460043357241,
+        0.0005859098964698675,
+        0.000585937536167257,
+        0.0005859711359064902
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        2.54,
+        11.16,
+        18.44,
+        14.76,
+        11.14
+      ],
+      "match_gain_db": 0.0005859393011107272
+    },
+    {
+      "speaker": "1320",
+      "condition": "dry",
+      "method": "protected",
+      "amount": 100,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -1.6666345151745419,
+        -0.0012271182767491337,
+        0.0009984622372156983,
+        0.000998484225988083,
+        0.0009985269624946725
+      ],
+      "quiet_frame_quantiles_db": [
+        -0.3212062201782043,
+        -0.22856704987538318,
+        0.0009984548761195768,
+        0.0009984825158169662,
+        0.0009985161155561997
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        2.54,
+        11.16,
+        18.44,
+        14.76,
+        11.14
+      ],
+      "match_gain_db": 0.0009984842807604366
+    },
+    {
+      "speaker": "1320",
+      "condition": "dry",
+      "method": "multisustain",
+      "amount": 50,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -1.2801663882625829,
+        -0.6556046168717505,
+        -0.19426337926234158,
+        0.009789379363075846,
+        0.012665216285052936
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.2801663882625829,
+        -1.1684060407807881,
+        -0.5263594210103201,
+        0.009789374344528867,
+        0.012665216285052936
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        6.58,
+        11.68,
+        17.34,
+        1.6400000000000001,
+        8.34
+      ],
+      "match_gain_db": 0.009789381883269499
+    },
+    {
+      "speaker": "1320",
+      "condition": "dry",
+      "method": "multisustain",
+      "amount": 100,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -2.363008916519824,
+        -1.1529599891509603,
+        -0.34005413653425826,
+        0.016528545254895038,
+        0.022766969259204625
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.363008916519824,
+        -2.0009384534017407,
+        -0.9631273714027893,
+        0.016528540290992155,
+        0.022766969259204625
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        6.58,
+        17.34,
+        11.68,
+        1.6400000000000001,
+        8.34
+      ],
+      "match_gain_db": 0.016528547829732787
+    },
+    {
+      "speaker": "1320",
+      "condition": "office",
+      "method": "sustain",
+      "amount": 50,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -2.4278671940066285,
+        -1.2052629517368505,
+        -0.13521597723832526,
+        0.005668882466149543,
+        0.0056689174636365995
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.4278671940066285,
+        -1.9968346711824199,
+        -0.7554086002091756,
+        0.005668879921179423,
+        0.005668905568386394
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        6.58,
+        4.9,
+        8.34,
+        6.5600000000000005,
+        4.88
+      ],
+      "match_gain_db": 0.00566888574634028
+    },
+    {
+      "speaker": "1320",
+      "condition": "office",
+      "method": "sustain",
+      "amount": 100,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -4.825377622611534,
+        -2.298529583278853,
+        -0.2671692814035111,
+        0.01024347219387916,
+        0.010243507191366215
+      ],
+      "quiet_frame_quantiles_db": [
+        -4.825377622611534,
+        -3.967938484129782,
+        -1.4499240132800557,
+        0.01024346964890904,
+        0.010243494297187515
+      ],
+      "quiet_frames_below_minus3db": 6,
+      "worst_quiet_times_seconds": [
+        6.58,
+        4.9,
+        8.34,
+        6.5600000000000005,
+        4.88
+      ],
+      "match_gain_db": 0.010243475474069896
+    },
+    {
+      "speaker": "1320",
+      "condition": "office",
+      "method": "protected",
+      "amount": 50,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -2.221932951811148,
+        -0.42378814892864564,
+        -0.009535445068511918,
+        0.0026110326012777343,
+        0.0026110661274580693
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.221932951811148,
+        -1.5843064544691043,
+        -0.264829884535537,
+        0.0026110308032595187,
+        0.0026110561637181615
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        4.9,
+        4.88,
+        4.92,
+        18.44,
+        13.52
+      ],
+      "match_gain_db": 0.00261103441016175
+    },
+    {
+      "speaker": "1320",
+      "condition": "office",
+      "method": "protected",
+      "amount": 100,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -4.413708747202307,
+        -0.8171253040838719,
+        -0.019205008629644388,
+        0.00471471836588369,
+        0.004714751892064026
+      ],
+      "quiet_frame_quantiles_db": [
+        -4.413708747202307,
+        -3.1000867739057347,
+        -0.5122558259749527,
+        0.004714716567865475,
+        0.004714741928324117
+      ],
+      "quiet_frames_below_minus3db": 3,
+      "worst_quiet_times_seconds": [
+        4.9,
+        4.88,
+        4.92,
+        18.44,
+        13.52
+      ],
+      "match_gain_db": 0.004714720174767706
+    },
+    {
+      "speaker": "1320",
+      "condition": "office",
+      "method": "multisustain",
+      "amount": 50,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -2.3294265497382387,
+        -0.9237473392373341,
+        -0.18163484825920712,
+        0.006060601785352512,
+        0.0060841893709532805
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.3294265497382387,
+        -1.757489550730856,
+        -0.6904384389287141,
+        0.006060597750642305,
+        0.006060639257504919
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        6.58,
+        4.9,
+        6.5600000000000005,
+        4.92,
+        4.88
+      ],
+      "match_gain_db": 0.006060608239556231
+    },
+    {
+      "speaker": "1320",
+      "condition": "office",
+      "method": "multisustain",
+      "amount": 100,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -4.5324727914693,
+        -1.7034054292569323,
+        -0.3461689060505217,
+        0.010900920457560867,
+        0.010948030882283553
+      ],
+      "quiet_frame_quantiles_db": [
+        -4.5324727914693,
+        -3.4088015727255008,
+        -1.2657174382453096,
+        0.010900916178050106,
+        0.01090097809848704
+      ],
+      "quiet_frames_below_minus3db": 3,
+      "worst_quiet_times_seconds": [
+        6.58,
+        4.9,
+        6.5600000000000005,
+        4.92,
+        4.88
+      ],
+      "match_gain_db": 0.010900926911764586
+    },
+    {
+      "speaker": "1320",
+      "condition": "hall",
+      "method": "sustain",
+      "amount": 50,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -0.9461824034299586,
+        -0.30194788391002725,
+        -0.005808684674417676,
+        0.004180863871870743,
+        0.004180903237001764
+      ],
+      "quiet_frame_quantiles_db": [
+        -0.8727038818046379,
+        -0.3913752965574776,
+        -0.04821114929968465,
+        0.004180864085099457,
+        0.004180903237001764
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        18.44,
+        16.080000000000002,
+        2.54,
+        6.58,
+        4.86
+      ],
+      "match_gain_db": 0.004180865296465441
+    },
+    {
+      "speaker": "1320",
+      "condition": "hall",
+      "method": "sustain",
+      "amount": 100,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -1.8570659584515565,
+        -0.592869410150658,
+        -0.012184728028359525,
+        0.00769544665529752,
+        0.007695486097807624
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.7362714667975172,
+        -0.7685141516723489,
+        -0.09458978664712642,
+        0.007695446945905317,
+        0.007695486097807624
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        18.44,
+        16.080000000000002,
+        2.54,
+        6.58,
+        4.86
+      ],
+      "match_gain_db": 0.007695448157271301
+    },
+    {
+      "speaker": "1320",
+      "condition": "hall",
+      "method": "protected",
+      "amount": 50,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -0.8742838460144872,
+        -0.17961376669781048,
+        0.0023880725788442596,
+        0.002600899998011943,
+        0.0026009390271524704
+      ],
+      "quiet_frame_quantiles_db": [
+        -0.8742838460144872,
+        -0.332741212537715,
+        -0.002138088643869585,
+        0.0026009017253799107,
+        0.0026009390271524704
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        18.44,
+        2.54,
+        16.080000000000002,
+        1.56,
+        17.34
+      ],
+      "match_gain_db": 0.0026009010866161475
+    },
+    {
+      "speaker": "1320",
+      "condition": "hall",
+      "method": "protected",
+      "amount": 100,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -1.7392086172923829,
+        -0.3310069784311798,
+        0.004334429955214518,
+        0.004758296573801448,
+        0.004758335602941976
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.7392086172923829,
+        -0.6494531380182624,
+        -0.004670435716036655,
+        0.004758298301169417,
+        0.004758335602941976
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        18.44,
+        2.54,
+        16.080000000000002,
+        1.56,
+        17.34
+      ],
+      "match_gain_db": 0.004758297662405653
+    },
+    {
+      "speaker": "1320",
+      "condition": "hall",
+      "method": "multisustain",
+      "amount": 50,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -0.9584019825794612,
+        -0.27706799647962677,
+        -0.04411558303563136,
+        0.005218127343856485,
+        0.00641528650605052
+      ],
+      "quiet_frame_quantiles_db": [
+        -0.9299568433858856,
+        -0.47163689607102793,
+        -0.06047822180281072,
+        0.00521812177914866,
+        0.005218302933908271
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        18.44,
+        16.080000000000002,
+        2.54,
+        1.56,
+        4.86
+      ],
+      "match_gain_db": 0.005218131204244969
+    },
+    {
+      "speaker": "1320",
+      "condition": "hall",
+      "method": "multisustain",
+      "amount": 100,
+      "active_frames": 777,
+      "quiet_frames": 156,
+      "active_frame_quantiles_db": [
+        -1.8498189878010292,
+        -0.5333171108166637,
+        -0.08581905451495028,
+        0.00957799678268992,
+        0.011932636707751415
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.8498189878010292,
+        -0.9204974894950264,
+        -0.11754131894194988,
+        0.009577991459484408,
+        0.009578344704657337
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        18.44,
+        16.080000000000002,
+        2.54,
+        1.56,
+        4.86
+      ],
+      "match_gain_db": 0.009578000884580717
+    },
+    {
+      "speaker": "260",
+      "condition": "dry",
+      "method": "sustain",
+      "amount": 50,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -2.982762011364499,
+        -2.851141001408867,
+        -1.5892280967208086,
+        0.016400024692822313,
+        0.016400064364528247
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.982762011364499,
+        -2.9734016115214823,
+        -2.851249303705207,
+        0.010486141857518477,
+        0.016400064148051195
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        9.46,
+        1.82,
+        12.64,
+        12.66,
+        7.2
+      ],
+      "match_gain_db": 0.016400028745689355
+    },
+    {
+      "speaker": "260",
+      "condition": "dry",
+      "method": "sustain",
+      "amount": 100,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -5.970403127291175,
+        -5.658975160238593,
+        -3.1387440491162373,
+        0.027627922223004208,
+        0.027627961925783664
+      ],
+      "quiet_frame_quantiles_db": [
+        -5.970403127291175,
+        -5.950703427289925,
+        -5.659142674208106,
+        0.016079852205989415,
+        0.027627961709306613
+      ],
+      "quiet_frames_below_minus3db": 27,
+      "worst_quiet_times_seconds": [
+        9.46,
+        1.82,
+        12.64,
+        12.66,
+        7.2
+      ],
+      "match_gain_db": 0.027627926306944772
+    },
+    {
+      "speaker": "260",
+      "condition": "dry",
+      "method": "protected",
+      "amount": 50,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -2.9080422477476096,
+        -1.3444905544684602,
+        -0.06622725499881603,
+        0.002188564598556991,
+        0.0021886017530222813
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.9080422477476096,
+        -2.2950789919833516,
+        -1.3453380425120534,
+        0.0021885610852029605,
+        0.002188601536545232
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        7.2,
+        10.120000000000001,
+        10.14,
+        6.88,
+        8.4
+      ],
+      "match_gain_db": 0.0021885661341833895
+    },
+    {
+      "speaker": "260",
+      "condition": "dry",
+      "method": "protected",
+      "amount": 100,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -5.791323360682976,
+        -2.5036739317090357,
+        -0.12726256263564614,
+        0.00372217579725243,
+        0.0037222129517177206
+      ],
+      "quiet_frame_quantiles_db": [
+        -5.791323360682976,
+        -4.527313972026293,
+        -2.5039479161553735,
+        0.0037221722838983997,
+        0.003722212735240671
+      ],
+      "quiet_frames_below_minus3db": 5,
+      "worst_quiet_times_seconds": [
+        7.2,
+        10.120000000000001,
+        10.14,
+        6.88,
+        8.4
+      ],
+      "match_gain_db": 0.003722177332878829
+    },
+    {
+      "speaker": "260",
+      "condition": "dry",
+      "method": "multisustain",
+      "amount": 50,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -2.8706018496429695,
+        -2.071202706687424,
+        -0.9568977474296834,
+        0.013290951364267868,
+        0.013388044736014508
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.8706018496429695,
+        -2.5439264707953257,
+        -2.071321910468774,
+        -0.1139519835662906,
+        0.013308764916743888
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        7.2,
+        12.620000000000001,
+        10.120000000000001,
+        9.46,
+        12.6
+      ],
+      "match_gain_db": 0.013290957670580639
+    },
+    {
+      "speaker": "260",
+      "condition": "dry",
+      "method": "multisustain",
+      "amount": 100,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -5.716263461209052,
+        -4.090421326829524,
+        -1.7442080861504954,
+        0.022373694005991353,
+        0.022557396492722405
+      ],
+      "quiet_frame_quantiles_db": [
+        -5.716263461209052,
+        -5.016187194654351,
+        -4.090877618740482,
+        -0.22104329232942838,
+        0.022406579683843946
+      ],
+      "quiet_frames_below_minus3db": 9,
+      "worst_quiet_times_seconds": [
+        7.2,
+        12.620000000000001,
+        10.120000000000001,
+        9.46,
+        12.6
+      ],
+      "match_gain_db": 0.022373700312304123
+    },
+    {
+      "speaker": "260",
+      "condition": "office",
+      "method": "sustain",
+      "amount": 50,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -2.9927837511310584,
+        -2.6418525974287026,
+        -0.5069299426181769,
+        0.007125375505782042,
+        0.007125418697251141
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.9927837511310584,
+        -2.9922720612319855,
+        -2.642280819179126,
+        0.007125368301312258,
+        0.007125405163559417
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        1.92,
+        1.9000000000000001,
+        1.8800000000000001,
+        1.86,
+        1.84
+      ],
+      "match_gain_db": 0.007125380394041869
+    },
+    {
+      "speaker": "260",
+      "condition": "office",
+      "method": "sustain",
+      "amount": 100,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -5.987163866764047,
+        -5.2665571141007295,
+        -0.9575741156942184,
+        0.012643903193334718,
+        0.012643946384803819
+      ],
+      "quiet_frame_quantiles_db": [
+        -5.987163866764047,
+        -5.98608156499824,
+        -5.26719806332042,
+        0.012643895988864935,
+        0.012643932851112094
+      ],
+      "quiet_frames_below_minus3db": 7,
+      "worst_quiet_times_seconds": [
+        1.92,
+        1.9000000000000001,
+        1.8800000000000001,
+        1.86,
+        1.84
+      ],
+      "match_gain_db": 0.012643908081594546
+    },
+    {
+      "speaker": "260",
+      "condition": "office",
+      "method": "protected",
+      "amount": 50,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -2.992246536015237,
+        -2.3197343187881,
+        -0.26000622370655324,
+        0.005340454352497963,
+        0.0053404948649011805
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.992246536015237,
+        -2.9765004954079752,
+        -2.163360670318094,
+        0.005340448525701362,
+        0.005340481331209457
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        1.8800000000000001,
+        1.86,
+        1.84,
+        1.82,
+        1.9000000000000001
+      ],
+      "match_gain_db": 0.005340456561691909
+    },
+    {
+      "speaker": "260",
+      "condition": "office",
+      "method": "protected",
+      "amount": 100,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -5.9854569236973045,
+        -4.437002965058182,
+        -0.5158718752324343,
+        0.009439626633165991,
+        0.00943966714556921
+      ],
+      "quiet_frame_quantiles_db": [
+        -5.9854569236973045,
+        -5.952216630778575,
+        -4.165786901355063,
+        0.00943962080636939,
+        0.009439653611877485
+      ],
+      "quiet_frames_below_minus3db": 6,
+      "worst_quiet_times_seconds": [
+        1.8800000000000001,
+        1.86,
+        1.84,
+        1.82,
+        6.88
+      ],
+      "match_gain_db": 0.009439628842359937
+    },
+    {
+      "speaker": "260",
+      "condition": "office",
+      "method": "multisustain",
+      "amount": 50,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -2.6094639765461123,
+        -2.2556578920082795,
+        -0.49743409359464325,
+        0.008069603381333945,
+        0.008070230550338845
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.6094639765461123,
+        -2.4624268821026494,
+        -1.984882499818758,
+        0.006314243373781478,
+        0.008069635896180483
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        1.82,
+        1.8800000000000001,
+        1.84,
+        1.86,
+        1.9000000000000001
+      ],
+      "match_gain_db": 0.008069611126662934
+    },
+    {
+      "speaker": "260",
+      "condition": "office",
+      "method": "multisustain",
+      "amount": 100,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -5.184084052738892,
+        -4.275252173598146,
+        -0.9806844176649778,
+        0.014385799989219688,
+        0.014387043979551905
+      ],
+      "quiet_frame_quantiles_db": [
+        -5.184084052738892,
+        -4.706188869176856,
+        -3.666318631372237,
+        0.010882545600718158,
+        0.014385832736070636
+      ],
+      "quiet_frames_below_minus3db": 6,
+      "worst_quiet_times_seconds": [
+        1.82,
+        1.8800000000000001,
+        1.84,
+        1.86,
+        1.9000000000000001
+      ],
+      "match_gain_db": 0.014385807966553088
+    },
+    {
+      "speaker": "260",
+      "condition": "hall",
+      "method": "sustain",
+      "amount": 50,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -1.0983366381723025,
+        -0.730238922816764,
+        -0.21447049527722753,
+        0.008407867382746865,
+        0.008407906341069133
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.0983366381723025,
+        -1.0105226940310343,
+        -0.6906938087931945,
+        0.008407860113360487,
+        0.008407891035813348
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        1.8800000000000001,
+        1.92,
+        1.82,
+        1.9000000000000001,
+        9.46
+      ],
+      "match_gain_db": 0.008407870743759815
+    },
+    {
+      "speaker": "260",
+      "condition": "hall",
+      "method": "sustain",
+      "amount": 100,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -2.1873019055621135,
+        -1.4433201286123456,
+        -0.421023700319879,
+        0.015403892900337574,
+        0.015403931858659842
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.1873019055621135,
+        -1.996962521338761,
+        -1.3727099441037103,
+        0.015403885630951197,
+        0.015403916553404057
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        1.8800000000000001,
+        1.92,
+        1.82,
+        1.9000000000000001,
+        9.46
+      ],
+      "match_gain_db": 0.015403896261350525
+    },
+    {
+      "speaker": "260",
+      "condition": "hall",
+      "method": "protected",
+      "amount": 50,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -1.1003908350518687,
+        -0.7322931196963302,
+        -0.1460452744986743,
+        0.0063536711786136985,
+        0.006353709461502927
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.1003908350518687,
+        -1.0125742142736822,
+        -0.6927480055196975,
+        0.006353666800222971,
+        0.006353694156247143
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        1.8800000000000001,
+        1.92,
+        1.82,
+        1.9000000000000001,
+        9.46
+      ],
+      "match_gain_db": 0.00635367386419361
+    },
+    {
+      "speaker": "260",
+      "condition": "hall",
+      "method": "protected",
+      "amount": 100,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -2.191068580222692,
+        -1.4470868029592447,
+        -0.28725816148125727,
+        0.01163721891519194,
+        0.01163725719808117
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.191068580222692,
+        -2.000722517350067,
+        -1.3764766156304424,
+        0.011637214536801213,
+        0.011637241892825384
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        1.8800000000000001,
+        1.92,
+        1.82,
+        1.9000000000000001,
+        9.46
+      ],
+      "match_gain_db": 0.011637221600771852
+    },
+    {
+      "speaker": "260",
+      "condition": "hall",
+      "method": "multisustain",
+      "amount": 50,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -1.1145014925919665,
+        -0.7745187779500099,
+        -0.2620010865018293,
+        0.009664877491630308,
+        0.009678500197690922
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.1145014925919665,
+        -0.9791327052667895,
+        -0.6788347228860795,
+        0.009664053370860496,
+        0.009666434861979326
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        1.8800000000000001,
+        1.92,
+        1.9000000000000001,
+        1.82,
+        1.86
+      ],
+      "match_gain_db": 0.009664883256883527
+    },
+    {
+      "speaker": "260",
+      "condition": "hall",
+      "method": "multisustain",
+      "amount": 100,
+      "active_frames": 542,
+      "quiet_frames": 109,
+      "active_frame_quantiles_db": [
+        -2.200654715210921,
+        -1.4962847496039893,
+        -0.5007895847098605,
+        0.017672143152042297,
+        0.017699271703414732
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.200654715210921,
+        -1.9261563217652549,
+        -1.332822223092238,
+        0.01767050642171832,
+        0.01767527172721103
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        1.8800000000000001,
+        1.92,
+        1.9000000000000001,
+        1.82,
+        1.86
+      ],
+      "match_gain_db": 0.017672148917295516
+    },
+    {
+      "speaker": "5639",
+      "condition": "dry",
+      "method": "sustain",
+      "amount": 50,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -2.8654401294660596,
+        -2.328622993092753,
+        -0.816484816851891,
+        0.013695177733971577,
+        0.01369523484673363
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.8654401294660596,
+        -2.783115476885533,
+        -2.3290192140176966,
+        0.013695171090006772,
+        0.013695210523375849
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        14.72,
+        11.22,
+        5.76,
+        5.74,
+        1.16
+      ],
+      "match_gain_db": 0.013695180869881085
+    },
+    {
+      "speaker": "5639",
+      "condition": "dry",
+      "method": "sustain",
+      "amount": 100,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -5.727191628810906,
+        -4.558412824444128,
+        -1.4361412239540552,
+        0.022634323638324873,
+        0.022634380751086928
+      ],
+      "quiet_frame_quantiles_db": [
+        -5.727191628810906,
+        -5.546797068075985,
+        -4.559182626662147,
+        0.022634316994360068,
+        0.022634356427729145
+      ],
+      "quiet_frames_below_minus3db": 17,
+      "worst_quiet_times_seconds": [
+        14.72,
+        11.22,
+        5.76,
+        5.74,
+        3.52
+      ],
+      "match_gain_db": 0.02263432677423438
+    },
+    {
+      "speaker": "5639",
+      "condition": "dry",
+      "method": "protected",
+      "amount": 50,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -0.4452790744049486,
+        -0.029054232864626158,
+        0.000602497956427993,
+        0.0006025252516000504,
+        0.0006025798206412712
+      ],
+      "quiet_frame_quantiles_db": [
+        -0.3400187924716096,
+        -0.23602067498297402,
+        0.0006024815211368619,
+        0.0006025255480813246,
+        0.0006025554972834896
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        3.0,
+        7.62,
+        14.280000000000001,
+        5.46,
+        17.12
+      ],
+      "match_gain_db": 0.000602525843788726
+    },
+    {
+      "speaker": "5639",
+      "condition": "dry",
+      "method": "protected",
+      "amount": 100,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -0.8246081866654916,
+        -0.05720361763607156,
+        0.0010542446344238498,
+        0.001054271929595907,
+        0.001054326498637128
+      ],
+      "quiet_frame_quantiles_db": [
+        -0.6057755481802808,
+        -0.4384681243019256,
+        0.0010542281991327187,
+        0.0010542722260771815,
+        0.0010543021752793464
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        7.62,
+        3.0,
+        14.280000000000001,
+        5.46,
+        17.12
+      ],
+      "match_gain_db": 0.0010542725217845828
+    },
+    {
+      "speaker": "5639",
+      "condition": "dry",
+      "method": "multisustain",
+      "amount": 50,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -2.0360294802987817,
+        -1.2484885109907837,
+        -0.45672862802775066,
+        0.011141343903194666,
+        0.011196439196344643
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.0360294802987817,
+        -1.8696696948565923,
+        -1.2342331042675254,
+        0.011141332463630315,
+        0.0111413782893015
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        14.72,
+        11.24,
+        4.28,
+        3.54,
+        3.8200000000000003
+      ],
+      "match_gain_db": 0.011141348635806736
+    },
+    {
+      "speaker": "5639",
+      "condition": "dry",
+      "method": "multisustain",
+      "amount": 100,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -3.8114387089853685,
+        -2.2849216970724906,
+        -0.7743220730236264,
+        0.018453579468959747,
+        0.018562568794842495
+      ],
+      "quiet_frame_quantiles_db": [
+        -3.8114387089853685,
+        -3.4966965391660034,
+        -2.222739181688578,
+        0.018453568114953422,
+        0.018453613940624607
+      ],
+      "quiet_frames_below_minus3db": 5,
+      "worst_quiet_times_seconds": [
+        14.72,
+        11.24,
+        4.28,
+        3.54,
+        3.8200000000000003
+      ],
+      "match_gain_db": 0.018453584287129843
+    },
+    {
+      "speaker": "5639",
+      "condition": "office",
+      "method": "sustain",
+      "amount": 50,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -2.939521608531992,
+        -1.1101223575918047,
+        -0.1148538450426005,
+        0.004628718991154627,
+        0.0046287635515284776
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.939521608531992,
+        -2.5977657488198918,
+        -0.8109639634730693,
+        0.004628715480900426,
+        0.0046287635515284776
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        17.62,
+        17.6,
+        17.580000000000002,
+        4.28,
+        17.56
+      ],
+      "match_gain_db": 0.004628721633643806
+    },
+    {
+      "speaker": "5639",
+      "condition": "office",
+      "method": "sustain",
+      "amount": 100,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -5.8779731061185,
+        -2.1648231637429336,
+        -0.22259176665069913,
+        0.008328127580055236,
+        0.008328172140429087
+      ],
+      "quiet_frame_quantiles_db": [
+        -5.8779731061185,
+        -5.175050289418404,
+        -1.595573489266399,
+        0.008328124069801036,
+        0.008328172140429087
+      ],
+      "quiet_frames_below_minus3db": 6,
+      "worst_quiet_times_seconds": [
+        17.62,
+        17.6,
+        17.580000000000002,
+        4.28,
+        17.56
+      ],
+      "match_gain_db": 0.008328130222544416
+    },
+    {
+      "speaker": "5639",
+      "condition": "office",
+      "method": "protected",
+      "amount": 50,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -2.2711842518772696,
+        -0.4089560320446671,
+        -0.011476732468719785,
+        0.003242522045176721,
+        0.003242565704150776
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.2711842518772696,
+        -1.3434209940522048,
+        -0.08191522021502073,
+        0.003242521531596404,
+        0.003242565704150776
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        4.28,
+        17.54,
+        6.1000000000000005,
+        5.46,
+        17.56
+      ],
+      "match_gain_db": 0.003242523786266105
+    },
+    {
+      "speaker": "5639",
+      "condition": "office",
+      "method": "protected",
+      "amount": 100,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -4.502186973027552,
+        -0.7959008043247543,
+        -0.023265933360437665,
+        0.005843560032687045,
+        0.0058436036916611
+      ],
+      "quiet_frame_quantiles_db": [
+        -4.502186973027552,
+        -2.603399987497083,
+        -0.15818224974186254,
+        0.005843559519106728,
+        0.0058436036916611
+      ],
+      "quiet_frames_below_minus3db": 2,
+      "worst_quiet_times_seconds": [
+        4.28,
+        17.54,
+        6.1000000000000005,
+        5.46,
+        17.56
+      ],
+      "match_gain_db": 0.005843561773776429
+    },
+    {
+      "speaker": "5639",
+      "condition": "office",
+      "method": "multisustain",
+      "amount": 50,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -2.014140174207261,
+        -1.1620229029078222,
+        -0.15532063369527385,
+        0.005309263376823917,
+        0.005309921227498005
+      ],
+      "quiet_frame_quantiles_db": [
+        -2.014140174207261,
+        -1.735689840042113,
+        -0.8305726480808169,
+        0.005309259905575797,
+        0.005309921227498005
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        17.6,
+        17.62,
+        4.28,
+        17.580000000000002,
+        17.54
+      ],
+      "match_gain_db": 0.005309268508838727
+    },
+    {
+      "speaker": "5639",
+      "condition": "office",
+      "method": "multisustain",
+      "amount": 100,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -3.6999682601562918,
+        -2.247139084949089,
+        -0.29892839004393423,
+        0.009589225639028502,
+        0.009590516381004601
+      ],
+      "quiet_frame_quantiles_db": [
+        -3.6999682601562918,
+        -3.148470502725489,
+        -1.625478841811501,
+        0.009589222229247579,
+        0.009590516381004601
+      ],
+      "quiet_frames_below_minus3db": 3,
+      "worst_quiet_times_seconds": [
+        17.6,
+        17.62,
+        4.28,
+        17.580000000000002,
+        17.54
+      ],
+      "match_gain_db": 0.009589230832510509
+    },
+    {
+      "speaker": "5639",
+      "condition": "hall",
+      "method": "sustain",
+      "amount": 50,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -0.9210382161177578,
+        -0.6064534121625831,
+        -0.1311560367642901,
+        -0.018548551400298628,
+        -0.01854850777560399
+      ],
+      "quiet_frame_quantiles_db": [
+        -0.9210382161177578,
+        -0.7488237821471603,
+        -0.35707036977999024,
+        -0.01854855171692711,
+        -0.018548524329177796
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        5.46,
+        15.42,
+        17.62,
+        11.24,
+        15.38
+      ],
+      "match_gain_db": -0.018548548527306252
+    },
+    {
+      "speaker": "5639",
+      "condition": "hall",
+      "method": "sustain",
+      "amount": 100,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -1.6377003010276245,
+        -1.1074255327174938,
+        -0.23199542119449648,
+        -0.015356740246270071,
+        -0.015356696621575435
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.6377003010276245,
+        -1.4672317021931345,
+        -0.6568283501305925,
+        -0.015356740562898555,
+        -0.015356713175149242
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        5.46,
+        15.42,
+        17.62,
+        11.24,
+        15.38
+      ],
+      "match_gain_db": -0.015356737373277696
+    },
+    {
+      "speaker": "5639",
+      "condition": "hall",
+      "method": "protected",
+      "amount": 50,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -0.9219421612943145,
+        -0.3301194011757094,
+        -0.06399664159635406,
+        -0.01945249573631084,
+        -0.019452452952160665
+      ],
+      "quiet_frame_quantiles_db": [
+        -0.9219421612943145,
+        -0.6819594816929749,
+        -0.21646306658081124,
+        -0.019452495197800485,
+        -0.01945246950573447
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        5.46,
+        17.62,
+        15.38,
+        15.4,
+        17.56
+      ],
+      "match_gain_db": -0.019452493703862928
+    },
+    {
+      "speaker": "5639",
+      "condition": "hall",
+      "method": "protected",
+      "amount": 100,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -1.6394144236252044,
+        -0.6247693931780124,
+        -0.10468009241320071,
+        -0.017070862003305466,
+        -0.017070819219155292
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.6394144236252044,
+        -1.328434145006279,
+        -0.4057218959407848,
+        -0.017070861464795112,
+        -0.0170708357727291
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        5.46,
+        17.62,
+        15.38,
+        15.4,
+        17.56
+      ],
+      "match_gain_db": -0.017070859970857555
+    },
+    {
+      "speaker": "5639",
+      "condition": "hall",
+      "method": "multisustain",
+      "amount": 50,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -1.07842801019351,
+        -0.5503631836177562,
+        -0.15462245738273253,
+        -0.018045115445049525,
+        -0.01789611289717532
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.07842801019351,
+        -0.7231870698414543,
+        -0.35115760240314037,
+        -0.018045116222803498,
+        -0.018045086464142757
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        5.46,
+        15.42,
+        17.62,
+        11.24,
+        11.22
+      ],
+      "match_gain_db": -0.018045110662271213
+    },
+    {
+      "speaker": "5639",
+      "condition": "hall",
+      "method": "multisustain",
+      "amount": 100,
+      "active_frames": 697,
+      "quiet_frames": 140,
+      "active_frame_quantiles_db": [
+        -1.940711193095458,
+        -1.0422791069455082,
+        -0.27382658920242553,
+        -0.014469163601754128,
+        -0.014180888037129125
+      ],
+      "quiet_frame_quantiles_db": [
+        -1.940711193095458,
+        -1.3894167788521952,
+        -0.6466438003642657,
+        -0.014469164379508098,
+        -0.01446913462084736
+      ],
+      "quiet_frames_below_minus3db": 0,
+      "worst_quiet_times_seconds": [
+        5.46,
+        15.42,
+        17.62,
+        11.24,
+        11.22
+      ],
+      "match_gain_db": -0.014469158818975814
+    }
+  ],
+  "real_voice_level_invariance": [
+    {
+      "speaker": "6930",
+      "input_db": -12,
+      "normalized_peak_error": 5.4154525419569666e-08,
+      "error_rms_relative_db": -148.81370066025107,
+      "note": "float32 input quantization can move a control threshold crossing; not a claim of bit identity across input levels"
+    },
+    {
+      "speaker": "6930",
+      "input_db": -24,
+      "normalized_peak_error": 5.391541590960003e-08,
+      "error_rms_relative_db": -148.86752800713754,
+      "note": "float32 input quantization can move a control threshold crossing; not a claim of bit identity across input levels"
+    },
+    {
+      "speaker": "6930",
+      "input_db": -48,
+      "normalized_peak_error": 5.3121806398159777e-08,
+      "error_rms_relative_db": -148.87917966900605,
+      "note": "float32 input quantization can move a control threshold crossing; not a claim of bit identity across input levels"
+    },
+    {
+      "speaker": "1320",
+      "input_db": -12,
+      "normalized_peak_error": 1.1628855434153706e-07,
+      "error_rms_relative_db": -148.85032549572995,
+      "note": "float32 input quantization can move a control threshold crossing; not a claim of bit identity across input levels"
+    },
+    {
+      "speaker": "1320",
+      "input_db": -24,
+      "normalized_peak_error": 1.1643980757369832e-07,
+      "error_rms_relative_db": -148.89274809117427,
+      "note": "float32 input quantization can move a control threshold crossing; not a claim of bit identity across input levels"
+    },
+    {
+      "speaker": "1320",
+      "input_db": -48,
+      "normalized_peak_error": 1.1668009314291794e-07,
+      "error_rms_relative_db": -148.88384594885076,
+      "note": "float32 input quantization can move a control threshold crossing; not a claim of bit identity across input levels"
+    },
+    {
+      "speaker": "260",
+      "input_db": -12,
+      "normalized_peak_error": 1.1323409188079836e-07,
+      "error_rms_relative_db": -148.86585904077637,
+      "note": "float32 input quantization can move a control threshold crossing; not a claim of bit identity across input levels"
+    },
+    {
+      "speaker": "260",
+      "input_db": -24,
+      "normalized_peak_error": 1.1269681587933178e-07,
+      "error_rms_relative_db": -148.86948487971551,
+      "note": "float32 input quantization can move a control threshold crossing; not a claim of bit identity across input levels"
+    },
+    {
+      "speaker": "260",
+      "input_db": -48,
+      "normalized_peak_error": 4.92648305967231e-06,
+      "error_rms_relative_db": -136.63343700073807,
+      "note": "float32 input quantization can move a control threshold crossing; not a claim of bit identity across input levels"
+    },
+    {
+      "speaker": "5639",
+      "input_db": -12,
+      "normalized_peak_error": 5.89233067893602e-08,
+      "error_rms_relative_db": -148.88221033032568,
+      "note": "float32 input quantization can move a control threshold crossing; not a claim of bit identity across input levels"
+    },
+    {
+      "speaker": "5639",
+      "input_db": -24,
+      "normalized_peak_error": 6.601198632161243e-08,
+      "error_rms_relative_db": -148.86589555418095,
+      "note": "float32 input quantization can move a control threshold crossing; not a claim of bit identity across input levels"
+    },
+    {
+      "speaker": "5639",
+      "input_db": -48,
+      "normalized_peak_error": 6.781470585082161e-08,
+      "error_rms_relative_db": -148.85967145294902,
+      "note": "float32 input quantization can move a control threshold crossing; not a claim of bit identity across input levels"
+    }
+  ]
+}

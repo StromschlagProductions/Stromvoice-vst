@@ -1,0 +1,348 @@
+{
+  "description": "mechanism probes, synthesized; not actual held-vowel or breath recordings",
+  "probes": [
+    {
+      "probe": "harmonic-held-and-quiet-fade",
+      "method": "sustain",
+      "energy_change_db": 3.748533726368198e-09,
+      "sections": {
+        "held": 4.024688182717926e-09,
+        "quiet-fade": 1.7583932755763287e-10,
+        "quiet-last-200ms": 2.539016359044619e-09
+      }
+    },
+    {
+      "probe": "harmonic-held-and-quiet-fade",
+      "method": "protected",
+      "energy_change_db": 3.748533726368198e-09,
+      "sections": {
+        "held": 4.024688182717926e-09,
+        "quiet-fade": 1.7583932755763287e-10,
+        "quiet-last-200ms": 2.539016359044619e-09
+      }
+    },
+    {
+      "probe": "harmonic-held-and-quiet-fade",
+      "method": "multisustain",
+      "energy_change_db": 3.748533726368198e-09,
+      "sections": {
+        "held": 4.024688182717926e-09,
+        "quiet-fade": 1.7583932755763287e-10,
+        "quiet-last-200ms": 2.539016359044619e-09
+      }
+    },
+    {
+      "probe": "harmonic-held-and-quiet-fade",
+      "method": "modulation",
+      "energy_change_db": -5.144480769247007e-05,
+      "sections": {
+        "held": 4.024688182717926e-09,
+        "quiet-fade": -0.0009003133948403645,
+        "quiet-last-200ms": -0.023370720301094144
+      }
+    },
+    {
+      "probe": "harmonic-held-and-quiet-fade",
+      "method": "latepower",
+      "energy_change_db": -2.0814220306225444,
+      "sections": {
+        "held": -2.1026794705097602,
+        "quiet-fade": -3.1544795955133464,
+        "quiet-last-200ms": -4.2757876642575035
+      }
+    },
+    {
+      "probe": "harmonic-held-and-quiet-fade",
+      "method": "prediction",
+      "energy_change_db": -9.001758065546792,
+      "sections": {
+        "held": -18.460373997222025,
+        "quiet-fade": -27.588673557296328,
+        "quiet-last-200ms": -31.161361166193117
+      }
+    },
+    {
+      "probe": "S-proxy",
+      "method": "sustain",
+      "energy_change_db": -4.722409003353083e-09,
+      "sections": {}
+    },
+    {
+      "probe": "S-proxy",
+      "method": "protected",
+      "energy_change_db": -4.722409003353083e-09,
+      "sections": {}
+    },
+    {
+      "probe": "S-proxy",
+      "method": "multisustain",
+      "energy_change_db": -4.722409003353083e-09,
+      "sections": {}
+    },
+    {
+      "probe": "S-proxy",
+      "method": "modulation",
+      "energy_change_db": -0.009899255554630067,
+      "sections": {}
+    },
+    {
+      "probe": "S-proxy",
+      "method": "latepower",
+      "energy_change_db": -1.3487038961055051,
+      "sections": {}
+    },
+    {
+      "probe": "S-proxy",
+      "method": "prediction",
+      "energy_change_db": 3.7852013011139167,
+      "sections": {}
+    },
+    {
+      "probe": "F-proxy",
+      "method": "sustain",
+      "energy_change_db": -1.9330302455608873e-07,
+      "sections": {}
+    },
+    {
+      "probe": "F-proxy",
+      "method": "protected",
+      "energy_change_db": -5.481801451802782e-10,
+      "sections": {}
+    },
+    {
+      "probe": "F-proxy",
+      "method": "multisustain",
+      "energy_change_db": -6.726516430026123e-07,
+      "sections": {}
+    },
+    {
+      "probe": "F-proxy",
+      "method": "modulation",
+      "energy_change_db": -0.008648478778877536,
+      "sections": {}
+    },
+    {
+      "probe": "F-proxy",
+      "method": "latepower",
+      "energy_change_db": -1.3704056856426785,
+      "sections": {}
+    },
+    {
+      "probe": "F-proxy",
+      "method": "prediction",
+      "energy_change_db": 6.045795411226918,
+      "sections": {}
+    },
+    {
+      "probe": "SH-proxy",
+      "method": "sustain",
+      "energy_change_db": -7.074112952739293e-09,
+      "sections": {}
+    },
+    {
+      "probe": "SH-proxy",
+      "method": "protected",
+      "energy_change_db": -7.074112952739293e-09,
+      "sections": {}
+    },
+    {
+      "probe": "SH-proxy",
+      "method": "multisustain",
+      "energy_change_db": -7.074112952739293e-09,
+      "sections": {}
+    },
+    {
+      "probe": "SH-proxy",
+      "method": "modulation",
+      "energy_change_db": -0.010558883655009331,
+      "sections": {}
+    },
+    {
+      "probe": "SH-proxy",
+      "method": "latepower",
+      "energy_change_db": -1.3319507615035853,
+      "sections": {}
+    },
+    {
+      "probe": "SH-proxy",
+      "method": "prediction",
+      "energy_change_db": 4.9976373611781515,
+      "sections": {}
+    },
+    {
+      "probe": "breath-proxy",
+      "method": "sustain",
+      "energy_change_db": 4.321308560852438e-09,
+      "sections": {}
+    },
+    {
+      "probe": "breath-proxy",
+      "method": "protected",
+      "energy_change_db": 4.321308560852438e-09,
+      "sections": {}
+    },
+    {
+      "probe": "breath-proxy",
+      "method": "multisustain",
+      "energy_change_db": 4.321308560852438e-09,
+      "sections": {}
+    },
+    {
+      "probe": "breath-proxy",
+      "method": "modulation",
+      "energy_change_db": -0.0004681282147124989,
+      "sections": {}
+    },
+    {
+      "probe": "breath-proxy",
+      "method": "latepower",
+      "energy_change_db": -0.7971302195956795,
+      "sections": {}
+    },
+    {
+      "probe": "breath-proxy",
+      "method": "prediction",
+      "energy_change_db": 5.574262146483409,
+      "sections": {}
+    }
+  ],
+  "level_invariance": [
+    {
+      "method": "sustain",
+      "input_db": -12,
+      "peak_normalized_error": 6.317733461380648e-09
+    },
+    {
+      "method": "sustain",
+      "input_db": -24,
+      "peak_normalized_error": 6.180039924252867e-09
+    },
+    {
+      "method": "sustain",
+      "input_db": -48,
+      "peak_normalized_error": 6.575648678341928e-09
+    },
+    {
+      "method": "protected",
+      "input_db": -12,
+      "peak_normalized_error": 6.317733461380648e-09
+    },
+    {
+      "method": "protected",
+      "input_db": -24,
+      "peak_normalized_error": 6.180039924252867e-09
+    },
+    {
+      "method": "protected",
+      "input_db": -48,
+      "peak_normalized_error": 6.575648678341928e-09
+    },
+    {
+      "method": "multisustain",
+      "input_db": -12,
+      "peak_normalized_error": 6.317733461380648e-09
+    },
+    {
+      "method": "multisustain",
+      "input_db": -24,
+      "peak_normalized_error": 6.180039924252867e-09
+    },
+    {
+      "method": "multisustain",
+      "input_db": -48,
+      "peak_normalized_error": 6.575648678341928e-09
+    }
+  ],
+  "block_invariance": [
+    {
+      "method": "sustain",
+      "block": 1,
+      "bit_identical": true
+    },
+    {
+      "method": "sustain",
+      "block": 7,
+      "bit_identical": true
+    },
+    {
+      "method": "sustain",
+      "block": 31,
+      "bit_identical": true
+    },
+    {
+      "method": "sustain",
+      "block": 64,
+      "bit_identical": true
+    },
+    {
+      "method": "sustain",
+      "block": 511,
+      "bit_identical": true
+    },
+    {
+      "method": "sustain",
+      "block": 2048,
+      "bit_identical": true
+    },
+    {
+      "method": "protected",
+      "block": 1,
+      "bit_identical": true
+    },
+    {
+      "method": "protected",
+      "block": 7,
+      "bit_identical": true
+    },
+    {
+      "method": "protected",
+      "block": 31,
+      "bit_identical": true
+    },
+    {
+      "method": "protected",
+      "block": 64,
+      "bit_identical": true
+    },
+    {
+      "method": "protected",
+      "block": 511,
+      "bit_identical": true
+    },
+    {
+      "method": "protected",
+      "block": 2048,
+      "bit_identical": true
+    },
+    {
+      "method": "multisustain",
+      "block": 1,
+      "bit_identical": true
+    },
+    {
+      "method": "multisustain",
+      "block": 7,
+      "bit_identical": true
+    },
+    {
+      "method": "multisustain",
+      "block": 31,
+      "bit_identical": true
+    },
+    {
+      "method": "multisustain",
+      "block": 64,
+      "bit_identical": true
+    },
+    {
+      "method": "multisustain",
+      "block": 511,
+      "bit_identical": true
+    },
+    {
+      "method": "multisustain",
+      "block": 2048,
+      "bit_identical": true
+    }
+  ]
+}

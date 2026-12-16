@@ -10,13 +10,17 @@ import pyloudnorm as pyln
 from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
 from pystoi import stoi
 import material as material_tools
+from importlib.metadata import version
 
 corpus, room, exe, out = [pathlib.Path(p).resolve() for p in sys.argv[1:5]]
 out.mkdir(parents=True, exist_ok=True)
 sr = 48000
 methods = os.environ.get('DEREVERB_METHODS','sustain,protected,multisustain,modulation,decay,latepower,prediction').split(',')
+want_exports=os.environ.get('DEREVERB_EXPORTS','1')!='0'
 percentages = [0, 25, 50, 75, 100]
 report = {'base_commit': '1f058778ec45f12c22422a0560ebf41ed3adefba', 'stage': 'isolated research; no plugin integration',
+          'renderer_sha256':hashlib.sha256(exe.read_bytes()).hexdigest(),'methods':methods,
+          'dependencies':{p:version(p) for p in ['numpy','scipy','soundfile','pyloudnorm','pystoi']},
           'human_listening': False, 'sample_rate': sr, 'cases': [], 'real_room': [], 'sources': [],
           'method': {'level_matching': 'whole-clip gated BS.1770 LUFS, scalar only; no time alignment or filtering',
                      'si_sdr': 'scale-invariant, exact original sample alignment; includes allowed filter-phase errors',
@@ -121,7 +125,7 @@ for speaker in ['6930','1320','260','5639']:
                    'sample_peak_dbfs':db(np.max(y**2)), 'timing':timing}
                 if condition == 'dry': m['si_sdr_improvement_db'] = None
                 case['variants'].append(m)
-                if percent > 0 and ((speaker == '6930' and condition in ['dry','early','office','hall']) or (condition == 'office' and mode in ['sustain','protected','multisustain'] and percent in [50,100])):
+                if want_exports and percent > 0 and ((speaker == '6930' and condition in ['dry','early','office','hall']) or (condition == 'office' and mode in ['sustain','protected','multisustain'] and percent in [50,100])):
                     candidates[f'{mode.upper()}-{percent}']=(y,r)
         if candidates: case['examples']=write_examples(out/'examples'/speaker/condition,x,wet,candidates)
         if condition == 'dry':
@@ -140,7 +144,7 @@ for i,src in enumerate(sources):
         for percent in [25,50,75,100]:
             y,r,t=run(x,f'room-{i}-{mode}-{percent}',mode,percent)
             entry['variants'].append({'method':mode,'percent':percent,'match_gain_db':lufs(x)-lufs(y),'timing':t})
-            if i%2==0 and percent in [50,100]: candidates[f'{mode.upper()}-{percent}']=(y,r)
+            if want_exports and i%2==0 and percent in [50,100]: candidates[f'{mode.upper()}-{percent}']=(y,r)
     if candidates: entry['examples']=write_examples(out/'examples'/'REAL-ROOM'/pathlib.Path(src['local']).stem,None,x,candidates)
     report['real_room'].append(entry);print('DONE actual room',src['local'],flush=True)
 (out/'results.json').write_text(json.dumps(report,indent=2)+'\n')

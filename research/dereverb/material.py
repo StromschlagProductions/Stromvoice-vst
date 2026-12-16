@@ -1,5 +1,5 @@
 """Deterministic known-reference stimuli; all convolution/resampling is offline."""
-import hashlib
+import hashlib,json,pathlib
 import numpy as np
 import soundfile as sf
 from scipy.signal import butter,sosfilt,resample_poly
@@ -25,11 +25,15 @@ def impulse(kind, sr=48000):
 
 def stimulus(corpus, speaker, sr=48000):
     sources=[]
-    paths = sorted((corpus/speaker).glob('**/*.flac'))[:2]; assert len(paths) == 2
+    pinned=json.loads((pathlib.Path(__file__).parent/'fixtures/dry-sources.json').read_text(encoding='utf-8'))
+    selected=[s for s in pinned if s['file'].split('/')[0]==speaker]
+    paths=[corpus/s['file'] for s in selected];assert len(paths)==2
+    for p,s in zip(paths,selected):assert hashlib.sha256(p.read_bytes()).hexdigest()==s['sha256'],str(p)
     chunks = [np.zeros(sr//2)]; ends=[]; cursor=len(chunks[0]); quiet=[]
     for p in paths:
         audio, rate = sf.read(p); assert rate == 16000
-        x = resample_poly(audio,3,1)
+        divisor=np.gcd(sr,16000)
+        x = resample_poly(audio,sr//divisor,16000//divisor)
         n=sr//50; powers=np.mean(x[:len(x)//n*n].reshape(-1,n)**2,axis=1); active = np.flatnonzero(powers > np.max(powers)*.002)
         end = min(len(x), int((active[-1]+1)*sr*.02)); x = x[:end].copy()
         start = max(0,len(x)-int(sr*.35)); x[start:] *= np.linspace(1.,10**(-12/20),len(x)-start)

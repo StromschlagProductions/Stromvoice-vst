@@ -1,0 +1,74 @@
+[
+  {
+    "speaker": "6930",
+    "clean": 0,
+    "enhance": 0,
+    "dynamics": 0,
+    "dereverb": 0,
+    "bit_identical": true,
+    "output_sha256": "0061dc1930525802c05b00c1f2105a937abdc7120fa8212c83b26572713b451c"
+  },
+  {
+    "speaker": "6930",
+    "clean": 100,
+    "enhance": 100,
+    "dynamics": 100,
+    "dereverb": 0,
+    "bit_identical": true,
+    "output_sha256": "4b20f4c2ad386780e872fa6b6b010fb627338a22a754e70b96f93a054d8ca261"
+  },
+  {
+    "speaker": "1320",
+    "clean": 0,
+    "enhance": 0,
+    "dynamics": 0,
+    "dereverb": 0,
+    "bit_identical": true,
+    "output_sha256": "88283e6a5cf5ad72d30c7802e51e138071aa9085a58087379eee06caf9ad12d8"
+  },
+  {
+    "speaker": "1320",
+    "clean": 100,
+    "enhance": 100,
+    "dynamics": 100,
+    "dereverb": 0,
+    "bit_identical": true,
+    "output_sha256": "6eefdec3ad3966b0cd67534317ef9a79209ae6ca7fb46c89a6d2c931b09503d2"
+  },
+  {
+    "speaker": "260",
+    "clean": 0,
+    "enhance": 0,
+    "dynamics": 0,
+    "dereverb": 0,
+    "bit_identical": true,
+    "output_sha256": "d75b12d526681ed0556f0b87c29ae325cbbdc1c12dc7e653189cb84839d9cbc7"
+  },
+  {
+    "speaker": "260",
+    "clean": 100,
+    "enhance": 100,
+    "dynamics": 100,
+    "dereverb": 0,
+    "bit_identical": true,
+    "output_sha256": "301b98820ca31f6aa2ae648e76928f992c77dd3366a63c37579e5530fdac4909"
+  },
+  {
+    "speaker": "5639",
+    "clean": 0,
+    "enhance": 0,
+    "dynamics": 0,
+    "dereverb": 0,
+    "bit_identical": true,
+    "output_sha256": "d106d80e3891c71938e1534fa16937db523aef43331bf23b1f7a7a8368a86414"
+  },
+  {
+    "speaker": "5639",
+    "clean": 100,
+    "enhance": 100,
+    "dynamics": 100,
+    "dereverb": 0,
+    "bit_identical": true,
+    "output_sha256": "4239591ffe62043c018269d53bc1f69d18ebe3b99fa1e27ed8984795d3df3933"
+  }
+]

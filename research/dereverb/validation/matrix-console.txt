@@ -1,0 +1,29 @@
+DONE 6930 dry
+DONE 6930 early
+DONE 6930 small
+DONE 6930 office
+DONE 6930 hall
+DONE 1320 dry
+DONE 1320 early
+DONE 1320 small
+DONE 1320 office
+DONE 1320 hall
+DONE 260 dry
+DONE 260 early
+DONE 260 small
+DONE 260 office
+DONE 260 hall
+DONE 5639 dry
+DONE 5639 early
+DONE 5639 small
+DONE 5639 office
+DONE 5639 hall
+DONE actual room 4446-2275-0022.v00.wav
+DONE actual room 4446-2275-0033.v00.wav
+DONE actual room 8463-294828-0017.v00.wav
+DONE actual room 8463-294828-0019.v00.wav
+DONE actual room 1188-133604-0004.v00.wav
+DONE actual room 1188-133604-0016.v00.wav
+DONE actual room 4992-41797-0003.v00.wav
+DONE actual room 4992-41797-0000.v00.wav
+COMPLETE 20 8

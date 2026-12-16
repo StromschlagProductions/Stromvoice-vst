@@ -1,5 +1,7 @@
 # Stromvoice v0.3 DEV
 
+[De-Reverb R1: isolierter Forschungsstand mit Bericht und Hörvergleichen](research/dereverb/README.md). Noch keine Plugin-Integration.
+
 Entwicklungsversion zur Hörabnahme auf Grundlage von dev/0.2. Korrigiert die praktische Rückmeldung zu Gain-Bedienung, Pausenabsenkung, Zischlautkontrolle und Lautheitsausgleich der Sprachkompression. Unveränderte Plugin-IDs und sechs Parameter-IDs, Mono/Stereo, float32/float64, **0 Samples zusätzliche und gemeldete Transportlatenz**.
 
 - INPUT/OUTPUT: echte ±0,5-dB-Tasten, Haltewiederholung und direkte Zahleneingabe mit 0,01-dB-Parameterpräzision. Keine Ziehbedienung für Gain.

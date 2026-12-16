@@ -1,0 +1,2611 @@
+{
+  "sample_rate": 48000,
+  "format": "mono PCM24",
+  "human_listening": false,
+  "folders": [
+    {
+      "folder": "6930/dry",
+      "source": {
+        "sources": [
+          {
+            "file": "6930/75918/6930-75918-0000.flac",
+            "sha256": "9ce35224156f071ab58eb7feb8a5ceae600f6f9f353da2a6cbf797b6b1ac8a23",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          },
+          {
+            "file": "6930/75918/6930-75918-0002.flac",
+            "sha256": "74ecfd628f49dca71995972c075fcc9904df804d49a4eb5b11fb712b3584f789",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          }
+        ],
+        "room": {
+          "kind": "dry"
+        },
+        "quiet_endings": "last actual350ms faded by up to12dB;two utterances separated by1.1s gaps"
+      },
+      "excerpt_start_seconds": 0.0,
+      "seconds": 8.0,
+      "common_gain_db": 0.0,
+      "files": {
+        "00-ORIGINAL-ROOM-0.wav": {
+          "description": "unprocessed room signal;0 percent reference",
+          "lufs": -26.380715833506105,
+          "sample_peak_dbfs": -6.011422492688107,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "ee864cab3744eb32dbacd38044fbc4f83e510a315d285ed5e147fe1e130b6eaf"
+        },
+        "01-KNOWN-DRY-REFERENCE.wav": {
+          "description": "dry reference, scalar loudness matched",
+          "lufs": -26.380715833506105,
+          "sample_peak_dbfs": -6.011422492688107,
+          "matching_gain_db": 0.0,
+          "match_error_lu": 0.0,
+          "sha256": "ee864cab3744eb32dbacd38044fbc4f83e510a315d285ed5e147fe1e130b6eaf"
+        },
+        "SUSTAIN-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -26.380715800098656,
+          "sample_peak_dbfs": -6.007087599181803,
+          "matching_gain_db": 0.00433472736064644,
+          "match_error_lu": 3.340744925139916e-08,
+          "sha256": "03b4f6f4d7a228c5e5e632c7143b9ef1d01681a252d8163f8c13c1811cfd7cb3"
+        },
+        "SUSTAIN-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -64.91735178222312,
+          "sample_peak_dbfs": -36.272379195328504,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "95fee93add18d647cab389b6194c0c8497adb20731102b8f2717f72b2e1dcb99"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -26.38071581413971,
+          "sample_peak_dbfs": -6.010309608467701,
+          "matching_gain_db": 0.0011130461154635896,
+          "match_error_lu": 1.9366396486475423e-08,
+          "sha256": "dee7cbb807c3c72eac9142b8ecd9b8710b5ceb161bc65dd76c700bdcf5395d01"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -65.81407282732037,
+          "sample_peak_dbfs": -43.01871163634289,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "3e591b4f6f458174ff4b614007e40511a265993e42bf7b692c1dc0cc121f2936"
+        },
+        "MULTIBAND-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -26.380715798154398,
+          "sample_peak_dbfs": -6.002963599884481,
+          "matching_gain_db": 0.008459617449233292,
+          "match_error_lu": 3.535170733925952e-08,
+          "sha256": "fa22268c92090b0155710d182d3eddf6f052cdcf6494a5aa12bdbcd887ffdc95"
+        },
+        "MULTIBAND-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -63.256542773133404,
+          "sample_peak_dbfs": -37.96538661717256,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "2bbea4d90459021bbe95020e8c28fe8a576488ec312bef79cfd500257cde2ed0"
+        }
+      }
+    },
+    {
+      "folder": "6930/office",
+      "source": {
+        "sources": [
+          {
+            "file": "6930/75918/6930-75918-0000.flac",
+            "sha256": "9ce35224156f071ab58eb7feb8a5ceae600f6f9f353da2a6cbf797b6b1ac8a23",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          },
+          {
+            "file": "6930/75918/6930-75918-0002.flac",
+            "sha256": "74ecfd628f49dca71995972c075fcc9904df804d49a4eb5b11fb712b3584f789",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          }
+        ],
+        "room": {
+          "kind": "synthetic diffuse plus early reflections",
+          "nominal_low_rt60_s": 0.65,
+          "nominal_high_rt60_s": 0.42250000000000004,
+          "rir_direct_to_reverberant_db": 0,
+          "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+        },
+        "quiet_endings": "last actual350ms faded by up to12dB;two utterances separated by1.1s gaps"
+      },
+      "excerpt_start_seconds": 0.0,
+      "seconds": 8.0,
+      "common_gain_db": -1.8125414691092876,
+      "files": {
+        "00-ORIGINAL-ROOM-0.wav": {
+          "description": "unprocessed room signal;0 percent reference",
+          "lufs": -23.36929261920976,
+          "sample_peak_dbfs": -4.4260576324803225,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "a0c388da5bcdeed96779872d625c20630f4555fdc126481dd86ad54fa502a814"
+        },
+        "01-KNOWN-DRY-REFERENCE.wav": {
+          "description": "dry reference, scalar loudness matched",
+          "lufs": -23.369292623834898,
+          "sample_peak_dbfs": -2.9999995180030155,
+          "matching_gain_db": 4.823964662003188,
+          "match_error_lu": -4.625139382596899e-09,
+          "sha256": "13ceafd6ac4f0e64c275cd4440953d4f7fc6bbf63d69a76b9200a9f78edd105e"
+        },
+        "SUSTAIN-BB-25-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.369292617535347,
+          "sample_peak_dbfs": -4.4225233228999,
+          "matching_gain_db": 0.003534712976179577,
+          "match_error_lu": 1.67441172038707e-09,
+          "sha256": "6b25534994e78795d7261933d2263d3c6c7831edca45909adb4dfd0fda0b123e"
+        },
+        "SUSTAIN-BB-25-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -65.23646822157221,
+          "sample_peak_dbfs": -44.231415317317484,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "db32f6a6d19f3109ed7d1b4f8596978ef5a9f7aa6b6b1503470cce9be976cd67"
+        },
+        "SUSTAIN-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.369292630803194,
+          "sample_peak_dbfs": -4.419290112160452,
+          "matching_gain_db": 0.00676788824957697,
+          "match_error_lu": -1.159343554490988e-08,
+          "sha256": "254db0e350ab293e2fc4368043ba34822ccc346fbaeb6c11f354a637d3886a5e"
+        },
+        "SUSTAIN-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -60.94113635683463,
+          "sample_peak_dbfs": -38.536912597931355,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "c4434f906103f56797a5e6ec9f48e551a5840b2ab0d0504f40b1cd465d552b3b"
+        },
+        "SUSTAIN-BB-75-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.369292624177096,
+          "sample_peak_dbfs": -4.416323231923642,
+          "matching_gain_db": 0.009733916370851858,
+          "match_error_lu": -4.967336764138963e-09,
+          "sha256": "0262a413e5f6c1694355c0089b7ac5912def163e1b28abbe98e7e20080122541"
+        },
+        "SUSTAIN-BB-75-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -57.70422471139074,
+          "sample_peak_dbfs": -35.34323898654681,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "aa27dbd3309a486e2f21774033d95a1a18dcaaa488d6c67b08cd826df80c2183"
+        },
+        "SUSTAIN-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.369292606988076,
+          "sample_peak_dbfs": -4.413596593328463,
+          "matching_gain_db": 0.012461991735705169,
+          "match_error_lu": 1.2221683221014246e-08,
+          "sha256": "5101bd1af1c0c2d5bb090d0ce43596fee40385898cb8f9aacb580e594b7434c8"
+        },
+        "SUSTAIN-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -55.483406635705435,
+          "sample_peak_dbfs": -33.19218229401405,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "6d44607efa71f86a242655496e8ac9e0d223f26335613efc62f732472827fab5"
+        },
+        "SPEECH-GUARD-BB-25-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.369292633058176,
+          "sample_peak_dbfs": -4.423295199514886,
+          "matching_gain_db": 0.002762022472971637,
+          "match_error_lu": -1.3848417523831813e-08,
+          "sha256": "c91bfa585d3e3ca655411ad6f81612be3ce99d291a16d4393dfd957761f462f4"
+        },
+        "SPEECH-GUARD-BB-25-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -65.15668011213096,
+          "sample_peak_dbfs": -44.39731311933366,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "a663bfdcdca1dca48bda0aa1e7ee4ad7ffc42ca60ef5d6ffd30cb77386460af1"
+        },
+        "SPEECH-GUARD-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.36929262612964,
+          "sample_peak_dbfs": -4.42077479365236,
+          "matching_gain_db": 0.005283634264205972,
+          "match_error_lu": -6.919879780298288e-09,
+          "sha256": "679886124785c4244fb8afc2d84477b3c1f939aae3d85c52527bc2f3e9c089c8"
+        },
+        "SPEECH-GUARD-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -62.01797462502894,
+          "sample_peak_dbfs": -38.750191343394455,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "067623997ad0ca11cc3f33a735c600f27f2c782c47e5a1d7f9b511b10d9bbd81"
+        },
+        "SPEECH-GUARD-BB-75-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.369292615977674,
+          "sample_peak_dbfs": -4.418465207413204,
+          "matching_gain_db": 0.007592387934014511,
+          "match_error_lu": 3.2320848220024345e-09,
+          "sha256": "be3e1107e45db11e6f8cabef879ec5fd5a9f2f05c09afa7eff432f80ca973e69"
+        },
+        "SPEECH-GUARD-BB-75-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -58.78332782596796,
+          "sample_peak_dbfs": -35.596085206261506,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "8bb9f87a96e5d84676fb682c004af2f0b4710605f47d6fe50386adc70b01be46"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.369292630337714,
+          "sample_peak_dbfs": -4.416345613180948,
+          "matching_gain_db": 0.009711936625009798,
+          "match_error_lu": -1.112795544599976e-08,
+          "sha256": "a1f17aa4efc9ddfd950cd43393cc02ace157f36b113127c22e47c9cb67175cb7"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -56.563606071576885,
+          "sample_peak_dbfs": -33.459349221405716,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "71803dd3f2acba4f2a6e112e9fc411b27ac61abfab0b91a9c005205395668667"
+        },
+        "MULTIBAND-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.369292615661674,
+          "sample_peak_dbfs": -4.415348842324601,
+          "matching_gain_db": 0.010708701654440489,
+          "match_error_lu": 3.548084492877024e-09,
+          "sha256": "c8309b89627f1af84f2e8c85f5129a3b705e7d7677f8fc425d46dfdd4d5b5fe3"
+        },
+        "MULTIBAND-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -59.964740285017804,
+          "sample_peak_dbfs": -38.335667377140545,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "f266f003970dc3dd1d5aa658f8f58bf2af3117adfc49eec7568841a276e0b284"
+        },
+        "MULTIBAND-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.369292616262875,
+          "sample_peak_dbfs": -4.406596289224294,
+          "matching_gain_db": 0.019461303064552737,
+          "match_error_lu": 2.9468836260093667e-09,
+          "sha256": "61f4445daaca184514cf5a203e3fc7b34a5db1accd3cf375d04872cd4247b0ab"
+        },
+        "MULTIBAND-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -55.890580644230226,
+          "sample_peak_dbfs": -33.21149648180453,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "359a07634c148b3169df6733d5846c00d68ab5048ad4fcee6463567590f6581d"
+        },
+        "ALT-MODULATION-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.369292614615873,
+          "sample_peak_dbfs": -4.3421953175104715,
+          "matching_gain_db": 0.08386306265729004,
+          "match_error_lu": 4.593886160364491e-09,
+          "sha256": "f4a9c8f01c3b50934dfd8ff833be14895ddf7f44e555544ca6ddff3804ab6a41"
+        },
+        "ALT-MODULATION-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -49.36515882501458,
+          "sample_peak_dbfs": -28.621048316371372,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "71fbd50657f984239c2a8bcfc292e136a7a940ccc21c71c1d636fbbf0a637245"
+        },
+        "ALT-DECAY-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.369292611122223,
+          "sample_peak_dbfs": -4.384611896931185,
+          "matching_gain_db": 0.04144595529539785,
+          "match_error_lu": 8.087535974254934e-09,
+          "sha256": "5d525f0b96881a659abfbf93eac3a742d37e69d505e5dc81569c1c4666229fae"
+        },
+        "ALT-DECAY-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -52.20106830001835,
+          "sample_peak_dbfs": -30.488424955029796,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "c53804728ffffff56b52eef98ba35eb554f9388fa469261b0dd527bd5f8f082c"
+        },
+        "ALT-LATEPOWER-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.369292590430785,
+          "sample_peak_dbfs": -3.8971488113489627,
+          "matching_gain_db": 1.894398974848869,
+          "match_error_lu": 2.8778973870657865e-08,
+          "sha256": "208cac3137b679f179cee61f749d031ea1314449adc3e9e3c3b2d1f3fcf8ea18"
+        },
+        "ALT-LATEPOWER-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -35.096388338176304,
+          "sample_peak_dbfs": -17.922435459626715,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "5e24d286a55d4de657abc78793d354bd23f7708025fe6834b1d7cf3a8378ba3e"
+        },
+        "ALT-PREDICTION-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.369292623291063,
+          "sample_peak_dbfs": -4.361682110680434,
+          "matching_gain_db": 0.7087294411566525,
+          "match_error_lu": -4.0813041835008335e-09,
+          "sha256": "426cf505cae11e48c88f15cece0f27512216bfb44095fc344cca540230601fb3"
+        },
+        "ALT-PREDICTION-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -29.498801675723254,
+          "sample_peak_dbfs": -9.867642221026724,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "ee2d0966df1a903fe47fecd3ded1dcef67e0c692fc7172ef57b80772755256bd"
+        }
+      }
+    },
+    {
+      "folder": "6930/hall",
+      "source": {
+        "sources": [
+          {
+            "file": "6930/75918/6930-75918-0000.flac",
+            "sha256": "9ce35224156f071ab58eb7feb8a5ceae600f6f9f353da2a6cbf797b6b1ac8a23",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          },
+          {
+            "file": "6930/75918/6930-75918-0002.flac",
+            "sha256": "74ecfd628f49dca71995972c075fcc9904df804d49a4eb5b11fb712b3584f789",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          }
+        ],
+        "room": {
+          "kind": "synthetic diffuse plus early reflections",
+          "nominal_low_rt60_s": 1.2,
+          "nominal_high_rt60_s": 0.78,
+          "rir_direct_to_reverberant_db": -3,
+          "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+        },
+        "quiet_endings": "last actual350ms faded by up to12dB;two utterances separated by1.1s gaps"
+      },
+      "excerpt_start_seconds": 0.0,
+      "seconds": 8.0,
+      "common_gain_db": -3.985839333043724,
+      "files": {
+        "00-ORIGINAL-ROOM-0.wav": {
+          "description": "unprocessed room signal;0 percent reference",
+          "lufs": -23.369292623167606,
+          "sample_peak_dbfs": -6.45391995732107,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "2f5c37e2d3f42e5d8ebb6066d48aa50f4625bf863337eecc46bf103d19552eef"
+        },
+        "01-KNOWN-DRY-REFERENCE.wav": {
+          "description": "dry reference, scalar loudness matched",
+          "lufs": -23.369292623834898,
+          "sample_peak_dbfs": -2.9999995180030155,
+          "matching_gain_db": 6.997262525937625,
+          "match_error_lu": -6.672919994343829e-10,
+          "sha256": "13ceafd6ac4f0e64c275cd4440953d4f7fc6bbf63d69a76b9200a9f78edd105e"
+        },
+        "SUSTAIN-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.369292627490633,
+          "sample_peak_dbfs": -6.44390370424495,
+          "matching_gain_db": 0.010016530112142874,
+          "match_error_lu": -4.323027269492741e-09,
+          "sha256": "8c2b2cb193d017f765e7567e6c00807387d6f6173f2be4cb9b6e11d1b62db1fe"
+        },
+        "SUSTAIN-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -56.78546573271491,
+          "sample_peak_dbfs": -37.39610219753751,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "12f3cb3fe5e1b9bb6af5975df7b08855ea5d41eca1ef95f1fd0b7643577557b8"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.36929263127279,
+          "sample_peak_dbfs": -6.445136620201561,
+          "matching_gain_db": 0.008783870157170526,
+          "match_error_lu": -8.105182303097536e-09,
+          "sha256": "485e3e4434e5900e2c7a5d4826257b5d4ea377a09d40febcc23395d422bcfe77"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -56.4715022357874,
+          "sample_peak_dbfs": -37.39610219753751,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "88c4593b5a1c07d2063ad32a1df527db3403c9837673fd99051727bd059fe9e0"
+        },
+        "MULTIBAND-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.369292618211148,
+          "sample_peak_dbfs": -6.434044499906407,
+          "matching_gain_db": 0.019876219065146472,
+          "match_error_lu": 4.956458354854476e-09,
+          "sha256": "39e2b972a5016e6f9dbb06d62f69ef5a4f34d8bd7e44e04ad78bf1d5ceece285"
+        },
+        "MULTIBAND-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -55.15915587333764,
+          "sample_peak_dbfs": -36.65946903580937,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "b0da7d555bebdc3b33f7b7ebda4fc9a73fd1f093433c6b741e88ab6bf1dafd0c"
+        }
+      }
+    },
+    {
+      "folder": "6930/early",
+      "source": {
+        "sources": [
+          {
+            "file": "6930/75918/6930-75918-0000.flac",
+            "sha256": "9ce35224156f071ab58eb7feb8a5ceae600f6f9f353da2a6cbf797b6b1ac8a23",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          },
+          {
+            "file": "6930/75918/6930-75918-0002.flac",
+            "sha256": "74ecfd628f49dca71995972c075fcc9904df804d49a4eb5b11fb712b3584f789",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          }
+        ],
+        "room": {
+          "kind": "early reflections",
+          "delays_ms": [
+            7,
+            18,
+            31
+          ],
+          "gains": [
+            0.5,
+            -0.3,
+            0.22
+          ]
+        },
+        "quiet_endings": "last actual350ms faded by up to12dB;two utterances separated by1.1s gaps"
+      },
+      "excerpt_start_seconds": 0.0,
+      "seconds": 8.0,
+      "common_gain_db": 0.0,
+      "files": {
+        "00-ORIGINAL-ROOM-0.wav": {
+          "description": "unprocessed room signal;0 percent reference",
+          "lufs": -24.901114374760162,
+          "sample_peak_dbfs": -3.7625273654733955,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "5d28e49a1705140c99ab2396b771351ba1abf7d5309619b8a86cc6423f517693"
+        },
+        "01-KNOWN-DRY-REFERENCE.wav": {
+          "description": "dry reference, scalar loudness matched",
+          "lufs": -24.901114353791154,
+          "sample_peak_dbfs": -4.531820797428242,
+          "matching_gain_db": 1.4796014378501745,
+          "match_error_lu": 2.0969007863413935e-08,
+          "sha256": "537113aca6328b23b5d5610bd22e104fb2835aa7c872aa82e4bc2a0b99004572"
+        },
+        "SUSTAIN-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.901114358806648,
+          "sample_peak_dbfs": -3.7579936342828084,
+          "matching_gain_db": 0.004533317465732267,
+          "match_error_lu": 1.595351406535883e-08,
+          "sha256": "f350a8af89f27c8a5ea46aa0543983c706d88018c1c79a1102fd9dca0dcb9450"
+        },
+        "SUSTAIN-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -64.20262597157301,
+          "sample_peak_dbfs": -35.85779835324972,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "5551f638291e72233e0d530e63d344dd0f165c0ea981f3662257a3ced5120e52"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.901114344392525,
+          "sample_peak_dbfs": -3.761526228992463,
+          "matching_gain_db": 0.001000401966777531,
+          "match_error_lu": 3.0367637293693406e-08,
+          "sha256": "e31d00edf19171ab740c2d8a03e5b752a9bf4113535f9f6c0cc2806e14cdfae7"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -65.7965404746189,
+          "sample_peak_dbfs": -45.96981337578798,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "98890cac38a87f2b39a1bbdf2d569bf3dd2aff390e63452bfeb883643cbf5058"
+        },
+        "MULTIBAND-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.901114369569008,
+          "sample_peak_dbfs": -3.7540269645516156,
+          "matching_gain_db": 0.008500683913730711,
+          "match_error_lu": 5.191154173189716e-09,
+          "sha256": "a6a04ce343d84848fd17c3613cee6946f39ef5329d6faa8b6f85fea0ba98384e"
+        },
+        "MULTIBAND-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -61.80031724143122,
+          "sample_peak_dbfs": -36.87520283298615,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "b34a61731f6de91203e35ef1d4629e5b02c5389c9ad2fc1e25b9670c22375b58"
+        }
+      }
+    },
+    {
+      "folder": "1320/dry",
+      "source": {
+        "sources": [
+          {
+            "file": "1320/122617/1320-122617-0002.flac",
+            "sha256": "c567f708d614c54f20e4727cdcb3cf81aaf434277bb180e878edc2118f5e4abc",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          },
+          {
+            "file": "1320/122617/1320-122617-0003.flac",
+            "sha256": "bbe9ef85bbe228c73a414f064c9bd992c94135d73f9900b33104ad93c07d0594",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          }
+        ],
+        "room": {
+          "kind": "dry"
+        },
+        "quiet_endings": "last actual350ms faded by up to12dB;two utterances separated by1.1s gaps"
+      },
+      "excerpt_start_seconds": 9.16,
+      "seconds": 8.0,
+      "common_gain_db": 0.0,
+      "files": {
+        "00-ORIGINAL-ROOM-0.wav": {
+          "description": "unprocessed room signal;0 percent reference",
+          "lufs": -23.2179562577218,
+          "sample_peak_dbfs": -7.910327525506861,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "745340a812bf7ae327820f9cdf37c16c50df8e990843d7d18c1ec171bd263314"
+        },
+        "01-KNOWN-DRY-REFERENCE.wav": {
+          "description": "dry reference, scalar loudness matched",
+          "lufs": -23.2179562577218,
+          "sample_peak_dbfs": -7.910327525506861,
+          "matching_gain_db": 0.0,
+          "match_error_lu": 0.0,
+          "sha256": "745340a812bf7ae327820f9cdf37c16c50df8e990843d7d18c1ec171bd263314"
+        },
+        "SUSTAIN-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.21795626675901,
+          "sample_peak_dbfs": -7.900211699008752,
+          "matching_gain_db": 0.010114185387102737,
+          "match_error_lu": -9.037211867735095e-09,
+          "sha256": "b624be23ad9a99ccbadda5c8debd047cce6854a6f21f25d1b5d80804fea2cfa6"
+        },
+        "SUSTAIN-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -55.454639982387846,
+          "sample_peak_dbfs": -28.732699931518155,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "5a2bce1039a9f039b9408c95a0242a132932f4a57b220ffdb1727a551038f8a9"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.217956263802332,
+          "sample_peak_dbfs": -7.9102194101539,
+          "matching_gain_db": 0.00010844876745963461,
+          "match_error_lu": -6.080533410113276e-09,
+          "sha256": "4f65ea4b4153cbc4ee6838c0dd6040eae1d6d51f3e2a549e8b60dce0477c8f96"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -44.84354627265211,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "f59c276576ab3a1915c07d60dfedbeea098a05056474ff513d3f24cb9db25206"
+        },
+        "MULTIBAND-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -23.217956272710712,
+          "sample_peak_dbfs": -7.896990589184561,
+          "matching_gain_db": 0.013335282619010513,
+          "match_error_lu": -1.498891322171403e-08,
+          "sha256": "a0c94cc3daf8b3a764cd0a330bf1818f479cafb21e625aceae00ecf7ffd1c271"
+        },
+        "MULTIBAND-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -55.049495284688504,
+          "sample_peak_dbfs": -27.964246217273335,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "aff6070d0807e7b34faa7a25762b5549e633a46bd7b6ff932149fcb9d6447f88"
+        }
+      }
+    },
+    {
+      "folder": "1320/office",
+      "source": {
+        "sources": [
+          {
+            "file": "1320/122617/1320-122617-0002.flac",
+            "sha256": "c567f708d614c54f20e4727cdcb3cf81aaf434277bb180e878edc2118f5e4abc",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          },
+          {
+            "file": "1320/122617/1320-122617-0003.flac",
+            "sha256": "bbe9ef85bbe228c73a414f064c9bd992c94135d73f9900b33104ad93c07d0594",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          }
+        ],
+        "room": {
+          "kind": "synthetic diffuse plus early reflections",
+          "nominal_low_rt60_s": 0.65,
+          "nominal_high_rt60_s": 0.42250000000000004,
+          "rir_direct_to_reverberant_db": 0,
+          "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+        },
+        "quiet_endings": "last actual350ms faded by up to12dB;two utterances separated by1.1s gaps"
+      },
+      "excerpt_start_seconds": 9.16,
+      "seconds": 8.0,
+      "common_gain_db": -4.15039671623461,
+      "files": {
+        "00-ORIGINAL-ROOM-0.wav": {
+          "description": "unprocessed room signal;0 percent reference",
+          "lufs": -18.30763057911709,
+          "sample_peak_dbfs": -3.612763784964736,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "85415ef8e1f0e023eb22c558350215bd658ebed1479acf3fbde1516b879205c3"
+        },
+        "01-KNOWN-DRY-REFERENCE.wav": {
+          "description": "dry reference, scalar loudness matched",
+          "lufs": -18.307630568102343,
+          "sample_peak_dbfs": -3.0000009805991428,
+          "matching_gain_db": 9.06072239907232,
+          "match_error_lu": 1.1014748224624782e-08,
+          "sha256": "3ea699b602018719843acd1f685c01c619615817608fe95856febe0f3bcc722c"
+        },
+        "SUSTAIN-BB-25-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -18.30763057341851,
+          "sample_peak_dbfs": -3.6110171019684625,
+          "matching_gain_db": 0.0017474970846151905,
+          "match_error_lu": 5.698581162505434e-09,
+          "sha256": "3306b1f84a9ba30a097aa3136ece7e4c2862bd3160767fb3c9ad31d7d6bb4dfe"
+        },
+        "SUSTAIN-BB-25-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -61.72285900121207,
+          "sample_peak_dbfs": -39.31074190415879,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "0c580b695de28fe81664fd21d01b3f1a091e1c14ce52ea85fa79c924b36d791d"
+        },
+        "SUSTAIN-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -18.30763057130532,
+          "sample_peak_dbfs": -3.6094151077167718,
+          "matching_gain_db": 0.0033488688602894,
+          "match_error_lu": 7.81177078579276e-09,
+          "sha256": "d0a173aafa66e2de202a3a61e3c8c2c9efd8da6bfdea1d2a13ae90e9ce98b791"
+        },
+        "SUSTAIN-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -58.60986828589678,
+          "sample_peak_dbfs": -33.87443046517157,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "153cc858f62ca63cde8f59e064ff4a15eb0abcaf57ba6d02769226ec07e69125"
+        },
+        "SUSTAIN-BB-75-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -18.307630574494787,
+          "sample_peak_dbfs": -3.607938898611419,
+          "matching_gain_db": 0.004824536861466555,
+          "match_error_lu": 4.622304317081216e-09,
+          "sha256": "8f80a569afa25935cc9cde96baf14e7e0296342e96fb9b01b6a64f7acc7bc565"
+        },
+        "SUSTAIN-BB-75-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -55.459716278152484,
+          "sample_peak_dbfs": -30.92119013400994,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "a11c46506ff7ea46081e011c195c2a899699ae8c1a1d3193eb9b676e7390d239"
+        },
+        "SUSTAIN-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -18.307630573310963,
+          "sample_peak_dbfs": -3.6065727267002607,
+          "matching_gain_db": 0.006191189583610424,
+          "match_error_lu": 5.806128910990083e-09,
+          "sha256": "52e648c90625b1c0a3f73b433c237cbb4aadb98119999627f0625b16f0cea46d"
+        },
+        "SUSTAIN-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -53.99368224062481,
+          "sample_peak_dbfs": -28.97590070003609,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "0f82dec5a2fe2d19f582ce9989bc302b2b83bd933a132c07ba1d558196b0afc7"
+        },
+        "SPEECH-GUARD-BB-25-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -18.30763057214527,
+          "sample_peak_dbfs": -3.6116118449699206,
+          "matching_gain_db": 0.0011515310817102886,
+          "match_error_lu": 6.9718204542823514e-09,
+          "sha256": "b40f88bf9e2fa6e5adccdadf3610460051ea8da3d428dae2428d787497120ea7"
+        },
+        "SPEECH-GUARD-BB-25-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -61.94758961543013,
+          "sample_peak_dbfs": -39.31074190415879,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "06a444cec0613dce27c044f840a1ae5d4843d143ff6e20579f4abe03150daeb5"
+        },
+        "SPEECH-GUARD-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -18.30763057618307,
+          "sample_peak_dbfs": -3.6105761710445448,
+          "matching_gain_db": 0.002187332308745127,
+          "match_error_lu": 2.934022802492109e-09,
+          "sha256": "31cca4e8c95141c54b2606e59dc8f096075ec7702ce787747e7b78453bca67a6"
+        },
+        "SPEECH-GUARD-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -58.375050590013274,
+          "sample_peak_dbfs": -33.87443046517157,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "b675dd9d457ab14dcb8184ed5fbe94c3e3c466ea2b51cfe4fc96c6ea1486784e"
+        },
+        "SPEECH-GUARD-BB-75-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -18.307630573743626,
+          "sample_peak_dbfs": -3.6096410322024504,
+          "matching_gain_db": 0.0031235402405123125,
+          "match_error_lu": 5.3734652283310425e-09,
+          "sha256": "0980b3f8d002236e6ccebb781a031f8fca554f8fb93d26ce102627f69c4af349"
+        },
+        "SPEECH-GUARD-BB-75-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -55.21972903319477,
+          "sample_peak_dbfs": -30.92119013400994,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "9aed46d73004cb9aae60084a0d63ac5e5b28843a8dbd5093a2c3cb0dc42b2760"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -18.30763057735687,
+          "sample_peak_dbfs": -3.6087907081054222,
+          "matching_gain_db": 0.003973532893136067,
+          "match_error_lu": 1.7602204138711386e-09,
+          "sha256": "a75b3c25d0dc61f6580b80b7568d861d29bac0afb13e718042fa09b032f23e9e"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -53.07490220766027,
+          "sample_peak_dbfs": -28.97590070003609,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "a54b8d944533be854e9cc5e9bc883aa4673759df3050c9b38b3944587b8a9e4d"
+        },
+        "MULTIBAND-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -18.307630568241223,
+          "sample_peak_dbfs": -3.607974977245716,
+          "matching_gain_db": 0.0047891578428682635,
+          "match_error_lu": 1.0875869094206791e-08,
+          "sha256": "a62a4d89cd81783fa58cfc718acded0dd9c6e12cb97ad422d5dc0841067f4dc7"
+        },
+        "MULTIBAND-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -57.38205681077858,
+          "sample_peak_dbfs": -33.332472162995614,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "c25b928bbc7ccc57c2af2c3457efe50dbb5f832c6f824f14ba38ac6e79116072"
+        },
+        "MULTIBAND-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -18.30763057284588,
+          "sample_peak_dbfs": -3.6040558313648994,
+          "matching_gain_db": 0.008707299364603571,
+          "match_error_lu": 6.2712111059681774e-09,
+          "sha256": "0f264a066d51999251a3fdbd6ad7b219ccbebe3e88efe20a5921692c676269ef"
+        },
+        "MULTIBAND-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -52.14090714099544,
+          "sample_peak_dbfs": -28.350085593654377,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "27131fd82f3e5ed687f241a432a9a20209abf101e09dd86b5cc9af9ddb6f7bb4"
+        }
+      }
+    },
+    {
+      "folder": "260/dry",
+      "source": {
+        "sources": [
+          {
+            "file": "260/123440/260-123440-0001.flac",
+            "sha256": "449a66d0f644eb6ff82a52fc4c45b3dbf96daf10d4cef97877e7789b46f42346",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          },
+          {
+            "file": "260/123440/260-123440-0002.flac",
+            "sha256": "f5497179cc011bb2d0a131789b68d322ef332a5c2da600df679873e7d981430e",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          }
+        ],
+        "room": {
+          "kind": "dry"
+        },
+        "quiet_endings": "last actual350ms faded by up to12dB;two utterances separated by1.1s gaps"
+      },
+      "excerpt_start_seconds": 0.0,
+      "seconds": 8.0,
+      "common_gain_db": 0.0,
+      "files": {
+        "00-ORIGINAL-ROOM-0.wav": {
+          "description": "unprocessed room signal;0 percent reference",
+          "lufs": -24.382759481846136,
+          "sample_peak_dbfs": -7.5411238510193375,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "f191f24d4f1d302a1a2b7d4484db7b4f6ed354924b616a79ef396613cb831090"
+        },
+        "01-KNOWN-DRY-REFERENCE.wav": {
+          "description": "dry reference, scalar loudness matched",
+          "lufs": -24.382759481846136,
+          "sample_peak_dbfs": -7.5411238510193375,
+          "matching_gain_db": 0.0,
+          "match_error_lu": 0.0,
+          "sha256": "f191f24d4f1d302a1a2b7d4484db7b4f6ed354924b616a79ef396613cb831090"
+        },
+        "SUSTAIN-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.382759489073244,
+          "sample_peak_dbfs": -7.526011429794678,
+          "matching_gain_db": 0.015113546149962076,
+          "match_error_lu": -7.227107801099919e-09,
+          "sha256": "0d08328857fb71b7c8e380936607025760adf47f86159eb3178f151286f31c0e"
+        },
+        "SUSTAIN-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -54.95673447885312,
+          "sample_peak_dbfs": -27.070694592054704,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "27a9d409df65a44bf9dbb79d220fbec89bcc54165709a478874d2795dcb13e71"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.38275948451319,
+          "sample_peak_dbfs": -7.534889348611971,
+          "matching_gain_db": 0.0062363491144381555,
+          "match_error_lu": -2.6670541330986453e-09,
+          "sha256": "e5bd2c43c1df22cb7e1136df6941e54c3327f05b2f5cacafbd51e9134f0bdb51"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -56.2235354975801,
+          "sample_peak_dbfs": -27.861148088317883,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "f24fec7ac5cd5db2b8bb6f4c0781d2b038edd050a093515b4dd2caf99efb6e68"
+        },
+        "MULTIBAND-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.3827594986855,
+          "sample_peak_dbfs": -7.523652410405489,
+          "matching_gain_db": 0.017473306701489832,
+          "match_error_lu": -1.6839361904885664e-08,
+          "sha256": "d206d9fee2257c7a9c2edda96bf56ef4dfca6d05ac0caf27f71f854916244297"
+        },
+        "MULTIBAND-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -55.91406953236425,
+          "sample_peak_dbfs": -28.239338475791737,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "8e55d88d30f02d7b9969d74c31b9344be0e3806f9b547bb9f119a6107c91ae76"
+        }
+      }
+    },
+    {
+      "folder": "260/office",
+      "source": {
+        "sources": [
+          {
+            "file": "260/123440/260-123440-0001.flac",
+            "sha256": "449a66d0f644eb6ff82a52fc4c45b3dbf96daf10d4cef97877e7789b46f42346",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          },
+          {
+            "file": "260/123440/260-123440-0002.flac",
+            "sha256": "f5497179cc011bb2d0a131789b68d322ef332a5c2da600df679873e7d981430e",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          }
+        ],
+        "room": {
+          "kind": "synthetic diffuse plus early reflections",
+          "nominal_low_rt60_s": 0.65,
+          "nominal_high_rt60_s": 0.42250000000000004,
+          "rir_direct_to_reverberant_db": 0,
+          "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+        },
+        "quiet_endings": "last actual350ms faded by up to12dB;two utterances separated by1.1s gaps"
+      },
+      "excerpt_start_seconds": 0.0,
+      "seconds": 8.0,
+      "common_gain_db": -3.8261444586947704,
+      "files": {
+        "00-ORIGINAL-ROOM-0.wav": {
+          "description": "unprocessed room signal;0 percent reference",
+          "lufs": -19.841633350801217,
+          "sample_peak_dbfs": -3.80800815107512,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "8617bb579c010630d6bf38a5372b6ad21be5e63c4869a492927a11d58658e9d8"
+        },
+        "01-KNOWN-DRY-REFERENCE.wav": {
+          "description": "dry reference, scalar loudness matched",
+          "lufs": -19.841633346749727,
+          "sample_peak_dbfs": -2.9999995180030155,
+          "matching_gain_db": 8.367270595078775,
+          "match_error_lu": 4.05148981030834e-09,
+          "sha256": "b1d43889a3b2900c0373c8856bc68bdf13485884eb60502285591ba870675d3d"
+        },
+        "SUSTAIN-BB-25-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -19.8416333510462,
+          "sample_peak_dbfs": -3.8030623824115177,
+          "matching_gain_db": 0.0049450760217055745,
+          "match_error_lu": -2.4498447714904614e-10,
+          "sha256": "b06377794165981b8f87d5b24f587fab4f5ddaacd1cf225a505b3ecacf348fb9"
+        },
+        "SUSTAIN-BB-25-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -60.3577654192414,
+          "sample_peak_dbfs": -39.324813085781535,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "f6e4ce83eb432c8025c25f54923e892df24e6e4394867424c0fa0b4778592094"
+        },
+        "SUSTAIN-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -19.841633343848258,
+          "sample_peak_dbfs": -3.7988008819642833,
+          "matching_gain_db": 0.009205850426770468,
+          "match_error_lu": 6.9529590973615996e-09,
+          "sha256": "319b4fe693b0bb3e023ec16fc851baab04a66535231576cf68476c4216ff76f4"
+        },
+        "SUSTAIN-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -54.9670191512382,
+          "sample_peak_dbfs": -33.96151370901917,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "5df9a6233263152302c26092214bae4202b036e07e9933db933394b4b958c460"
+        },
+        "SUSTAIN-BB-75-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -19.841633351099695,
+          "sample_peak_dbfs": -3.7950960222196355,
+          "matching_gain_db": 0.012910620028407038,
+          "match_error_lu": -2.984776870107453e-10,
+          "sha256": "29682c4ed1b69da18c04b891163ec51d470b504ab16d5129af1a487f9f3c8c19"
+        },
+        "SUSTAIN-BB-75-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -51.92717896343191,
+          "sample_peak_dbfs": -31.074164145907083,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "aa3edc183863844bf7797c1e58cccb9ee040c1eaa2ca066b3716e5c7959c3226"
+        },
+        "SUSTAIN-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -19.841633352865497,
+          "sample_peak_dbfs": -3.7918477550158034,
+          "matching_gain_db": 0.016160039711625274,
+          "match_error_lu": -2.0642794140712795e-09,
+          "sha256": "0ad4fbb9b68b6da8317b7f3545fdbc02344238d759df92a9c0b5a4a03ed6ca84"
+        },
+        "SUSTAIN-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -49.892037401968906,
+          "sample_peak_dbfs": -29.19131295263056,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "c83067c458d28ccb98dd8f40819639c0b9701ec149f02f46a419aa13199af95a"
+        },
+        "SPEECH-GUARD-BB-25-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -19.841633348734252,
+          "sample_peak_dbfs": -3.8041790262688786,
+          "matching_gain_db": 0.0038284406989426145,
+          "match_error_lu": 2.0669652656124526e-09,
+          "sha256": "c15535dced777d9b76b36a5e6c7c6b90c629b0696cb7001c4856a3d531446787"
+        },
+        "SPEECH-GUARD-BB-25-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -59.429339789402114,
+          "sample_peak_dbfs": -39.992556315111,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "c9824e536eb8cd30caca1f6df8e4e3b00ad1d6ce0edb885a328643b12dbcc359"
+        },
+        "SPEECH-GUARD-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -19.841633353723648,
+          "sample_peak_dbfs": -3.8009113224034685,
+          "matching_gain_db": 0.007095252735524582,
+          "match_error_lu": -2.922430297758183e-09,
+          "sha256": "42277542cdf61eb6184004715b6f7f286c0f3764067c8819d4caa0674c79a376"
+        },
+        "SPEECH-GUARD-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -54.99607444011245,
+          "sample_peak_dbfs": -34.64488950436423,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "2a3e8185a427700690431bfc7848755ef676abbd586c92226aa35ea4df540544"
+        },
+        "SPEECH-GUARD-BB-75-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -19.841633338534457,
+          "sample_peak_dbfs": -3.7980985846562283,
+          "matching_gain_db": 0.009908114080079855,
+          "match_error_lu": 1.2266760052170866e-08,
+          "sha256": "9f25d5f4b6dccf6efd59b8a290904010ea5953619dcc922cd4ea76cb1607c88c"
+        },
+        "SPEECH-GUARD-BB-75-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -52.120039308978605,
+          "sample_peak_dbfs": -31.776362817009996,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "cc54d88d146026bcc3958a2350a870995d2b4aa61ee75647b598ccae8054a7eb"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -19.841633355746456,
+          "sample_peak_dbfs": -3.7956570201732114,
+          "matching_gain_db": 0.012351002870929051,
+          "match_error_lu": -4.945238885056824e-09,
+          "sha256": "35b0cc33d56e98efa85e92bd4c5797ed6f255765f3c3447eca06476c85ed2226"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -50.0926167139666,
+          "sample_peak_dbfs": -29.872361425758864,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "e9a00380b87f21863a0d63c59f22388e616f54c88c5438a182f8aaa649f839b7"
+        },
+        "MULTIBAND-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -19.841633348954236,
+          "sample_peak_dbfs": -3.7973819151231822,
+          "matching_gain_db": 0.010624999228888043,
+          "match_error_lu": 1.8469812346211256e-09,
+          "sha256": "5a94b7ca606b2b0d48a3f6e9ff67759cbede0a227665e5ab3f2ddd189e02f65d"
+        },
+        "MULTIBAND-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -55.5369254450325,
+          "sample_peak_dbfs": -33.52744501418758,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "33564788f37120b410e5ea23b0f5864ed5e6bb1a8fb81566619803c0ed959a9d"
+        },
+        "MULTIBAND-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -19.841633348324237,
+          "sample_peak_dbfs": -3.789161280696076,
+          "matching_gain_db": 0.018845404038220437,
+          "match_error_lu": 2.4769803985691397e-09,
+          "sha256": "7de2636838c4017922e55a0506794cfcbd76de3152e0d7114885d1981e277570"
+        },
+        "MULTIBAND-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -50.41327464634087,
+          "sample_peak_dbfs": -28.778920522054623,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "7ea319c4aa4280de9c72d046d508a2e8633c57fc66b6ea40bc689da923f17ef4"
+        }
+      }
+    },
+    {
+      "folder": "5639/dry",
+      "source": {
+        "sources": [
+          {
+            "file": "5639/40744/5639-40744-0001.flac",
+            "sha256": "1ebdee7e694543ec03aaee954ce90a7b27911c24423b1a67f872cd82a426f59d",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          },
+          {
+            "file": "5639/40744/5639-40744-0002.flac",
+            "sha256": "111c6b8b19d093736570bced344035b48f75c770aacc60103da9d9a20f904fb2",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          }
+        ],
+        "room": {
+          "kind": "dry"
+        },
+        "quiet_endings": "last actual350ms faded by up to12dB;two utterances separated by1.1s gaps"
+      },
+      "excerpt_start_seconds": 7.94,
+      "seconds": 8.0,
+      "common_gain_db": 0.0,
+      "files": {
+        "00-ORIGINAL-ROOM-0.wav": {
+          "description": "unprocessed room signal;0 percent reference",
+          "lufs": -27.94598453087335,
+          "sample_peak_dbfs": -6.903640596241897,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "52bcab1ff0e538e44aff820f44b6232f77e57c0dcc67453adf5c932df06c673a"
+        },
+        "01-KNOWN-DRY-REFERENCE.wav": {
+          "description": "dry reference, scalar loudness matched",
+          "lufs": -27.94598453087335,
+          "sample_peak_dbfs": -6.903640596241897,
+          "matching_gain_db": 0.0,
+          "match_error_lu": 0.0,
+          "sha256": "52bcab1ff0e538e44aff820f44b6232f77e57c0dcc67453adf5c932df06c673a"
+        },
+        "SUSTAIN-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -27.94598449317639,
+          "sample_peak_dbfs": -6.887832261514031,
+          "matching_gain_db": 0.01580802487116273,
+          "match_error_lu": 3.7696960220046094e-08,
+          "sha256": "dacb9a2c58afb5d7985d084ff0b19e4a7b6e1b328d0b977944e9b1e95bbcfe6d"
+        },
+        "SUSTAIN-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -56.59783902488277,
+          "sample_peak_dbfs": -29.19146211655047,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "1b3437e305cf258ad575d70726ad5d4d181945dc955fa907fe93f4a10dbe5c7f"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -27.94598456188278,
+          "sample_peak_dbfs": -6.902313349039401,
+          "matching_gain_db": 0.0013281012074166654,
+          "match_error_lu": -3.100943146705504e-08,
+          "sha256": "0d49a4de1d644e4062f031f5c8801defb87d29ed552abaa2e6ac994271c5e6d3"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -64.28246652719837,
+          "sample_peak_dbfs": -38.23672443184146,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "d32d8a391f9b3771c4908ee12ee943396510f1ef7501e17100fdb55d16f80556"
+        },
+        "MULTIBAND-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -27.945984504176824,
+          "sample_peak_dbfs": -6.887580550388199,
+          "matching_gain_db": 0.01606058063119775,
+          "match_error_lu": 2.66965258788332e-08,
+          "sha256": "f2427bd03125c14030e0ec36a37178909444098be22a403bd128c0ccd4177c91"
+        },
+        "MULTIBAND-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -57.881206937604574,
+          "sample_peak_dbfs": -25.43181211798956,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "b1a5e8a9a7bee79b4745ec1d5782963a7d881d1434da598cca01a9df7fa36b7d"
+        }
+      }
+    },
+    {
+      "folder": "5639/office",
+      "source": {
+        "sources": [
+          {
+            "file": "5639/40744/5639-40744-0001.flac",
+            "sha256": "1ebdee7e694543ec03aaee954ce90a7b27911c24423b1a67f872cd82a426f59d",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          },
+          {
+            "file": "5639/40744/5639-40744-0002.flac",
+            "sha256": "111c6b8b19d093736570bced344035b48f75c770aacc60103da9d9a20f904fb2",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          }
+        ],
+        "room": {
+          "kind": "synthetic diffuse plus early reflections",
+          "nominal_low_rt60_s": 0.65,
+          "nominal_high_rt60_s": 0.42250000000000004,
+          "rir_direct_to_reverberant_db": 0,
+          "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+        },
+        "quiet_endings": "last actual350ms faded by up to12dB;two utterances separated by1.1s gaps"
+      },
+      "excerpt_start_seconds": 7.94,
+      "seconds": 8.0,
+      "common_gain_db": -5.093872639761662,
+      "files": {
+        "00-ORIGINAL-ROOM-0.wav": {
+          "description": "unprocessed room signal;0 percent reference",
+          "lufs": -24.042344264594885,
+          "sample_peak_dbfs": -4.885216450508691,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "4d325f2da723f4025b8c4b141fb22aec4e6c154f3301468c86b3ddebba5a558f"
+        },
+        "01-KNOWN-DRY-REFERENCE.wav": {
+          "description": "dry reference, scalar loudness matched",
+          "lufs": -24.042344284416085,
+          "sample_peak_dbfs": -3.0000009805991428,
+          "matching_gain_db": 8.997512901617586,
+          "match_error_lu": -1.982120068078075e-08,
+          "sha256": "e65d06009149da0f3313ed6a5216a28bda8efc35e29b671dafe106db59c8da2c"
+        },
+        "SUSTAIN-BB-25-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.042344259882082,
+          "sample_peak_dbfs": -4.882956238890207,
+          "matching_gain_db": 0.0022600349728065794,
+          "match_error_lu": 4.712802592621301e-09,
+          "sha256": "78502b17464b3cc7d778efb354431028799152d2d4f8cc36fccc08b8a9398327"
+        },
+        "SUSTAIN-BB-25-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -67.96651277027176,
+          "sample_peak_dbfs": -43.26082561380423,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "ed9d08ee99327f06fc6fa7489fd314957b9fc4d950de2ab0ac58a31102e96d24"
+        },
+        "SUSTAIN-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.042344264637446,
+          "sample_peak_dbfs": -4.880878235307616,
+          "matching_gain_db": 0.004337596355249218,
+          "match_error_lu": -4.256150987203e-11,
+          "sha256": "e5a5921c9a63e287f8aa65a69dbabd142fff5ddf987dce63ef6c4309995990a0"
+        },
+        "SUSTAIN-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -63.34067213367599,
+          "sample_peak_dbfs": -37.48773156268157,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "e96e12605e92e6c318f439d87220b94e92acfdb03a8b53eb8e40d5568b5b6ada"
+        },
+        "SUSTAIN-BB-75-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.04234427346706,
+          "sample_peak_dbfs": -4.878962335121086,
+          "matching_gain_db": 0.0062530652403012255,
+          "match_error_lu": -8.872174106500097e-09,
+          "sha256": "a00f171daca6081ac1ba8dd07bc89e41972803c960b2d1d4a8d4b3143476580e"
+        },
+        "SUSTAIN-BB-75-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -61.00685956000568,
+          "sample_peak_dbfs": -34.210724001333396,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "43aff89a1011d38186096e4066a0157462f07ff9c900a655d623679e520063b8"
+        },
+        "SUSTAIN-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.042344262131973,
+          "sample_peak_dbfs": -4.877192092135058,
+          "matching_gain_db": 0.008024108319094836,
+          "match_error_lu": 2.4629116524010897e-09,
+          "sha256": "7ed9bf08312456ebda0f7a1ee3206f3c15dbb6041335ae5709a166fbfc65a9d6"
+        },
+        "SUSTAIN-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -59.82701318333182,
+          "sample_peak_dbfs": -31.954007677181146,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "a9a31aa2c9e3fbe5f992c72556b11d6851d15f084fb7235d8c418e7faa771b41"
+        },
+        "SPEECH-GUARD-BB-25-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.042344245684603,
+          "sample_peak_dbfs": -4.8838337270930285,
+          "matching_gain_db": 0.001383351270181521,
+          "match_error_lu": 1.891028134082262e-08,
+          "sha256": "293e21f31434b1144afa8381255d402e72c163942f89c9ff16bd4d511980b919"
+        },
+        "SPEECH-GUARD-BB-25-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -67.7334918307986,
+          "sample_peak_dbfs": -43.26082561380423,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "7ca993980038e004fdfd852084bd35f4cd6ae4395ba11066a04e73f31ceac8a3"
+        },
+        "SPEECH-GUARD-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.0423442525209,
+          "sample_peak_dbfs": -4.8825602173471125,
+          "matching_gain_db": 0.0026553930268917725,
+          "match_error_lu": 1.2073986255245472e-08,
+          "sha256": "a27fcfa4db6660b5a2c69da0516e04b1dac32142a95c13cf81348f96e130320a"
+        },
+        "SPEECH-GUARD-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -62.675631137823416,
+          "sample_peak_dbfs": -37.48773156268157,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "2bce080b07922c2bd5cb08fc166a0e0cec6beed7548020a7f1bb339835d9a925"
+        },
+        "SPEECH-GUARD-BB-75-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.042344245482965,
+          "sample_peak_dbfs": -4.881388607962765,
+          "matching_gain_db": 0.0038275581749829257,
+          "match_error_lu": 1.9111919158376622e-08,
+          "sha256": "413bd70131ad9a37a62cedc9b2dd20f249821159c68487779f27907fc595fdc3"
+        },
+        "SPEECH-GUARD-BB-75-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -59.4037230418288,
+          "sample_peak_dbfs": -34.210724001333396,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "7801cf67321855d4ae5263a17aa9a58017834e9023f40e9d74fb0f7d36510045"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.04234424610356,
+          "sample_peak_dbfs": -4.880306145026446,
+          "matching_gain_db": 0.004909840214551764,
+          "match_error_lu": 1.8491324027536393e-08,
+          "sha256": "565f027ebf3f348bae611f1aa598226d5f9a632b64cc3860fcb5eb214075f9dc"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -57.15020286718324,
+          "sample_peak_dbfs": -31.954007677181146,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "b8f7cc904e05ce7191922f4e9599396fe83d57b0e0eb9319d570d8a43103e49a"
+        },
+        "MULTIBAND-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.042344256962068,
+          "sample_peak_dbfs": -4.880805586834066,
+          "matching_gain_db": 0.004411478820429693,
+          "match_error_lu": 7.6328170450779e-09,
+          "sha256": "483fa15cad15a486327d86b0b3fde4256465168be00297ff9948f24b41665c69"
+        },
+        "MULTIBAND-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -63.06578363962478,
+          "sample_peak_dbfs": -37.43562797355211,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "21e9124f3ad71bb4a09fa6a07fb3e69d7a95493f0c15f8877636a0a744257184"
+        },
+        "MULTIBAND-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.042344258158007,
+          "sample_peak_dbfs": -4.877084981314798,
+          "matching_gain_db": 0.00813214206490187,
+          "match_error_lu": 6.436877697524324e-09,
+          "sha256": "8a4189fadd994945321f180f92057a17015343a6a14082ec6c6f81c6a77ab33c"
+        },
+        "MULTIBAND-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -60.25683349523162,
+          "sample_peak_dbfs": -31.90844906162695,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "33f86f7f20e8e7df37800c521d68efa2dbb7853b6e84dd612107cf796c1dc48f"
+        }
+      }
+    },
+    {
+      "folder": "REAL-ROOM/4446-2275-0022.v00",
+      "source": {
+        "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/4446/2275/4446-2275-0022.v00.wav",
+        "local": "4446-2275-0022.v00.wav",
+        "sha256": "2ba29f3697b7b510bba301c4054abd7e39250b486c6ee04599bb397f87615200",
+        "bytes": 105032,
+        "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+      },
+      "excerpt_start_seconds": 0.0,
+      "seconds": 4.780875,
+      "common_gain_db": 0.0,
+      "files": {
+        "00-ORIGINAL-ROOM-0.wav": {
+          "description": "unprocessed room signal;0 percent reference",
+          "lufs": -35.57344247773611,
+          "sample_peak_dbfs": -17.74420638604885,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "ec3bec8723b0099fc10225934a852bb8468f1147e93fa1c6fa5dc50fe03469c7"
+        },
+        "SUSTAIN-BB-25-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -35.57344248074915,
+          "sample_peak_dbfs": -17.74371924762963,
+          "matching_gain_db": 0.0004875859478445932,
+          "match_error_lu": -3.0130422601359896e-09,
+          "sha256": "85aa69423da18aae9bca473e1ecead11cbf79de5108343f947c0d87c94a34980"
+        },
+        "SUSTAIN-BB-25-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -62.01736509936926,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "ec549c48867e83989d0310ea1feef965055650237a49fe5a53b3b9527944be89"
+        },
+        "SUSTAIN-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -35.573442435407614,
+          "sample_peak_dbfs": -17.74331198893616,
+          "matching_gain_db": 0.0008958274584784931,
+          "match_error_lu": 4.2328494487264834e-08,
+          "sha256": "847821009914761dba2ed12db38ebd315d14270b25258f3915e9de56d0a5d8ef"
+        },
+        "SUSTAIN-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -56.67640197524031,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "edcd6a0032be9eb3c11e3aba401673c3c555085fd17dfb598acae2b1e7003382"
+        },
+        "SUSTAIN-BB-75-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -35.573442677097205,
+          "sample_peak_dbfs": -17.90703432832826,
+          "matching_gain_db": -0.16282533519559905,
+          "match_error_lu": -1.9936109652007872e-07,
+          "sha256": "c6c008b21828e14f454ad81cd7cea8960a292342ad4bcae705fd17051634733b"
+        },
+        "SUSTAIN-BB-75-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -69.5934901182172,
+          "sample_peak_dbfs": -53.812859963467695,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "f2ccab20b5104038c0de87a2d666f22f5b341c2dfc42f296bac7b4159d7fd4b1"
+        },
+        "SUSTAIN-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -35.57344248910206,
+          "sample_peak_dbfs": -17.906806489122268,
+          "matching_gain_db": -0.1626031983327394,
+          "match_error_lu": -1.1365948182628927e-08,
+          "sha256": "3f05d719388b886191731d95f80e777f8a1d22fc7b2d814ebb0f54b76b7b5f38"
+        },
+        "SUSTAIN-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -68.04543206137375,
+          "sample_peak_dbfs": -51.95281864649654,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "14a3445331a00190ce390e56fa99704894f1316f344639a2df856ebbfc94ee49"
+        },
+        "SPEECH-GUARD-BB-25-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -35.57344237970737,
+          "sample_peak_dbfs": -17.744014721771467,
+          "matching_gain_db": 0.00018907067912721232,
+          "match_error_lu": 9.802873535136314e-08,
+          "sha256": "fba93730f18b7dae53fc74ce989c299a0a03771b798fbcc1dd2025633d0fb47c"
+        },
+        "SPEECH-GUARD-BB-25-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -70.01871917940439,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "85b3110c7301128218a037f40833823072461eec81755894bfb830e6c38c510a"
+        },
+        "SPEECH-GUARD-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -35.5734424273657,
+          "sample_peak_dbfs": -17.743831047474195,
+          "matching_gain_db": 0.00037279456389427423,
+          "match_error_lu": 5.037041006517029e-08,
+          "sha256": "8e3653d958f3ec5e69133df0071decaa747a16e606487e8e3b35b4d3ca94e74a"
+        },
+        "SPEECH-GUARD-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -64.71608750845724,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "d2d5ad2594087bc48c92675a8a98f4927283ac8d89b3d54b3086896d2bd68f7d"
+        },
+        "SPEECH-GUARD-BB-75-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -35.57344262241664,
+          "sample_peak_dbfs": -17.907424923729145,
+          "matching_gain_db": -0.16322229932159615,
+          "match_error_lu": -1.4468053421978766e-07,
+          "sha256": "4cfa00ca84ba7920339b5723ff2331621ca54cb62d00fda52eca1647ebf1b42c"
+        },
+        "SPEECH-GUARD-BB-75-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -61.890296527089596,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "c0d1b45c81010137e6e449ca1d222013de4c09e71b629fec6972b86919a429be"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -35.573442491554786,
+          "sample_peak_dbfs": -17.90727844839545,
+          "matching_gain_db": -0.1630769327549828,
+          "match_error_lu": -1.3818677757626574e-08,
+          "sha256": "854f7dcdc45742233bf7413328408658fb25a50201df1151d04fadced609a8dc"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -60.066113161864195,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "f5640ce8fea972836b7f9a38497209ed96aa03435efa3856ec814f1257abce7a"
+        },
+        "MULTIBAND-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -35.573442495553536,
+          "sample_peak_dbfs": -17.72778652282447,
+          "matching_gain_db": 0.014164120986691842,
+          "match_error_lu": -1.781742753337312e-08,
+          "sha256": "092851b0ebd4a534dd2367ed230d72ddc0bf62e7f9e50abe3d990ff6ea6f6361"
+        },
+        "MULTIBAND-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -53.15339982836139,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "deefbf1615ae56e9ded3a57edf1dea34925809c7960df0d389065a29218c4e25"
+        },
+        "MULTIBAND-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -35.573442345999766,
+          "sample_peak_dbfs": -17.71421451882404,
+          "matching_gain_db": 0.02567354085060458,
+          "match_error_lu": 1.3173634272334311e-07,
+          "sha256": "b02e768d16f82b7a939bb75c3b7ca789338016bb8e8b5ad9f85a884344b6e9c9"
+        },
+        "MULTIBAND-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -68.05664521180168,
+          "sample_peak_dbfs": -47.97731074835202,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "d8ce54ebbd9e7c0ce03e10809fd069c910871ddf934042d3c6d98f8896e076e3"
+        }
+      }
+    },
+    {
+      "folder": "REAL-ROOM/8463-294828-0017.v00",
+      "source": {
+        "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/8463/294828/8463-294828-0017.v00.wav",
+        "local": "8463-294828-0017.v00.wav",
+        "sha256": "bfaee1cb6024d7d1feb911ba5d142002d233428af3472db8ea63c22ce1ebde97",
+        "bytes": 297676,
+        "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+      },
+      "excerpt_start_seconds": 4.801,
+      "seconds": 6.0,
+      "common_gain_db": 0.0,
+      "files": {
+        "00-ORIGINAL-ROOM-0.wav": {
+          "description": "unprocessed room signal;0 percent reference",
+          "lufs": -40.44291134973245,
+          "sample_peak_dbfs": -23.5574270535503,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "30887f54315536ed33f40087620170b1e068daff9977d6935c6c80d0f7432436"
+        },
+        "SUSTAIN-BB-25-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.44291130486652,
+          "sample_peak_dbfs": -23.63666881527469,
+          "matching_gain_db": -0.07924576838343,
+          "match_error_lu": 4.486592786179244e-08,
+          "sha256": "e547ecfa1e7e0a701986e7e159847a1130ed30836d7cb5a2c92573ba0307fd5d"
+        },
+        "SUSTAIN-BB-25-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -57.48013622366638,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "1a0c1078833c822d5cdd165e94eeedbb2f53f9fd7aaeab1a3e3f04c338d1f786"
+        },
+        "SUSTAIN-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.442911346641004,
+          "sample_peak_dbfs": -23.628787503179897,
+          "matching_gain_db": -0.07135514125753417,
+          "match_error_lu": 3.091443545599759e-09,
+          "sha256": "5e2b0ab8c382b985e51d4031ba259c2ea08180db4454824f7a6e794ed81e8dda"
+        },
+        "SUSTAIN-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -67.99050902259943,
+          "sample_peak_dbfs": -52.133854591647115,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "feb7b629e05a7efbf60d8bc3c062d7efdd37a65560672591ed75029673adfe7f"
+        },
+        "SUSTAIN-BB-75-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.442911298234534,
+          "sample_peak_dbfs": -23.622123073082587,
+          "matching_gain_db": -0.06468647161099028,
+          "match_error_lu": 5.149791348912913e-08,
+          "sha256": "8c0bcaca3c1ca6e9c461c495e893a6eab02ed04bca06f6c2463726e3245bc55a"
+        },
+        "SUSTAIN-BB-75-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -66.8791202429894,
+          "sample_peak_dbfs": -49.26787147028185,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "a376b237b36064bdca96fdd64c40c43bfda313524d33f10c9b633a43d7db534b"
+        },
+        "SUSTAIN-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.44291123270691,
+          "sample_peak_dbfs": -23.61642150075081,
+          "matching_gain_db": -0.05899254407822241,
+          "match_error_lu": 1.1702553592840559e-07,
+          "sha256": "a987ccc233edfcd81d3ca44c11ca5a6e1d82e49b25455f0605a9108e4e4e1a6c"
+        },
+        "SUSTAIN-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -65.49071439865418,
+          "sample_peak_dbfs": -47.40609070035552,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "7cebdfdc9057785c9b67b184b19bc746a6aa373cde5a0c886e1edc31ff64acad"
+        },
+        "SPEECH-GUARD-BB-25-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.44291123514807,
+          "sample_peak_dbfs": -23.642950668428554,
+          "matching_gain_db": -0.08551437171074383,
+          "match_error_lu": 1.1458438109457347e-07,
+          "sha256": "367416e43da4f7b6bfcae6e57aa0b846e40c9607dc9a0ef61b72bb29d81b6cd5"
+        },
+        "SPEECH-GUARD-BB-25-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -57.68948268735234,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "84945fab0cb12847320365236dfd78d4bb01afa8ed619217e81ead6612bbdbdb"
+        },
+        "SPEECH-GUARD-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.442911239608826,
+          "sample_peak_dbfs": -23.640352358666725,
+          "matching_gain_db": -0.08293007458186707,
+          "match_error_lu": 1.10123622221181e-07,
+          "sha256": "a08fc214859ced65cd682ffd9f68905b33774aee93bda68554bfbd1b62492bde"
+        },
+        "SPEECH-GUARD-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -69.58380320972124,
+          "sample_peak_dbfs": -52.37537476741352,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "3853acb8db906a846f67118f64966cc62af47befc0f23bacb1698819a86f5a08"
+        },
+        "SPEECH-GUARD-BB-75-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.44291126698394,
+          "sample_peak_dbfs": -23.63822704683855,
+          "matching_gain_db": -0.08079661421811579,
+          "match_error_lu": 8.274850671341483e-08,
+          "sha256": "0ce770070b7cbb48d5db920345f056e53d02843dc32135f2c44a2f7db7d1f9a8"
+        },
+        "SPEECH-GUARD-BB-75-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -68.0695148936087,
+          "sample_peak_dbfs": -49.53963814048309,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "ceac03ac526bbfbfee850cd10a5bcc2b4c154cfde779bf5277041c2aaa706119"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.442911271416705,
+          "sample_peak_dbfs": -23.636448481855098,
+          "matching_gain_db": -0.0790151596713784,
+          "match_error_lu": 7.83157432238113e-08,
+          "sha256": "aabdb25200ad2a4029d0879f5487b947473dc8a040c3dae655b276e99ccfdfc4"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -66.19135382010639,
+          "sample_peak_dbfs": -47.70810579362855,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "074cb027b9df55b4267f0ba2ed38d580f300a674b7148671b7abe39401ffc79b"
+        },
+        "MULTIBAND-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.4429111738336,
+          "sample_peak_dbfs": -23.624480187943337,
+          "matching_gain_db": -0.06704598209823587,
+          "match_error_lu": 1.7589884748758777e-07,
+          "sha256": "ee52d22e2d46b560fbdf5a65f811778fc213d57b4492d9c6690cf486b7786760"
+        },
+        "MULTIBAND-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -68.55148371110707,
+          "sample_peak_dbfs": -52.89415566812249,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "85782f393a984120d4dbbb8808299f2a3a6458482aecff999946e0728a03276e"
+        },
+        "MULTIBAND-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.44291118907903,
+          "sample_peak_dbfs": -23.608762469987905,
+          "matching_gain_db": -0.05133415178956113,
+          "match_error_lu": 1.60653421232837e-07,
+          "sha256": "93e90ff68c18e89fb0aa4a2868fb78b70d40a488fdf70e33799db6d34663e9d6"
+        },
+        "MULTIBAND-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -65.83084583243753,
+          "sample_peak_dbfs": -48.08485145949128,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "a327b2c75a7870674a788c20f11160b5f4ac209a8bae4fa3aeb55c3090db7d4b"
+        }
+      }
+    },
+    {
+      "folder": "REAL-ROOM/1188-133604-0004.v00",
+      "source": {
+        "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/1188/133604/1188-133604-0004.v00.wav",
+        "local": "1188-133604-0004.v00.wav",
+        "sha256": "7eb703ba403a8ce42c2e2d8757308d905fb5c75c04620b25bed0b2874c966e58",
+        "bytes": 340878,
+        "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+      },
+      "excerpt_start_seconds": 6.1510625,
+      "seconds": 6.0,
+      "common_gain_db": 0.0,
+      "files": {
+        "00-ORIGINAL-ROOM-0.wav": {
+          "description": "unprocessed room signal;0 percent reference",
+          "lufs": -40.438785038282894,
+          "sample_peak_dbfs": -25.116654560073375,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "4b2558c67afe75622222b482a78d3024649537e1c86e87d4940b89ebcaf09314"
+        },
+        "SUSTAIN-BB-25-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.438785002248174,
+          "sample_peak_dbfs": -25.102874312460074,
+          "matching_gain_db": 0.013774877789401785,
+          "match_error_lu": 3.6034720096722594e-08,
+          "sha256": "47eeea930ae5486b05c91050c76656e57b40cfae7a21fedf0998b40f4643cf50"
+        },
+        "SUSTAIN-BB-25-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -53.41867858365988,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "81d7b718a4a0c7e1e3bb9712758294954c139f421a5dfe53bad0ba44ff4a0cc9"
+        },
+        "SUSTAIN-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.43878492717094,
+          "sample_peak_dbfs": -25.091534603941206,
+          "matching_gain_db": 0.025103297912124845,
+          "match_error_lu": 1.111119516394865e-07,
+          "sha256": "4542075118466eadcdb83e6b0fb69f4414a18095bdb9b56109821e2b1fcb618f"
+        },
+        "SUSTAIN-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -68.16243199875086,
+          "sample_peak_dbfs": -47.87954589789243,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "437536e390156c120d3a9d87273469d0b5b1338297745cb6d12720477122538d"
+        },
+        "SUSTAIN-BB-75-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.43878496551077,
+          "sample_peak_dbfs": -25.08214261237186,
+          "matching_gain_db": 0.034505012756241626,
+          "match_error_lu": 7.277212432654778e-08,
+          "sha256": "6d8b7f35a5e2b2536e75b622b8ad70fc69359865830e8e9a7d8e3aec0562037c"
+        },
+        "SUSTAIN-BB-75-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -66.62882787840661,
+          "sample_peak_dbfs": -44.82836872823448,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "25101b151961baf807cf8a38f848ff1e219a5338c14076a138b1a8ab4bc534a5"
+        },
+        "SUSTAIN-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.43878510812878,
+          "sample_peak_dbfs": -25.074264894266143,
+          "matching_gain_db": 0.04238153691741786,
+          "match_error_lu": -6.98458890724396e-08,
+          "sha256": "e8d577644e3eea31a422af05f1ef6f6fdee16ef2549f2372d33a6cd77a94c9e2"
+        },
+        "SUSTAIN-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -66.1912446862117,
+          "sample_peak_dbfs": -42.78930009663344,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "0fb33752171ec3fe741a59230f1742491cd13498f8dd8eaaa22a24cde5485927"
+        },
+        "SPEECH-GUARD-BB-25-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.43878505902606,
+          "sample_peak_dbfs": -25.11163594434603,
+          "matching_gain_db": 0.005006156245968896,
+          "match_error_lu": -2.0743165407566266e-08,
+          "sha256": "f5ca91b63f6f6fd870964ad30c4cb425a9ab2b26c34bf46b25ca4d49469bddf7"
+        },
+        "SPEECH-GUARD-BB-25-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -54.94618416056595,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "5db4606bba555a2a4426f61290741c0500b27336781379b9a080b618e79f7702"
+        },
+        "SPEECH-GUARD-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.4387849856664,
+          "sample_peak_dbfs": -25.107608224470027,
+          "matching_gain_db": 0.009039923040738529,
+          "match_error_lu": 5.261649249632683e-08,
+          "sha256": "d45fa8b18d807bce9cbd6120cf8e409792f728b5d7bf164180b59cde71032a81"
+        },
+        "SPEECH-GUARD-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -69.06070712356232,
+          "sample_peak_dbfs": -49.45527394897652,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "dc8a14f19b04dfc5a718b94f2a95096aadd4985201551e7ba569b6f6e4e8cc47"
+        },
+        "SPEECH-GUARD-BB-75-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.438784960136005,
+          "sample_peak_dbfs": -25.104327758994323,
+          "matching_gain_db": 0.0123127663200151,
+          "match_error_lu": 7.814688984808527e-08,
+          "sha256": "2d054d91b2dd8e228d4957f945e0b583bbb6521f72c01660a955f1601f1ece3f"
+        },
+        "SPEECH-GUARD-BB-75-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -67.0381543402635,
+          "sample_peak_dbfs": -46.4491170671024,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "cb48035b93123822c3dd59fb2225532fea1677f1d8ef737e18e5adfdd6cef6cd"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.438785044473285,
+          "sample_peak_dbfs": -25.101663292773676,
+          "matching_gain_db": 0.014987682169312677,
+          "match_error_lu": -6.190390422489145e-09,
+          "sha256": "cf7036faff5900d82b7ecb37dd9f55e8e41e44de57de3ddb443a873ff83f8751"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -65.05567405415636,
+          "sample_peak_dbfs": -44.45263250463846,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "454e1ce5030cd6bd422d1dcbbd33275439e8d7e30d066b1499039095f6b07ab8"
+        },
+        "MULTIBAND-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.438784863744516,
+          "sample_peak_dbfs": -25.097491225681573,
+          "matching_gain_db": 0.019149050996915662,
+          "match_error_lu": 1.7453837841685527e-07,
+          "sha256": "78992ab2015b261e68f9686a0289094efe88b5cc753b2578bc22aef156eaed9b"
+        },
+        "MULTIBAND-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -68.93645162995547,
+          "sample_peak_dbfs": -46.60807666502221,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "568003fa53d0af8fe8b536ae6a864627f791184d9c139587f84da48672ebf08f"
+        },
+        "MULTIBAND-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.43878502706991,
+          "sample_peak_dbfs": -25.08444782426475,
+          "matching_gain_db": 0.03219807609728775,
+          "match_error_lu": 1.1212982542474492e-08,
+          "sha256": "5bb0d79844d507d2c22a3ec65140744d3e53737bf12de5bb2298fcca365b2dca"
+        },
+        "MULTIBAND-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -67.0426262930788,
+          "sample_peak_dbfs": -41.60702419211618,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "4b9c381e3e7bc18e227ad353594ad08d12f98f604a7b5e794045cc2ac311bd1f"
+        }
+      }
+    },
+    {
+      "folder": "REAL-ROOM/4992-41797-0003.v00",
+      "source": {
+        "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/4992/41797/4992-41797-0003.v00.wav",
+        "local": "4992-41797-0003.v00.wav",
+        "sha256": "f708cb70154a5b93cf21d159e61f3ff42d7a5b6f50f4697622b14b65b3749d8c",
+        "bytes": 90952,
+        "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+      },
+      "excerpt_start_seconds": 0.0,
+      "seconds": 4.340875,
+      "common_gain_db": 0.0,
+      "files": {
+        "00-ORIGINAL-ROOM-0.wav": {
+          "description": "unprocessed room signal;0 percent reference",
+          "lufs": -40.821014627751154,
+          "sample_peak_dbfs": -26.205059491814513,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "ebd687447952f3c6bcdfb9f97f1faa08c1093184d680ae55844fb6865729cf97"
+        },
+        "SUSTAIN-BB-25-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.82101446973938,
+          "sample_peak_dbfs": -26.202183124278395,
+          "matching_gain_db": 0.002863445067447401,
+          "match_error_lu": 1.5801177255525545e-07,
+          "sha256": "791f2ac5d8397eef3ff48128b9adb2fbc5376ccdb5636004a648e1ec83040bd1"
+        },
+        "SUSTAIN-BB-25-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -62.46633090760436,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "23dda8bec1ed90f4a686818811e9854487cb5c69eed6130326374461414fcd19"
+        },
+        "SUSTAIN-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.82101449268017,
+          "sample_peak_dbfs": -26.199730504449054,
+          "matching_gain_db": 0.005315779229889017,
+          "match_error_lu": 1.3507098373111148e-07,
+          "sha256": "62e4d2d1d13a6b47d9a365b8d47255f5aed2a5392f01cde6a2f15d0b00f8f7e0"
+        },
+        "SUSTAIN-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -56.90538670715135,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "87eb10d44c56f744c9cb39d402980bf325ab6b97185c7118f94a941f5350acea"
+        },
+        "SUSTAIN-BB-75-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.82101451500235,
+          "sample_peak_dbfs": -26.197616732712792,
+          "matching_gain_db": 0.007429063945416203,
+          "match_error_lu": 1.1274880762357498e-07,
+          "sha256": "401778b78becad1891e69bf7ba127a8b402c914aa2cbb3bfefb7934ded7a3178"
+        },
+        "SUSTAIN-BB-75-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -53.83472662145173,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "19891b1308136141394cb3ad241e60e6b007fce705911384e42382cd7bccca4b"
+        },
+        "SUSTAIN-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.82101513952321,
+          "sample_peak_dbfs": -26.195799300346827,
+          "matching_gain_db": 0.009261317534900115,
+          "match_error_lu": -5.11772057620874e-07,
+          "sha256": "9464a4f58cd1921ee98d509cfe1d243ee1745dc985b86a1ac8826d750fcedc40"
+        },
+        "SUSTAIN-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -51.777889554295875,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "aac2b89b544df7e1e6b5f2321de9f6c6c27570617fe374e9858e48ad68416e73"
+        },
+        "SPEECH-GUARD-BB-25-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.82101439866883,
+          "sample_peak_dbfs": -26.204953726140477,
+          "matching_gain_db": 9.461839150759488e-05,
+          "match_error_lu": 2.2908232466534173e-07,
+          "sha256": "95dcc81ae6674a3dd1dc83057a066318da9ee09dde77c83e6d2a01bbff29d2d8"
+        },
+        "SPEECH-GUARD-BB-25-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -70.56028230003263,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "56b96751d7efc6bf956865ada8955415a326592d1f3c0b2f04946debdc423326"
+        },
+        "SPEECH-GUARD-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.82101450084411,
+          "sample_peak_dbfs": -26.20486911452851,
+          "matching_gain_db": 0.00017794940367110712,
+          "match_error_lu": 1.2690704664919394e-07,
+          "sha256": "a9e728ad3435f6b3ea1aa96650ffca419fe06d3a547ace8f3890de6b12901933"
+        },
+        "SPEECH-GUARD-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -65.16217818507228,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "c9b80889d5fc23cd368653c40979b017cd76e14f853d9bcc977f1c7ec7c23a6f"
+        },
+        "SPEECH-GUARD-BB-75-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.82101469204494,
+          "sample_peak_dbfs": -26.204805656360428,
+          "matching_gain_db": 0.0002521934964789807,
+          "match_error_lu": -6.429378629491111e-08,
+          "sha256": "dd09b76b2510e7b3d2bfc2666857f5d4a1aa6f229468a0091371a39b723dd2cd"
+        },
+        "SPEECH-GUARD-BB-75-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -62.254370008987195,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "e2c300834ccd32731e694a499a6f94f6e25325db50c58db68a3c6fe3f9ad7882"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.82101459827061,
+          "sample_peak_dbfs": -26.204742198655957,
+          "matching_gain_db": 0.0003190747257804105,
+          "match_error_lu": 2.9480546004378994e-08,
+          "sha256": "a858064029b4f6dc03c9ef56eab82e73f05232ef947dff94c7e7c0d0902df1f1"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -60.35788039807397,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "41d886e078032ac54e7dce424ebef6683152d817535b078737a058c08f98ed06"
+        },
+        "MULTIBAND-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.821014474465244,
+          "sample_peak_dbfs": -26.19894834895193,
+          "matching_gain_db": 0.006103068664408795,
+          "match_error_lu": 1.5328591018715088e-07,
+          "sha256": "b3477aa76d50ab57f97671f119e230537955613c3fa97049fe49fc1db9ccca92"
+        },
+        "MULTIBAND-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -56.82455358205877,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "f06185472e28381433e14755557c043317b269d4d37c985a35d0b646fd3eb4f9"
+        },
+        "MULTIBAND-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -40.82101463343461,
+          "sample_peak_dbfs": -26.194489294268834,
+          "matching_gain_db": 0.010562004752038945,
+          "match_error_lu": -5.683453707661101e-09,
+          "sha256": "bb6598e24203862e2e54cd114fab6b343b5ab0d0606d5271fac587a73b8216db"
+        },
+        "MULTIBAND-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": null,
+          "sample_peak_dbfs": -51.749007430332924,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "397180c74336ce2bc994c0927cb36f152713e6af35b5f57f5cce2235c7c46e2f"
+        }
+      }
+    },
+    {
+      "folder": "1320/critical-quiet-speech",
+      "source": {
+        "sources": [
+          {
+            "file": "1320/122617/1320-122617-0002.flac",
+            "sha256": "c567f708d614c54f20e4727cdcb3cf81aaf434277bb180e878edc2118f5e4abc",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          },
+          {
+            "file": "1320/122617/1320-122617-0003.flac",
+            "sha256": "bbe9ef85bbe228c73a414f064c9bd992c94135d73f9900b33104ad93c07d0594",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          }
+        ],
+        "room": {
+          "kind": "synthetic diffuse plus early reflections",
+          "nominal_low_rt60_s": 0.65,
+          "nominal_high_rt60_s": 0.42250000000000004,
+          "rir_direct_to_reverberant_db": 0,
+          "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+        },
+        "focus_seconds_in_full_stimulus": 4.9,
+        "reason": "automatically flagged quiet20ms speech-reference frames; no human phoneme annotation"
+      },
+      "excerpt_start_seconds": 2.4,
+      "seconds": 8.0,
+      "common_gain_db": -6.091419870813826,
+      "files": {
+        "00-ORIGINAL-ROOM-0.wav": {
+          "description": "unprocessed room signal;0 percent reference",
+          "lufs": -20.150902000868815,
+          "sample_peak_dbfs": -3.0151798962579557,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "f4b4a58701262a8ebdb71760307205f1f3a6f76e82092fd7b1d84f8a54998953"
+        },
+        "01-KNOWN-DRY-REFERENCE.wav": {
+          "description": "dry reference, scalar loudness matched",
+          "lufs": -20.15090200211272,
+          "sample_peak_dbfs": -3.8523390895559393,
+          "matching_gain_db": 9.605997553503654,
+          "match_error_lu": -1.2439045349310618e-09,
+          "sha256": "565810be261198124a4ac67c58c1932b59a0fc4b97173e56f1126e2a9cf02a96"
+        },
+        "SUSTAIN-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -20.150901996176366,
+          "sample_peak_dbfs": -3.006743240220863,
+          "matching_gain_db": 0.008436943627584625,
+          "match_error_lu": 4.692449095955453e-09,
+          "sha256": "ef8442bc5f43a57254a44316cd2c7a9ee324067b2492c9b787dd32d5df96dacd"
+        },
+        "SUSTAIN-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -56.155357060272976,
+          "sample_peak_dbfs": -33.361305537454584,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "ab87364977d8c58a7482f40905e74af2aa99a233d7c3d0f08c682de260f9709a"
+        },
+        "SUSTAIN-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -20.150901996534092,
+          "sample_peak_dbfs": -2.9999995180030155,
+          "matching_gain_db": 0.015181004662956354,
+          "match_error_lu": 4.334722802923352e-09,
+          "sha256": "c2447c02a37b695e1c4c0e4c99fb6cdf8e80c459ded0fbc2105ac67bd9a2e2b9"
+        },
+        "SUSTAIN-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -51.02684928444748,
+          "sample_peak_dbfs": -28.36735191045841,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "303ccb7126e83f0aae89bc9a89497633a8349abb17465e4dc39ab01a3a4cd267"
+        },
+        "SPEECH-GUARD-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -20.150902001019606,
+          "sample_peak_dbfs": -3.0126352957860307,
+          "matching_gain_db": 0.0025447106145577436,
+          "match_error_lu": -1.5079137938300846e-10,
+          "sha256": "00a174ae0a598ca5b3e508d7917eff99c923a528b2155d748c00625e8e605b41"
+        },
+        "SPEECH-GUARD-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -60.56278465365741,
+          "sample_peak_dbfs": -38.13797662454055,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "f48d8a0f750838e1d46a2d76878782273aab9ead38203d5960f74dec1bcd237d"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -20.15090200454392,
+          "sample_peak_dbfs": -3.0105732074151255,
+          "matching_gain_db": 0.004607580680673351,
+          "match_error_lu": -3.675104665035178e-09,
+          "sha256": "323e9ece2725c0c0c1c4a4083eacffe9f76e464fea6f0cb350443ca506bd3389"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -55.704354253635515,
+          "sample_peak_dbfs": -33.05821886857373,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "50e3bad965a4e872b9cf39e2791a16ba0c3c11e8b9a6611330b1269d783d2e0a"
+        },
+        "MULTIBAND-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -20.150901998482965,
+          "sample_peak_dbfs": -3.002028375593509,
+          "matching_gain_db": 0.013152379601940822,
+          "match_error_lu": 2.385849739994228e-09,
+          "sha256": "d994b0809a942585dce729b015239d296539ba633d05deba5572147488084a4a"
+        },
+        "MULTIBAND-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -52.42429172294371,
+          "sample_peak_dbfs": -28.78233510007538,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "e6417007fdeefe53f9874b83d02a20d2a0b9c62ada2f72a0c5128fc184835dc0"
+        }
+      }
+    },
+    {
+      "folder": "5639/critical-quiet-speech",
+      "source": {
+        "sources": [
+          {
+            "file": "5639/40744/5639-40744-0001.flac",
+            "sha256": "1ebdee7e694543ec03aaee954ce90a7b27911c24423b1a67f872cd82a426f59d",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          },
+          {
+            "file": "5639/40744/5639-40744-0002.flac",
+            "sha256": "111c6b8b19d093736570bced344035b48f75c770aacc60103da9d9a20f904fb2",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          }
+        ],
+        "room": {
+          "kind": "synthetic diffuse plus early reflections",
+          "nominal_low_rt60_s": 0.65,
+          "nominal_high_rt60_s": 0.42250000000000004,
+          "rir_direct_to_reverberant_db": 0,
+          "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+        },
+        "focus_seconds_in_full_stimulus": 4.28,
+        "reason": "automatically flagged quiet20ms speech-reference frames; no human phoneme annotation"
+      },
+      "excerpt_start_seconds": 1.78,
+      "seconds": 8.0,
+      "common_gain_db": -3.2212363740691763,
+      "files": {
+        "00-ORIGINAL-ROOM-0.wav": {
+          "description": "unprocessed room signal;0 percent reference",
+          "lufs": -24.77158744795753,
+          "sample_peak_dbfs": -6.502270609974331,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "26af873cbb894d95b8b5790556014d3987202361234db3011e8b4ae50fdec636"
+        },
+        "01-KNOWN-DRY-REFERENCE.wav": {
+          "description": "dry reference, scalar loudness matched",
+          "lufs": -24.77158746047341,
+          "sample_peak_dbfs": -3.0000009805991428,
+          "matching_gain_db": 8.034115067690259,
+          "match_error_lu": -1.2515879888042036e-08,
+          "sha256": "3fa6f1547ba1fd7af6d3e988ca6ee2371bd87bdc0d55d9beb9aa3bffeefb990e"
+        },
+        "SUSTAIN-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.771587446609207,
+          "sample_peak_dbfs": -6.4964061758508675,
+          "matching_gain_db": 0.0058660198260085394,
+          "match_error_lu": 1.3483223426646873e-09,
+          "sha256": "464fb10a1608472909ba7602706b98db722a3486b22c259b2ef9529eb1d04a6c"
+        },
+        "SUSTAIN-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -61.3458838005996,
+          "sample_peak_dbfs": -34.99382366279772,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "1ec93d57ebd9c4ec9a6997bc904a6680998d425c33d5a81cf708abaa3a94afc6"
+        },
+        "SUSTAIN-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.77158746873142,
+          "sample_peak_dbfs": -6.491949228881307,
+          "matching_gain_db": 0.010323085643520358,
+          "match_error_lu": -2.0773889275460533e-08,
+          "sha256": "636aecc2abe8b200dddd9b5136cb9dd9acf47f36b836c92dbf1a42f7b02635ce"
+        },
+        "SUSTAIN-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -57.23607026022452,
+          "sample_peak_dbfs": -29.83446735648839,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "97cf8d3eb496d0ff1b55f09cc02a0b72f8bc267ef166d8b28a9dca9020c187a5"
+        },
+        "SPEECH-GUARD-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.771587444383268,
+          "sample_peak_dbfs": -6.498370757874232,
+          "matching_gain_db": 0.0039016440485717396,
+          "match_error_lu": 3.574260887262426e-09,
+          "sha256": "c973b4f094063fa367473db9fbefc780687805cb12f88b32411ca8a80b2283db"
+        },
+        "SPEECH-GUARD-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -59.070457767517155,
+          "sample_peak_dbfs": -34.99382366279772,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "2a4319517ee5dadebde42c5e2e80029a045e22dee51b448ce65f645069628b28"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.771587452500437,
+          "sample_peak_dbfs": -6.495487481515962,
+          "matching_gain_db": 0.006783330816016786,
+          "match_error_lu": -4.5429082717873825e-09,
+          "sha256": "389730a08685c8a22a723ccc913dfe8ac45807fe176e3ef0cb67707fc49ed698"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -54.26820779709203,
+          "sample_peak_dbfs": -29.83446735648839,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "95a1d8cb7957e4f10d3e2405071b06d61a15c3a2d63d471ffae5ac6a549f3331"
+        },
+        "MULTIBAND-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.771587458833327,
+          "sample_peak_dbfs": -6.490731511177687,
+          "matching_gain_db": 0.01154052419719065,
+          "match_error_lu": -1.0875798039933215e-08,
+          "sha256": "637041094610b71e345d0863f44ba1049daf3637756d5bed19d03a112bda6065"
+        },
+        "MULTIBAND-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -57.134645089578996,
+          "sample_peak_dbfs": -29.75500050951416,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "e50b0ea995c501255d262310dfd413e64b1677d3f137bd516b73783f95542050"
+        }
+      }
+    },
+    {
+      "folder": "260/chain-defaults",
+      "source": {
+        "sources": [
+          {
+            "file": "260/123440/260-123440-0001.flac",
+            "sha256": "449a66d0f644eb6ff82a52fc4c45b3dbf96daf10d4cef97877e7789b46f42346",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          },
+          {
+            "file": "260/123440/260-123440-0002.flac",
+            "sha256": "f5497179cc011bb2d0a131789b68d322ef332a5c2da600df679873e7d981430e",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          }
+        ],
+        "room": {
+          "kind": "synthetic diffuse plus early reflections",
+          "nominal_low_rt60_s": 0.65,
+          "nominal_high_rt60_s": 0.42250000000000004,
+          "rir_direct_to_reverberant_db": 0,
+          "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+        },
+        "baseline": "complete unchangedv0.3 DSP, additional prototype at0 percent",
+        "clean": 25,
+        "enhance": 50,
+        "dynamics": 40,
+        "calibration_model": 3
+      },
+      "excerpt_start_seconds": 0.0,
+      "seconds": 8.0,
+      "common_gain_db": 0.0,
+      "files": {
+        "00-STROMVOICE-v0.3-DE-REVERB-0.wav": {
+          "description": "zero percent reference; see source metadata for the surrounding processing chain",
+          "lufs": -24.068526081362837,
+          "sample_peak_dbfs": -6.449219321189159,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "8ba72cf9caac611a4d9aa91b4770dd21007e30c3e934449a3d184c483cf2c2f1"
+        },
+        "SPEECH-GUARD-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.06852609303498,
+          "sample_peak_dbfs": -6.428160822914966,
+          "matching_gain_db": 0.021057924665164762,
+          "match_error_lu": -1.1672142363750027e-08,
+          "sha256": "cea537dc7a63078e52a3907469415b6d0dfa449a044d5134e4da48ec9c21c2fe"
+        },
+        "SPEECH-GUARD-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -53.66986585282033,
+          "sample_peak_dbfs": -34.61102764890481,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "c207c7458cb342e7d7eca58954535cbf841e04bea3bf864f653f70ca90898a3b"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -24.06852609340008,
+          "sample_peak_dbfs": -6.4865877404622605,
+          "matching_gain_db": -0.03736853038953569,
+          "match_error_lu": -1.2037244090379318e-08,
+          "sha256": "071790adb11409a69303189866bad261a88f681b1843808c5e97b071d0c34964"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -48.62926976091499,
+          "sample_peak_dbfs": -29.637602394763523,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "f2252010087cd73605fdd0149f9c1fa3c3e7dbc5bf51ca9311576c222e4fea3e"
+        }
+      }
+    },
+    {
+      "folder": "260/chain-max-clean-dynamics",
+      "source": {
+        "sources": [
+          {
+            "file": "260/123440/260-123440-0001.flac",
+            "sha256": "449a66d0f644eb6ff82a52fc4c45b3dbf96daf10d4cef97877e7789b46f42346",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          },
+          {
+            "file": "260/123440/260-123440-0002.flac",
+            "sha256": "f5497179cc011bb2d0a131789b68d322ef332a5c2da600df679873e7d981430e",
+            "license": "CC BY4.0",
+            "source": "https://www.openslr.org/12/"
+          }
+        ],
+        "room": {
+          "kind": "synthetic diffuse plus early reflections",
+          "nominal_low_rt60_s": 0.65,
+          "nominal_high_rt60_s": 0.42250000000000004,
+          "rir_direct_to_reverberant_db": 0,
+          "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+        },
+        "baseline": "complete unchangedv0.3 DSP, additional prototype at0 percent",
+        "clean": 100,
+        "enhance": 50,
+        "dynamics": 100,
+        "calibration_model": 3
+      },
+      "excerpt_start_seconds": 0.0,
+      "seconds": 8.0,
+      "common_gain_db": 0.0,
+      "files": {
+        "00-STROMVOICE-v0.3-DE-REVERB-0.wav": {
+          "description": "zero percent reference; see source metadata for the surrounding processing chain",
+          "lufs": -26.170325418800793,
+          "sample_peak_dbfs": -3.2222296669237327,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "e1b5e91d65c2b163fcb8328c1fb258f7c3ce65756dfa09cc47fc01fccc793d7f"
+        },
+        "SPEECH-GUARD-BB-50-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -26.170325465951887,
+          "sample_peak_dbfs": -3.1949664065691734,
+          "matching_gain_db": 0.027263544550212515,
+          "match_error_lu": -4.7151093696129465e-08,
+          "sha256": "ff6b28abd414f024dc3fc625facbc38000057c665ffe83eeb77dd750554d2c12"
+        },
+        "SPEECH-GUARD-BB-50-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -54.374491469185415,
+          "sample_peak_dbfs": -34.598509350143644,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "d88e1c74c177b3d6b89f5622fee78fb4a3b1fd2eeba7f950f6ba4463831a88fa"
+        },
+        "SPEECH-GUARD-BB-100-MATCHED.wav": {
+          "description": "processed, scalar loudness matched",
+          "lufs": -26.170325448840256,
+          "sample_peak_dbfs": -3.1760800772929114,
+          "matching_gain_db": 0.04615062485001076,
+          "match_error_lu": -3.003946247304157e-08,
+          "sha256": "c75e822579cab0e0221c3e06ca2d59650ccaf5fd1dae1740a6320d00feaaa4f4"
+        },
+        "SPEECH-GUARD-BB-100-REMOVED-RAW.wav": {
+          "description": "actual float32 input minus UNMATCHED processed output;not normalized",
+          "lufs": -49.37440553554244,
+          "sample_peak_dbfs": -29.77402549355284,
+          "matching_gain_db": null,
+          "match_error_lu": null,
+          "sha256": "5899529dac9f8359b7421682e45f1778a12c7012d20e7f6bfa026da1b201185c"
+        }
+      }
+    }
+  ]
+}

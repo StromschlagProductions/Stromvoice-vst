@@ -1,0 +1,58 @@
+[
+  {
+    "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/4446/2275/4446-2275-0022.v00.wav",
+    "local": "4446-2275-0022.v00.wav",
+    "sha256": "2ba29f3697b7b510bba301c4054abd7e39250b486c6ee04599bb397f87615200",
+    "bytes": 105032,
+    "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+  },
+  {
+    "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/4446/2275/4446-2275-0033.v00.wav",
+    "local": "4446-2275-0033.v00.wav",
+    "sha256": "6d5ec6466d6960c8fd4516df916ad3aa28e2059fb1226da16e2495f90f3c041a",
+    "bytes": 225996,
+    "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+  },
+  {
+    "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/8463/294828/8463-294828-0017.v00.wav",
+    "local": "8463-294828-0017.v00.wav",
+    "sha256": "bfaee1cb6024d7d1feb911ba5d142002d233428af3472db8ea63c22ce1ebde97",
+    "bytes": 297676,
+    "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+  },
+  {
+    "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/8463/294828/8463-294828-0019.v00.wav",
+    "local": "8463-294828-0019.v00.wav",
+    "sha256": "885f1ee260c82db025d2e469f3477c3f1050f990e163a7f22d98948314e13767",
+    "bytes": 145022,
+    "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+  },
+  {
+    "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/1188/133604/1188-133604-0004.v00.wav",
+    "local": "1188-133604-0004.v00.wav",
+    "sha256": "7eb703ba403a8ce42c2e2d8757308d905fb5c75c04620b25bed0b2874c966e58",
+    "bytes": 340878,
+    "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+  },
+  {
+    "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/1188/133604/1188-133604-0016.v00.wav",
+    "local": "1188-133604-0016.v00.wav",
+    "sha256": "e930082f8f4420846c11a866bf4ebc8b6a386814a2dc23c8bbd4381a572b94ad",
+    "bytes": 531284,
+    "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+  },
+  {
+    "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/4992/41797/4992-41797-0003.v00.wav",
+    "local": "4992-41797-0003.v00.wav",
+    "sha256": "f708cb70154a5b93cf21d159e61f3ff42d7a5b6f50f4697622b14b65b3749d8c",
+    "bytes": 90952,
+    "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+  },
+  {
+    "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/4992/41797/4992-41797-0000.v00.wav",
+    "local": "4992-41797-0000.v00.wav",
+    "sha256": "43619c67bfc11fcc3693d5a351c424f2fc2aa0a71104222e5951e6e40c802472",
+    "bytes": 175754,
+    "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+  }
+]

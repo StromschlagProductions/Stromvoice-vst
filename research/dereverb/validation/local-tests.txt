@@ -1,0 +1,29 @@
+UpdateCTestConfiguration  from :/workspace/work/dereverb/build-v2/DartConfiguration.tcl
+Parse Config file:/workspace/work/dereverb/build-v2/DartConfiguration.tcl
+Test project /workspace/work/dereverb/build-v2
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: DereverbPrototype
+
+1: Test command: /workspace/work/dereverb/build-v2/DereverbTests
+1: Working Directory: /workspace/work/dereverb/build-v2
+1: Test timeout computed to be: 1500
+1: PASS 5030175 isolated prototype checks; no plugin integration or listening claim
+1/2 Test #1: DereverbPrototype ................   Passed    0.99 sec
+test 2
+    Start 2: DereverbCompleteDSPChain
+
+2: Test command: /workspace/work/dereverb/build-v2/DereverbChainTests
+2: Working Directory: /workspace/work/dereverb/build-v2
+2: Test timeout computed to be: 1500
+2: PASS 2758636 complete DSP-chain checks; isolated fixture, not an integrated VST3
+2/2 Test #2: DereverbCompleteDSPChain .........   Passed    2.33 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   3.32 sec

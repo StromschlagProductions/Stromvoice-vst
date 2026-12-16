@@ -1,0 +1,50 @@
+[
+  {
+    "file": "1320/122617/1320-122617-0002.flac",
+    "sha256": "c567f708d614c54f20e4727cdcb3cf81aaf434277bb180e878edc2118f5e4abc",
+    "license": "CC BY4.0",
+    "source": "https://www.openslr.org/12/"
+  },
+  {
+    "file": "1320/122617/1320-122617-0003.flac",
+    "sha256": "bbe9ef85bbe228c73a414f064c9bd992c94135d73f9900b33104ad93c07d0594",
+    "license": "CC BY4.0",
+    "source": "https://www.openslr.org/12/"
+  },
+  {
+    "file": "260/123440/260-123440-0001.flac",
+    "sha256": "449a66d0f644eb6ff82a52fc4c45b3dbf96daf10d4cef97877e7789b46f42346",
+    "license": "CC BY4.0",
+    "source": "https://www.openslr.org/12/"
+  },
+  {
+    "file": "260/123440/260-123440-0002.flac",
+    "sha256": "f5497179cc011bb2d0a131789b68d322ef332a5c2da600df679873e7d981430e",
+    "license": "CC BY4.0",
+    "source": "https://www.openslr.org/12/"
+  },
+  {
+    "file": "5639/40744/5639-40744-0001.flac",
+    "sha256": "1ebdee7e694543ec03aaee954ce90a7b27911c24423b1a67f872cd82a426f59d",
+    "license": "CC BY4.0",
+    "source": "https://www.openslr.org/12/"
+  },
+  {
+    "file": "5639/40744/5639-40744-0002.flac",
+    "sha256": "111c6b8b19d093736570bced344035b48f75c770aacc60103da9d9a20f904fb2",
+    "license": "CC BY4.0",
+    "source": "https://www.openslr.org/12/"
+  },
+  {
+    "file": "6930/75918/6930-75918-0000.flac",
+    "sha256": "9ce35224156f071ab58eb7feb8a5ceae600f6f9f353da2a6cbf797b6b1ac8a23",
+    "license": "CC BY4.0",
+    "source": "https://www.openslr.org/12/"
+  },
+  {
+    "file": "6930/75918/6930-75918-0002.flac",
+    "sha256": "74ecfd628f49dca71995972c075fcc9904df804d49a4eb5b11fb712b3584f789",
+    "license": "CC BY4.0",
+    "source": "https://www.openslr.org/12/"
+  }
+]

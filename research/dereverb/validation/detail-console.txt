@@ -1,0 +1,12 @@
+DONE speech frames 6930 dry
+DONE speech frames 6930 office
+DONE speech frames 6930 hall
+DONE speech frames 1320 dry
+DONE speech frames 1320 office
+DONE speech frames 1320 hall
+DONE speech frames 260 dry
+DONE speech frames 260 office
+DONE speech frames 260 hall
+DONE speech frames 5639 dry
+DONE speech frames 5639 office
+DONE speech frames 5639 hall

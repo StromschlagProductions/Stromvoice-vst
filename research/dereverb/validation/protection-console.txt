@@ -1,0 +1,16 @@
+{'probe': 'harmonic-held-and-quiet-fade', 'method': 'sustain', 'energy_change_db': 3.748533726368198e-09, 'sections': {'held': 4.024688182717926e-09, 'quiet-fade': 1.7583932755763287e-10, 'quiet-last-200ms': 2.539016359044619e-09}}
+{'probe': 'harmonic-held-and-quiet-fade', 'method': 'protected', 'energy_change_db': 3.748533726368198e-09, 'sections': {'held': 4.024688182717926e-09, 'quiet-fade': 1.7583932755763287e-10, 'quiet-last-200ms': 2.539016359044619e-09}}
+{'probe': 'harmonic-held-and-quiet-fade', 'method': 'multisustain', 'energy_change_db': 3.748533726368198e-09, 'sections': {'held': 4.024688182717926e-09, 'quiet-fade': 1.7583932755763287e-10, 'quiet-last-200ms': 2.539016359044619e-09}}
+{'probe': 'S-proxy', 'method': 'sustain', 'energy_change_db': -4.722409003353083e-09, 'sections': {}}
+{'probe': 'S-proxy', 'method': 'protected', 'energy_change_db': -4.722409003353083e-09, 'sections': {}}
+{'probe': 'S-proxy', 'method': 'multisustain', 'energy_change_db': -4.722409003353083e-09, 'sections': {}}
+{'probe': 'F-proxy', 'method': 'sustain', 'energy_change_db': -1.9330302455608873e-07, 'sections': {}}
+{'probe': 'F-proxy', 'method': 'protected', 'energy_change_db': -5.481801451802782e-10, 'sections': {}}
+{'probe': 'F-proxy', 'method': 'multisustain', 'energy_change_db': -6.726516430026123e-07, 'sections': {}}
+{'probe': 'SH-proxy', 'method': 'sustain', 'energy_change_db': -7.074112952739293e-09, 'sections': {}}
+{'probe': 'SH-proxy', 'method': 'protected', 'energy_change_db': -7.074112952739293e-09, 'sections': {}}
+{'probe': 'SH-proxy', 'method': 'multisustain', 'energy_change_db': -7.074112952739293e-09, 'sections': {}}
+{'probe': 'breath-proxy', 'method': 'sustain', 'energy_change_db': 4.321308560852438e-09, 'sections': {}}
+{'probe': 'breath-proxy', 'method': 'protected', 'energy_change_db': 4.321308560852438e-09, 'sections': {}}
+{'probe': 'breath-proxy', 'method': 'multisustain', 'energy_change_db': 4.321308560852438e-09, 'sections': {}}
+PASS: level and block invariance
