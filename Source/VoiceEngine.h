@@ -242,7 +242,7 @@ class Engine
                 level, peakLevel, dy, compThreshold.value + offset, fastThreshold.value + offset);
             const double hfRatio = deEnv / std::max(1e-24, deFullEnv);
             const double relativeDb = 10 * std::log10(std::max(1e-12, hfRatio) / deRatio.value);
-            // Absolute and relative criteria both refer to the real, post-EQ detector.
+            // Both criteria use the actual post-room, pre-CLEAN/pre-EQ detector signal.
             const double deTarget =
                 deessEnabled.load(std::memory_order_relaxed)
                     ? std::min(9.0, std::min(kneeAbove(hfLevel, deThreshold.value + offset, 4),
