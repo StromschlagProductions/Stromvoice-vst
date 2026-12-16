@@ -3,8 +3,8 @@
 #include <charconv>
 namespace
 {
-constexpr std::array<const char *, 6> ids{"sv_input",    "sv_clean",  "sv_enhance",
-                                          "sv_dynamics", "sv_output", "sv_bypass"};
+constexpr std::array<const char *, 7> ids{"sv_input",  "sv_clean",  "sv_enhance", "sv_dynamics",
+                                          "sv_output", "sv_bypass", "sv_dereverb"};
 constexpr auto fields = voice::Profile::names;
 bool readNumber(const juce::var &value, double &result)
 {
@@ -31,6 +31,10 @@ juce::AudioProcessorValueTreeState::ParameterLayout layout()
             juce::NormalisableRange<float>(db ? -24.f : 0.f, db ? 24.f : 100.f, .01f), defaults[i], a));
     }
     p.add(std::make_unique<juce::AudioParameterBool>(juce::ParameterID{ids[5], 1}, "Bypass", false));
+    // Append only: existing six parameter IDs, order, version hints and defaults stay intact.
+    p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{ids[6], 1}, "De-Reverb",
+                                                      juce::NormalisableRange<float>(0, 100, .01f), 0,
+                                                      juce::AudioParameterFloatAttributes().withLabel("%")));
     return p;
 }
 } // namespace
@@ -138,7 +142,7 @@ void StromvoiceProcessor::getStateInformation(juce::MemoryBlock &b)
     auto state = parameters.copyState();
     while (state.getChildWithName("CALIBRATION").isValid())
         state.removeChild(state.getChildWithName("CALIBRATION"), nullptr);
-    state.setProperty("schema", 3, nullptr);
+    state.setProperty("schema", 4, nullptr);
     state.setProperty("uiW", editorWidth(), nullptr);
     juce::ValueTree calibration("CALIBRATION");
     calibration.setProperty("model", 3, nullptr);
@@ -154,12 +158,12 @@ void StromvoiceProcessor::setStateInformation(const void *data, int bytes)
         return;
     const auto xml = getXmlFromBinary(data, bytes);
     if (!xml || !xml->hasTagName("STROMVOICE_STATE") ||
-        (xml->getIntAttribute("schema", 0) < 1 || xml->getIntAttribute("schema", 0) > 3))
+        (xml->getIntAttribute("schema", 0) < 1 || xml->getIntAttribute("schema", 0) > 4))
         return;
     const int schema = xml->getIntAttribute("schema", 0);
     const bool legacy = schema == 1;
     auto state = juce::ValueTree::fromXml(*xml);
-    std::array<bool, 6> found{};
+    std::array<bool, 7> found{};
     voice::Profile profile;
     int calibrations = 0;
     for (auto child : state)
@@ -168,7 +172,7 @@ void StromvoiceProcessor::setStateInformation(const void *data, int bytes)
         {
             if (++calibrations > 1)
                 return;
-            if (!legacy && int(child.getProperty("model", 0)) != schema)
+            if (!legacy && int(child.getProperty("model", 0)) != (schema == 4 ? 3 : schema))
                 return;
             if (legacy)
             {
@@ -219,7 +223,7 @@ void StromvoiceProcessor::setStateInformation(const void *data, int bytes)
             if (it == ids.end())
                 return;
             const size_t index = size_t(it - ids.begin());
-            if (found[index])
+            if ((schema < 4 && index == 6) || found[index])
                 return;
             found[index] = true;
             const bool db = index == 0 || index == 4;
@@ -230,6 +234,15 @@ void StromvoiceProcessor::setStateInformation(const void *data, int bytes)
                 (index == 5 && v != 0 && v != 1))
                 return;
         }
+    }
+    if (schema < 4)
+    {
+        // Missing new parameter in a genuine old project must reset a currently nonzero value.
+        juce::ValueTree addition("PARAM");
+        addition.setProperty("id", ids[6], nullptr);
+        addition.setProperty("value", 0.f, nullptr);
+        state.addChild(addition, -1, nullptr);
+        found[6] = true;
     }
     if (calibrations != 1 || !std::all_of(found.begin(), found.end(), [](bool v) { return v; }))
         return;

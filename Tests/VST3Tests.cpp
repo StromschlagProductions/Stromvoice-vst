@@ -5,6 +5,7 @@
 #include <filesystem>
 #include <iostream>
 #include <juce_audio_processors/juce_audio_processors.h>
+#include <random>
 #include <thread>
 std::unique_ptr<juce::XmlElement> processorXml(const juce::MemoryBlock &hostState)
 {
@@ -44,6 +45,29 @@ int main(int argc, char **argv)
                 }
             check(found, std::string("wrapper parameter ") + name);
         };
+        const std::array<const char *, 7> order{"Input Gain",  "Clean",  "Enhance",  "Dynamics",
+                                                "Output Gain", "Bypass", "De-Reverb"};
+        check(plugin->getParameters().size() == 7, "only one new parameter");
+        for (int i = 0; i < 7; ++i)
+            check(plugin->getParameters()[i]->getName(64) == order[size_t(i)],
+                  "existing native parameter order");
+        check(plugin->getParameters()[6]->getValue() == 0, "native De-Reverb defaults to zero");
+        juce::MemoryBlock original03;
+        check(juce::File(juce::String::fromUTF8(argv[2]))
+                  .getSiblingFile("calibration-v03.bin")
+                  .loadFileAsData(original03),
+              "native old v0.3 fixture");
+        set("De-Reverb", .91f);
+        juce::XmlElement oldHost("VST3PluginState");
+        oldHost.createNewChildElement("IComponent")->addTextElement(original03.toBase64Encoding());
+        juce::MemoryBlock oldWrapped;
+        juce::AudioProcessor::copyXmlToBinary(oldHost, oldWrapped);
+        plugin->setStateInformation(oldWrapped.getData(), int(oldWrapped.getSize()));
+        check(plugin->getParameters()[6]->getValue() == 0, "native genuine v0.3 recall sets De-Reverb zero");
+        auto fresh = format.createInstanceFromDescription(*types[0], 48000, 512, error);
+        check(fresh != nullptr, "second native instance for full active-path comparison");
+        plugin.swap(fresh); // leave following pre-existing tests on a fresh factory instance
+        fresh.reset();
         juce::AudioBuffer<float> audio(2, 512);
         juce::MidiBuffer midi;
         plugin->prepareToPlay(48000, 512);
@@ -78,7 +102,7 @@ int main(int argc, char **argv)
         juce::MemoryBlock state;
         plugin->getStateInformation(state);
         auto xml = processorXml(state);
-        check(xml && xml->getIntAttribute("schema") == 3, "native wrapper state schema3");
+        check(xml && xml->getIntAttribute("schema") == 4, "native wrapper state schema4");
         auto *c = xml->getChildByName("CALIBRATION");
         check(c && c->getIntAttribute("model") == 3, "native calibration model3");
         juce::MemoryBlock learnedState;
@@ -124,6 +148,53 @@ int main(int argc, char **argv)
         plugin->processBlock(audio, midi);
         check(audio.getSample(0, 0) == .125f, "actual wrapper neutral bypass");
         plugin->releaseResources();
+        auto baseline = format.createInstanceFromDescription(*types[0], 48000, 257, error);
+        auto active = format.createInstanceFromDescription(*types[0], 48000, 257, error);
+        check(baseline && active, "paired native instances");
+        for (auto *instance : {baseline.get(), active.get()})
+        {
+            for (auto *a : instance->getParameters())
+                if (a->getName(64) == "Clean" || a->getName(64) == "Enhance" || a->getName(64) == "Dynamics")
+                    a->setValueNotifyingHost(0);
+            instance->setProcessingPrecision(juce::AudioProcessor::doublePrecision);
+            instance->prepareToPlay(48000, 257);
+        }
+        active->getParameters()[6]->setValueNotifyingHost(1);
+        juce::AudioBuffer<double> baseAudio(2, 257), roomAudio(2, 257);
+        std::mt19937 rng(44);
+        std::uniform_real_distribution<double> noise(-.1, .1);
+        int affected = 0;
+        for (int k = 0; k < 700; ++k)
+        {
+            for (int n = 0; n < 257; ++n)
+            {
+                double t = (k * 257 + n) / 48000.;
+                double x = noise(rng) * std::exp(-std::fmod(t, .7) * 9);
+                for (int c = 0; c < 2; ++c)
+                    baseAudio.setSample(c, n, c == 0 ? x : -x);
+            }
+            roomAudio.makeCopyOf(baseAudio);
+            baseline->processBlock(baseAudio, midi);
+            active->processBlock(roomAudio, midi);
+            for (int n = 0; n < 257; ++n)
+            {
+                double x = baseAudio.getSample(0, n), y = roomAudio.getSample(0, n);
+                check(std::isfinite(y), "active native finite");
+                if (std::abs(x) > 1e-10)
+                {
+                    double g = y / x;
+                    check(g >= .50118 && g <= 1.00001,
+                          "whole active native output current baseline sample times gain");
+                    if (g < .9)
+                        ++affected;
+                }
+                check(std::abs(y + roomAudio.getSample(1, n)) < 1e-12, "active native linked stereo");
+            }
+        }
+        check(affected > 1000, "native path actually reduced under test");
+        check(active->getLatencySamples() == 0, "active native reported zero");
+        baseline->releaseResources();
+        active->releaseResources();
         std::cout << "PASS " << checks << " native VST3 wrapper checks\n";
         return 0;
     }

@@ -68,18 +68,20 @@ StromvoiceEditor::StromvoiceEditor(StromvoiceProcessor &p) : AudioProcessorEdito
         svg->setAttribute("stroke", "#E0AA5A");
         productIcon = juce::Drawable::createFromSVG(*svg);
     }
-    const std::array<const char *, 3> names{"CLEAN", "ENHANCE", "DYNAMICS"};
-    const std::array<const char *, 3> tooltips{
+    const std::array<const char *, 4> names{"CLEAN", "ENHANCE", "DYNAMICS", "DE-REVERB"};
+    const std::array<const char *, 4> tooltips{
         "Sanfte Hintergrundabsenkung in Pausen. Maximal 30 dB in etablierten Pausen bei 100 %. 0 % "
         "deaktiviert den Expander. Keine "
         "KI-Rauschunterdrückung.",
         "Stimmabhängige Sprach-EQ-Korrektur und dynamischer De-Esser. 0 % deaktiviert beides. Der schützende "
         "Low Cut bleibt aktiv.",
         "Musikalische Sprachkompression mit begrenzter Pegelkompensation. 0 % deaktiviert Kompression und "
-        "Makeup. Kein Limiter."};
-    const std::array<const char *, 3> ids{"sv_clean", "sv_enhance", "sv_dynamics"};
-    const std::array<double, 3> defaults{25, 50, 40};
-    for (size_t i = 0; i < 3; ++i)
+        "Makeup. Kein Limiter.",
+        "Experimentelle kausale Hallfahnen-/Sustain-Absenkung. 0 % ist neutral. Leise Silben und "
+        "Wortenden können mit abgesenkt werden. Mit 25–50 % beginnen und gegen 0 % vergleichen."};
+    const std::array<const char *, 4> ids{"sv_clean", "sv_enhance", "sv_dynamics", "sv_dereverb"};
+    const std::array<double, 4> defaults{25, 50, 40, 0};
+    for (size_t i = 0; i < 4; ++i)
     {
         auto &s = macro[i];
         content.addAndMakeVisible(s);
@@ -156,8 +158,8 @@ void StromvoiceEditor::resized()
     content.setBounds(0, 0, 660, 790);
     content.setTransform(juce::AffineTransform::scale(scale).translated(
         (float(getWidth()) - 660 * scale) / 2, (float(getHeight()) - 790 * scale) / 2));
-    for (int i = 0; i < 3; ++i)
-        macro[size_t(i)].setBounds(24 + i * 208, 429, 196, 146);
+    for (int i = 0; i < 4; ++i)
+        macro[size_t(i)].setBounds(24 + i * 156, 429, 144, 146);
     input.setBounds(104, 589, 154, 32);
     output.setBounds(420, 589, 154, 32);
     learn.setBounds(38, 685, 170, 36);
@@ -323,12 +325,14 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
         {"−108", {590, 310, 42, 18}, 13, live::input},
         {"EQ · dB", {42, 351, 150, 22}, 12.5f, gold},
         {"INPUT FFT · dBFS / BIN", {316, 351, 296, 22}, 12.5f, live::input, right},
-        {"CLEAN", {24, 389, 196, 22}, 15, text, centre, true},
-        {"ENHANCE", {232, 389, 196, 22}, 15, text, centre, true},
-        {"DYNAMICS", {440, 389, 196, 22}, 15, text, centre, true},
-        {"PAUSES", {24, 414, 196, 18}, 13, secondary, centre},
-        {"TONE + DE-ESS", {232, 414, 196, 18}, 13, secondary, centre},
-        {"SPEECH CONTROL", {440, 414, 196, 18}, 13, secondary, centre},
+        {"CLEAN", {24, 389, 144, 22}, 15, text, centre, true},
+        {"ENHANCE", {180, 389, 144, 22}, 15, text, centre, true},
+        {"DYNAMICS", {336, 389, 144, 22}, 15, text, centre, true},
+        {"DE-REVERB", {492, 389, 144, 22}, 15, text, centre, true},
+        {"EXPERIMENTAL", {492, 414, 144, 18}, 12, gold, centre},
+        {"PAUSES", {24, 414, 144, 18}, 13, secondary, centre},
+        {"TONE + DE-ESS", {180, 414, 144, 18}, 13, secondary, centre},
+        {"SPEECH CONTROL", {336, 414, 144, 18}, 13, secondary, centre},
         {"INPUT", {28, 590, 72, 30}, 14, secondary, left, true},
         {"OUTPUT", {336, 590, 80, 30}, 14, secondary, left, true},
         {clipFrames > 0 ? "CLIP" : "PEAK",
@@ -353,7 +357,7 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
          true},
         {"25 s · SPEAK WITH PAUSES", {326, 728, 296, 22}, 13, secondary, right},
         {"LIVE SERIES", {24, 765, 140, 22}, 12.5f, gold, left, true},
-        {"v0.3 DEV", {232, 765, 190, 22}, 12.5f, secondary, centre},
+        {"v0.4 DEV", {232, 765, 190, 22}, 12.5f, secondary, centre},
         {"VST3", {523, 765, 100, 22}, 13, secondary, right}};
     const double upper = std::min(20000.0, double(frame.sampleRate) / 2);
     for (double hz : {20., 100., 1000., 10000.})
@@ -419,8 +423,8 @@ juce::StringArray StromvoiceEditor::layoutProblems() const
             if (c.bounds.intersects(labels[j].bounds))
                 problems.add("Overlapping labels: " + c.text + " / " + labels[j].text);
     }
-    std::array<const juce::Component *, 9> controls{&macro[0], &macro[1], &macro[2], &input, &output,
-                                                    &learn,    &cancel,   &reset,    &bypass};
+    std::array<const juce::Component *, 10> controls{&macro[0], &macro[1], &macro[2], &macro[3], &input,
+                                                     &output,   &learn,    &cancel,   &reset,    &bypass};
     for (size_t i = 0; i < controls.size(); ++i)
     {
         if (!content.getLocalBounds().contains(controls[i]->getBounds()))

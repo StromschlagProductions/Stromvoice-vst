@@ -230,6 +230,7 @@ struct Controls
 {
     double input = 0, clean = 25, enhance = 50, dynamics = 40, output = 0;
     bool bypass = false;
+    double dereverb = 0; // appended: existing aggregate initializers and IDs retain their meaning
 };
 enum class LearnStatus : int
 {
@@ -247,7 +248,8 @@ enum class LearnStatus : int
 };
 struct MeterFrame
 {
-    float input = 0, output = 0, expander = 0, compressor = 0, deesser = 0, deesserControl = 0, makeup = 0;
+    float input = 0, output = 0, expander = 0, compressor = 0, deesser = 0, deesserControl = 0, makeup = 0,
+          dereverb = 0;
     std::array<Coeff, eqStages> eq{};
     float sampleRate = 48000, bypassMix = 1;
 };

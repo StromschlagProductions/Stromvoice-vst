@@ -199,7 +199,9 @@ int main()
                 l[size_t(i)] = speechSample(uint64_t(block * 257 + i), 48000);
                 r[size_t(i)] = -l[size_t(i)];
             }
-            e->process(stereo, 2, 257, {});
+            Controls activeRoom;
+            activeRoom.dereverb = 100;
+            e->process(stereo, 2, 257, activeRoom);
             for (int i = 0; i < 257; ++i)
                 check(l[size_t(i)] == -r[size_t(i)], "stereo anti-phase coherence");
         }
@@ -466,6 +468,7 @@ int main()
             c.clean = random() % 101;
             c.enhance = random() % 101;
             c.dynamics = random() % 101;
+            c.dereverb = random() % 101;
             e->process(stereo, 2, 257, c);
             for (auto v : l)
                 check(std::isfinite(v), "invalid sample containment");
@@ -488,7 +491,9 @@ int main()
 #ifndef __SANITIZE_ADDRESS__
             watchAlloc.store(true);
 #endif
-            e->process(stereo, 2, 257, {});
+            Controls activeRoom;
+            activeRoom.dereverb = 100;
+            e->process(stereo, 2, 257, activeRoom);
 #ifndef __SANITIZE_ADDRESS__
             watchAlloc.store(false);
 #endif

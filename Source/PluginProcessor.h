@@ -93,7 +93,7 @@ class StromvoiceProcessor final : public juce::AudioProcessor, private juce::Tim
     std::atomic<bool> workerRunning{false};
     std::thread analysisThread;
     void stopWorker();
-    std::array<std::atomic<float> *, 6> raw{};
+    std::array<std::atomic<float> *, 7> raw{};
     std::atomic<int> uiWidth{live::EditorGeometry::width};
     void timerCallback() override;
     uint64_t notifiedProfile = 2;
@@ -107,7 +107,8 @@ class StromvoiceProcessor final : public juce::AudioProcessor, private juce::Tim
         for (int c = getTotalNumInputChannels(); c < b.getNumChannels(); ++c)
             b.clear(c, 0, b.getNumSamples());
         voice::Controls controls{raw[0]->load(), raw[1]->load(), raw[2]->load(),
-                                 raw[3]->load(), raw[4]->load(), hostBypass || raw[5]->load() > .5f};
+                                 raw[3]->load(), raw[4]->load(), hostBypass || raw[5]->load() > .5f,
+                                 raw[6]->load()};
         engine.process(b.getArrayOfWritePointers(), std::min(getTotalNumInputChannels(), b.getNumChannels()),
                        b.getNumSamples(), controls);
     }

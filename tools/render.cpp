@@ -10,10 +10,10 @@
 using namespace voice;
 int main(int argc, char **argv)
 {
-    if (argc != 9)
+    if (argc < 9 || argc > 11)
     {
-        std::cerr
-            << "input.f32 output.f32 samplerate clean enhance dynamics learn|factory|PROFILE METRICS.json\n";
+        std::cerr << "input.f32 output.f32 samplerate clean enhance dynamics learn|factory|PROFILE "
+                     "METRICS.json [DEREVERB_PERCENT [removed]]\n";
         return 1;
     }
     std::ifstream input(argv[1], std::ios::binary | std::ios::ate);
@@ -26,7 +26,13 @@ int main(int argc, char **argv)
     input.seekg(0);
     input.read(reinterpret_cast<char *>(original.data()), bytes);
     const double sr = std::stod(argv[3]);
-    const Controls controls{0, std::stod(argv[4]), std::stod(argv[5]), std::stod(argv[6]), 0, false};
+    const Controls controls{0,
+                            std::stod(argv[4]),
+                            std::stod(argv[5]),
+                            std::stod(argv[6]),
+                            0,
+                            false,
+                            argc > 9 ? std::stod(argv[9]) : 0};
     const std::string mode = argv[7];
     Profile profile;
     LearnStatus learnStatus = LearnStatus::Ready;
@@ -73,6 +79,7 @@ int main(int argc, char **argv)
         learnStatus = profile.v[Profile::Valid] > .5 ? LearnStatus::Calibrated : LearnStatus::Ready;
     }
     auto engine = std::make_unique<Engine>();
+    engine->auditionRemoved.store(argc > 10 && std::string(argv[10]) == "removed");
     engine->prepare(sr);
     engine->restored.store(profile);
     engine->monitor.enabled.store(true);
@@ -88,7 +95,7 @@ int main(int argc, char **argv)
     {
     }
     std::vector<float> audio = original;
-    std::array<std::vector<double>, 5> reductions;
+    std::array<std::vector<double>, 6> reductions;
     uint64_t frameCount = 0;
     MeterFrame f;
     for (size_t i = 0; i < audio.size(); i += 256)
@@ -106,6 +113,7 @@ int main(int argc, char **argv)
                 reductions[2].push_back(f.deesser);
                 reductions[3].push_back(f.deesserControl);
                 reductions[4].push_back(f.makeup);
+                reductions[5].push_back(f.dereverb);
             }
         }
     }
@@ -118,7 +126,8 @@ int main(int argc, char **argv)
             << ",\"render_seconds\":"
             << std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count()
             << ",\"audio_seconds\":" << audio.size() / sr << ",\"macros\":[" << controls.clean << ','
-            << controls.enhance << ',' << controls.dynamics << "],\"calibration\":{";
+            << controls.enhance << ',' << controls.dynamics << "],\"dereverb_percent\":" << controls.dereverb
+            << ",\"calibration\":{";
     for (size_t i = 0; i < profile.v.size(); ++i)
     {
         if (i)
@@ -126,7 +135,7 @@ int main(int argc, char **argv)
         metrics << '"' << Profile::names[i] << "\":" << profile.v[i];
     }
     metrics << "},\"gain_reduction\":[";
-    for (size_t stage = 0; stage < 5; ++stage)
+    for (size_t stage = 0; stage < 6; ++stage)
     {
         auto &values = reductions[stage];
         if (stage)

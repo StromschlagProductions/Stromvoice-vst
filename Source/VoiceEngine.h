@@ -1,11 +1,14 @@
 // Copyright (C) 2026 Stromschlag Audio · AGPL-3.0. Causal narration DSP; no analysis work in process().
 #pragma once
 #include "VoiceAnalysis.h"
+#include "VoiceDereverb.h"
 namespace voice
 {
 class Engine
 {
   public:
+    // Diagnostic only, deliberately not a host parameter or delivered UI control.
+    std::atomic<bool> auditionRemoved{false};
     Monitor monitor;
     Analysis analysis;
     ProfileExchange restored, published;
@@ -39,6 +42,9 @@ class Engine
         clean.prepare(sr, 30, controls.clean / 100);
         enhance.prepare(sr, 30, controls.enhance / 100);
         dynamics.prepare(sr, 30, controls.dynamics / 100);
+        dereverbAmount.prepare(sr, 30, controls.dereverb);
+        removedMix.prepare(sr, 5, auditionRemoved.load() ? 1 : 0);
+        dereverbStage.prepare(sr, 2, dereverb::Method::ProtectedSustain);
         wet.prepare(sr, 5, controls.bypass ? 0 : 1);
         hp.prepare(sr, 250, profile.v[Profile::HP]);
         body.prepare(sr, 250, profile.v[Profile::Body]);
@@ -107,6 +113,7 @@ class Engine
         next.clean = valid(next.clean, 0, 100, 25);
         next.enhance = valid(next.enhance, 0, 100, 50);
         next.dynamics = valid(next.dynamics, 0, 100, 40);
+        next.dereverb = valid(next.dereverb, 0, 100, 0);
         controls = next;
         input.target = next.input;
         output.target = next.output;
@@ -114,6 +121,8 @@ class Engine
         enhance.target = next.enhance / 100;
         dynamics.target = next.dynamics / 100;
         wet.target = next.bypass ? 0 : 1;
+        dereverbAmount.target = next.dereverb;
+        removedMix.target = auditionRemoved.load(std::memory_order_relaxed) ? 1 : 0;
     }
     template <class T> void process(T *const *audio, int channels, int samples, Controls next) noexcept
     {
@@ -224,12 +233,29 @@ class Engine
             const double makeup = std::clamp(learnedMakeup * makeupActivity, 0.0, 14.0);
             const double amplitude = gain(-expReduction - compressorReduction + makeup) * outGain,
                          highGain = gain(-deReduction);
+            // The whole current de-essed sample passes through the causal gain stage. Original
+            // CLEAN/DYNAMICS detectors and LEARN input stay unchanged, as in the R1 chain study.
+            std::array<double, 2> roomInput{}, roomOutput{};
+            for (int c = 0; c < channels; ++c)
+                roomInput[size_t(c)] = x[size_t(c)] + (highGain - 1) * hf[size_t(c)];
+            if (channels == 1)
+                roomInput[1] = roomInput[0]; // identical mono detector scaling
+            const double roomAmount = dereverbAmount.tick(), removed = removedMix.tick();
+            dereverbStage.setAmount(roomAmount);
+            dereverbStage.tick(roomInput.data(), roomOutput.data());
+            meter.dereverb =
+                std::max(meter.dereverb, float(-db(roomAmount == 0 ? 1 : dereverbStage.gains()[0]) * mix));
             for (int c = 0; c < channels; ++c)
             {
                 const double deProcessed = x[size_t(c)] + (highGain - 1) * hf[size_t(c)];
                 deBefore += x[size_t(c)] * x[size_t(c)] / channels;
                 deAfter += deProcessed * deProcessed / channels;
-                const double processed = deProcessed * amplitude;
+                const double attenuated = roomOutput[size_t(c)];
+                const double residual = deProcessed - attenuated;
+                const double selected = removed == 0   ? attenuated
+                                        : removed == 1 ? residual
+                                                       : attenuated + removed * (residual - attenuated);
+                const double processed = selected * amplitude;
                 const double result = mix == 0   ? raw[size_t(c)]
                                       : mix == 1 ? processed
                                                  : raw[size_t(c)] + mix * (processed - raw[size_t(c)]);
@@ -270,6 +296,8 @@ class Engine
         presenceHz, airHz, mudHz, activityFloor, deRatio;
     std::array<Smooth, 4> makeupCurve;
     Compression compression;
+    dereverb::Prototype dereverbStage;
+    Smooth dereverbAmount, removedMix;
     uint64_t phase = 0, restoredRevision = 0, sessionCounter = 0, activeToken = 0;
     int frameSamples = 480, frameCount = 0, packetCount = 0, hold = 0, pauseSamples = 0;
     AnalysisPacket packet;

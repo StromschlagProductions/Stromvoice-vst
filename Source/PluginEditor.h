@@ -40,11 +40,11 @@ class StromvoiceEditor final : public juce::AudioProcessorEditor, private juce::
     StromvoiceProcessor &processor;
     live::Look look;
     Content content{*this};
-    std::array<juce::Slider, 3> macro;
+    std::array<juce::Slider, 4> macro;
     GainControl input, output;
     juce::TextButton learn{"LEARN VOICE"}, cancel{"CANCEL"}, reset{"RESET"}, bypass{"BYPASS"};
     juce::TooltipWindow tips{this, 600};
-    std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>, 3> attachments;
+    std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>, 4> attachments;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> bypassAttachment;
     juce::Image logo;
     std::unique_ptr<juce::Drawable> productIcon;
