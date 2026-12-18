@@ -171,7 +171,8 @@
     "real_room_voices": 4,
     "real_room_recordings": 8,
     "sibilant_heldout_voices": 4,
-    "practical_levels": 60
+    "practical_levels": 60,
+    "real_room_method": "BUT ReverbDB physical loudspeaker replay of four original voices in one room, not new human live-microphone recordings"
   },
   "clean_actual_audio_test": {
     "persistent_probe": "1 kHz at -80 dBFS peak under a 1-second burst, gain computed from output energy",
