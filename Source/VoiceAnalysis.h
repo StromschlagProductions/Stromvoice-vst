@@ -2,7 +2,6 @@
 #pragma once
 #include "VoiceCommon.h"
 #include "VoiceDynamics.h"
-#include "VoiceEcho.h"
 #include <complex>
 #include <vector>
 namespace voice
@@ -337,8 +336,8 @@ class Analysis
         const auto j = std::min(i + 1, scratch.size() - 1);
         return scratch[i] + (scratch[j] - scratch[i]) * (where - double(i));
     }
-    // Worker only: legacy DYNAMICS features see the final low cut. The matched de-esser
-    // sidechain sees low cut plus the qualified room inverse, before CLEAN and tone EQ.
+    // Worker only: DYNAMICS and de-esser features observe the final low cut.
+    // Neither detector depends on the Sustain amount, CLEAN gain or an echo qualification.
     void replay(Profile &p, double gate, double noise)
     {
         std::array<std::array<Filter, eqStages>, 2> eq;
@@ -367,8 +366,6 @@ class Analysis
         const double ra = pole(8, sr), rr = pole(100, sr), pa = pole(.25, sr), pr = pole(45, sr),
                      ea = pole(.2, sr), er = pole(35, sr), sa = pole(1, sr), st = pole(18, sr),
                      ha = pole(.7, sr), hr = pole(6, sr);
-        CausalEcho echoReplay;
-        echoReplay.prepare(sr, p.v[Profile::EchoMs], p.v[Profile::EchoGain]);
         size_t index = 0;
         for (auto &f : features)
         {
@@ -394,7 +391,7 @@ class Analysis
                 }
                 if (learnedChannels == 1)
                     deInput[1] = deInput[0];
-                echoReplay.tick(deInput.data(), deOutput.data(), 100);
+                deOutput = deInput;
                 for (int c = 0; c < learnedChannels; ++c)
                 {
                     postPower += deOutput[size_t(c)] * deOutput[size_t(c)] / learnedChannels;
@@ -690,10 +687,8 @@ class Analysis
             }
         p.v[Profile::ResonanceHz] = std::clamp(center(resonance), 180.0, 4800.0);
         p.v[Profile::ResonanceDb] = -std::clamp((contrast - 5) * .45, 0.0, 4.5);
-        const auto echo = learnEcho(learningAudio, sr, learnedChannels, p.v[Profile::HP]);
-        p.v[Profile::EchoMs] = echo.milliseconds;
-        p.v[Profile::EchoGain] = echo.coefficient;
-        p.v[Profile::EchoConfidence] = echo.confidence;
+        // Reserved legacy fields remain serializable; no echo analysis is needed for sustain.
+        p.v[Profile::EchoMs] = p.v[Profile::EchoGain] = p.v[Profile::EchoConfidence] = 0;
         replay(p, gate, noise);
         p.v[Profile::Reference] = reference;
         p.v[Profile::Speech] = speech;

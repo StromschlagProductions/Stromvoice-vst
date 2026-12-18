@@ -72,9 +72,9 @@ StromvoiceEditor::StromvoiceEditor(StromvoiceProcessor &p) : AudioProcessorEdito
     }
     const std::array<const char *, 4> names{"DE-REVERB", "CLEAN", "ENHANCE", "DYNAMICS"};
     const std::array<const char *, 4> tooltips{
-        "Experimentelle Korrektur einzelner stabiler Echoanteile. Kurzer und diffuser Raumhall sind "
-        "weiterhin ungeloest. Ohne passendes Modell kein Eingriff, auch bei 100 %. Weiteres LEARN "
-        "allein behebt ungeeigneten Raumhall nicht. 0 % ist neutral.",
+        "Sofortige kausale Sustain-Absenkung ohne LEARN. Verkuerzt fallende Signalanteile; "
+        "kein Modell einzelner Raumreflexionen. Hohe Werte koennen leise Ausklaenge veraendern. "
+        "0 % ist neutral.",
 
         "Sanfte Hintergrundabsenkung in Pausen. Maximal 30 dB in etablierten Pausen bei 100 %. 0 % "
         "deaktiviert den Expander. Keine "
@@ -334,13 +334,7 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
         {"ENHANCE", {336, 389, 144, 22}, 15, text, centre, true},
         {"DYNAMICS", {492, 389, 144, 22}, 15, text, centre, true},
         {"DE-REVERB", {24, 389, 144, 22}, 15, text, centre, true},
-        {processor.engine.echoState.load() == 1   ? "ECHO LEARNED"
-         : processor.engine.echoState.load() == 2 ? "INACTIVE: NO MODEL"
-                                                  : "INACTIVE: NO MODEL",
-         {24, 414, 144, 18},
-         12,
-         gold,
-         centre},
+        {"SUSTAIN", {24, 414, 144, 18}, 12, gold, centre},
         {"PAUSES", {180, 414, 144, 18}, 13, secondary, centre},
         {"TONE + DE-ESS", {336, 414, 144, 18}, 13, secondary, centre},
         {"SPEECH CONTROL", {492, 414, 144, 18}, 13, secondary, centre},
@@ -368,7 +362,7 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
          true},
         {"OPTIONAL · UP TO 25 s", {326, 728, 296, 22}, 13, secondary, right},
         {"LIVE SERIES", {24, 765, 140, 22}, 12.5f, gold, left, true},
-        {"v0.6 DEV", {232, 765, 190, 22}, 12.5f, secondary, centre},
+        {"v0.7 DEV", {232, 765, 190, 22}, 12.5f, secondary, centre},
         {"VST3", {523, 765, 100, 22}, 13, secondary, right}};
     const double upper = std::min(20000.0, double(frame.sampleRate) / 2);
     for (double hz : {20., 100., 1000., 10000.})

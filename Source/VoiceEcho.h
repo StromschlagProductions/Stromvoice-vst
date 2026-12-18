@@ -1,3 +1,4 @@
+// Legacy v0.5/v0.6 research and test reference; not used by current audio or LEARN.
 // Copyright (C) 2026 Stromschlag Audio. AGPL-3.0. Past-only sparse echo estimation/inversion.
 #pragma once
 #include "VoiceCommon.h"

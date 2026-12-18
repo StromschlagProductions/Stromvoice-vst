@@ -196,6 +196,37 @@ int main(int argc, char **argv)
                                        ->getDoubleAttribute(voice::Profile::names[field])) < 1e-9,
                           "v0.5 DYNAMICS/CLEAN/EQ/echo calibration retained");
         }
+        if (argc > 1)
+        {
+            juce::MemoryBlock old06;
+            check(juce::File(juce::String::fromUTF8(argv[1]))
+                      .getSiblingFile("calibration-v06.bin")
+                      .loadFileAsData(old06),
+                  "genuine synthetic v0.6 fixture");
+            auto old = juce::AudioProcessor::getXmlFromBinary(old06.getData(), int(old06.getSize()));
+            check(old && old->getChildByName("CALIBRATION")->getIntAttribute("model") == 5,
+                  "v0.6 fixture really model5");
+            auto migrated = std::make_unique<StromvoiceProcessor>(false);
+            migrated->setStateInformation(old06.getData(), int(old06.getSize()));
+            for (size_t field = 0; field < voice::Profile::Count; ++field)
+                check(std::abs(migrated->currentProfile().v[field] -
+                               old->getChildByName("CALIBRATION")
+                                   ->getDoubleAttribute(voice::Profile::names[field])) < 1e-9,
+                      "model5 without qualified echo preserves EVERY calibration value");
+            // A formerly qualified echo changes the de-esser detector path, not the state layout.
+            auto *cal = old->getChildByName("CALIBRATION");
+            cal->setAttribute("echoMs", 31);
+            cal->setAttribute("echoGain", .5);
+            cal->setAttribute("echoConfidence", 1);
+            cal->setAttribute("deessRelearn", 0);
+            juce::MemoryBlock qualified;
+            juce::AudioProcessor::copyXmlToBinary(*old, qualified);
+            migrated->setStateInformation(qualified.getData(), int(qualified.getSize()));
+            check(migrated->currentProfile().v[voice::Profile::DeessRelearn] == 1,
+                  "only formerly qualified echo requests OPTIONAL detector recalibration");
+            check(migrated->currentProfile().v[voice::Profile::EchoMs] == 31,
+                  "legacy echo values retained for state roundtrip, ignored by new sustain audio");
+        }
         // A genuine model2-shaped state preserves automation but requires new detector/makeup learning.
         auto v2xml = juce::AudioProcessor::getXmlFromBinary(state.getData(), int(state.getSize()));
         v2xml->setAttribute("schema", 2);
@@ -255,8 +286,8 @@ int main(int argc, char **argv)
         auto migratedXml =
             juce::AudioProcessor::getXmlFromBinary(oldState.getData(), int(oldState.getSize()));
         check(migratedXml->getIntAttribute("schema") == 5 &&
-                  migratedXml->getChildByName("CALIBRATION")->getIntAttribute("model") == 5,
-              "migration is saved as schema5/model5");
+                  migratedXml->getChildByName("CALIBRATION")->getIntAttribute("model") == 6,
+              "migration is saved as schema5/model6");
         auto asynchronous = std::make_unique<StromvoiceProcessor>();
         asynchronous->prepareToPlay(48000, 512);
         std::unique_ptr<juce::AudioProcessorEditor> asyncEditor(asynchronous->createEditor());
@@ -337,7 +368,7 @@ int main(int argc, char **argv)
             editor->setSize(w, live::EditorGeometry::heightFor(w));
             for (int state : {0, 1, 2})
             {
-                restored->engine.echoState.store(state);
+                (void)state; // State-independent sustain caption, no learned echo status.
                 check(actual->layoutProblems().isEmpty(),
                       actual->layoutProblems().joinIntoString("; ").toStdString());
             }

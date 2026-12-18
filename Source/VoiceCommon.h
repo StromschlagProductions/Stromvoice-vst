@@ -220,6 +220,13 @@ struct Profile
         v[DeessRatio] = v[Valid] > .5 ? std::clamp(v[DeessRatio] * 1.35, .18, .55) : .18;
         v[DeessRelearn] = v[Valid]; // optional calibration, factory processing remains usable
     }
+    void migrateModel5() noexcept
+    {
+        // Old qualified echoes changed the former de-esser detector path. The current detector
+        // is always pre-sustain; retain all values, mark only this optional recalibration case.
+        if (v[Valid] > .5 && v[EchoConfidence] > 0)
+            v[DeessRelearn] = 1;
+    }
     bool plausible() const noexcept
     {
         for (size_t i = 0; i < v.size(); ++i)

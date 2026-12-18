@@ -1,4 +1,4 @@
-name: Stromvoice 0.6 DEV validation
+name: Stromvoice 0.7 DEV validation
 on:
   push:
     branches: ['dev/**']
@@ -44,17 +44,17 @@ jobs:
         run: |
           $bundle = 'build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3'
           $m = Get-Content "$bundle/Contents/Resources/moduleinfo.json" -Raw | ConvertFrom-Json
-          if ($m.Version -ne '0.6.0' -or $m.'Factory Info'.Vendor -ne 'Stromschlag Audio' -or $m.Name -ne 'Stromvoice') { throw 'Metadata mismatch' }
+          if ($m.Version -ne '0.7.0' -or $m.'Factory Info'.Vendor -ne 'Stromschlag Audio' -or $m.Name -ne 'Stromvoice') { throw 'Metadata mismatch' }
           $cids = @($m.Classes | ForEach-Object { $_.CID })
           if ($cids.Count -ne 2 -or $cids -notcontains 'ABCDEF019182FAEB5374726D5374766F' -or $cids -notcontains 'ABCDEF011234ABCD5374726D5374766F') { throw 'Existing Stromvoice VST3 IDs changed' }
           if (-not (Test-Path "$bundle/Contents/x86_64-win/Stromvoice.vst3")) { throw 'Missing x64 VST3 binary' }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Stromvoice-0.6-DEV-Windows-x64
+          name: Stromvoice-0.7-DEV-Windows-x64
           path: |
             build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3/
-            docs/Stromvoice-0.6-DEV-*.png
+            docs/Stromvoice-0.7-DEV-*.png
             docs/screenshots.json
             test-results.txt
             build/Release/RenderWindows.exe
@@ -83,12 +83,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Stromvoice-0.6-DEV-Linux-validation
+          name: Stromvoice-0.7-DEV-Linux-validation
           path: |
             test-results.txt
             build/mouse-evidence*/
             pluginval-logs/
-            docs/Stromvoice-0.6-DEV-*.png
+            docs/Stromvoice-0.7-DEV-*.png
   sanitizers:
     runs-on: ubuntu-latest
     timeout-minutes: 15

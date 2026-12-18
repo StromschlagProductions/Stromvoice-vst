@@ -1,6 +1,6 @@
 #include "Signals.h"
 #include "Test.h"
-#include "VoiceCommon.h"
+#include "VoiceEngine.h"
 #include <chrono>
 #include <filesystem>
 #include <iostream>
@@ -105,7 +105,7 @@ int main(int argc, char **argv)
         auto xml = processorXml(state);
         check(xml && xml->getIntAttribute("schema") == 5, "native wrapper state schema5");
         auto *c = xml->getChildByName("CALIBRATION");
-        check(c && c->getIntAttribute("model") == 5, "native calibration model5");
+        check(c && c->getIntAttribute("model") == 6, "native calibration model6");
         juce::MemoryBlock learnedState;
         check(juce::File(juce::String::fromUTF8(argv[2])).loadFileAsData(learnedState),
               "read actual learned fixture");
@@ -151,69 +151,67 @@ int main(int argc, char **argv)
         plugin->releaseResources();
         auto baseline = format.createInstanceFromDescription(*types[0], 48000, 257, error);
         auto active = format.createInstanceFromDescription(*types[0], 48000, 257, error);
-        check(baseline && active, "paired native instances for whole inverse response");
+        check(baseline && active, "paired native factory instances, no LEARN or echo model");
         for (auto *instance : {baseline.get(), active.get()})
         {
-            juce::MemoryBlock state;
-            instance->getStateInformation(state);
-            auto xml = processorXml(state);
-            auto *cal = xml->getChildByName("CALIBRATION");
-            cal->setAttribute("valid", 1);
-            cal->setAttribute("deessRelearn", 0);
-            cal->setAttribute("echoMs", 31);
-            cal->setAttribute("echoGain", .5);
-            cal->setAttribute("echoConfidence", 1);
-            juce::MemoryBlock raw;
-            juce::AudioProcessor::copyXmlToBinary(*xml, raw);
-            juce::XmlElement host("VST3PluginState");
-            host.createNewChildElement("IComponent")->addTextElement(raw.toBase64Encoding());
-            juce::MemoryBlock wrapped;
-            juce::AudioProcessor::copyXmlToBinary(host, wrapped);
-            instance->setStateInformation(wrapped.getData(), int(wrapped.getSize()));
-            for (auto *a : instance->getParameters())
-                if (a->getName(64) == "Clean" || a->getName(64) == "Enhance" || a->getName(64) == "Dynamics")
-                    a->setValueNotifyingHost(0);
+            for (auto *parameter : instance->getParameters())
+                if (parameter->getName(64) == "Clean" || parameter->getName(64) == "Enhance" ||
+                    parameter->getName(64) == "Dynamics")
+                    parameter->setValueNotifyingHost(0);
             instance->setProcessingPrecision(juce::AudioProcessor::doublePrecision);
             instance->prepareToPlay(48000, 257);
         }
+        auto expected = std::make_unique<voice::Engine>();
+        voice::Controls controls{0, 0, 0, 0, 0, false, 100};
+        expected->setControls(controls);
+        expected->prepare(48000);
         active->getParameters()[6]->setValueNotifyingHost(1);
-        juce::AudioBuffer<double> baseAudio(2, 257), roomAudio(2, 257);
+        juce::AudioBuffer<double> baseAudio(2, 257), roomAudio(2, 257), expectedAudio(2, 257);
         for (int k = 0; k < 1600; ++k)
         {
             baseAudio.clear();
             roomAudio.clear();
             baseline->processBlock(baseAudio, midi);
             active->processBlock(roomAudio, midi);
+            expectedAudio.clear();
+            expected->process(expectedAudio.getArrayOfWritePointers(), 2, 257, controls);
         }
-        constexpr int delay = 1488;
-        std::vector<double> history(size_t(delay), 0);
-        int position = 0;
         std::mt19937 rng(44);
         std::uniform_real_distribution<double> noise(-.1, .1);
+        double tailBaseline = 0, tailActive = 0;
         for (int k = 0; k < 300; ++k)
         {
             for (int n = 0; n < 257; ++n)
             {
-                double x = noise(rng);
-                double wet = x + .5 * history[size_t(position)];
-                history[size_t(position)] = x;
-                position = (position + 1) % delay;
-                baseAudio.setSample(0, n, x);
-                baseAudio.setSample(1, n, -x);
-                roomAudio.setSample(0, n, wet);
-                roomAudio.setSample(1, n, -wet);
+                const double t = double(k * 257 + n) / 48000;
+                const double envelope = t < .2 ? 1 : std::exp(-(t - .2) / .15);
+                const double x = (noise(rng) + .15 * std::cos(2 * voice::pi * 723 * t)) * envelope;
+                for (auto *buffer : {&baseAudio, &roomAudio, &expectedAudio})
+                {
+                    buffer->setSample(0, n, x);
+                    buffer->setSample(1, n, -x);
+                }
             }
             baseline->processBlock(baseAudio, midi);
             active->processBlock(roomAudio, midi);
+            expected->process(expectedAudio.getArrayOfWritePointers(), 2, 257, controls);
             for (int n = 0; n < 257; ++n)
             {
-                double dry = baseAudio.getSample(0, n), y = roomAudio.getSample(0, n);
+                const double y = roomAudio.getSample(0, n), ref = expectedAudio.getSample(0, n);
                 check(std::isfinite(y), "active native finite");
-                check(std::abs(y - dry) < 1e-10, "complete native wet output restores matching dry reference "
-                                                 "at same sample, no delayed wet masking");
-                check(std::abs(y + roomAudio.getSample(1, n)) < 1e-12, "native linked stereo inverse");
+                check(std::abs(y - ref) < 1e-10,
+                      "WHOLE native wet output matches causal current-sample core, no transport shift");
+                check(std::abs(y + roomAudio.getSample(1, n)) < 1e-12, "native linked stereo sustain");
+                const double t = double(k * 257 + n) / 48000;
+                if (t > .65 && t < .8)
+                {
+                    tailBaseline += std::pow(baseAudio.getSample(0, n), 2);
+                    tailActive += y * y;
+                }
             }
         }
+        check(10 * std::log10(tailActive / tailBaseline) < -6,
+              "native factory De-Reverb substantially reduces tail without learning");
         check(active->getLatencySamples() == 0, "active native reported zero");
         check(active->getTailLengthSeconds() > 1,
               "IIR tail is reported separately from zero transport latency");

@@ -57,42 +57,6 @@ int main()
                     check(std::memcmp(y.data(), ref.data(), y.size() * sizeof(double)) == 0,
                           "DYNAMICS+makeup audio byte-identical to frozen v0.5 at every macro point");
                 }
-        // The sparse inverse is a complete minimum-phase IIR with leading current-sample coefficient 1.
-        // Check its entire expected response and exact dry recovery, not just its first impulse sample.
-        for (double sr : {8000., 16000., 22050., 44100., 48000., 96000., 192000., 384000.})
-            for (int block : {1, 7, 64, 511, 2048})
-            {
-                CausalEcho stage;
-                stage.prepare(sr);
-                stage.configure(31, .5);
-                double in[2]{}, out[2]{};
-                for (int n = 0; n < int(sr * 4); ++n)
-                    stage.tick(in, out, 100);
-                int lag = int(std::lround(sr * .031));
-                int count = lag * 8 + 1;
-                for (int offset = 0; offset < count; offset += block)
-                    for (int j = 0; j < std::min(block, count - offset); ++j)
-                    {
-                        int n = offset + j;
-                        in[0] = in[1] = n == 0 ? 1 : 0;
-                        stage.tick(in, out, 100);
-                        double expected = n % lag == 0 ? std::pow(-.5, n / lag) : 0;
-                        check(std::abs(out[0] - expected) < 1e-11,
-                              "whole IIR impulse equals analytical recurrence with zero transport shift");
-                    }
-                stage.prepare(sr);
-                stage.configure(31, .5);
-                in[0] = in[1] = 0;
-                for (int n = 0; n < int(sr * 4); ++n)
-                    stage.tick(in, out, 100);
-                for (int n = 0; n < count; ++n)
-                {
-                    in[0] = in[1] = n == 0 ? 1 : n == lag ? .5 : 0;
-                    stage.tick(in, out, 100);
-                    check(std::abs(out[0] - (n == 0 ? 1 : 0)) < 1e-11,
-                          "whole wet impulse restores dry reference, no delayed wet contribution");
-                }
-            }
         for (double sr : {8000., 16000., 44100., 48000., 96000., 192000., 384000.})
         {
             auto x = signal(sr, int(sr * .4));

@@ -42,7 +42,7 @@ int main(int argc, char **argv)
             std::cerr << issues.joinIntoString("\n") << '\n';
             return 3;
         }
-        const auto name = "Stromvoice-0.6-DEV-" + juce::String(percent) + ".png";
+        const auto name = "Stromvoice-0.7-DEV-" + juce::String(percent) + ".png";
         const auto file = output.getChildFile(name);
         file.deleteFile();
         juce::FileOutputStream stream(file);
@@ -55,14 +55,14 @@ int main(int argc, char **argv)
                   << "; layout passed\n";
     }
     editor->setSize(660, 790);
-    const auto hi = output.getChildFile("Stromvoice-0.6-DEV-100-HiDPI.png");
+    const auto hi = output.getChildFile("Stromvoice-0.7-DEV-100-HiDPI.png");
     hi.deleteFile();
     juce::FileOutputStream hiStream(hi);
     if (!juce::PNGImageFormat().writeImageToStream(
             editor->createComponentSnapshot(editor->getLocalBounds(), true, 2), hiStream))
         return 2;
     auto *manifest = new juce::DynamicObject();
-    manifest->setProperty("version", "0.6.0");
+    manifest->setProperty("version", "0.7.0");
     manifest->setProperty("images", images);
     manifest->setProperty("hidpi", hi.getFileName());
     manifest->setProperty("signal", "synthetic modulated harmonic speech surrogate; no human listening test");

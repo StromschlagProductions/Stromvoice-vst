@@ -154,7 +154,7 @@ int main(int argc, char **argv)
         timeline << '\n';
     }
     std::ofstream metrics(argv[8]);
-    metrics << std::setprecision(10) << "{\"model\":5,\"learn_status\":" << int(learnStatus)
+    metrics << std::setprecision(10) << "{\"model\":6,\"learn_status\":" << int(learnStatus)
             << ",\"learn_seconds\":" << trainedSeconds << ",\"render_seconds\":"
             << std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count()
             << ",\"audio_seconds\":" << audio.size() / sr << ",\"macros\":[" << controls.clean << ','
