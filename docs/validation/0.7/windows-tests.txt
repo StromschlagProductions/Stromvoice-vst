@@ -1,0 +1,110 @@
+UpdateCTestConfiguration  from :D:/a/Stromvoice-vst/Stromvoice-vst/build/DartConfiguration.tcl
+Parse Config file:D:/a/Stromvoice-vst/Stromvoice-vst/build/DartConfiguration.tcl
+Test project D:/a/Stromvoice-vst/Stromvoice-vst/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: EchoLearn
+
+1: Test command: D:\a\Stromvoice-vst\Stromvoice-vst\build\Release\EchoLearnTests.exe
+1: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build
+1: Test timeout computed to be: 1500
+1: Echo 31ms 0.5: learned 31ms 0.522299 confidence 0.975
+1: Held-out improvement 25.6087 dB
+1: Echo 65ms 0.5: learned 65ms 0.494927 confidence 0.9
+1: Held-out improvement 38.6211 dB
+1: Echo 31ms -0.35: learned 31ms -0.340385 confidence 0.95
+1: Held-out improvement 30.6792 dB
+1: Echo 7ms 0.5: learned 0ms 0 confidence 0
+1: Held vowel proxy 55 Hz: 0ms confidence 0
+1: Held vowel proxy 110 Hz: 0ms confidence 0
+1: Held vowel proxy 220 Hz: 0ms confidence 0
+1: PASS 26799 echo learning checks
+1/9 Test #1: EchoLearn ........................   Passed    1.61 sec
+test 2
+    Start 2: DereverbIntegration
+
+2: Test command: D:\a\Stromvoice-vst\Stromvoice-vst\build\Release\DereverbIntegrationTests.exe
+2: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build
+2: Test timeout computed to be: 1500
+2: PASS 9522505 feedback integration checks
+2/9 Test #2: DereverbIntegration ..............   Passed    2.43 sec
+test 3
+    Start 3: Sustain
+
+3: Test command: D:\a\Stromvoice-vst\Stromvoice-vst\build\Release\SustainTests.exe
+3: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build
+3: Test timeout computed to be: 1500
+3: PASS 26248884 sustain checks
+3/9 Test #3: Sustain ..........................   Passed    1.20 sec
+test 4
+    Start 4: DSP
+
+4: Test command: D:\a\Stromvoice-vst\Stromvoice-vst\build\Release\DSPTests.exe
+4: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build
+4: Test timeout computed to be: 1500
+4: Low cut 20/1000 Hz: -52.2575 dB
+4: Expander quiet attenuation: -30 dB
+4: Compressor net at -3.74 dBFS peak: -27.1465 dB
+4: De-esser 6.8kHz maximum reduction: 8.71711 dB
+4: Burst response: comp first/last attack=21.5994/26.6286 dB; exp at 50/500ms=0/30 dB; comp after 1s=0.199164 dB
+4: Macro 0: enhance2.8k=0 dB, ratio=1, clean=0 dB
+4: Macro 25: enhance2.8k=0.647886 dB, ratio=1.87505, clean=-9.89631 dB
+4: Macro 50: enhance2.8k=1.16767 dB, ratio=2.75011, clean=-17.2305 dB
+4: Macro 75: enhance2.8k=1.64786 dB, ratio=3.62506, clean=-23.8325 dB
+4: Macro 100: enhance2.8k=2.10388 dB, ratio=4.49999, clean=-30 dB
+4: Synthetic speech learn status: 2
+4: Stereo 26.77s DSP + worker FFT + synthetic generator wall time: 0.950675 s
+4: PASS 95736 checks
+4/9 Test #4: DSP ..............................   Passed    5.00 sec
+test 5
+    Start 5: Processor
+
+5: Test command: D:\a\Stromvoice-vst\Stromvoice-vst\build\ProcessorTests_artefacts\Release\ProcessorTests.exe "D:/a/Stromvoice-vst/Stromvoice-vst/build/calibration-fixture.bin"
+5: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build
+5: Test timeout computed to be: 1500
+5: PASS 289 processor/GUI checks
+5/9 Test #5: Processor ........................   Passed    6.01 sec
+test 6
+    Start 6: NativeVST3
+
+6: Test command: D:\a\Stromvoice-vst\Stromvoice-vst\build\VST3Tests_artefacts\Release\VST3Tests.exe "D:/a/Stromvoice-vst/Stromvoice-vst/build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3/Contents/x86_64-win/../.." "D:/a/Stromvoice-vst/Stromvoice-vst/build/calibration-fixture.bin"
+6: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build
+6: Test timeout computed to be: 1500
+6: Native VST3 enhance gain at 2.8kHz: 2.1039 dB; compression net: -12.6682 dB
+6: Native VST3 calibrated/factory dynamics50 difference: 0.683159 dB; measured learned compressor threshold -27.5634 dBFS
+6: Native VST3 threshold effect after removing known static makeup: -1.4571 dB
+6: PASS 231411 native VST3 wrapper checks
+6/9 Test #6: NativeVST3 .......................   Passed    0.46 sec
+test 7
+    Start 7: NativeMouse
+
+7: Test command: C:\hostedtoolcache\windows\Python\3.15.3\x64\python3.exe "D:/a/Stromvoice-vst/Stromvoice-vst/tools/native_mouse_qa.py" "D:/a/Stromvoice-vst/Stromvoice-vst/build/MouseTests_artefacts/Release/Stromvoice actual mouse tests.exe" "D:/a/Stromvoice-vst/Stromvoice-vst/build/mouse-evidence" "100"
+7: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build
+7: Test timeout computed to be: 30
+7: PASS 21 actual OS mouse/key checks; requested scale 100
+7/9 Test #7: NativeMouse ......................   Passed    6.89 sec
+test 8
+    Start 8: NativeMouse75
+
+8: Test command: C:\hostedtoolcache\windows\Python\3.15.3\x64\python3.exe "D:/a/Stromvoice-vst/Stromvoice-vst/tools/native_mouse_qa.py" "D:/a/Stromvoice-vst/Stromvoice-vst/build/MouseTests_artefacts/Release/Stromvoice actual mouse tests.exe" "D:/a/Stromvoice-vst/Stromvoice-vst/build/mouse-evidence75" "75"
+8: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build
+8: Test timeout computed to be: 30
+8: PASS 21 actual OS mouse/key checks; requested scale 75
+8/9 Test #8: NativeMouse75 ....................   Passed    6.75 sec
+test 9
+    Start 9: NativeMouse200
+
+9: Test command: C:\hostedtoolcache\windows\Python\3.15.3\x64\python3.exe "D:/a/Stromvoice-vst/Stromvoice-vst/tools/native_mouse_qa.py" "D:/a/Stromvoice-vst/Stromvoice-vst/build/MouseTests_artefacts/Release/Stromvoice actual mouse tests.exe" "D:/a/Stromvoice-vst/Stromvoice-vst/build/mouse-evidence200" "200"
+9: Working Directory: D:/a/Stromvoice-vst/Stromvoice-vst/build
+9: Test timeout computed to be: 30
+9: PASS 21 actual OS mouse/key checks; requested scale 200
+9/9 Test #9: NativeMouse200 ...................   Passed    6.78 sec
+
+100% tests passed out of 9
+
+Total Test time (real) =  37.19 sec

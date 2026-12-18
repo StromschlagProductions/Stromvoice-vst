@@ -2,12 +2,189 @@
   "product": "Stromvoice",
   "version": "0.7.0",
   "gui_footer_version": "v0.7 DEV",
-  "channel": "DEV; no release or tag",
+  "channel": "DEV hearing candidate; no official release/tag",
+  "build_commit": "6f93384c2cddf9f794fbd93f1f1a74348ca6bc39",
   "base_stromvoice_commit": "dcada1e6f01c65fa55a6d15d410038ca8269ddc7",
-  "validation_status": "Local six CTest targets pass; native Windows, sanitizers and offline matrices pending before packaging",
+  "juce_commit": "f72bad64d29715216226685810c5196bd0d79d77",
+  "juce_archive_sha256": "53c9fc200c129a62bb6227d4951f324c8253a2f6743394ea9834aca6040e8cfb",
+  "validation_run": "https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/50289908891",
+  "validation_result": {
+    "windows": "success",
+    "linux": "success",
+    "sanitizers": "success"
+  },
+  "platform": "Windows x64 VST3, native MSVC CI build",
+  "windows_plugin_sha256": "b00e4c1079b729ad5d108f4c46b818503192b6c5f51d5a07dbd69e1fa7b002db",
+  "windows_artifact_id": 17223564662,
+  "windows_artifact_sha256": "bc6a7c01c7a4f962144f5b153e99f03136fad557774a1ff0a8dfd172dad78ab6",
+  "linux_artifact_id": 17224181428,
+  "linux_artifact_sha256": "c21a8c6b434cc0c229697de196e8d28f23a090a70f98bb221a040f2a24976426",
+  "bundle": "Stromvoice.vst3",
+  "bundle_id": "audio.stromschlag.stromvoice",
+  "manufacturer_code": "Strm",
+  "plugin_code": "Stvo",
+  "existing_identity_preserved": true,
+  "vst3_classes": [
+    {
+      "CID": "ABCDEF019182FAEB5374726D5374766F",
+      "Category": "Audio Module Class",
+      "Name": "Stromvoice",
+      "Vendor": "Stromschlag Audio",
+      "Version": "0.7.0",
+      "SDKVersion": "VST 3.7.12",
+      "Sub Categories": [
+        "Fx",
+        "Dynamics",
+        "EQ"
+      ],
+      "Class Flags": 0,
+      "Cardinality": 2147483647,
+      "Snapshots": []
+    },
+    {
+      "CID": "ABCDEF011234ABCD5374726D5374766F",
+      "Category": "Component Controller Class",
+      "Name": "Stromvoice",
+      "Vendor": "Stromschlag Audio",
+      "Version": "0.7.0",
+      "SDKVersion": "VST 3.7.12",
+      "Sub Categories": [
+        "Fx",
+        "Dynamics",
+        "EQ"
+      ],
+      "Class Flags": 0,
+      "Cardinality": 2147483647,
+      "Snapshots": []
+    }
+  ],
+  "parameter_ids": [
+    "sv_input",
+    "sv_clean",
+    "sv_enhance",
+    "sv_dynamics",
+    "sv_output",
+    "sv_bypass",
+    "sv_dereverb"
+  ],
   "state_schema": 5,
   "calibration_model": 6,
-  "identity_preserved": true,
-  "dereverb": "Independent causal differential-envelope sustain attenuation; no learning or echo qualification; 0 percent neutral",
-  "privacy": "No proprietary plugin, personal audio or private comparison files in repository/public source package"
+  "source_sha256": {
+    "Assets/LUCIDE-LICENSE": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "Assets/fonts/OFL.txt": "77b7c2506d4efb22e09c8ccf10159f4956eab3ef7c007fef95de136bcf45300c",
+    "Assets/fonts/ORIGIN.md": "84d6ec44b21914583f148a1a564d6453fe13d0f251a7f85a11b11fad84cc2a4b",
+    "Assets/fonts/selawkb.ttf": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904",
+    "Assets/icons/ORIGIN.md": "25f011b41fad3268d4be0f91ba1ebef6c0d123f8971600cb5c88e14013f0ecce",
+    "Assets/icons/mic.svg": "9b940cd735d1ffa270ba670c4e677d9a09400f3fa81d6b3f405b12a3b67a59a8",
+    "Assets/stromschlag-logo.png": "612dd08abdb094faf7b3d4118f51420f148d6028f78a69a5dbd5bc5c512bc016",
+    "CMakeLists.txt": "7d23b48494352615c1209d72424c299765434948dfe9ca8f211e57397b6e4956",
+    "Source/EditorGeometry.h": "dd416a9e2739c6845439266c664e1b99a9f4abec29d1939c44e5273b766d6a66",
+    "Source/GainControl.h": "67aeefe90582fde7971807df69ebff508645b43cdff786160b0c1e73c43fdd3c",
+    "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
+    "Source/PluginEditor.cpp": "7cb23bd1bb731ed1803c225723077eb126fc1cfd355d8ace6527d464cd459550",
+    "Source/PluginEditor.h": "57d5852cbc809fed78844851c05e09577ac1dd1cc55b8eeeea7e39b1d3ef5718",
+    "Source/PluginProcessor.cpp": "86278b1f2e8a2c51613bbc33031137c95a34e6b7a150ad01596f87b3165ce470",
+    "Source/PluginProcessor.h": "b468542bece47cbee9ae35bcb1a90759220dc2172345eed7cfaeec324d468f8c",
+    "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8",
+    "Source/ProductTypography.h": "4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc",
+    "Source/VoiceAnalysis.h": "82bc2d32e26fc745293ddbab83596564d35f3461c43cc396abb2a5bfa5b2cb3d",
+    "Source/VoiceCommon.h": "d187397bd43e194866e9f03386acec2d32d79ca9decc14b8e2b5161c5c817a66",
+    "Source/VoiceDereverb.h": "810469cf17dd7d33d66e5a244821ef1e4ed65971115f22d9aeea8c444ec87031",
+    "Source/VoiceDynamics.h": "9ed0e40aaea1b23d084c624a0aafb4c316a158a46bd6c604e5229361475189df",
+    "Source/VoiceEcho.h": "5f7cedf9a1f294b6ae1fabd9cdae1d76eb49d3295662d6b4d54cb99bc7586925",
+    "Source/VoiceEngine.h": "eb098f66b55496dbe5d0d28ae48461df077359f34e993353dd3dedc9dfcae572",
+    "Source/VoiceSustain.h": "f73ea3cd677c0a311981dacfad0f63371ad72052ff6c6bc562eb14d1c7d71327",
+    "VERSION": "967d9afb101346667166f2e76e81910bc190488d7d41d50ca0072e9d92f00e32"
+  },
+  "latency_samples": {
+    "transport": 0,
+    "reported": 0
+  },
+  "latency_proof": "Whole wet current-sample multiplication, future-suffix independence, sample-rate/block matrix; native VST3 whole waveform matches the causal core. No lookahead/delayed wet path. Normal filter phase is distinct.",
+  "sustain": {
+    "learning_required": false,
+    "default_percent": 0,
+    "fast_attack_release_ms": [
+      0.5,
+      16
+    ],
+    "slow_attack_release_ms": [
+      18,
+      90
+    ],
+    "relative_knee_db": 0.5,
+    "soft_knee_width_db": 1,
+    "slope": 1.5,
+    "reduction_limit_db": 24,
+    "bounded_HF_protection_minimum_limit_db": 8,
+    "gain_close_open_ms": [
+      4,
+      0.35
+    ],
+    "attack_boost_db": 0,
+    "zero_percent": "bit-exact stage input, envelopes kept warm",
+    "limitation": "Attenuates falling signal, cannot separate all room from quiet voice; very slow smooth decays may remain unchanged"
+  },
+  "low_cut": {
+    "default_hz": 90,
+    "learn_min_hz": 85,
+    "learn_max_hz": 100,
+    "order": 4,
+    "slope_db_octave": 24,
+    "type": "causal minimum-phase Butterworth; two SOS"
+  },
+  "dynamics": {
+    "source_unchanged_from_v06": true,
+    "same_profile_same_sidechain": true,
+    "factory_real_voice_waveform_regression_cases": 20,
+    "samplewise_identical": true
+  },
+  "checks": {
+    "windows_ctest": 9,
+    "linux_ctest": 6,
+    "portable_sanitized_ctest": 4,
+    "sustain_behavior_checks": 26248884,
+    "integration_checks": 9522505,
+    "dsp_checks": 95736,
+    "processor_gui_checks": 289,
+    "native_vst3_checks": 231411,
+    "pluginval_strictness_windows": 8,
+    "pluginval_strictness_linux": 8,
+    "windows_actual_os_mouse": [
+      {
+        "requested_scale": 200,
+        "checks": 21,
+        "actual_editor_width": 495
+      },
+      {
+        "requested_scale": 75,
+        "checks": 21,
+        "actual_editor_width": 495
+      },
+      {
+        "requested_scale": 100,
+        "checks": 21,
+        "actual_editor_width": 495
+      }
+    ],
+    "known_reference_voices": 4,
+    "real_room_voices": 4,
+    "real_room_recordings": 8,
+    "sibilant_heldout_voices": 4,
+    "practical_levels": 60
+  },
+  "clean_actual_audio_test": {
+    "persistent_probe": "1 kHz at -80 dBFS peak under a 1-second burst, gain computed from output energy",
+    "strength_percent": 100,
+    "old_28db_crossing_seconds": 0.345,
+    "new_28db_crossing_seconds": 0.215,
+    "thresholds_unchanged": true
+  },
+  "manual_acceptance": {
+    "human_listening": "not performed; comparisons prepared for owner hearing acceptance",
+    "native_DAW_and_audio_interface": "pending",
+    "reference_plugin": "provisional Wine observations with certificate warning; no native Windows acceptance or identical-algorithm claim"
+  },
+  "privacy": "Proprietary reference file, personal recording, recording-specific profiles and private comparisons excluded from repository/public packages. Full private reference package and raw data are backed up locally.",
+  "packaging_note": "Production source equals build commit. Later commits add only documentation, validation evidence, QA tooling and archives; source package includes complete JUCE."
 }

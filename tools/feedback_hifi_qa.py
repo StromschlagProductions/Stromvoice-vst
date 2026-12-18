@@ -6,7 +6,7 @@ from scipy.signal import resample_poly,butter,sosfilt
 # Usage: LIBRITTS_SELECTED_ROOT RENDER OUTPUT; use sources.json to reproduce selected files.
 r=pathlib.Path(sys.argv[1]).resolve();exe=str(pathlib.Path(sys.argv[2]).resolve());out=pathlib.Path(sys.argv[3]).resolve();out.mkdir(parents=True,exist_ok=True);rows=[];sr=48000
 def run(x,sp,amount,mode,profile):
- a=out/'in.f32';b=out/'out.f32';m=out/(sp+'-'+mode+str(amount)+'.json');x.astype('<f4').tofile(a)
+ a=out/'in.f32';b=out/(sp+'-'+mode+str(amount)+'.raw.f32');m=out/(sp+'-'+mode+str(amount)+'.json');x.astype('<f4').tofile(a)
  subprocess.run([exe,str(a),str(b),str(sr),'0',str(amount),'0',profile,str(m),'0',mode],check=True)
  return np.fromfile(b,'<f4').astype(float),json.loads(m.read_text()),str(m)+'.profile'
 def filtered(x,low,hi):return sosfilt(butter(4,[low,hi],fs=sr,btype='bandpass',output='sos'),x)
