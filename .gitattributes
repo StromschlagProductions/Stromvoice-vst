@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.png -text
+*.ttf -text
+*.bin -text
+*.f32 -text
+*.f64 -text
+*.wav -text
+*.flac -text
+*.zip -text
+/downloads export-ignore
+/docs/history export-ignore

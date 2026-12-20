@@ -1,9 +1,4 @@
-name: Stromvoice 0.8 DEV validation
-on:
-  push:
-    branches: ['dev/**']
-  pull_request:
-  workflow_dispatch:
+name: Stromvoice 1.0 release validation
 permissions:
   contents: read
 concurrency:
@@ -14,104 +9,223 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: StromschlagProductions/Doppelganger-vst
-          ref: 82f1ff6edf990de15d5a17ccb6c170ceffd260f6
-          path: reference-doppelganger
-          persist-credentials: false
-      - run: cmake -S . -B build -A x64 -DSTROMVOICE_DOPPELGANGER_REFERENCE_PATH=reference-doppelganger
-      - run: cmake --build build --config Release --parallel 3
-      - run: ctest --test-dir build -C Release --output-on-failure -V --output-log test-results.txt
-      - name: Capture actual editor
-        shell: pwsh
-        run: |
-          & ./build/StromvoiceScreenshot_artefacts/Release/StromvoiceScreenshot.exe (Join-Path $PWD 'docs')
-          if ($LASTEXITCODE -ne 0) { throw 'Editor capture failed' }
-      - name: pluginval Strictness 8 (native Windows)
-        shell: pwsh
-        timeout-minutes: 15
-        run: |
-          curl.exe -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip
-          if ((Get-FileHash pluginval.zip -Algorithm SHA256).Hash.ToLower() -ne 'c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab') { throw 'pluginval checksum mismatch' }
-          Expand-Archive pluginval.zip -DestinationPath pluginval
-          New-Item -ItemType Directory -Force pluginval-logs | Out-Null
-          $logs = (Resolve-Path pluginval-logs).Path
-          $bundle = (Resolve-Path build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3).Path
-          $process = Start-Process -FilePath (Resolve-Path pluginval/pluginval.exe).Path -ArgumentList @('--strictness-level','8','--output-dir',('"'+$logs+'"'),'--validate',('"'+$bundle+'"')) -Wait -PassThru -NoNewWindow -RedirectStandardOutput "$logs/stdout.txt" -RedirectStandardError "$logs/stderr.txt"
-          $combined = (Get-ChildItem $logs -Filter *.txt | ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
-          Write-Output $combined
-          if ($process.ExitCode -ne 0) { throw "pluginval exit $($process.ExitCode)" }
-          if ($combined -match '(?m)(FAILED!!|^\s*\*{3} FAILED|^\s*FAILURE\s*$|!!! Test \d+ failed)') { throw 'pluginval reported failure' }
-          if ($combined -notmatch '(?m)^SUCCESS\s*$') { throw 'pluginval did not confirm SUCCESS' }
-      - name: Verify native metadata
-        shell: pwsh
-        run: |
-          $bundle = 'build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3'
-          $m = Get-Content "$bundle/Contents/Resources/moduleinfo.json" -Raw | ConvertFrom-Json
-          if ($m.Version -ne '0.8.0' -or $m.'Factory Info'.Vendor -ne 'Stromschlag Audio' -or $m.Name -ne 'Stromvoice') { throw 'Metadata mismatch' }
-          $cids = @($m.Classes | ForEach-Object { $_.CID })
-          if ($cids.Count -ne 2 -or $cids -notcontains 'ABCDEF019182FAEB5374726D5374766F' -or $cids -notcontains 'ABCDEF011234ABCD5374726D5374766F') { throw 'Existing Stromvoice VST3 IDs changed' }
-          if (-not (Test-Path "$bundle/Contents/x86_64-win/Stromvoice.vst3")) { throw 'Missing x64 VST3 binary' }
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: Stromvoice-0.8-DEV-Windows-x64
-          path: |
-            build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3/
-            docs/Stromvoice-0.8-DEV-*.png
-            docs/screenshots.json
-            test-results.txt
-            build/Release/RenderWindows.exe
-            build/mouse-evidence*/
-            pluginval-logs/
-          if-no-files-found: warn
+    - uses: actions/checkout@v4
+      with:
+        sparse-checkout: |-
+          /*
+          !/downloads/
+        sparse-checkout-cone-mode: false
+    - uses: actions/checkout@v4
+      with:
+        repository: StromschlagProductions/Doppelganger-vst
+        ref: 82f1ff6edf990de15d5a17ccb6c170ceffd260f6
+        path: reference-doppelganger
+        persist-credentials: false
+        sparse-checkout: Source
+        sparse-checkout-cone-mode: true
+    - name: Preserve accepted audio, state, IDs and resources
+      run: python tools/release_common.py check
+    - run: cmake -S . -B build -A x64 -DSTROMVOICE_DOPPELGANGER_REFERENCE_PATH=reference-doppelganger
+    - run: cmake --build build --config Release --parallel 3
+    - run: ctest --test-dir build -C Release --output-on-failure -V --output-log test-results.txt
+    - name: Capture actual editor
+      shell: pwsh
+      run: |
+        & ./build/StromvoiceScreenshot_artefacts/Release/StromvoiceScreenshot.exe (Join-Path $PWD 'docs')
+        if ($LASTEXITCODE -ne 0) { throw 'Editor capture failed' }
+    - name: pluginval Strictness 8 (native Windows)
+      shell: pwsh
+      timeout-minutes: 15
+      run: |
+        curl.exe -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip
+        if ((Get-FileHash pluginval.zip -Algorithm SHA256).Hash.ToLower() -ne 'c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab') { throw 'pluginval checksum mismatch' }
+        Expand-Archive pluginval.zip -DestinationPath pluginval
+        New-Item -ItemType Directory -Force pluginval-logs | Out-Null
+        $logs = (Resolve-Path pluginval-logs).Path
+        $bundle = (Resolve-Path build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3).Path
+        $process = Start-Process -FilePath (Resolve-Path pluginval/pluginval.exe).Path -ArgumentList @('--strictness-level','8','--output-dir',('"'+$logs+'"'),'--validate',('"'+$bundle+'"')) -Wait -PassThru -NoNewWindow -RedirectStandardOutput "$logs/stdout.txt" -RedirectStandardError "$logs/stderr.txt"
+        $combined = (Get-ChildItem $logs -Filter *.txt | ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
+        Write-Output $combined
+        if ($process.ExitCode -ne 0) { throw "pluginval exit $($process.ExitCode)" }
+        if ($combined -match '(?m)(FAILED!!|^\s*\*{3} FAILED|^\s*FAILURE\s*$|!!! Test \d+ failed)') { throw 'pluginval reported failure' }
+        if ($combined -notmatch '(?m)^SUCCESS\s*$') { throw 'pluginval did not confirm SUCCESS' }
+    - name: Verify native metadata
+      shell: pwsh
+      run: |
+        $bundle = 'build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3'
+        $m = Get-Content "$bundle/Contents/Resources/moduleinfo.json" -Raw | ConvertFrom-Json
+        if ($m.Version -ne '1.0.0' -or $m.'Factory Info'.Vendor -ne 'Stromschlag Audio' -or $m.Name -ne 'Stromvoice') { throw 'Metadata mismatch' }
+        $cids = @($m.Classes | ForEach-Object { $_.CID })
+        if ($cids.Count -ne 2 -or $cids -notcontains 'ABCDEF019182FAEB5374726D5374766F' -or $cids -notcontains 'ABCDEF011234ABCD5374726D5374766F') { throw 'Existing Stromvoice VST3 IDs changed' }
+        if (-not (Test-Path "$bundle/Contents/x86_64-win/Stromvoice.vst3")) { throw 'Missing x64 VST3 binary' }
+    - name: Record exact validated native build
+      run: python tools/release_common.py windows-info
+    - name: Package complete official release candidates (no publication)
+      run: python tools/package_dev.py build/Stromvoice_artefacts/Release/VST3 release-candidate
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: Stromvoice-v1.0-Windows-x64
+        path: |
+          docs/Stromvoice-v1.0-*.png
+          docs/screenshots.json
+          test-results.txt
+          build/Release/RenderWindows.exe
+          build/mouse-evidence*/
+          pluginval-logs/
+          release-candidate/Stromvoice-v1.0-*.zip
+          release-candidate/SHA256SUMS.txt
+          docs/BUILDINFO.json
+        if-no-files-found: warn
+    if: github.ref != 'refs/heads/publish/v1.0'
   linux:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: StromschlagProductions/Doppelganger-vst
-          ref: 82f1ff6edf990de15d5a17ccb6c170ceffd260f6
-          path: reference-doppelganger
-          persist-credentials: false
-      - run: sudo apt-get update && sudo apt-get install -y libasound2-dev libx11-dev libxext-dev libxrandr-dev libxinerama-dev libxcursor-dev libfreetype-dev libfontconfig1-dev libgl1-mesa-dev xvfb
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSTROMVOICE_DOPPELGANGER_REFERENCE_PATH=reference-doppelganger
-      - run: cmake --build build --parallel 3
-      - run: xvfb-run -a ctest --test-dir build --output-on-failure -V --output-log test-results.txt
-      - run: xvfb-run -a ./build/StromvoiceScreenshot_artefacts/Release/StromvoiceScreenshot "$PWD/docs"
-      - name: pluginval Strictness 8 (Linux)
-        run: |
-          curl -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Linux.zip
-          echo 'c01c49d8063965c4c2dea8324468336768f5c9139e0b1caebde14c2400b55352  pluginval.zip' | sha256sum --check
-          unzip -q pluginval.zip -d pluginval
-          chmod +x pluginval/pluginval
-          mkdir -p pluginval-logs
-          xvfb-run -a pluginval/pluginval --strictness-level 8 --output-dir "$PWD/pluginval-logs" --validate "$PWD/build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3" | tee pluginval-logs/stdout.txt
-          python3 tools/check_pluginval.py pluginval-logs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: Stromvoice-0.8-DEV-Linux-validation
-          path: |
-            test-results.txt
-            build/mouse-evidence*/
-            pluginval-logs/
-            docs/Stromvoice-0.8-DEV-*.png
+    - uses: actions/checkout@v4
+      with:
+        sparse-checkout: |-
+          /*
+          !/downloads/
+        sparse-checkout-cone-mode: false
+    - uses: actions/checkout@v4
+      with:
+        repository: StromschlagProductions/Doppelganger-vst
+        ref: 82f1ff6edf990de15d5a17ccb6c170ceffd260f6
+        path: reference-doppelganger
+        persist-credentials: false
+        sparse-checkout: Source
+        sparse-checkout-cone-mode: true
+    - name: Preserve accepted audio, state, IDs and resources
+      run: python tools/release_common.py check
+    - run: sudo apt-get update && sudo apt-get install -y libasound2-dev libx11-dev libxext-dev libxrandr-dev libxinerama-dev
+        libxcursor-dev libfreetype-dev libfontconfig1-dev libgl1-mesa-dev xvfb
+    - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSTROMVOICE_DOPPELGANGER_REFERENCE_PATH=reference-doppelganger
+    - run: cmake --build build --parallel 3
+    - run: xvfb-run -a ctest --test-dir build --output-on-failure -V --output-log test-results.txt
+    - run: xvfb-run -a ./build/StromvoiceScreenshot_artefacts/Release/StromvoiceScreenshot "$PWD/docs"
+    - name: pluginval Strictness 8 (Linux)
+      run: |
+        curl -fsSL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Linux.zip
+        echo 'c01c49d8063965c4c2dea8324468336768f5c9139e0b1caebde14c2400b55352  pluginval.zip' | sha256sum --check
+        unzip -q pluginval.zip -d pluginval
+        chmod +x pluginval/pluginval
+        mkdir -p pluginval-logs
+        xvfb-run -a pluginval/pluginval --strictness-level 8 --output-dir "$PWD/pluginval-logs" --validate "$PWD/build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3" | tee pluginval-logs/stdout.txt
+        python3 tools/check_pluginval.py pluginval-logs
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: Stromvoice-v1.0-Linux-validation
+        path: |
+          test-results.txt
+          build/mouse-evidence*/
+          pluginval-logs/
+          docs/Stromvoice-v1.0-*.png
+    if: github.ref != 'refs/heads/publish/v1.0'
   sanitizers:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: StromschlagProductions/Doppelganger-vst
-          ref: 82f1ff6edf990de15d5a17ccb6c170ceffd260f6
-          path: reference-doppelganger
-          persist-credentials: false
-      - run: cmake -S . -B build -DSTROMVOICE_DOPPELGANGER_REFERENCE_PATH=reference-doppelganger -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo
-      - run: cmake --build build --parallel 2
-      - run: ctest --test-dir build --output-on-failure -V
+    - uses: actions/checkout@v4
+      with:
+        sparse-checkout: |-
+          /*
+          !/downloads/
+        sparse-checkout-cone-mode: false
+    - uses: actions/checkout@v4
+      with:
+        repository: StromschlagProductions/Doppelganger-vst
+        ref: 82f1ff6edf990de15d5a17ccb6c170ceffd260f6
+        path: reference-doppelganger
+        persist-credentials: false
+        sparse-checkout: Source
+        sparse-checkout-cone-mode: true
+    - name: Preserve accepted audio, state, IDs and resources
+      run: python tools/release_common.py check
+    - run: cmake -S . -B build -DSTROMVOICE_DOPPELGANGER_REFERENCE_PATH=reference-doppelganger -DAUDIO_DSP_ONLY=ON -DSTROMVOICE_SANITIZE=ON
+        -DCMAKE_BUILD_TYPE=RelWithDebInfo
+    - run: cmake --build build --parallel 2
+    - run: ctest --test-dir build --output-on-failure -V --output-log sanitizers.txt
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: Stromvoice-v1.0-Sanitizers
+        path: sanitizers.txt
+        if-no-files-found: error
+    if: github.ref != 'refs/heads/publish/v1.0'
+  candidate:
+    if: github.ref != 'refs/heads/publish/v1.0'
+    needs:
+    - windows
+    - linux
+    - sanitizers
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: &id001
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        sparse-checkout: |-
+          /*
+          !/downloads/
+        sparse-checkout-cone-mode: false
+    - uses: actions/download-artifact@v4
+      with:
+        path: validation-artifacts
+    - name: Verify and combine actual native release evidence
+      run: python tools/release_common.py assemble validation-artifacts "${{ github.run_id }}"
+    - name: Stage real Windows screenshots and completed test evidence
+      run: |-
+        git config user.name 'github-actions[bot]'
+        git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+        git switch -c review/v1.0-${{ github.run_id }}-${{ github.run_attempt }}
+        git add docs
+        git commit -m 'Native 1.0 release screenshots and validated evidence [skip ci]'
+        git push origin HEAD
+    - uses: actions/upload-artifact@v4
+      with:
+        name: Stromvoice-v1.0-Verified-Candidate
+        path: release-assets/
+        if-no-files-found: error
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/publish/v1.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: *id001
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        sparse-checkout: |-
+          /*
+          !/downloads/
+        sparse-checkout-cone-mode: false
+    - name: Require completed native validation of this exact commit
+      run: python tools/release_common.py find-run
+    - uses: actions/download-artifact@v4
+      with:
+        path: validation-artifacts
+        run-id: ${{ env.VALIDATED_RUN }}
+        github-token: ${{ github.token }}
+    - name: Reverify complete archives and native evidence
+      run: python tools/release_common.py assemble validation-artifacts "$VALIDATED_RUN" --complete
+    - name: Publish authorized stable release after verified upload
+      run: python tools/release_common.py publish
+'on':
+  push:
+    branches:
+    - dev/**
+    - release/1.0
+    - publish/v1.0
+    paths-ignore:
+    - docs/**
+    - README.md
+    - THIRD_PARTY.md
+  pull_request: null
+  workflow_dispatch: {}

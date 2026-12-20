@@ -87,3 +87,7 @@ Konkrete APIs, Kopierumfang und Beispielcode: [GUI-Wiederverwendung](LIVE-SERIES
 ## Verbindlicher Nachtrag: Versionsnummer in der Fußzeile
 
 Die GUI-Fußzeile zeigt Versionsnummern in der gesamten LIVE SERIES immer mit einem vorangestellten kleinen `v`, zum Beispiel `LIVE SERIES · v0.1 DEV · VST3`, `LIVE SERIES · v0.2 DEV · VST3` oder `LIVE SERIES · v1.0 · VST3`. Die Versionsnummer niemals ohne dieses Präfix anzeigen. Alle übrigen Gestaltungs- und Technikvorgaben bleiben unverändert. Dieser Nachtrag wird in Stromvoice umgesetzt; er verändert weder den veröffentlichten Stromclip-Release noch dessen Binärdateien.
+
+## Verbindlicher Versionsstandard für offizielle Releases
+
+Alle vier Produkte verwenden ein kleines v ohne Leerzeichen vor der öffentlichen Versionsnummer: **LIVE SERIES · v1.0 · VST3**. Entwicklungsstände tragen **v0.1 DEV**, **v0.2 DEV** usw. Dieser Release-Abschluss übernimmt den vorhandenen Look, das Original-Logo, Selawik Bold und die bestehende Palette unverändert.

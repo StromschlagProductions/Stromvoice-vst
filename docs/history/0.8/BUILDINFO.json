@@ -1,0 +1,223 @@
+{
+  "product": "Stromvoice",
+  "version": "0.8.0",
+  "gui_footer_version": "v0.8 DEV",
+  "channel": "DEV hearing candidate; no official release/tag",
+  "build_commit": "1e2bc00fd364339c68899860db78382da73b2b9d",
+  "base_stromvoice_commit": "579197aebcb35c30b1ccd88b7fe58d298c05c3b5",
+  "juce_commit": "f72bad64d29715216226685810c5196bd0d79d77",
+  "juce_archive_sha256": "53c9fc200c129a62bb6227d4951f324c8253a2f6743394ea9834aca6040e8cfb",
+  "validation_run": "https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/50592049738",
+  "validation_result": {
+    "sanitizers": "success",
+    "linux": "success",
+    "windows": "success"
+  },
+  "platform": "Windows x64 VST3, native MSVC CI build",
+  "windows_plugin_sha256": "9d17f0b181dad7b119bcd6a81a5ad6e447d385cf56b0ca504460ce42c3bdfec1",
+  "windows_artifact_id": 17352785738,
+  "windows_artifact_sha256": "87ac71157309b7bfdd1f0e60807214eb7f094a82fe044760eb1a3dac23174a96",
+  "linux_artifact_id": 17352436118,
+  "linux_artifact_sha256": "caefd6a31a0739bc54f61e88519fd0771c65df9c29e383f63323ce7551feff98",
+  "bundle": "Stromvoice.vst3",
+  "bundle_id": "audio.stromschlag.stromvoice",
+  "manufacturer_code": "Strm",
+  "plugin_code": "Stvo",
+  "existing_identity_preserved": true,
+  "vst3_classes": [
+    {
+      "CID": "ABCDEF019182FAEB5374726D5374766F",
+      "Category": "Audio Module Class",
+      "Name": "Stromvoice",
+      "Vendor": "Stromschlag Audio",
+      "Version": "0.8.0",
+      "SDKVersion": "VST 3.7.12",
+      "Sub Categories": [
+        "Fx",
+        "Dynamics",
+        "EQ"
+      ],
+      "Class Flags": 0,
+      "Cardinality": 2147483647,
+      "Snapshots": []
+    },
+    {
+      "CID": "ABCDEF011234ABCD5374726D5374766F",
+      "Category": "Component Controller Class",
+      "Name": "Stromvoice",
+      "Vendor": "Stromschlag Audio",
+      "Version": "0.8.0",
+      "SDKVersion": "VST 3.7.12",
+      "Sub Categories": [
+        "Fx",
+        "Dynamics",
+        "EQ"
+      ],
+      "Class Flags": 0,
+      "Cardinality": 2147483647,
+      "Snapshots": []
+    }
+  ],
+  "parameter_ids": [
+    "sv_input",
+    "sv_clean",
+    "sv_enhance",
+    "sv_dynamics",
+    "sv_output",
+    "sv_bypass",
+    "sv_dereverb"
+  ],
+  "state_schema": 5,
+  "calibration_model": 7,
+  "source_sha256": {
+    "Assets/LUCIDE-LICENSE": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "Assets/fonts/OFL.txt": "77b7c2506d4efb22e09c8ccf10159f4956eab3ef7c007fef95de136bcf45300c",
+    "Assets/fonts/ORIGIN.md": "84d6ec44b21914583f148a1a564d6453fe13d0f251a7f85a11b11fad84cc2a4b",
+    "Assets/fonts/selawkb.ttf": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904",
+    "Assets/icons/ORIGIN.md": "25f011b41fad3268d4be0f91ba1ebef6c0d123f8971600cb5c88e14013f0ecce",
+    "Assets/icons/mic.svg": "9b940cd735d1ffa270ba670c4e677d9a09400f3fa81d6b3f405b12a3b67a59a8",
+    "Assets/stromschlag-logo.png": "612dd08abdb094faf7b3d4118f51420f148d6028f78a69a5dbd5bc5c512bc016",
+    "CMakeLists.txt": "8bc1e10f2e7acfc201a1ba2a5d8c29408cb9bb5236b978a008e86d2b4669d4b2",
+    "Source/EditorGeometry.h": "dd416a9e2739c6845439266c664e1b99a9f4abec29d1939c44e5273b766d6a66",
+    "Source/GainControl.h": "67aeefe90582fde7971807df69ebff508645b43cdff786160b0c1e73c43fdd3c",
+    "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
+    "Source/PluginEditor.cpp": "1d9f50bf050501bab6568ddd06779448fbfa991946b91eeadae9ac13f115fc5a",
+    "Source/PluginEditor.h": "57d5852cbc809fed78844851c05e09577ac1dd1cc55b8eeeea7e39b1d3ef5718",
+    "Source/PluginProcessor.cpp": "88330ffd4595483be97b7c1d5567fe77632a6130b7c5a5406f0dca8c0a86c1ad",
+    "Source/PluginProcessor.h": "b468542bece47cbee9ae35bcb1a90759220dc2172345eed7cfaeec324d468f8c",
+    "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8",
+    "Source/ProductTypography.h": "4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc",
+    "Source/VoiceAnalysis.h": "d7a86ba484adbeb0c98e22856fda2359795feb0f578a5407ce3363d453c61e6c",
+    "Source/VoiceCommon.h": "697eea4ccab8bc54b7f0c485cebf5967636b8460191fdd7fde75cea8e255fcb9",
+    "Source/VoiceDeesser.h": "05745e3adf9755b45a1bdc23d758715884caf518e392a78cedc700a79190030d",
+    "Source/VoiceDereverb.h": "810469cf17dd7d33d66e5a244821ef1e4ed65971115f22d9aeea8c444ec87031",
+    "Source/VoiceDynamics.h": "9ed0e40aaea1b23d084c624a0aafb4c316a158a46bd6c604e5229361475189df",
+    "Source/VoiceEcho.h": "5f7cedf9a1f294b6ae1fabd9cdae1d76eb49d3295662d6b4d54cb99bc7586925",
+    "Source/VoiceEngine.h": "9dc2fb7217e9a18309b5fdee0644cbbe9808d6a79a46c15ccb20415061588767",
+    "Source/VoiceSustain.h": "5aaff52a170cfd3831c07c95cd3b975839ed4e795132e6c552744aa93043cc3e",
+    "VERSION": "a66780da23103beaf12432b418508966b31a2a3a787f9468a5b6cdaa8667c1ef"
+  },
+  "latency_samples": {
+    "transport": 0,
+    "reported": 0
+  },
+  "latency_proof": "Whole wet current-sample recursive filters and gain; no delayed wet/audio queue/lookahead. Current-sample sustain equation, future-suffix independence, block/rate matrices and actual native VST3 waveforms match causal core. Normal IIR phase is distinct.",
+  "natural_deesser": {
+    "reference_repository": "https://github.com/StromschlagProductions/Doppelganger-vst",
+    "reference_tag": "v2.7",
+    "reference_commit": "82f1ff6edf990de15d5a17ccb6c170ceffd260f6",
+    "reference_repository_unchanged": true,
+    "complete_detector_control_shelf_port": true,
+    "old_deesser_and_dynamic_presence_bell_removed": true,
+    "reference_float_comparisons": 31271184,
+    "reference_maximum_float_difference": 0,
+    "macro_strength": "0.8*ENHANCE/100",
+    "factory_range_hz": [
+      5500,
+      12000
+    ],
+    "maximum_shelf_reduction_db_at_25_50_75_100": [
+      2.8,
+      5.6,
+      8.4,
+      11.2
+    ],
+    "learning_required": false,
+    "control_release_time_constant_ms": 15,
+    "measured_proxy_recovery_below_point1db_ms": [
+      55.5833,
+      63.9375,
+      68.1042,
+      71.1458
+    ],
+    "reference_numerical_guard": "denormal state cleanup below1e-30, finite value validation",
+    "limitation": "Broad HF shelf during events, not isolated single-frequency removal; absolute detector minimum remains1e-8; automatic event candidates not confirmed phonemes"
+  },
+  "sustain": {
+    "algorithm_preserved_from_v07": true,
+    "learning_required": false,
+    "default_percent": 0,
+    "drive": "p*(1.88-.76*p)",
+    "new50_equals_previous75": true,
+    "maximum_depth_multiplier": 1.12,
+    "maximum_base_reduction_db": 26.88,
+    "bounded_hf_protection_minimum_limit_db": 8.96,
+    "fast_attack_release_ms": [
+      0.5,
+      16
+    ],
+    "slow_attack_release_ms": [
+      18,
+      90
+    ],
+    "gain_close_open_ms": [
+      4,
+      0.35
+    ],
+    "attack_boost_db": 0,
+    "zero_percent": "bit-exact stage input, envelopes kept warm",
+    "limitation": "Attenuates falling signal, including natural endings; cannot remove every reflection during continuous speech"
+  },
+  "low_cut": {
+    "default_hz": 90,
+    "learn_min_hz": 85,
+    "learn_max_hz": 100,
+    "order": 4,
+    "slope_db_octave": 24,
+    "type": "causal minimum-phase Butterworth; two SOS"
+  },
+  "dynamics": {
+    "source_unchanged_from_v07": true,
+    "factory_real_voice_regression_cases": 20,
+    "learned_real_voice_regression_cases": 40,
+    "samplewise_identical": true,
+    "same_profile_same_sidechain": true
+  },
+  "clean": {
+    "timings_and_thresholds_unchanged_from_v07": true,
+    "knock_suppression_changed": false,
+    "limitation": "Short knocks may open; no proven speech-safe distinction implemented"
+  },
+  "checks": {
+    "windows_ctest": 10,
+    "linux_ctest": 7,
+    "portable_sanitized_ctest": 5,
+    "sustain_behavior_checks": 26248886,
+    "integration_checks": 9522505,
+    "dsp_checks": 429836,
+    "processor_gui_checks": 332,
+    "native_vst3_checks": 231411,
+    "pluginval_strictness_windows": 8,
+    "pluginval_strictness_linux": 8,
+    "windows_actual_os_mouse": [
+      {
+        "requested_scale": 200,
+        "checks": 21,
+        "actual_editor_width": 495
+      },
+      {
+        "requested_scale": 75,
+        "checks": 21,
+        "actual_editor_width": 495
+      },
+      {
+        "requested_scale": 100,
+        "checks": 21,
+        "actual_editor_width": 495
+      }
+    ],
+    "known_reference_voices": 4,
+    "real_room_recordings": 8,
+    "real_room_method": "BUT ReverbDB physical loudspeaker replay in one room, not8 new rooms or live human voices",
+    "sustain_qa_cases": 192,
+    "natural_qa_public_cases": 80
+  },
+  "manual_acceptance": {
+    "human_listening": "not performed; comparisons prepared for owner hearing acceptance",
+    "confirmed_phoneme_annotation": "not performed; spectral proxies explicitly labeled",
+    "native_DAW_and_audio_interface": "pending",
+    "doppelganger_reference": "Original source Engine numerically compared; no separate native reference-plugin acceptance claimed"
+  },
+  "privacy": "Personal recording, recording-specific metrics/profiles and private comparisons excluded from repository/public packages; local data and owner-authenticated preview only. Proprietary SPL reference not redistributed.",
+  "packaging_note": "Production Source/Assets/CMake/VERSION exactly equal the build commit. Later commits add documentation, evidence, QA tooling and packages. Source ZIP includes full JUCE and licenses; optional Doppelganger reference checkout is test-only."
+}

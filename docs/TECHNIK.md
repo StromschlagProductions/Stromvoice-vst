@@ -1,4 +1,4 @@
-# Stromvoice v0.8 DEV · Technik
+# Stromvoice v1.0 · Technik
 
 Signalweg: Input → kausaler Low Cut → DE-REVERB → CLEAN → Klang-EQ → Natural-De-Esser → DYNAMICS/Makeup → Output. Kein Lookahead, Audiodelay, Oversampling oder Fensterwarten. Analysefenster betreffen ausschließlich die optionale Kalibrierung/Anzeige, nicht den Audioausgang.
 
