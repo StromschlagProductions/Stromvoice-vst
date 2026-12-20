@@ -1,12 +1,44 @@
 {
-  "version": "0.8.0",
+  "product": "Stromvoice",
+  "version": "1.0.0",
+  "source_commit": "361c78e22f4a8a451bdb401244e9dd5d25876124",
+  "capture": "actual native Windows x64 JUCE editor",
   "images": [
-    "Stromvoice-0.8-DEV-75.png",
-    "Stromvoice-0.8-DEV-100.png",
-    "Stromvoice-0.8-DEV-125.png",
-    "Stromvoice-0.8-DEV-150.png",
-    "Stromvoice-0.8-DEV-200.png"
-  ],
-  "hidpi": "Stromvoice-0.8-DEV-100-HiDPI.png",
-  "signal": "synthetic modulated harmonic speech surrogate; no human listening test"
+    {
+      "file": "Stromvoice-v1.0-75.png",
+      "sha256": "1bb6a60d97880629b3fb387d7a45b25034d639b8cb8ed7515b8f74c0d3a4252d",
+      "width": 495,
+      "height": 593
+    },
+    {
+      "file": "Stromvoice-v1.0-100.png",
+      "sha256": "59be16383aaadebf983d807f65f292aa8f847be1778993575de3b7887368dd0a",
+      "width": 660,
+      "height": 790
+    },
+    {
+      "file": "Stromvoice-v1.0-125.png",
+      "sha256": "163fe74dc8b601e8a550c49974c61f56e1baee37d199d6d7de7be8e0d3a76310",
+      "width": 825,
+      "height": 988
+    },
+    {
+      "file": "Stromvoice-v1.0-150.png",
+      "sha256": "3cbebebb9132acf4c6cfbf5347a5fdda6e13fe2397a29d75d057edebb164d2b0",
+      "width": 990,
+      "height": 1185
+    },
+    {
+      "file": "Stromvoice-v1.0-200.png",
+      "sha256": "033c6aade235102aa74a62877f909456974d01576dddf5cef02f67eaa69b7dfa",
+      "width": 1320,
+      "height": 1580
+    },
+    {
+      "file": "Stromvoice-v1.0-100-HiDPI.png",
+      "sha256": "1dbd8776026184c3b67c2786d3c6554c164b3f53972c5a88e3756a68ffb757e5",
+      "width": 1320,
+      "height": 1580
+    }
+  ]
 }

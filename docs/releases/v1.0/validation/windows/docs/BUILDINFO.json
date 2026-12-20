@@ -1,0 +1,49 @@
+{
+  "product": "Stromvoice",
+  "version": "1.0.0",
+  "public_version": "1.0",
+  "channel": "stable",
+  "release_tag": "v1.0",
+  "build_commit": "361c78e22f4a8a451bdb401244e9dd5d25876124",
+  "tested_code_commit": "361c78e22f4a8a451bdb401244e9dd5d25876124",
+  "source_commit": "361c78e22f4a8a451bdb401244e9dd5d25876124",
+  "release_commit": "361c78e22f4a8a451bdb401244e9dd5d25876124",
+  "windows_plugin_sha256": "14c283c7c33d0fc7f664cf6e655d0057de424f99b87fb75791e0c860a9847bb5",
+  "windows_binary_sha256": "14c283c7c33d0fc7f664cf6e655d0057de424f99b87fb75791e0c860a9847bb5",
+  "accepted_commit": "3f69bbd99703c66192444957442c68e2ed5560c5",
+  "accepted_branch": "dev/0.8",
+  "accepted_frozen_sources": {
+    "Source/PluginEditor.h": "57d5852cbc809fed78844851c05e09577ac1dd1cc55b8eeeea7e39b1d3ef5718",
+    "Source/PluginProcessor.cpp": "88330ffd4595483be97b7c1d5567fe77632a6130b7c5a5406f0dca8c0a86c1ad",
+    "Source/VoiceEngine.h": "9dc2fb7217e9a18309b5fdee0644cbbe9808d6a79a46c15ccb20415061588767",
+    "Source/VoiceDeesser.h": "05745e3adf9755b45a1bdc23d758715884caf518e392a78cedc700a79190030d",
+    "Source/VoiceCommon.h": "697eea4ccab8bc54b7f0c485cebf5967636b8460191fdd7fde75cea8e255fcb9",
+    "Source/VoiceDereverb.h": "810469cf17dd7d33d66e5a244821ef1e4ed65971115f22d9aeea8c444ec87031",
+    "Source/GainControl.h": "67aeefe90582fde7971807df69ebff508645b43cdff786160b0c1e73c43fdd3c",
+    "Source/VoiceAnalysis.h": "d7a86ba484adbeb0c98e22856fda2359795feb0f578a5407ce3363d453c61e6c",
+    "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
+    "Source/EditorGeometry.h": "dd416a9e2739c6845439266c664e1b99a9f4abec29d1939c44e5273b766d6a66",
+    "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8",
+    "Source/ProductTypography.h": "4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc",
+    "Source/VoiceSustain.h": "5aaff52a170cfd3831c07c95cd3b975839ed4e795132e6c552744aa93043cc3e",
+    "Source/PluginProcessor.h": "b468542bece47cbee9ae35bcb1a90759220dc2172345eed7cfaeec324d468f8c",
+    "Source/VoiceDynamics.h": "9ed0e40aaea1b23d084c624a0aafb4c316a158a46bd6c604e5229361475189df",
+    "Source/VoiceEcho.h": "5f7cedf9a1f294b6ae1fabd9cdae1d76eb49d3295662d6b4d54cb99bc7586925"
+  },
+  "vst3_cids": [
+    "ABCDEF019182FAEB5374726D5374766F",
+    "ABCDEF011234ABCD5374726D5374766F"
+  ],
+  "juce_commit": "f72bad64d29715216226685810c5196bd0d79d77",
+  "product_font": {
+    "family": "Selawik",
+    "style": "Bold",
+    "embedded": true,
+    "sha256": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904"
+  },
+  "validation_run": "https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/50596087575",
+  "windows_tests": "passed",
+  "windows_pluginval_strictness": 8,
+  "official_release": true,
+  "manual_acceptance": "The user accepted the development version in practical listening tests; no additional agent-performed Studio One session is asserted."
+}
