@@ -1,49 +1,16 @@
-# Stromvoice 0.1 DEV
+# Stromvoice 1.0
 
-**Zero Latency Narrator Channel · Stromschlag Audio · LIVE SERIES**
+**Stromschlag Audio · LIVE SERIES · v1.0**
 
-JUCE-Sprachprozessor für Narration, Hörspiel, Voice-over und Live-Moderation.
-Drei Makroregler: CLEAN, ENHANCE und DYNAMICS. Lokale LEARN-VOICE-Kalibrierung.
-Kausale Verarbeitung mit 0 Samples Transport- und Host-Latenz. Keine Aufnahme wird gespeichert.
+Das offizielle Release ist veröffentlicht und nativ unter Windows und Linux geprüft. Die abgenommene Audioverarbeitung, IDs, Zustandskompatibilität und 0 Samples tatsächliche/gemeldete Zusatzlatenz bleiben erhalten.
 
-Dies ist eine Entwicklungsversion zur manuellen Abnahme in Studio One Pro 8, kein offizielles Release.
+![Stromvoice v1.0 – tatsächlicher Windows-Editor](https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.0/Stromvoice-v1.0-100.png)
 
-[Installation und Bedienung](docs/INSTALLATION.md) · [DSP und Parameter](docs/TECHNIK.md) · [Designreferenz](docs/DESIGNREFERENZ.md)
+- [Offizielles Release](https://github.com/StromschlagProductions/Stromvoice-vst/releases/tag/v1.0)
+- [Windows x64 VST3](https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.0/Stromvoice-v1.0-Windows-x64-VST3.zip)
+- [Vollständiger Quellcode mit JUCE und Lizenzen](https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.0/Stromvoice-v1.0-Source.zip)
+- [SHA256-Prüfsummen](https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.0/SHA256SUMS.txt)
+- [Aktuelle vollständige Produktdokumentation](https://github.com/StromschlagProductions/Stromvoice-vst/tree/v1.0)
+- [Installation](https://github.com/StromschlagProductions/Stromvoice-vst/blob/v1.0/docs/INSTALLATION.md) · [Upgrade](https://github.com/StromschlagProductions/Stromvoice-vst/blob/v1.0/docs/UPGRADE.md) · [Tatsächliches Testprotokoll](https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.0/Stromvoice-v1.0-Testprotokoll.md)
 
-## DEV-Downloads
-
-- [Windows x64 VST3](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.1/downloads/Stromvoice-0.1-DEV-Windows-x64-VST3.zip)
-- [Vollständiger Quellcode einschließlich JUCE](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.1/downloads/Stromvoice-0.1-DEV-Source.zip)
-- [Pegelangepasster A/B-Sprachvergleich](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.1/downloads/Stromvoice-0.1-DEV-AB-Sprachvergleich.zip)
-- [SHA256-Prüfsummen](downloads/SHA256SUMS.txt) · [Testprotokoll](docs/TESTPROTOKOLL.md) · [Build-/Herkunftsnachweis](docs/BUILDINFO.json) · [Windows-GUI](docs/Stromvoice-0.1-DEV-100.png)
-
-Keine offizielle Veröffentlichung, kein Bundle- oder Homepage-Eingriff. Native Windows- und Linux-Prüfungen sind dokumentiert; die manuelle Studio-One-Pro-8- und Hörabnahme durch den Auftraggeber steht aus.
-
-## Bauen
-
-CMake ≥3.22, C++17, JUCE 8.0.9 (Commit fest im CMake-Build). Das vollständige Quellpaket enthält JUCE unter `third_party/JUCE`.
-Windows: Visual Studio 2022 oder neuer, Desktopentwicklung C++, x64.
-
-```sh
-cmake -S . -B build -A x64
-cmake --build build --config Release --parallel 3
-ctest --test-dir build -C Release --output-on-failure -V
-```
-
-Linux: GCC/Clang, ALSA-/X11-/FreeType-/Fontconfig-/OpenGL-Entwicklungsdateien.
-
-```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel 3
-xvfb-run -a ctest --test-dir build --output-on-failure -V
-```
-
-Portable DSP-Tests benötigen JUCE nicht:
-
-```sh
-cmake -S . -B build-dsp -DAUDIO_DSP_ONLY=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build-dsp
-ctest --test-dir build-dsp --output-on-failure -V
-```
-
-AGPL-3.0; Drittanbieter und Markenrechte siehe THIRD_PARTY.md. Keine proprietären DSPs übernommen.
+**Für aktuelle Quellen den Tag [v1.0](https://github.com/StromschlagProductions/Stromvoice-vst/tree/v1.0) oder das Source-ZIP verwenden.** Dieser Standardbranch enthält historische Entwicklungsquellen. Die aktuelle Release-Entwicklung liegt auf [release/1.0](https://github.com/StromschlagProductions/Stromvoice-vst/tree/release/1.0). Die ursprünglichen Entwicklungsstände, Downloads und Nachweise bleiben in der Git-Historie und ihren bisherigen Versionsbranches erhalten. Die LIVE SERIES gehört nicht zum Hörspiel-Plugin-Bundle.
