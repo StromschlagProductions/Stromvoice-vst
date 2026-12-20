@@ -147,7 +147,8 @@ int main(int argc, char **argv)
             check(compatibility->currentProfile().v[voice::Profile::DeessRelearn] == 1,
                   "old valid profile requests DE-ESS learning without discarding DYNAMICS");
             for (size_t i = 0; i < 34; ++i)
-                if (i != voice::Profile::Deess && i != voice::Profile::DeessRatio)
+                if (i != voice::Profile::Deess && i != voice::Profile::DeessRatio &&
+                    i != voice::Profile::DeessHz)
                     check(std::abs(compatibility->currentProfile().v[i] -
                                    original03->getChildByName("CALIBRATION")
                                        ->getDoubleAttribute(voice::Profile::names[i])) < 1e-9,
@@ -190,7 +191,8 @@ int main(int argc, char **argv)
             migrated->setStateInformation(old05.getData(), int(old05.getSize()));
             const auto imported = migrated->currentProfile();
             for (size_t field = 0; field < voice::Profile::Count; ++field)
-                if (field != voice::Profile::DeessRatio && field != voice::Profile::DeessRelearn)
+                if (field != voice::Profile::DeessRatio && field != voice::Profile::DeessRelearn &&
+                    field != voice::Profile::DeessHz)
                     check(std::abs(imported.v[field] -
                                    old->getChildByName("CALIBRATION")
                                        ->getDoubleAttribute(voice::Profile::names[field])) < 1e-9,
@@ -209,10 +211,11 @@ int main(int argc, char **argv)
             auto migrated = std::make_unique<StromvoiceProcessor>(false);
             migrated->setStateInformation(old06.getData(), int(old06.getSize()));
             for (size_t field = 0; field < voice::Profile::Count; ++field)
-                check(std::abs(migrated->currentProfile().v[field] -
-                               old->getChildByName("CALIBRATION")
-                                   ->getDoubleAttribute(voice::Profile::names[field])) < 1e-9,
-                      "model5 without qualified echo preserves EVERY calibration value");
+                if (field != voice::Profile::DeessHz && field != voice::Profile::DeessRelearn)
+                    check(std::abs(migrated->currentProfile().v[field] -
+                                   old->getChildByName("CALIBRATION")
+                                       ->getDoubleAttribute(voice::Profile::names[field])) < 1e-9,
+                          "model5 preserves calibration outside the intentionally replaced de-esser");
             // A formerly qualified echo changes the de-esser detector path, not the state layout.
             auto *cal = old->getChildByName("CALIBRATION");
             cal->setAttribute("echoMs", 31);
@@ -226,6 +229,41 @@ int main(int argc, char **argv)
                   "only formerly qualified echo requests OPTIONAL detector recalibration");
             check(migrated->currentProfile().v[voice::Profile::EchoMs] == 31,
                   "legacy echo values retained for state roundtrip, ignored by new sustain audio");
+        }
+        if (argc > 1)
+        {
+            juce::MemoryBlock old07;
+            check(juce::File(juce::String::fromUTF8(argv[1]))
+                      .getSiblingFile("calibration-v07.bin")
+                      .loadFileAsData(old07),
+                  "genuine synthetic v0.7 fixture");
+            auto old = juce::AudioProcessor::getXmlFromBinary(old07.getData(), int(old07.getSize()));
+            auto *cal = old->getChildByName("CALIBRATION");
+            check(cal->getIntAttribute("model") == 6, "v0.7 fixture really model6");
+            auto migrated = std::make_unique<StromvoiceProcessor>(false);
+            migrated->setStateInformation(old07.getData(), int(old07.getSize()));
+            for (size_t field = 0; field < voice::Profile::Count; ++field)
+                if (field != voice::Profile::DeessHz && field != voice::Profile::DeessRelearn)
+                    check(std::abs(migrated->currentProfile().v[field] -
+                                   cal->getDoubleAttribute(voice::Profile::names[field])) < 1e-9,
+                          "v0.7 calibration retained outside deliberate Natural range migration");
+            check(std::abs(migrated->currentProfile().v[voice::Profile::DeessHz] -
+                           std::clamp(cal->getDoubleAttribute("deessHz") * .85, 4000., 7500.)) < 1e-9,
+                  "old detector centre maps to Natural lower band edge");
+            for (auto *parameter : migrated->getParameters())
+                if (auto *identified = dynamic_cast<juce::AudioProcessorParameterWithID *>(parameter))
+                    for (auto *child : old->getChildIterator())
+                        if (child->getStringAttribute("id") == identified->paramID)
+                            check(std::abs(
+                                      migrated->parameters.getRawParameterValue(identified->paramID)->load() -
+                                      child->getDoubleAttribute("value")) < 1e-6,
+                                  "all v0.7 host parameter values and automation mappings retained");
+            juce::MemoryBlock roundtrip;
+            migrated->getStateInformation(roundtrip);
+            auto saved =
+                juce::AudioProcessor::getXmlFromBinary(roundtrip.getData(), int(roundtrip.getSize()));
+            check(saved->getChildByName("CALIBRATION")->getIntAttribute("model") == 7,
+                  "migrated save is model7");
         }
         // A genuine model2-shaped state preserves automation but requires new detector/makeup learning.
         auto v2xml = juce::AudioProcessor::getXmlFromBinary(state.getData(), int(state.getSize()));
@@ -286,8 +324,8 @@ int main(int argc, char **argv)
         auto migratedXml =
             juce::AudioProcessor::getXmlFromBinary(oldState.getData(), int(oldState.getSize()));
         check(migratedXml->getIntAttribute("schema") == 5 &&
-                  migratedXml->getChildByName("CALIBRATION")->getIntAttribute("model") == 6,
-              "migration is saved as schema5/model6");
+                  migratedXml->getChildByName("CALIBRATION")->getIntAttribute("model") == 7,
+              "migration is saved as schema5/model7");
         auto asynchronous = std::make_unique<StromvoiceProcessor>();
         asynchronous->prepareToPlay(48000, 512);
         std::unique_ptr<juce::AudioProcessorEditor> asyncEditor(asynchronous->createEditor());

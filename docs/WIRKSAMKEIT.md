@@ -1,17 +1,46 @@
-# v0.7 DEV · Wirkung und Grenzen
+# Stromvoice v0.8 DEV · Messung und Grenzen
 
-Die neue Differenzhüllkurve wirkt ohne Vorlernen. Kurze und mittlere fallende Raumanteile werden in bekannten Referenztests deutlich abgesenkt. Ein solcher Tail-Energiegewinn ist keine vollständige Wiederherstellung des trockenen Referenzsignals. Während zusammenhängender Sprache bleiben Reflexionen oft bestehen; lange langsame Nachhallverläufe werden deutlich weniger reduziert. Einzelne leise Silben oder natürliche Wortausklänge können mit abgesenkt werden. Hohe Einstellungen sind deshalb ausdrücklich eine praktische Hörentscheidung.
+Die Ergebnisse belegen ausgeführte Signalverarbeitung, keine menschliche Hörabnahme. Automatisch gewählte hochfrequente Ereignisbereiche sind keine bestätigten S-/Sch-/F-Annotationen. Ein angenehmerer Klang und die konkrete Nutzerabnahme bleiben praktisch zu prüfen.
 
-Die eigene Einweg-Gleichrichtung erzeugt keine positive Anschlagverstärkung. Sie bildet den vollständigen Verstärkungsverlauf des Referenzprodukts nicht identisch nach. Die vorläufigen Referenzdaten bleiben Wine-Beobachtungen mit Zertifikatsvorbehalt. Keine Gleichwertigkeit zu SPL oder Accentize behauptet.
+## Natural-De-Esser ohne LEARN
 
-CLEAN schließt früher, ohne die Schwellen anzuheben; kurze Pausen und Enden sind weiter eine Abwägung. Der De-Esser wird durch weniger entgegenwirkenden Präsenzanstieg unterstützt, ist aber keine Garantie für jede Stimme und jeden lokalen Zischlaut. DYNAMICS soll mit identischem Profil unverändert arbeiten. Ausgangsspitzen und Sprachlautheit sind getrennt auszuwerten, kein Limiter.
+Zusätzliche HF-Energieänderung gegenüber Klang-EQ allein, Band 4,5–11,5 kHz; vollständiges Ausgangssignal einschließlich Filtertransienten, Originalpegel. Stimmhafte Kontrollframes liegen mindestens drei 20-ms-Frames von Ereigniskandidaten entfernt. Keine LUFS-Normalisierung in diesen Messwerten.
 
-Messungen und Grenzen der privaten Aufnahme werden ausschließlich privat bereitgestellt. Eine bessere Messkurvenannäherung oder ein höherer interner Reduktionswert ist keine Hörabnahme und keine behauptete Lösung des konkreten Aufnahmefalls. Nach DEV-Auslieferung praktische Rückmeldung abwarten.
+| Stimme | ENHANCE 50: HF-Ereignisse | ENHANCE 100: HF-Ereignisse | ENHANCE 100: HF in stimmhaften Kontrollframes | ENHANCE 100: Breitband in Kontrollframes |
+|---|---:|---:|---:|---:|
+| 6930 | -2.56 dB | -4.48 dB | -0.005 dB | -0.0005 dB |
+| 1320 | -3.00 dB | -5.62 dB | -0.004 dB | -0.0000 dB |
+| 260 | -4.13 dB | -7.89 dB | -0.205 dB | -0.0003 dB |
+| 5639 | -4.21 dB | -7.73 dB | -0.002 dB | -0.0000 dB |
 
-## Technischer Befund der integrierten Fassung
+Die Stufe wirkt bereits im mittleren Bereich deutlich auf diese Kandidaten und bleibt in den ausgewählten stimmhaften Passagen weitgehend neutral. Das ist keine Garantie für jede Stimme: Bei Stimme260 fällt die HF-Absenkung im Kontrollbereich bei maximaler neuer Stärke mit rund0,205 dB etwas größer aus als bei v0.7 (rund0,011 dB); die neue Stufe ist nicht in jedem Messfeld pauschal besser. Stimme6930 hat in diesem kurzen Ausschnitt nur fünf strenge stimmhafte Kontrollframes. Kein daraus abgeleitetes allgemeines Natürlichkeitsurteil.
 
-Bei maximalem Regler erreichen die bekannten kurzen/mittleren Raumantworten im jeweiligen markierten Nachlauf ungefähr 9 bis 16 dB Energieabsenkung, lange diffuse Fälle etwa 1 bis 5 dB. Das ist keine gleich große Verbesserung des gesamten Fehlers zur trockenen Referenz: Dieser verändert sich wesentlich weniger. Bei sehr langsamen glatten exponentiellen Hüllkurven kann die Stufe praktisch neutral bleiben. Dieser erfolglose Gegenprüfungsfall wird nicht als Hallentfernung dargestellt.
+Bei−12 dB Eingang ebenfalls geprüft. Die relative Erkennung ist weitgehend pegelunabhängig, aber die absolute Mindestenergie1e−8 bleibt Bestandteil der Referenz. Sehr leise oder schmalbandige Aufnahmen können weniger Eingriff zeigen. Unterhalb des gewählten Zischbands kann Schärfe verbleiben; Präsenz um2,8 kHz wird nicht pauschal als Sibilanz abgesenkt. Optionales LEARN kann die Bandgrenze verschieben, ist kein Funktionsschalter.
 
-Leise Enden verändern sich in den untersuchten markierten Bereichen im Mittel bis etwa 1,5 dB, aber einzelne kurze aktive Fenster verlieren deutlich mehr. Die Mittelwerte belegen daher keinen vollständigen Sprachschutz. Die begrenzte HF-Schutzkennlinie reduziert einzelne starke Schäden, beseitigt sie nicht. Die konkrete Aufnahme und natürliche Hörwirkung bleiben praktische Abnahmepunkte.
+Gegenüber v0.7 entfällt insbesondere dessen zusätzliche dynamische Präsenzabsenkung. Die neue Hüllkurve kehrt bei einem definierten HF-Burst nach etwa56–71 ms unter0,1 dB Steuerreduktion zurück. Diese Zeiten sind vom Signal abhängig;15 ms ist die interne Release-Zeitkonstante, nicht die Gesamtdauer bis zur Neutralität.
 
-Die Präsenzentlastung verbessert an den vier getrennten sibilanten Äußerungen die gemessene HF-Absenkung bei hohem ENHANCE um etwa 0,6 bis 1,2 dB gegenüber v0.6; stimmhafte Vergleichsfenster bleiben nahezu gleich. Das ist kein Nachweis, dass jeder lokale Zischlaut angenehm oder lispelfrei ist. Die unveränderte maximale HF-Absenkung allein ist kein Erfolgsmaß.
+## DE-REVERB
+
+Die neue Kennlinie ist eine echte Änderung der angewandten Gain-Tiefe. Sie ersetzt weder den bestehenden Algorithmus noch den Sprachschutz.
+
+| Neuer Regler | Vergleichbarer bisheriger Drive |
+|---|---:|
+| 0 % | 0 % |
+| 25 % | 42,25 % |
+| 50 % | 75 % |
+| 75 % | 98,25 % |
+| 100 % | 112 % der bisherigen Tiefe in dB |
+
+Neue50 % vs alte75 % wurden zusätzlich im tatsächlichen Ausgangssignal verglichen: alle vier realen Referenzstimmen sowie die private Aufnahme sampleweise gleich. Die Maximalreserve beträgt12 % mehr dB-Tiefe, keine behaupteten12 % zusätzliche wahrgenommene Trockenheit.
+
+Bekannte trockene Referenzen mit hinzugefügtem Hall: Bei Maximalstellung sinkt die Energie in den markierten Nachlaufbereichen für kurze Reflexionsmuster um10,6–14,6 dB, kleine Räume um10,0–17,7 dB, Bürohall um10,5–12,2 dB. Im langen diffusen Hall nur1,3–5,2 dB. Diese Messbereiche enthalten auch Filterausklang und Sprachreste; die Zahlen sind keine isolierte Hallentfernung. Leise künstlich abgeschwächte Endbereiche verändern sich bei100 % um etwa0,1–1,6 dB. Lokale einzelne Silben können anders reagieren und müssen abgehört werden.
+
+Auch trockene Sprache besitzt fallende Anteile; deren Ausklang kann mit verkürzt werden. Kurze Reflexionen und einzelnes Echo während zusammenhängender Stimme werden nicht gezielt invertiert. Stark diffuser langer Raumhall bleibt ein begrenzter Fall. Keine perfekte Trennung zwischen Stimme und Raum, kein trockenes Referenzsignal für die physischen Raumaufnahmen, keine SPL-/Accentize-Gleichwertigkeit.
+
+## CLEAN, DYNAMICS und Ausgangsreserve
+
+Beide Stufen unverändert und durch identische Ausgangssamples bei isolierter Verarbeitung sowie bestehende Sidechain-/Makeup-Regression abgesichert. CLEAN kann kurze Stöße voll öffnen. Eine strengere Entscheidung müsste deren mit Sprachansätzen überlappende Anfangsmerkmale bewerten; ohne Beleg einer sprachschonenden Verbesserung bleibt die schnelle Öffnung erhalten.
+
+Kein Limiter und keine neue Pegelkompensation. Float-Spitzen oberhalb0 dBFS sind möglich; vollständige rohe Verläufe bleiben erhalten, PCM-Hördateien erhalten gemeinsamen Headroom. LUFS und Spitzenwerte werden getrennt protokolliert. Output bei Bedarf senken. Kein Erfolg durch stillschweigendes Abschneiden oder wechselnde Normalisierung.
+
+Die private Nutzeraufnahme wurde lokal mit Werkseinstellungen und isolierten Stufen sowie vollständiger Kette verarbeitet. Keine persönlichen Metriken/Medien im öffentlichen Repository oder Downloadpaket. Eigene Abhörmöglichkeit fehlt; die vorbereiteten Vergleiche dienen der praktischen Rückmeldung. Nach Auslieferung Entwicklungsstopp.

@@ -216,7 +216,7 @@ int main()
         while (e->monitor.pop(f))
             gr = std::max(gr, f.deesser);
         std::cout << "De-esser 6.8kHz maximum reduction: " << gr << " dB\n";
-        check(gr > 4 && gr <= 9.01, "sibilant dynamic attenuation capped");
+        check(gr > 4 && gr <= 11.21, "sibilant dynamic attenuation capped");
         e = make();
         e->monitor.enabled.store(true);
         tone(*e, 500, .1, .4, de);
@@ -224,6 +224,46 @@ int main()
         while (e->monitor.pop(f))
             gr = std::max(gr, f.deesser);
         check(gr < .15, "de-esser avoids body tone");
+        // Post-EQ single-pass integration: complete engine equals tone EQ followed once by Natural.
+        // An old dynamic presence cut, duplicate de-esser or pre-EQ sidechain would break this equality.
+        for (double rate : {22050., 48000., 96000.})
+            for (double amount : {0., 25., 50., 75., 100.})
+            {
+                auto eqOnly = make(rate), combined = make(rate);
+                eqOnly->deessEnabled.store(false);
+                Controls c = neutral;
+                c.enhance = amount;
+                zeros(*eqOnly, int(rate * 2), c);
+                zeros(*combined, int(rate * 2), c);
+                NaturalDeesser isolated;
+                isolated.prepare(rate);
+                double zero[1]{0}, ignored[1]{};
+                const double strength = NaturalDeesser::amountForEnhance(amount);
+                for (int n = 0; n < int(rate * 2); ++n)
+                    isolated.tick(zero, ignored, 1, strength);
+                for (int start = 0; start < int(rate * .4); start += 257)
+                {
+                    std::array<double, 257> x{}, y{};
+                    for (int i = 0; i < 257; ++i)
+                    {
+                        const double t = (start + i) / rate;
+                        x[size_t(i)] = y[size_t(i)] =
+                            speechSample(uint64_t(start + i), rate) +
+                            (t > .05 && t < .1 ? .2 * std::sin(2 * pi * 6500 * t) : 0);
+                    }
+                    double *px[]{x.data()}, *py[]{y.data()};
+                    eqOnly->process(px, 1, 257, c);
+                    combined->process(py, 1, 257, c);
+                    for (int i = 0; i < 257; ++i)
+                    {
+                        double in[1]{x[size_t(i)]}, out[1]{};
+                        isolated.tick(in, out, 1, strength);
+                        check(
+                            std::abs(y[size_t(i)] - out[0]) < 1e-10,
+                            "integrated Natural de-esser exactly once after EQ, no old presence attenuation");
+                    }
+                }
+            }
         // Identical sample stream across irregular host blocks and full monitor queue.
         a = make();
         b = make();

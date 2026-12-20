@@ -1,0 +1,2865 @@
+{
+  "version": "0.8.0",
+  "model": 7,
+  "human_listening": false,
+  "split": "Constants selected using separate 30/150ms synthetic tone+noise decays. No constants fitted to this voice/room/new-form matrix.",
+  "cases": [
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "dry",
+      "amount": 0,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": -269.1425850208529,
+      "after_error_db": -269.1425850208529,
+      "peak_dbfs": -5.4702886879306964,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "dry",
+      "amount": 25,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": -9.94455416732798,
+      "quiet_ending_change_db": -0.04888831607613042,
+      "active_20ms_gain_p01_db": -5.96120579694142,
+      "before_error_db": -269.1425850208529,
+      "after_error_db": -27.484591989187443,
+      "peak_dbfs": -5.4702886879306964,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "dry",
+      "amount": 50,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": -17.195306694192197,
+      "quiet_ending_change_db": -0.07131357556066575,
+      "active_20ms_gain_p01_db": -10.546184352913725,
+      "before_error_db": -269.1425850208529,
+      "after_error_db": -23.88588454838986,
+      "peak_dbfs": -5.4702886879306964,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "dry",
+      "amount": 75,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": -21.693491091770213,
+      "quiet_ending_change_db": -0.08297287036884171,
+      "active_20ms_gain_p01_db": -13.782223616026496,
+      "before_error_db": -269.1425850208529,
+      "after_error_db": -22.408723937279447,
+      "peak_dbfs": -5.4702886879306964,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "dry",
+      "amount": 100,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": -23.946356327155158,
+      "quiet_ending_change_db": -0.08872714409343274,
+      "active_20ms_gain_p01_db": -15.688640224894113,
+      "before_error_db": -269.1425850208529,
+      "after_error_db": -21.746450770297308,
+      "peak_dbfs": -5.4702886879306964,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "early",
+      "amount": 0,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": -4.0926900722453965,
+      "after_error_db": -4.0926900722453965,
+      "peak_dbfs": -3.1164897395013273,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "early",
+      "amount": 25,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": -5.481151552878899,
+      "quiet_ending_change_db": -0.06735078633739278,
+      "active_20ms_gain_p01_db": -5.710239413555048,
+      "before_error_db": -4.0926900722453965,
+      "after_error_db": -4.131181241957094,
+      "peak_dbfs": -3.1164897395013273,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "early",
+      "amount": 50,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": -9.299236650163081,
+      "quiet_ending_change_db": -0.0981440671288496,
+      "active_20ms_gain_p01_db": -10.02112405300698,
+      "before_error_db": -4.0926900722453965,
+      "after_error_db": -4.129958019427683,
+      "peak_dbfs": -3.1164897395013273,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "early",
+      "amount": 75,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": -11.877351558448126,
+      "quiet_ending_change_db": -0.11399325149860573,
+      "active_20ms_gain_p01_db": -13.023631828810126,
+      "before_error_db": -4.0926900722453965,
+      "after_error_db": -4.123089327618068,
+      "peak_dbfs": -3.1164897395013273,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "early",
+      "amount": 100,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": -13.364499967851785,
+      "quiet_ending_change_db": -0.12176462135327881,
+      "active_20ms_gain_p01_db": -14.77792111797515,
+      "before_error_db": -4.0926900722453965,
+      "after_error_db": -4.11794896753517,
+      "peak_dbfs": -3.1164897395013273,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "small",
+      "amount": 0,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": -1.6834099752638565,
+      "after_error_db": -1.6834099752638565,
+      "peak_dbfs": -4.578444006474934,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "small",
+      "amount": 25,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": -5.894741894272315,
+      "quiet_ending_change_db": -0.08755245675557433,
+      "active_20ms_gain_p01_db": -4.742776524686224,
+      "before_error_db": -1.6834099752638565,
+      "after_error_db": -1.787677654924103,
+      "peak_dbfs": -4.578444006474934,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "small",
+      "amount": 50,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": -9.977945429231923,
+      "quiet_ending_change_db": -0.12478703359658283,
+      "active_20ms_gain_p01_db": -8.397351606988188,
+      "before_error_db": -1.6834099752638565,
+      "after_error_db": -1.831194835706036,
+      "peak_dbfs": -4.578444006474934,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "small",
+      "amount": 75,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": -12.699695845298436,
+      "quiet_ending_change_db": -0.14333173502843977,
+      "active_20ms_gain_p01_db": -10.979198759871942,
+      "before_error_db": -1.6834099752638565,
+      "after_error_db": -1.8513157257349135,
+      "peak_dbfs": -4.578444006474934,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "small",
+      "amount": 100,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": -14.256103278838722,
+      "quiet_ending_change_db": -0.15230698289182243,
+      "active_20ms_gain_p01_db": -12.500829482847202,
+      "before_error_db": -1.6834099752638565,
+      "after_error_db": -1.8604112527323977,
+      "peak_dbfs": -4.578444006474934,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "office",
+      "amount": 0,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": 4.523154132383034,
+      "after_error_db": 4.523154132383034,
+      "peak_dbfs": -1.972186212418762,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "office",
+      "amount": 25,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": -4.577368474064052,
+      "quiet_ending_change_db": -0.12023194823458994,
+      "active_20ms_gain_p01_db": -2.1536081893615693,
+      "before_error_db": 4.523154132383034,
+      "after_error_db": 4.462029228924546,
+      "peak_dbfs": -1.972186212418762,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "office",
+      "amount": 50,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": -7.564875168999492,
+      "quiet_ending_change_db": -0.18059757416205713,
+      "active_20ms_gain_p01_db": -3.7831008221265825,
+      "before_error_db": 4.523154132383034,
+      "after_error_db": 4.426767708260957,
+      "peak_dbfs": -1.972186212418762,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "office",
+      "amount": 75,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": -9.480785083240931,
+      "quiet_ending_change_db": -0.21291042354395273,
+      "active_20ms_gain_p01_db": -4.918224484841886,
+      "before_error_db": 4.523154132383034,
+      "after_error_db": 4.406331267000738,
+      "peak_dbfs": -1.972186212418762,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "office",
+      "amount": 100,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": -10.553963871271932,
+      "quiet_ending_change_db": -0.22899449775324143,
+      "active_20ms_gain_p01_db": -5.5809517076468405,
+      "before_error_db": 4.523154132383034,
+      "after_error_db": 4.3956820387723035,
+      "peak_dbfs": -1.972186212418762,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "hall",
+      "amount": 0,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": 7.892818745691571,
+      "after_error_db": 7.892818745691571,
+      "peak_dbfs": -2.678033575372381,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "hall",
+      "amount": 25,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": -1.2677962975098396,
+      "quiet_ending_change_db": -0.08404938770888037,
+      "active_20ms_gain_p01_db": -0.5451958762614134,
+      "before_error_db": 7.892818745691571,
+      "after_error_db": 7.872668158875008,
+      "peak_dbfs": -2.678033575372381,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "hall",
+      "amount": 50,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": -2.1595534618356,
+      "quiet_ending_change_db": -0.13557960150581394,
+      "active_20ms_gain_p01_db": -0.9620625190047106,
+      "before_error_db": 7.892818745691571,
+      "after_error_db": 7.8592939034117535,
+      "peak_dbfs": -2.678033575372381,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "hall",
+      "amount": 75,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": -2.7505845889311757,
+      "quiet_ending_change_db": -0.16658861775527,
+      "active_20ms_gain_p01_db": -1.2550660250069476,
+      "before_error_db": 7.892818745691571,
+      "after_error_db": 7.850772151690844,
+      "peak_dbfs": -2.678033575372381,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "6930",
+      "kind": "hall",
+      "amount": 100,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": -3.0852842338857656,
+      "quiet_ending_change_db": -0.18309847347677533,
+      "active_20ms_gain_p01_db": -1.4272239536712468,
+      "before_error_db": 7.892818745691571,
+      "after_error_db": 7.846064525432926,
+      "peak_dbfs": -2.678033575372381,
+      "calibration_valid": 0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "6930",
+      "amount": 0,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "6930",
+      "amount": 25,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "6930",
+      "amount": 50,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "6930",
+      "amount": 75,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "6930",
+      "amount": 100,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "dry",
+      "amount": 0,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": -275.973548053769,
+      "after_error_db": -275.973548053769,
+      "peak_dbfs": -2.871820293412805,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "dry",
+      "amount": 25,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": -7.79805729433555,
+      "quiet_ending_change_db": -0.300205928189758,
+      "active_20ms_gain_p01_db": -5.321497817491493,
+      "before_error_db": -275.973548053769,
+      "after_error_db": -28.28336002846202,
+      "peak_dbfs": -2.871820293412805,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "dry",
+      "amount": 50,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": -13.738920987597822,
+      "quiet_ending_change_db": -0.4377477331164421,
+      "active_20ms_gain_p01_db": -9.33453890347576,
+      "before_error_db": -275.973548053769,
+      "after_error_db": -24.393130523972353,
+      "peak_dbfs": -2.871820293412805,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "dry",
+      "amount": 75,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": -17.85582619046002,
+      "quiet_ending_change_db": -0.5059758652054924,
+      "active_20ms_gain_p01_db": -12.126752906197925,
+      "before_error_db": -275.973548053769,
+      "after_error_db": -22.75469548646297,
+      "peak_dbfs": -2.871820293412805,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "dry",
+      "amount": 100,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": -20.230840702443388,
+      "quiet_ending_change_db": -0.5383844377021845,
+      "active_20ms_gain_p01_db": -13.75497079469195,
+      "before_error_db": -275.973548053769,
+      "after_error_db": -22.011402554553563,
+      "peak_dbfs": -2.871820293412805,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "early",
+      "amount": 0,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": -3.913676513863983,
+      "after_error_db": -3.913676513863983,
+      "peak_dbfs": -0.8551401536723764,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "early",
+      "amount": 25,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": -5.749349041735201,
+      "quiet_ending_change_db": -0.5280396205458828,
+      "active_20ms_gain_p01_db": -5.656485812385447,
+      "before_error_db": -3.913676513863983,
+      "after_error_db": -3.9431874142179595,
+      "peak_dbfs": -0.8551401536723764,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "early",
+      "amount": 50,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": -9.34042006952835,
+      "quiet_ending_change_db": -0.7802333806004853,
+      "active_20ms_gain_p01_db": -10.011963092468578,
+      "before_error_db": -3.913676513863983,
+      "after_error_db": -3.934852535431286,
+      "peak_dbfs": -0.8551401536723764,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "early",
+      "amount": 75,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": -11.576365798284698,
+      "quiet_ending_change_db": -0.908282783472373,
+      "active_20ms_gain_p01_db": -13.089397118730874,
+      "before_error_db": -3.913676513863983,
+      "after_error_db": -3.9222469468427867,
+      "peak_dbfs": -0.8551401536723764,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "early",
+      "amount": 100,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": -12.81938009901674,
+      "quiet_ending_change_db": -0.9699417614790882,
+      "active_20ms_gain_p01_db": -14.90388754569091,
+      "before_error_db": -3.913676513863983,
+      "after_error_db": -3.9135478113909983,
+      "peak_dbfs": -0.8551401536723764,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "small",
+      "amount": 0,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": 1.810266888954601,
+      "after_error_db": 1.810266888954601,
+      "peak_dbfs": -0.8102313398496823,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "small",
+      "amount": 25,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": -7.257398128556112,
+      "quiet_ending_change_db": -0.351343590253304,
+      "active_20ms_gain_p01_db": -4.5181071517003994,
+      "before_error_db": 1.810266888954601,
+      "after_error_db": 1.7440854861803565,
+      "peak_dbfs": -0.8102313398496823,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "small",
+      "amount": 50,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": -12.44913168415325,
+      "quiet_ending_change_db": -0.5389891383814636,
+      "active_20ms_gain_p01_db": -7.974781070494425,
+      "before_error_db": 1.810266888954601,
+      "after_error_db": 1.712685644557741,
+      "peak_dbfs": -0.8102313398496823,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "small",
+      "amount": 75,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": -15.808487315690904,
+      "quiet_ending_change_db": -0.6436008070963943,
+      "active_20ms_gain_p01_db": -10.394155408802352,
+      "before_error_db": 1.810266888954601,
+      "after_error_db": 1.6966309376066775,
+      "peak_dbfs": -0.8102313398496823,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "small",
+      "amount": 100,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": -17.648415727036287,
+      "quiet_ending_change_db": -0.6971843455981954,
+      "active_20ms_gain_p01_db": -11.737217746368149,
+      "before_error_db": 1.810266888954601,
+      "after_error_db": 1.6888670237410608,
+      "peak_dbfs": -0.8102313398496823,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "office",
+      "amount": 0,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": 8.58151437240367,
+      "after_error_db": 8.58151437240367,
+      "peak_dbfs": 3.09710942951535,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "office",
+      "amount": 25,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": -4.88136135417669,
+      "quiet_ending_change_db": -0.24647223910979932,
+      "active_20ms_gain_p01_db": -3.754986684385368,
+      "before_error_db": 8.58151437240367,
+      "after_error_db": 8.512788312332175,
+      "peak_dbfs": 3.09710942951535,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "office",
+      "amount": 50,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": -8.425881557438466,
+      "quiet_ending_change_db": -0.3906251151607698,
+      "active_20ms_gain_p01_db": -6.634957682275933,
+      "before_error_db": 8.58151437240367,
+      "after_error_db": 8.47293639513084,
+      "peak_dbfs": 3.09710942951535,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "office",
+      "amount": 75,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": -10.84590425814607,
+      "quiet_ending_change_db": -0.4749176198230174,
+      "active_20ms_gain_p01_db": -8.663210249351764,
+      "before_error_db": 8.58151437240367,
+      "after_error_db": 8.449712165884787,
+      "peak_dbfs": 3.09710942951535,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "office",
+      "amount": 100,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": -12.244598641074539,
+      "quiet_ending_change_db": -0.5190655066244645,
+      "active_20ms_gain_p01_db": -9.85636633022493,
+      "before_error_db": 8.58151437240367,
+      "after_error_db": 8.437561073915221,
+      "peak_dbfs": 3.09710942951535,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "hall",
+      "amount": 0,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": 11.018953839504405,
+      "after_error_db": 11.018953839504405,
+      "peak_dbfs": 4.837247792943535,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "hall",
+      "amount": 25,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": -1.2012426069291102,
+      "quiet_ending_change_db": -0.04906421743563705,
+      "active_20ms_gain_p01_db": -1.4292747251352316,
+      "before_error_db": 11.018953839504405,
+      "after_error_db": 10.986872928404548,
+      "peak_dbfs": 4.837247792943535,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "hall",
+      "amount": 50,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": -1.9796351859451526,
+      "quiet_ending_change_db": -0.0827545047563305,
+      "active_20ms_gain_p01_db": -2.457027794371809,
+      "before_error_db": 11.018953839504405,
+      "after_error_db": 10.966280349412603,
+      "peak_dbfs": 4.837247792943535,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "hall",
+      "amount": 75,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": -2.464011452988803,
+      "quiet_ending_change_db": -0.10468411835440072,
+      "active_20ms_gain_p01_db": -3.1447623419153,
+      "before_error_db": 11.018953839504405,
+      "after_error_db": 10.953435753720367,
+      "peak_dbfs": 4.837247792943535,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "1320",
+      "kind": "hall",
+      "amount": 100,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": -2.726889551805545,
+      "quiet_ending_change_db": -0.11695094145552432,
+      "active_20ms_gain_p01_db": -3.535468631445797,
+      "before_error_db": 11.018953839504405,
+      "after_error_db": 10.946428382138432,
+      "peak_dbfs": 4.837247792943535,
+      "calibration_valid": 0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "1320",
+      "amount": 0,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "1320",
+      "amount": 25,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "1320",
+      "amount": 50,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "1320",
+      "amount": 75,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "1320",
+      "amount": 100,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "dry",
+      "amount": 0,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": -274.64241604568366,
+      "after_error_db": -274.64241604568366,
+      "peak_dbfs": -5.583134631358757,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "dry",
+      "amount": 25,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": -3.5428458700615124,
+      "quiet_ending_change_db": -0.32080974845951005,
+      "active_20ms_gain_p01_db": -6.93040167725085,
+      "before_error_db": -274.64241604568366,
+      "after_error_db": -27.1280070364661,
+      "peak_dbfs": -5.583134631358757,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "dry",
+      "amount": 50,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": -6.260572897419777,
+      "quiet_ending_change_db": -0.46217143377404923,
+      "active_20ms_gain_p01_db": -12.270089673470492,
+      "before_error_db": -274.64241604568366,
+      "after_error_db": -23.315302507498743,
+      "peak_dbfs": -5.583134631358757,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "dry",
+      "amount": 75,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": -8.177768354697847,
+      "quiet_ending_change_db": -0.5294693827405652,
+      "active_20ms_gain_p01_db": -16.04342527419398,
+      "before_error_db": -274.64241604568366,
+      "after_error_db": -21.713698489023486,
+      "peak_dbfs": -5.583134631358757,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "dry",
+      "amount": 100,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": -9.307525794855636,
+      "quiet_ending_change_db": -0.5603913534871374,
+      "active_20ms_gain_p01_db": -18.268112793326768,
+      "before_error_db": -274.64241604568366,
+      "after_error_db": -20.98733897757689,
+      "peak_dbfs": -5.583134631358757,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "early",
+      "amount": 0,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": -3.8103914588590087,
+      "after_error_db": -3.8103914588590087,
+      "peak_dbfs": -3.5524348501024336,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "early",
+      "amount": 25,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": -4.074600216969259,
+      "quiet_ending_change_db": -0.5685670768893054,
+      "active_20ms_gain_p01_db": -7.122573467323361,
+      "before_error_db": -3.8103914588590087,
+      "after_error_db": -3.852884293856672,
+      "peak_dbfs": -3.5524348501024336,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "early",
+      "amount": 50,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": -7.150810698687081,
+      "quiet_ending_change_db": -0.8246672324821418,
+      "active_20ms_gain_p01_db": -12.604576137368745,
+      "before_error_db": -3.8103914588590087,
+      "after_error_db": -3.8533536091411413,
+      "peak_dbfs": -3.5524348501024336,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "early",
+      "amount": 75,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": -9.294667830565373,
+      "quiet_ending_change_db": -0.9471007354941712,
+      "active_20ms_gain_p01_db": -16.474438212489154,
+      "before_error_db": -3.8103914588590087,
+      "after_error_db": -3.846439736572375,
+      "peak_dbfs": -3.5524348501024336,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "early",
+      "amount": 100,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": -10.548031267147948,
+      "quiet_ending_change_db": -1.0032996323271242,
+      "active_20ms_gain_p01_db": -18.754175523951087,
+      "before_error_db": -3.8103914588590087,
+      "after_error_db": -3.840850562812644,
+      "peak_dbfs": -3.5524348501024336,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "small",
+      "amount": 0,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": 1.8844949727374818,
+      "after_error_db": 1.8844949727374818,
+      "peak_dbfs": -0.5751242111514377,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "small",
+      "amount": 25,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": -7.467289662300402,
+      "quiet_ending_change_db": -0.7788808022433571,
+      "active_20ms_gain_p01_db": -5.824202525613218,
+      "before_error_db": 1.8844949727374818,
+      "after_error_db": 1.806157548083025,
+      "peak_dbfs": -0.5751242111514377,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "small",
+      "amount": 50,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": -12.606272101528447,
+      "quiet_ending_change_db": -1.169543442032115,
+      "active_20ms_gain_p01_db": -10.31633591901212,
+      "before_error_db": 1.8844949727374818,
+      "after_error_db": 1.770296925632337,
+      "peak_dbfs": -0.5751242111514377,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "small",
+      "amount": 75,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": -15.844131211126623,
+      "quiet_ending_change_db": -1.3777469811318,
+      "active_20ms_gain_p01_db": -13.493464018778047,
+      "before_error_db": 1.8844949727374818,
+      "after_error_db": 1.7520086677517845,
+      "peak_dbfs": -0.5751242111514377,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "small",
+      "amount": 100,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": -17.596480770795722,
+      "quiet_ending_change_db": -1.4814642258943174,
+      "active_20ms_gain_p01_db": -15.36754604023001,
+      "before_error_db": 1.8844949727374818,
+      "after_error_db": 1.7430987721908977,
+      "peak_dbfs": -0.5751242111514377,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "office",
+      "amount": 0,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": 7.9472796211348715,
+      "after_error_db": 7.9472796211348715,
+      "peak_dbfs": 2.0261689880176204,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "office",
+      "amount": 25,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": -5.012915162132401,
+      "quiet_ending_change_db": -0.3347199579737037,
+      "active_20ms_gain_p01_db": -3.527878835020745,
+      "before_error_db": 7.9472796211348715,
+      "after_error_db": 7.878249411094821,
+      "peak_dbfs": 2.0261689880176204,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "office",
+      "amount": 50,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": -8.480407835722858,
+      "quiet_ending_change_db": -0.5370087934753052,
+      "active_20ms_gain_p01_db": -6.247521864346843,
+      "before_error_db": 7.9472796211348715,
+      "after_error_db": 7.839104461188494,
+      "peak_dbfs": 2.0261689880176204,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "office",
+      "amount": 75,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": -10.758519348999904,
+      "quiet_ending_change_db": -0.6580332655030894,
+      "active_20ms_gain_p01_db": -8.17072590691711,
+      "before_error_db": 7.9472796211348715,
+      "after_error_db": 7.8164696236513755,
+      "peak_dbfs": 2.0261689880176204,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "office",
+      "amount": 100,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": -12.044521917342166,
+      "quiet_ending_change_db": -0.7223866204827516,
+      "active_20ms_gain_p01_db": -9.289604508595156,
+      "before_error_db": 7.9472796211348715,
+      "after_error_db": 7.804647335449772,
+      "peak_dbfs": 2.0261689880176204,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "hall",
+      "amount": 0,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": 11.284047254784324,
+      "after_error_db": 11.284047254784324,
+      "peak_dbfs": 4.114677134079704,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "hall",
+      "amount": 25,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": -2.1142466604603314,
+      "quiet_ending_change_db": -0.057398821941614386,
+      "active_20ms_gain_p01_db": -1.4378050227072074,
+      "before_error_db": 11.284047254784324,
+      "after_error_db": 11.252229307745438,
+      "peak_dbfs": 4.114677134079704,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "hall",
+      "amount": 50,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": -3.6054726347446078,
+      "quiet_ending_change_db": -0.09221222012513053,
+      "active_20ms_gain_p01_db": -2.520990600959118,
+      "before_error_db": 11.284047254784324,
+      "after_error_db": 11.232722892004523,
+      "peak_dbfs": 4.114677134079704,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "hall",
+      "amount": 75,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": -4.591169318512577,
+      "quiet_ending_change_db": -0.11333018748850776,
+      "active_20ms_gain_p01_db": -3.2729332857820457,
+      "before_error_db": 11.284047254784324,
+      "after_error_db": 11.22086409289601,
+      "peak_dbfs": 4.114677134079704,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "260",
+      "kind": "hall",
+      "amount": 100,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": -5.1471215106336174,
+      "quiet_ending_change_db": -0.12470183518001221,
+      "active_20ms_gain_p01_db": -3.710878905087761,
+      "before_error_db": 11.284047254784324,
+      "after_error_db": 11.214482562577945,
+      "peak_dbfs": 4.114677134079704,
+      "calibration_valid": 0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "260",
+      "amount": 0,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "260",
+      "amount": 25,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "260",
+      "amount": 50,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "260",
+      "amount": 75,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "260",
+      "amount": 100,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "dry",
+      "amount": 0,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": -270.16288809349015,
+      "after_error_db": -270.16288809349015,
+      "peak_dbfs": -6.677531632315715,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "dry",
+      "amount": 25,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": -4.899564241638572,
+      "quiet_ending_change_db": -0.6713942145069538,
+      "active_20ms_gain_p01_db": -5.46766413808253,
+      "before_error_db": -270.16288809349015,
+      "after_error_db": -27.341057612679105,
+      "peak_dbfs": -6.677531632315715,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "dry",
+      "amount": 50,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": -8.430735498116348,
+      "quiet_ending_change_db": -1.0160312199212527,
+      "active_20ms_gain_p01_db": -9.577018945963001,
+      "before_error_db": -270.16288809349015,
+      "after_error_db": -23.499098704854052,
+      "peak_dbfs": -6.677531632315715,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "dry",
+      "amount": 75,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": -10.829911558380005,
+      "quiet_ending_change_db": -1.199820075989173,
+      "active_20ms_gain_p01_db": -12.44960464403182,
+      "before_error_db": -270.16288809349015,
+      "after_error_db": -21.889196917966434,
+      "peak_dbfs": -6.677531632315715,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "dry",
+      "amount": 100,
+      "rir": {
+        "kind": "dry"
+      },
+      "tail_change_db": -12.215553856672045,
+      "quiet_ending_change_db": -1.2907044625992867,
+      "active_20ms_gain_p01_db": -14.134314694810808,
+      "before_error_db": -270.16288809349015,
+      "after_error_db": -21.161549993493384,
+      "peak_dbfs": -6.677531632315715,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "early",
+      "amount": 0,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": -4.035947855801059,
+      "after_error_db": -4.035947855801059,
+      "peak_dbfs": -5.108081757604039,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "early",
+      "amount": 25,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": -5.918778597373915,
+      "quiet_ending_change_db": -0.8735824403537009,
+      "active_20ms_gain_p01_db": -6.066186775550551,
+      "before_error_db": -4.035947855801059,
+      "after_error_db": -4.099499462468689,
+      "peak_dbfs": -5.108081757604039,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "early",
+      "amount": 50,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": -10.112094243318296,
+      "quiet_ending_change_db": -1.2394363033607974,
+      "active_20ms_gain_p01_db": -10.52725809042424,
+      "before_error_db": -4.035947855801059,
+      "after_error_db": -4.109999908670037,
+      "peak_dbfs": -5.108081757604039,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "early",
+      "amount": 75,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": -12.949171946546087,
+      "quiet_ending_change_db": -1.4058091236086057,
+      "active_20ms_gain_p01_db": -13.710876936587459,
+      "before_error_db": -4.035947855801059,
+      "after_error_db": -4.108274501990767,
+      "peak_dbfs": -5.108081757604039,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "early",
+      "amount": 100,
+      "rir": {
+        "kind": "early reflections",
+        "delays_ms": [
+          7,
+          18,
+          31
+        ],
+        "gains": [
+          0.5,
+          -0.3,
+          0.22
+        ]
+      },
+      "tail_change_db": -14.585133150908845,
+      "quiet_ending_change_db": -1.4799892155232612,
+      "active_20ms_gain_p01_db": -15.577131160552018,
+      "before_error_db": -4.035947855801059,
+      "after_error_db": -4.105262120143994,
+      "peak_dbfs": -5.108081757604039,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "small",
+      "amount": 0,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": 0.4374480111827985,
+      "after_error_db": 0.4374480111827985,
+      "peak_dbfs": -4.5837824007603025,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "small",
+      "amount": 25,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": -4.02143927365141,
+      "quiet_ending_change_db": -0.8174109169068942,
+      "active_20ms_gain_p01_db": -5.11617488439604,
+      "before_error_db": 0.4374480111827985,
+      "after_error_db": 0.344410957028245,
+      "peak_dbfs": -4.5837824007603025,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "small",
+      "amount": 50,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": -6.912154505775447,
+      "quiet_ending_change_db": -1.241498186755507,
+      "active_20ms_gain_p01_db": -8.971600006527558,
+      "before_error_db": 0.4374480111827985,
+      "after_error_db": 0.30140910729508974,
+      "peak_dbfs": -4.5837824007603025,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "small",
+      "amount": 75,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": -8.891953154828201,
+      "quiet_ending_change_db": -1.4673785401196469,
+      "active_20ms_gain_p01_db": -11.662372792161834,
+      "before_error_db": 0.4374480111827985,
+      "after_error_db": 0.27959750607387335,
+      "peak_dbfs": -4.5837824007603025,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "small",
+      "amount": 100,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.35,
+        "nominal_high_rt60_s": 0.22749999999999998,
+        "rir_direct_to_reverberant_db": 6,
+        "rir_sha256_f64": "70c6db7da63f2f97d6fbd3bd7a12fe56773e1fa4dd41049de43f8a4ff7200217"
+      },
+      "tail_change_db": -10.041796114818652,
+      "quiet_ending_change_db": -1.578740370297517,
+      "active_20ms_gain_p01_db": -13.23852849161095,
+      "before_error_db": 0.4374480111827985,
+      "after_error_db": 0.269051473730368,
+      "peak_dbfs": -4.5837824007603025,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "office",
+      "amount": 0,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": 8.256892021486845,
+      "after_error_db": 8.256892021486845,
+      "peak_dbfs": 1.512453516352307,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "office",
+      "amount": 25,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": -4.418832852931402,
+      "quiet_ending_change_db": -0.32525345280459916,
+      "active_20ms_gain_p01_db": -3.555722424709227,
+      "before_error_db": 8.256892021486845,
+      "after_error_db": 8.190019620281728,
+      "peak_dbfs": 1.512453516352307,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "office",
+      "amount": 50,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": -7.5036092610967415,
+      "quiet_ending_change_db": -0.5125401053526666,
+      "active_20ms_gain_p01_db": -6.298381621468866,
+      "before_error_db": 8.256892021486845,
+      "after_error_db": 8.15251654300932,
+      "peak_dbfs": 1.512453516352307,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "office",
+      "amount": 75,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": -9.552819891319672,
+      "quiet_ending_change_db": -0.6230514034979535,
+      "active_20ms_gain_p01_db": -8.238468205820176,
+      "before_error_db": 8.256892021486845,
+      "after_error_db": 8.131020721440468,
+      "peak_dbfs": 1.512453516352307,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "office",
+      "amount": 100,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 0.65,
+        "nominal_high_rt60_s": 0.42250000000000004,
+        "rir_direct_to_reverberant_db": 0,
+        "rir_sha256_f64": "b49a32d403b4da98790b1785ee25bae6bd3ba204a6891cf1e6b701b2c8e9fd1e"
+      },
+      "tail_change_db": -10.718854172972215,
+      "quiet_ending_change_db": -0.6817126920745409,
+      "active_20ms_gain_p01_db": -9.383155889907187,
+      "before_error_db": 8.256892021486845,
+      "after_error_db": 8.119856945201636,
+      "peak_dbfs": 1.512453516352307,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "hall",
+      "amount": 0,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": 0.0,
+      "quiet_ending_change_db": 0.0,
+      "active_20ms_gain_p01_db": 0.0,
+      "before_error_db": 11.271237153614859,
+      "after_error_db": 11.271237153614859,
+      "peak_dbfs": 3.153199286335296,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "hall",
+      "amount": 25,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": -0.5886846635411089,
+      "quiet_ending_change_db": -0.14642447516529344,
+      "active_20ms_gain_p01_db": -1.50465031207322,
+      "before_error_db": 11.271237153614859,
+      "after_error_db": 11.23931117337721,
+      "peak_dbfs": 3.153199286335296,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "hall",
+      "amount": 50,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": -0.9615934455511805,
+      "quiet_ending_change_db": -0.24098093288935374,
+      "active_20ms_gain_p01_db": -2.6417555632452125,
+      "before_error_db": 11.271237153614859,
+      "after_error_db": 11.219145396329736,
+      "peak_dbfs": 3.153199286335296,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "hall",
+      "amount": 75,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": -1.1903765495916119,
+      "quiet_ending_change_db": -0.29993303808914007,
+      "active_20ms_gain_p01_db": -3.4335017171493503,
+      "before_error_db": 11.271237153614859,
+      "after_error_db": 11.206696851169237,
+      "peak_dbfs": 3.153199286335296,
+      "calibration_valid": 0
+    },
+    {
+      "test": "known_reference",
+      "speaker": "5639",
+      "kind": "hall",
+      "amount": 100,
+      "rir": {
+        "kind": "synthetic diffuse plus early reflections",
+        "nominal_low_rt60_s": 1.2,
+        "nominal_high_rt60_s": 0.78,
+        "rir_direct_to_reverberant_db": -3,
+        "rir_sha256_f64": "1e404f2db15c9475295fc4073c1ad3f0a04f69231e397c407eaa30d5d249520e"
+      },
+      "tail_change_db": -1.3135816404763858,
+      "quiet_ending_change_db": -0.3320285250018884,
+      "active_20ms_gain_p01_db": -3.8956826566242384,
+      "before_error_db": 11.271237153614859,
+      "after_error_db": 11.1999468022323,
+      "peak_dbfs": 3.153199286335296,
+      "calibration_valid": 0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "5639",
+      "amount": 0,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "5639",
+      "amount": 25,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "5639",
+      "amount": 50,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "5639",
+      "amount": 75,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "dynamics_regression",
+      "speaker": "5639",
+      "amount": 100,
+      "samplewise_identical": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "noise",
+      "tau": 0.04,
+      "scale_dbfs": -36,
+      "amount": 0,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "noise",
+      "tau": 0.04,
+      "scale_dbfs": -36,
+      "amount": 25,
+      "tail_change_db": -10.13976744816641
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "noise",
+      "tau": 0.04,
+      "scale_dbfs": -36,
+      "amount": 50,
+      "tail_change_db": -17.99957087206225
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "noise",
+      "tau": 0.04,
+      "scale_dbfs": -36,
+      "amount": 75,
+      "tail_change_db": -23.57942167632062
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "noise",
+      "tau": 0.04,
+      "scale_dbfs": -36,
+      "amount": 100,
+      "tail_change_db": -26.879329335444808
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "noise",
+      "tau": 0.04,
+      "scale_dbfs": -18,
+      "amount": 0,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "noise",
+      "tau": 0.04,
+      "scale_dbfs": -18,
+      "amount": 25,
+      "tail_change_db": -10.139767427204276
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "noise",
+      "tau": 0.04,
+      "scale_dbfs": -18,
+      "amount": 50,
+      "tail_change_db": -17.999570868108137
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "noise",
+      "tau": 0.04,
+      "scale_dbfs": -18,
+      "amount": 75,
+      "tail_change_db": -23.579421658807505
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "noise",
+      "tau": 0.04,
+      "scale_dbfs": -18,
+      "amount": 100,
+      "tail_change_db": -26.879329315156383
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "noise",
+      "tau": 0.04,
+      "scale_dbfs": -6,
+      "amount": 0,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "noise",
+      "tau": 0.04,
+      "scale_dbfs": -6,
+      "amount": 25,
+      "tail_change_db": -10.139767440907953
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "noise",
+      "tau": 0.04,
+      "scale_dbfs": -6,
+      "amount": 50,
+      "tail_change_db": -17.99957086922206
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "noise",
+      "tau": 0.04,
+      "scale_dbfs": -6,
+      "amount": 75,
+      "tail_change_db": -23.579421669067777
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "noise",
+      "tau": 0.04,
+      "scale_dbfs": -6,
+      "amount": 100,
+      "tail_change_db": -26.879329337692518
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "sine",
+      "tau": 0.3,
+      "scale_dbfs": -36,
+      "amount": 0,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "sine",
+      "tau": 0.3,
+      "scale_dbfs": -36,
+      "amount": 25,
+      "tail_change_db": -0.20396243613168252
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "sine",
+      "tau": 0.3,
+      "scale_dbfs": -36,
+      "amount": 50,
+      "tail_change_db": -0.36062417508605904
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "sine",
+      "tau": 0.3,
+      "scale_dbfs": -36,
+      "amount": 75,
+      "tail_change_db": -0.4710855297666754
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "sine",
+      "tau": 0.3,
+      "scale_dbfs": -36,
+      "amount": 100,
+      "tail_change_db": -0.5361183617753369
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "sine",
+      "tau": 0.3,
+      "scale_dbfs": -18,
+      "amount": 0,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "sine",
+      "tau": 0.3,
+      "scale_dbfs": -18,
+      "amount": 25,
+      "tail_change_db": -0.20396242785183105
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "sine",
+      "tau": 0.3,
+      "scale_dbfs": -18,
+      "amount": 50,
+      "tail_change_db": -0.36062416442499057
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "sine",
+      "tau": 0.3,
+      "scale_dbfs": -18,
+      "amount": 75,
+      "tail_change_db": -0.47108552173468254
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "sine",
+      "tau": 0.3,
+      "scale_dbfs": -18,
+      "amount": 100,
+      "tail_change_db": -0.5361183449875391
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "sine",
+      "tau": 0.3,
+      "scale_dbfs": -6,
+      "amount": 0,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "sine",
+      "tau": 0.3,
+      "scale_dbfs": -6,
+      "amount": 25,
+      "tail_change_db": -0.20396244166858324
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "sine",
+      "tau": 0.3,
+      "scale_dbfs": -6,
+      "amount": 50,
+      "tail_change_db": -0.3606241778155663
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "sine",
+      "tau": 0.3,
+      "scale_dbfs": -6,
+      "amount": 75,
+      "tail_change_db": -0.47108552848863283
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "sine",
+      "tau": 0.3,
+      "scale_dbfs": -6,
+      "amount": 100,
+      "tail_change_db": -0.5361183632334559
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "harmonic",
+      "tau": 0.9,
+      "scale_dbfs": -36,
+      "amount": 0,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "harmonic",
+      "tau": 0.9,
+      "scale_dbfs": -36,
+      "amount": 25,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "harmonic",
+      "tau": 0.9,
+      "scale_dbfs": -36,
+      "amount": 50,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "harmonic",
+      "tau": 0.9,
+      "scale_dbfs": -36,
+      "amount": 75,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "harmonic",
+      "tau": 0.9,
+      "scale_dbfs": -36,
+      "amount": 100,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "harmonic",
+      "tau": 0.9,
+      "scale_dbfs": -18,
+      "amount": 0,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "harmonic",
+      "tau": 0.9,
+      "scale_dbfs": -18,
+      "amount": 25,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "harmonic",
+      "tau": 0.9,
+      "scale_dbfs": -18,
+      "amount": 50,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "harmonic",
+      "tau": 0.9,
+      "scale_dbfs": -18,
+      "amount": 75,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "harmonic",
+      "tau": 0.9,
+      "scale_dbfs": -18,
+      "amount": 100,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "harmonic",
+      "tau": 0.9,
+      "scale_dbfs": -6,
+      "amount": 0,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "harmonic",
+      "tau": 0.9,
+      "scale_dbfs": -6,
+      "amount": 25,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "harmonic",
+      "tau": 0.9,
+      "scale_dbfs": -6,
+      "amount": 50,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "harmonic",
+      "tau": 0.9,
+      "scale_dbfs": -6,
+      "amount": 75,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "harmonic",
+      "tau": 0.9,
+      "scale_dbfs": -6,
+      "amount": 100,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "linear",
+      "tau": 0.25,
+      "scale_dbfs": -36,
+      "amount": 0,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "linear",
+      "tau": 0.25,
+      "scale_dbfs": -36,
+      "amount": 25,
+      "tail_change_db": -1.676592384313878
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "linear",
+      "tau": 0.25,
+      "scale_dbfs": -36,
+      "amount": 50,
+      "tail_change_db": -2.858174525173922
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "linear",
+      "tau": 0.25,
+      "scale_dbfs": -36,
+      "amount": 75,
+      "tail_change_db": -3.6497222533971865
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "linear",
+      "tau": 0.25,
+      "scale_dbfs": -36,
+      "amount": 100,
+      "tail_change_db": -4.102432712173027
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "linear",
+      "tau": 0.25,
+      "scale_dbfs": -18,
+      "amount": 0,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "linear",
+      "tau": 0.25,
+      "scale_dbfs": -18,
+      "amount": 25,
+      "tail_change_db": -1.6765924164174493
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "linear",
+      "tau": 0.25,
+      "scale_dbfs": -18,
+      "amount": 50,
+      "tail_change_db": -2.858174581720604
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "linear",
+      "tau": 0.25,
+      "scale_dbfs": -18,
+      "amount": 75,
+      "tail_change_db": -3.6497223517031543
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "linear",
+      "tau": 0.25,
+      "scale_dbfs": -18,
+      "amount": 100,
+      "tail_change_db": -4.102432790672523
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "linear",
+      "tau": 0.25,
+      "scale_dbfs": -6,
+      "amount": 0,
+      "tail_change_db": 0.0
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "linear",
+      "tau": 0.25,
+      "scale_dbfs": -6,
+      "amount": 25,
+      "tail_change_db": -1.676592422490586
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "linear",
+      "tau": 0.25,
+      "scale_dbfs": -6,
+      "amount": 50,
+      "tail_change_db": -2.8581745837817465
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "linear",
+      "tau": 0.25,
+      "scale_dbfs": -6,
+      "amount": 75,
+      "tail_change_db": -3.6497223259007043
+    },
+    {
+      "test": "synthetic_holdout",
+      "shape": "linear",
+      "tau": 0.25,
+      "scale_dbfs": -6,
+      "amount": 100,
+      "tail_change_db": -4.102432754743646
+    },
+    {
+      "test": "event_recovery",
+      "gap_seconds": 0.02,
+      "second_attack_first5ms_gain_db": -0.4607658748260022,
+      "second_held_gain_db": 0.0
+    },
+    {
+      "test": "event_recovery",
+      "gap_seconds": 0.08,
+      "second_attack_first5ms_gain_db": -0.5766146204749845,
+      "second_held_gain_db": 0.0
+    },
+    {
+      "test": "event_recovery",
+      "gap_seconds": 0.25,
+      "second_attack_first5ms_gain_db": -0.4287834614972219,
+      "second_held_gain_db": 0.0
+    },
+    {
+      "test": "event_recovery",
+      "gap_seconds": 1.0,
+      "second_attack_first5ms_gain_db": -0.31524178149505033,
+      "second_held_gain_db": 0.0
+    },
+    {
+      "test": "real_room",
+      "file": "1188-133604-0004.v00.wav",
+      "sha256": "7eb703ba403a8ce42c2e2d8757308d905fb5c75c04620b25bed0b2874c966e58",
+      "sample_rate": 16000,
+      "change_rms_db": -0.14791401716661312,
+      "dry_reference_available": false
+    },
+    {
+      "test": "real_room",
+      "file": "1188-133604-0016.v00.wav",
+      "sha256": "e930082f8f4420846c11a866bf4ebc8b6a386814a2dc23c8bbd4381a572b94ad",
+      "sample_rate": 16000,
+      "change_rms_db": -0.14796913148171598,
+      "dry_reference_available": false
+    },
+    {
+      "test": "real_room",
+      "file": "4446-2275-0022.v00.wav",
+      "sha256": "2ba29f3697b7b510bba301c4054abd7e39250b486c6ee04599bb397f87615200",
+      "sample_rate": 16000,
+      "change_rms_db": -0.1734777944035102,
+      "dry_reference_available": false
+    },
+    {
+      "test": "real_room",
+      "file": "4446-2275-0033.v00.wav",
+      "sha256": "6d5ec6466d6960c8fd4516df916ad3aa28e2059fb1226da16e2495f90f3c041a",
+      "sample_rate": 16000,
+      "change_rms_db": -0.10393276539684848,
+      "dry_reference_available": false
+    },
+    {
+      "test": "real_room",
+      "file": "4992-41797-0000.v00.wav",
+      "sha256": "43619c67bfc11fcc3693d5a351c424f2fc2aa0a71104222e5951e6e40c802472",
+      "sample_rate": 16000,
+      "change_rms_db": -0.1775707177840289,
+      "dry_reference_available": false
+    },
+    {
+      "test": "real_room",
+      "file": "4992-41797-0003.v00.wav",
+      "sha256": "f708cb70154a5b93cf21d159e61f3ff42d7a5b6f50f4697622b14b65b3749d8c",
+      "sample_rate": 16000,
+      "change_rms_db": -0.11845421441005044,
+      "dry_reference_available": false
+    },
+    {
+      "test": "real_room",
+      "file": "8463-294828-0017.v00.wav",
+      "sha256": "bfaee1cb6024d7d1feb911ba5d142002d233428af3472db8ea63c22ce1ebde97",
+      "sample_rate": 16000,
+      "change_rms_db": -0.12932414224212607,
+      "dry_reference_available": false
+    },
+    {
+      "test": "real_room",
+      "file": "8463-294828-0019.v00.wav",
+      "sha256": "885f1ee260c82db025d2e469f3477c3f1050f990e163a7f22d98948314e13767",
+      "sample_rate": 16000,
+      "change_rms_db": -0.0914998706235508,
+      "dry_reference_available": false
+    }
+  ],
+  "exports": [],
+  "source_attribution": [
+    {
+      "file": "6930/75918/6930-75918-0000.flac",
+      "sha256": "9ce35224156f071ab58eb7feb8a5ceae600f6f9f353da2a6cbf797b6b1ac8a23",
+      "license": "CC BY4.0",
+      "source": "https://www.openslr.org/12/"
+    },
+    {
+      "file": "6930/75918/6930-75918-0002.flac",
+      "sha256": "74ecfd628f49dca71995972c075fcc9904df804d49a4eb5b11fb712b3584f789",
+      "license": "CC BY4.0",
+      "source": "https://www.openslr.org/12/"
+    },
+    {
+      "file": "1320/122617/1320-122617-0002.flac",
+      "sha256": "c567f708d614c54f20e4727cdcb3cf81aaf434277bb180e878edc2118f5e4abc",
+      "license": "CC BY4.0",
+      "source": "https://www.openslr.org/12/"
+    },
+    {
+      "file": "1320/122617/1320-122617-0003.flac",
+      "sha256": "bbe9ef85bbe228c73a414f064c9bd992c94135d73f9900b33104ad93c07d0594",
+      "license": "CC BY4.0",
+      "source": "https://www.openslr.org/12/"
+    },
+    {
+      "file": "260/123440/260-123440-0001.flac",
+      "sha256": "449a66d0f644eb6ff82a52fc4c45b3dbf96daf10d4cef97877e7789b46f42346",
+      "license": "CC BY4.0",
+      "source": "https://www.openslr.org/12/"
+    },
+    {
+      "file": "260/123440/260-123440-0002.flac",
+      "sha256": "f5497179cc011bb2d0a131789b68d322ef332a5c2da600df679873e7d981430e",
+      "license": "CC BY4.0",
+      "source": "https://www.openslr.org/12/"
+    },
+    {
+      "file": "5639/40744/5639-40744-0001.flac",
+      "sha256": "1ebdee7e694543ec03aaee954ce90a7b27911c24423b1a67f872cd82a426f59d",
+      "license": "CC BY4.0",
+      "source": "https://www.openslr.org/12/"
+    },
+    {
+      "file": "5639/40744/5639-40744-0002.flac",
+      "sha256": "111c6b8b19d093736570bced344035b48f75c770aacc60103da9d9a20f904fb2",
+      "license": "CC BY4.0",
+      "source": "https://www.openslr.org/12/"
+    }
+  ],
+  "real_room_sources": [
+    {
+      "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/4446/2275/4446-2275-0022.v00.wav",
+      "local": "4446-2275-0022.v00.wav",
+      "sha256": "2ba29f3697b7b510bba301c4054abd7e39250b486c6ee04599bb397f87615200",
+      "bytes": 105032,
+      "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+    },
+    {
+      "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/4446/2275/4446-2275-0033.v00.wav",
+      "local": "4446-2275-0033.v00.wav",
+      "sha256": "6d5ec6466d6960c8fd4516df916ad3aa28e2059fb1226da16e2495f90f3c041a",
+      "bytes": 225996,
+      "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+    },
+    {
+      "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/8463/294828/8463-294828-0017.v00.wav",
+      "local": "8463-294828-0017.v00.wav",
+      "sha256": "bfaee1cb6024d7d1feb911ba5d142002d233428af3472db8ea63c22ce1ebde97",
+      "bytes": 297676,
+      "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+    },
+    {
+      "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/8463/294828/8463-294828-0019.v00.wav",
+      "local": "8463-294828-0019.v00.wav",
+      "sha256": "885f1ee260c82db025d2e469f3477c3f1050f990e163a7f22d98948314e13767",
+      "bytes": 145022,
+      "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+    },
+    {
+      "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/1188/133604/1188-133604-0004.v00.wav",
+      "local": "1188-133604-0004.v00.wav",
+      "sha256": "7eb703ba403a8ce42c2e2d8757308d905fb5c75c04620b25bed0b2874c966e58",
+      "bytes": 340878,
+      "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+    },
+    {
+      "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/1188/133604/1188-133604-0016.v00.wav",
+      "local": "1188-133604-0016.v00.wav",
+      "sha256": "e930082f8f4420846c11a866bf4ebc8b6a386814a2dc23c8bbd4381a572b94ad",
+      "bytes": 531284,
+      "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+    },
+    {
+      "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/4992/41797/4992-41797-0003.v00.wav",
+      "local": "4992-41797-0003.v00.wav",
+      "sha256": "f708cb70154a5b93cf21d159e61f3ff42d7a5b6f50f4697622b14b65b3749d8c",
+      "bytes": 90952,
+      "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+    },
+    {
+      "path": "./VUT_FIT_L207/MicID01/SpkID01_20171225_T/01/english/LibriSpeech/test-clean/4992/41797/4992-41797-0000.v00.wav",
+      "local": "4992-41797-0000.v00.wav",
+      "sha256": "43619c67bfc11fcc3693d5a351c424f2fc2aa0a71104222e5951e6e40c802472",
+      "bytes": 175754,
+      "source": "https://merlin.fit.vutbr.cz/ReverbDB/BUT_ReverbDB_rel_19_06_LibriSpeech-Only.tgz"
+    }
+  ]
+}

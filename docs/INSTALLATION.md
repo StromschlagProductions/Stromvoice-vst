@@ -1,11 +1,13 @@
-# Installation und Hörprüfung · v0.7 DEV
+# Installation und kurzer Praxistest · v0.8 DEV
 
-Plugin weiterhin **Stromvoice**, Bundle weiterhin **Stromvoice.vst3**. Vorherigen vollständigen Bundle-Ordner und Projektkopie sichern. Host schließen; den gleichnamigen Bundle-Ordner unter `C:\Program Files\Common Files\VST3\Stromvoice.vst3` ersetzen. Keine zweite umbenannte Kopie installieren. Danach im Host neu scannen und die Versionsfußzeile v0.7 DEV prüfen.
+Plugin weiterhin **Stromvoice**, Bundle **Stromvoice.vst3**. Host schließen. Den bisherigen vollständigen Bundle-Ordner und eine Projektkopie sichern; dann den gleichnamigen Ordner unter `C:\Program Files\Common Files\VST3\Stromvoice.vst3` durch den aus dem Windows-ZIP ersetzen. Keine zweite umbenannte Kopie installieren. Neu scannen; Fußzeile **v0.8 DEV** prüfen.
 
-DE-REVERB funktioniert ohne LEARN sofort. Zunächst 0/25/50/75/100 % an derselben Stelle vergleichen. 0 % ist für diese Stufe neutral; Low Cut und andere Regler bleiben aktiv. Hohe Werte können natürliche Ausklänge verkürzen. CLEAN bleibt separat für Pausen zuständig; für isolierte Hörprüfung CLEAN/ENHANCE/DYNAMICS auf 0 setzen.
+1. Zunächst ohne LEARN: DE-REVERB/CLEAN/DYNAMICS 0, ENHANCE 0/25/50/75/100 %. Besonders normale Vokale zwischen scharfen Lauten, F/Sch, leise Wortenden und Rückkehr zur Brillanz prüfen. EQ und De-Esser teilen sich weiterhin den einen ENHANCE-Regler.
+2. ENHANCE/CLEAN/DYNAMICS 0; DE-REVERB 0/25/50/75/100 %. Neue 50 % entsprechen alten 75 %. Maximalstellung ist eine Reserve, keine empfohlene Dauereinstellung. DE-REVERB benötigt **kein Anlernen**.
+3. CLEAN und DYNAMICS wieder auf gewohnte Werte. Sprachansätze, Satzenden, Atem, kurze Pausen und einzelne Berührungsgeräusche prüfen. CLEAN reagiert weiterhin auf kurze laute Stöße; hier keine zuverlässige Stoßerkennung zugesagt.
+4. Optional mit normalem Sprechen und natürlichen Pausen LEARN starten. Es kalibriert die übrigen Stufen und kann den De-Esser-Frequenzbereich anpassen, ist aber keine Voraussetzung. Übernommene alte Profile können einen optionalen Lernhinweis zeigen.
+5. Ausgangsspitzen beobachten. Es gibt keinen Limiter: bei Bedarf Output senken, beispielsweise zunächst −3 dB. Float-Ausgänge können oberhalb 0 dBFS liegen. Globale Umgehung umgeht sämtliche Stufen und Input/Output.
 
-Der Signalweg ist Input → Low Cut → DE-REVERB → CLEAN → ENHANCE/De-Esser → DYNAMICS/Makeup → Output. LEARN ist nur eine optionale Kalibrierung der übrigen Sprachstufen. Normales Sprechen und natürliche Pausen; keine besonderen Lautübungen nötig. „LEARN OPTIONAL“ ist keine Sperre des Raumreglers.
+Die privaten Hördateien sind mit einem festen Gain pro Datei angeglichen, ohne dynamische Normalisierung. Dateien mit `REMOVED` enthalten die tatsächlich veränderten Signalanteile; sie sind weder isolierter Hall noch isolierte S-Laute und wurden nicht künstlich hochgezogen. Rohdaten bewahren Originalpegel und Float-Spitzen. Persönliche Aufnahme und Vergleiche nicht veröffentlichen.
 
-Bestehende IDs, Parameterwerte und Automationen bleiben erhalten. Der neue Sustain-Algorithmus verändert Projekte mit DE-REVERB über 0 bewusst. Schnellere CLEAN-Zeiten und dynamische Präsenzentlastung sind ebenfalls klangliche Änderungen. Neue Modell6-Zustände nicht in ältere Versionen zurückladen. Ausgangsreserve prüfen; kein Limiter. Globale Umgehung umgeht alle Stufen und beide Gain-Regler.
-
-Rohvergleiche und fest angeglichene Hörvergleiche getrennt behandeln. Die Differenzdatei ist kein isolierter Hall, sondern enthält auch veränderte Sprachanteile. Persönliche Medien nicht veröffentlichen. Technische Abnahme ersetzt keine Hörabnahme; nach dieser DEV-Auslieferung praktische Rückmeldung abwarten.
+Sieben bestehende Parameter, IDs und Automationswerte bleiben erhalten. Alte DE-REVERB-Werte erhalten absichtlich die neue stärkere Wirkung. Neue Modell7-Kalibrierung nicht in ältere Stromvoice-Versionen zurückladen. Nach dieser DEV-Ausgabe Entwicklung bis zur praktischen Rückmeldung stoppen.

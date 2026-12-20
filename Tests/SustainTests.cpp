@@ -7,6 +7,8 @@ int main()
 {
     try
     {
+        check(std::abs(Sustain::drive(50) - .75) < 1e-12, "new midpoint equals old 75-percent drive");
+        check(std::abs(Sustain::drive(100) - 1.12) < 1e-12, "top has 12-percent depth reserve");
         for (double sr : {8000., 16000., 22050., 44100., 48000., 96000., 192000., 384000.})
         {
             std::array<Sustain, 5> stages;
@@ -34,7 +36,7 @@ int main()
                     if (k == 0)
                         check(out[0] == input[0], "zero percent is exactly neutral");
                 }
-                check(stages[4].currentGain() >= gain(-24) - 1e-12 && stages[4].currentGain() <= 1,
+                check(stages[4].currentGain() >= gain(-26.88) - 1e-12 && stages[4].currentGain() <= 1,
                       "bounded attenuation without attack gain or hidden makeup");
                 if (t > .1 && t < .19)
                 {

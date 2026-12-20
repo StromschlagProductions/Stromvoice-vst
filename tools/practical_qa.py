@@ -1,4 +1,4 @@
-"""Stromvoice v0.7 quantitative checks: real voices, macro sweeps, speech/pause/peak separation.
+"""Stromvoice v0.8 quantitative checks: real voices, macro sweeps, speech/pause/peak separation.
 Usage: python tools/practical_qa.py CORPUS_DIR RENDER_EXE OUTPUT_DIR [48000]
 No human listening or semantic phoneme annotation is claimed.
 """
@@ -10,7 +10,7 @@ from scipy.signal import resample_poly,butter,sosfilt
 corpus,exe,out=pathlib.Path(sys.argv[1]),pathlib.Path(sys.argv[2]).resolve(),pathlib.Path(sys.argv[3]);out.mkdir(parents=True,exist_ok=True)
 rates=[int(sys.argv[4])] if len(sys.argv)>4 else [44100,48000]
 speakers=['6930','1320','260','5639']; percentages=[0,25,50,75,100]
-report={'version':'0.7.0','model':6,'human_listening_test':False,'source':'https://www.openslr.org/12','license':'CC BY4.0','cases':[],'levels':[],'clean':[],'sibilance':[],'method':{'speech_level':'K-weighted energy on the same reference-selected active20ms frames, dBKFS; separate from gated whole-file LUFS','peak':'sample dBFS and4x-resampled peak dBTP estimate; no limiter guarantee','sibilance':'independent20ms4–7.8kHz/200Hz–7.8kHz energy masks; compare identical E100EQ with internal diagnostic deess-disabled profile','clean':'real speech plus synthetic fan/rumble, known1.2s pauses,160ms breath-shaped intervals and quiet real utterance endings'}}
+report={'version':'0.8.0','model':7,'human_listening_test':False,'source':'https://www.openslr.org/12','license':'CC BY4.0','cases':[],'levels':[],'clean':[],'sibilance':[],'method':{'speech_level':'K-weighted energy on the same reference-selected active20ms frames, dBKFS; separate from gated whole-file LUFS','peak':'sample dBFS and4x-resampled peak dBTP estimate; no limiter guarantee','sibilance':'independent20ms4–7.8kHz/200Hz–7.8kHz energy masks; compare identical E100EQ with internal diagnostic deess-disabled profile','clean':'real speech plus synthetic fan/rumble, known1.2s pauses,160ms breath-shaped intervals and quiet real utterance endings'}}
 fields=None
 
 def run(x,sr,name,macros,profile='learn',diagnostic='both'):

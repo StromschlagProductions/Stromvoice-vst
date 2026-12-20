@@ -11,3 +11,7 @@ No speech audio is stored in either fixture. AGPL-3.0, same authorship/license a
 `v04/BaselineVoice{Common,Dynamics,Analysis,Engine}.h` freeze the complete portable engine at `20391a9a301f029c8dd284c8c08fdd3de5bf24dd`. Only namespace/include names changed. The identical legacy R1 helper in Source/VoiceDereverb.h is shared solely by reference tests/renderer, not by the new plugin. `tools/render_v04.cpp` reproduces the old offline CLI. DYNAMICS comparisons use this independent frozen implementation.
 
 `stromvoice-v04-state.bin` is the actual v0.4 ProcessorTests state saved before the v0.5 rebuild (schema4/model3; existing De-Reverb value73). It is loaded as bytes to verify retained automation, DYNAMICS calibration and safe absence of an invented echo model.
+
+## v0.7-Zustand
+
+`stromvoice-v07-state.bin`: unveränderte synthetische Kalibrierung aus dem tatsächlich gebauten v0.7-ProcessorTests (Build `6f93384c2cddf9f794fbd93f1f1a74348ca6bc39`, schema5/model6), vor dem v0.8-Neubau gesichert. Prüft Übernahme aller sieben Parameter und übriger Kalibrierdaten sowie gezielte Frequenzmigration für Natural. Enthält keine Sprachaufnahme.

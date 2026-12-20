@@ -184,7 +184,7 @@ struct Profile
         "peak80",   "expNoise",    "presenceHz",    "bodyHz",   "airHz",         "relearn",   "mudHz",
         "activity", "deessRatio",  "makeup25",      "makeup50", "makeup75",      "makeup100", "deessRelearn",
         "echoMs",   "echoGain",    "echoConfidence"};
-    std::array<double, Count> v{90,  3.2,  4, 3.5,  -27, -55,  -42, 6000, 0,   -22, -10, -70,
+    std::array<double, Count> v{90,  3.2,  4, 3.5,  -27, -55,  -42, 5500, 0,   -22, -10, -70,
                                 25,  0,    0, 1000, 0,   -2.5, -13, -22,  -18, -12, -65, 2800,
                                 170, 7500, 0, 500,  -55, .18,  1,   2,    3,   4,   0};
     static constexpr std::array<double, Count> low{
@@ -223,9 +223,16 @@ struct Profile
     void migrateModel5() noexcept
     {
         // Old qualified echoes changed the former de-esser detector path. The current detector
-        // is always pre-sustain; retain all values, mark only this optional recalibration case.
+        // was pre-sustain in model6; retain this historical migration before the model7 bridge.
         if (v[Valid] > .5 && v[EchoConfidence] > 0)
             v[DeessRelearn] = 1;
+    }
+    void migrateModel6() noexcept
+    {
+        // Old frequency was a band centre; Natural uses a lower detector edge.
+        // Preserve all other profile/automation values and offer optional range recalibration.
+        v[DeessHz] = v[Valid] > .5 ? std::clamp(v[DeessHz] * .85, 4000., 7500.) : 5500.;
+        v[DeessRelearn] = v[Valid];
     }
     bool plausible() const noexcept
     {

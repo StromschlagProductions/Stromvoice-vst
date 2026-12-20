@@ -1,30 +1,26 @@
-# Stromvoice v0.7 DEV
+# Stromvoice v0.8 DEV
 
-DEV-Fassung zur praktischen Hörabnahme. DE-REVERB arbeitet sofort mit einer eigenständigen kausalen Differenzhüllkurve; kein Vorlernen und keine Echoqualifikation. Die Stufe senkt fallende Signalanteile ab, verstärkt den Anschlag nicht und ist bei 0 % neutral. Sie rekonstruiert keine trockene Stimme und kann Reflexionen während laufender Sprache nicht gezielt entfernen. Hohe Einstellungen können leise Wortenden verändern. Keine Gleichwertigkeit mit SPL oder Accentize behauptet.
+DEV-Testfassung zur praktischen Hörabnahme. Der vollständige Natural-De-Esser aus dem eigenen Doppelgänger v2.7 ersetzt die bisherige Stufe einschließlich zusätzlicher Präsenzabsenkung. Keine neue statische Höhenanhebung. DE-REVERB behält sein bewährtes Verfahren: neue50 % entsprechen bisherigen75 %, am oberen Ende12 % mehr Reduktionstiefe in dB. CLEAN und DYNAMICS bleiben unverändert. DE-REVERB und De-Esser arbeiten **ohne vorheriges LEARN**.
 
 ## Download
 
-- [Windows x64 VST3](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.7/downloads/Stromvoice-0.7-DEV-Windows-x64-VST3.zip)
-- [Vollständiges Quellpaket einschließlich JUCE](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.7/downloads/Stromvoice-0.7-DEV-Source.zip)
-- [SHA-256](downloads/SHA256SUMS-0.7-DEV.txt)
+- [Windows x64 VST3](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.8/downloads/Stromvoice-0.8-DEV-Windows-x64-VST3.zip)
+- [Vollständiges Quellpaket einschließlich JUCE und Lizenzen](https://github.com/StromschlagProductions/Stromvoice-vst/raw/refs/heads/dev/0.8/downloads/Stromvoice-0.8-DEV-Source.zip)
+- [SHA-256](downloads/SHA256SUMS-0.8-DEV.txt)
 
-Name und Bundle bleiben **Stromvoice / Stromvoice.vst3**. Bestehende IDs, Automation, Reglerfolge DE-REVERB · CLEAN · ENHANCE · DYNAMICS und Standardwerte bleiben erhalten. Die neue DSP-Methode verändert den Klang alter Projekte bei DE-REVERB über 0 % bewusst; eine Projektkopie behalten. Kein zweites umbenanntes Plugin installieren. [Installation](docs/INSTALLATION.md).
+Name und Bundle bleiben **Stromvoice / Stromvoice.vst3**. Bestehende IDs, sieben Parameter/Automationen, Reglerfolge DE-REVERB · CLEAN · ENHANCE · DYNAMICS, Standardwerte und gespeicherte Fenstergröße bleiben erhalten. Fußzeile `LIVE SERIES · v0.8 DEV · VST3`. Alten gleichnamigen Bundle-Ordner ersetzen, keine umbenannte Zweitkopie installieren. Vorher Projekt und Bundle sichern: neue De-Essing-Stufe und stärkere DE-Kurve ändern bewusst den Klang gespeicherter Projekte. [Installation und kurzer Test](docs/INSTALLATION.md).
 
-CLEAN schließt schneller bei unveränderten Erkennungsschwellen; die Aktivitätssteuerung vor der Sustain-Absenkung schützt vor gegenseitigem Abschneiden. Der De-Esser nimmt während erkannten HF-Ereignissen auch den entgegenwirkenden Präsenzanstieg zurück. DYNAMICS und seine feste gelernte Makeup-Kurve bleiben unverändert. LEARN bleibt für die übrige Stimmkalibrierung optional und ist für DE-REVERB nicht erforderlich.
+0 Samples gemeldete und tatsächliche zusätzliche Transportlatenz: kein Lookahead, Audiodelay, Fensterwarten oder verzögerter Wet-Zweig. Normale IIR-Filterphase bleibt. Low Cut unverändert90 Hz, gelernt85–100 Hz, kausaler Butterworth vierter Ordnung/24 dB/Oktave; auch bei ENHANCE0 aktiv, global vollständig umgangen.
 
-0 Samples gemeldete und tatsächliche zusätzliche Transportlatenz: aktuelles Ausgangssample wird direkt verarbeitet, ohne Lookahead, verzögerten Wet-Zweig oder Fensterwarten. Low Cut unverändert 90 Hz, optional gelernt 85–100 Hz, kausaler Butterworth vierter Ordnung/24 dB/Oktave. Auch bei ENHANCE 0 aktiv, im globalen Bypass vollständig umgangen.
+[Änderungen](docs/AENDERUNGEN-0.8.md) · [Technik](docs/TECHNIK.md) · [Testprotokoll](docs/TESTPROTOKOLL.md) · [Messung und Grenzen](docs/WIRKSAMKEIT.md) · [Buildnachweis](docs/BUILDINFO.json)
 
-[Änderungen](docs/AENDERUNGEN-0.7.md) · [Technik](docs/TECHNIK.md) · [Testprotokoll](docs/TESTPROTOKOLL.md) · [Grenzen](docs/WIRKSAMKEIT.md) · [Buildnachweis](docs/BUILDINFO.json)
+Die Natural-Stufe senkt während erkannter Ereignisse ein breiteres Höhenband ab. Automatische spektrale Ereigniskandidaten sind keine bestätigten Laut-Annotationen. DE-REVERB verkürzt fallende Anteile; es rekonstruiert keine trockene Stimme und entfernt kurze Reflexionen während laufender Sprache nicht gezielt. Hohe Werte können natürliche Ausklänge verändern. Kurze Stöße können CLEAN weiterhin öffnen. Keine Gleichwertigkeit mit proprietären Referenzplugins behauptet.
 
-Die vorläufige private Blackbox-Referenz wurde unter Wine gemessen, mit ungeklärter Zertifikatsmeldung und ohne native Windows-Abnahme des Referenzplugins. Eigene Implementierungsentscheidungen sind davon getrennt dokumentiert. Proprietäre Datei, persönliche Aufnahme und private Vergleiche bleiben außerhalb dieses öffentlichen Repositories und der öffentlichen Pakete.
-
-Technische Prüfungen und tatsächliches Abhören sind getrennt. Keine eigene Hörabnahme oder gelöster konkreter Raumhallfall behauptet; Vergleichsdateien werden zur praktischen Rückmeldung bereitgestellt. Float-Peaks können über 0 dBFS liegen: Ausgangsreserve prüfen; kein Limiter.
-
-Native Windows 9/9, Linux 6/6, ASan/UBSan 4/4 und Pluginval Strictness 8 bestanden. Persönliche Hörvergleiche werden ausschließlich privat bereitgestellt.
+Quellprüfung und tatsächlich ausgeführte Messungen sind von Hörbeurteilung getrennt. Keine eigene menschliche Hörabnahme oder Studio-One-Abnahme des Nutzers behauptet. Kurze pegelangeglichene Vergleiche werden privat bereitgestellt; persönliche Aufnahme und daraus abgeleitete Dateien bleiben außerhalb des öffentlichen Repositorys/der Pakete. Float-Peaks können über0 dBFS liegen; kein Limiter.
 
 ## Build
 
-CMake ≥3.22, C++17; Windows: Visual Studio 2022 x64.
+CMake ≥3.22, C++17; Windows: Visual Studio2022 x64.
 
 ```
 cmake -S . -B build -A x64
@@ -32,6 +28,8 @@ cmake --build build --config Release --parallel 3
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-Das vollständige Quellpaket enthält JUCE. Im Git-Checkout lädt CMake bei Bedarf den SHA256-fixierten JUCE-Commit. Python 3 wird für Windows-Maustests verwendet, nicht im Plugin-Audiopfad. `-DAUDIO_DSP_ONLY=ON` baut portable Tests und Renderer, `-DSTROMVOICE_SANITIZE=ON` ASan/UBSan.
+Das vollständige Quellpaket enthält JUCE. Im Git-Checkout lädt CMake bei Bedarf den SHA256-fixierten JUCE-Commit. Python3 wird für Windows-Maustests verwendet, nicht im Plugin-Audiopfad. `-DAUDIO_DSP_ONLY=ON` baut portable Tests/Renderer, `-DSTROMVOICE_SANITIZE=ON` ASan/UBSan.
+
+Optionaler exakter Referenzvergleich: separates unverändertes Doppelgänger-Checkout bei `82f1ff6edf990de15d5a17ccb6c170ceffd260f6`, dann `-DSTROMVOICE_DOPPELGANGER_REFERENCE_PATH=/pfad/zum/checkout`. Es ist ausschließlich Testreferenz, keine Plugin-Build-/Laufzeitabhängigkeit. CI führt diesen Vergleich aus. Details und reproduzierbare QA in `research/feedback-0.8`.
 
 Kein offizielles Release oder Tag. Frühere Downloads und veröffentlichtes Stromclip bleiben unverändert. Nach Auslieferung Entwicklungsstopp bis zur praktischen Rückmeldung. AGPL-3.0, siehe LICENSE/THIRD_PARTY.md.

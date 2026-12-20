@@ -145,7 +145,7 @@ void StromvoiceProcessor::getStateInformation(juce::MemoryBlock &b)
     state.setProperty("schema", 5, nullptr);
     state.setProperty("uiW", editorWidth(), nullptr);
     juce::ValueTree calibration("CALIBRATION");
-    calibration.setProperty("model", 6, nullptr);
+    calibration.setProperty("model", 7, nullptr);
     for (size_t i = 0; i < fields.size(); ++i)
         calibration.setProperty(fields[i], juce::String(p.v[i], 17), nullptr);
     state.addChild(calibration, -1, nullptr);
@@ -173,8 +173,8 @@ void StromvoiceProcessor::setStateInformation(const void *data, int bytes)
             if (++calibrations > 1)
                 return;
             const int model = int(child.getProperty("model", 0));
-            if (!legacy &&
-                (schema == 5 ? model != 4 && model != 5 && model != 6 : model != (schema == 4 ? 3 : schema)))
+            if (!legacy && (schema == 5 ? model != 4 && model != 5 && model != 6 && model != 7
+                                        : model != (schema == 4 ? 3 : schema)))
                 return;
             if (legacy)
             {
@@ -215,6 +215,8 @@ void StromvoiceProcessor::setStateInformation(const void *data, int bytes)
                     profile.migrateModel4();
                 if (schema < 5 || model < 6)
                     profile.migrateModel5();
+                if (schema < 5 || model < 7)
+                    profile.migrateModel6();
                 if (schema == 2)
                 {
                     const double valid = profile.v[voice::Profile::Valid];

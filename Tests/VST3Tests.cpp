@@ -105,7 +105,7 @@ int main(int argc, char **argv)
         auto xml = processorXml(state);
         check(xml && xml->getIntAttribute("schema") == 5, "native wrapper state schema5");
         auto *c = xml->getChildByName("CALIBRATION");
-        check(c && c->getIntAttribute("model") == 6, "native calibration model6");
+        check(c && c->getIntAttribute("model") == 7, "native calibration model7");
         juce::MemoryBlock learnedState;
         check(juce::File(juce::String::fromUTF8(argv[2])).loadFileAsData(learnedState),
               "read actual learned fixture");

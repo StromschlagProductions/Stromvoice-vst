@@ -75,7 +75,7 @@ for gap in [.02,.08,.25,1.0]:
     base,_,_=run(x,sr,f'gap-{gap}-zero')
     y,_,_=run(x,sr,f'gap-{gap}-max',100)
     rows.append({'test':'event_recovery','gap_seconds':gap,'second_attack_first5ms_gain_db':dbpower(y[b:b+240])-dbpower(base[b:b+240]),'second_held_gain_db':dbpower(y[b+4800:b+7200])-dbpower(base[b+4800:b+7200])})
-if len(sys.argv)>5:
+if len(sys.argv)>5 and sys.argv[5] != '-':
     p=pathlib.Path(sys.argv[5]);x,sr=sf.read(p);assert x.ndim==1;variants={};base=None
     for amount in [0,25,50,75,100]:
         y,m,_=run(x,sr,f'private-isolated-{amount}',amount)
@@ -97,5 +97,5 @@ if len(sys.argv)>6:
             y,_,_=run(x,sr,p.stem+f'-room-{amount}',amount);tracks[f'NEW-{amount:03d}']=y
         export('REALROOM-'+p.stem,tracks,sr)
         rows.append({'test':'real_room','file':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'sample_rate':sr,'change_rms_db':dbpower(tracks['NEW-100'])-dbpower(tracks['NEW-000']),'dry_reference_available':False})
-(out/'results.json').write_text(json.dumps({'version':'0.7.0','model':6,'human_listening':False,'split':'Constants selected using separate 30/150ms synthetic tone+noise decays. No constants fitted to this voice/room/new-form matrix.','cases':rows,'exports':exports,'source_attribution':sources,'real_room_sources':json.loads((pathlib.Path(sys.argv[6])/'sources.json').read_text()) if len(sys.argv)>6 else []},indent=2)+'\n')
+(out/'results.json').write_text(json.dumps({'version':'0.8.0','model':7,'human_listening':False,'split':'Constants selected using separate 30/150ms synthetic tone+noise decays. No constants fitted to this voice/room/new-form matrix.','cases':rows,'exports':exports,'source_attribution':sources,'real_room_sources':json.loads((pathlib.Path(sys.argv[6])/'sources.json').read_text()) if len(sys.argv)>6 else []},indent=2)+'\n')
 print('SUSTAIN_QA_COMPLETE',flush=True)

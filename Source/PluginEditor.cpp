@@ -362,7 +362,7 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
          true},
         {"OPTIONAL · UP TO 25 s", {326, 728, 296, 22}, 13, secondary, right},
         {"LIVE SERIES", {24, 765, 140, 22}, 12.5f, gold, left, true},
-        {"v0.7 DEV", {232, 765, 190, 22}, 12.5f, secondary, centre},
+        {"v0.8 DEV", {232, 765, 190, 22}, 12.5f, secondary, centre},
         {"VST3", {523, 765, 100, 22}, 13, secondary, right}};
     const double upper = std::min(20000.0, double(frame.sampleRate) / 2);
     for (double hz : {20., 100., 1000., 10000.})

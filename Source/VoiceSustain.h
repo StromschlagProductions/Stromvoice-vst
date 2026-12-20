@@ -7,6 +7,12 @@ namespace voice
 class Sustain
 {
   public:
+    static double drive(double percent) noexcept
+    {
+        const double p = std::clamp(percent * .01, 0.0, 1.0);
+        // Monotone concave curve: new 50%=old 75%; top has 12% additional dB-depth reserve.
+        return p * (1.88 - .76 * p);
+    }
     void prepare(double sr) noexcept
     {
         fastAttack = pole(.5, sr);
@@ -47,8 +53,7 @@ class Sustain
         const double contrast = std::clamp((fallDb - highFall - 1) / 5, 0., 1.);
         const double fraction = std::clamp((hfFast / (fast + 1e-30) - .12) / .28, 0., 1.);
         const double limit = 24 - 16 * contrast * fraction;
-        const double reduction =
-            std::min(limit, kneeAbove(fallDb, .5, 1) * 1.5) * std::clamp(percent * .01, 0.0, 1.0);
+        const double reduction = std::min(limit, kneeAbove(fallDb, .5, 1) * 1.5) * drive(percent);
         const double target = gain(-reduction);
         amplitude = target + (target < amplitude ? close : open) * (amplitude - target);
         for (int c = 0; c < 2; ++c)

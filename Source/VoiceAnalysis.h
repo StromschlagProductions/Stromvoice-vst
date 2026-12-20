@@ -434,7 +434,8 @@ class Analysis
         const double pause = quantile(&DetectorFeature::activityDb, .75, -1000, noise + 5);
         p.v[Profile::Activity] = std::clamp(
             std::min(pause + 4, quantile(&DetectorFeature::activityDb, .1, gate) - 8), -120.0, 5.0);
-        // Sibilant candidates use the same pre-EQ bandpasses and matched full/HF envelopes as audio.
+        // Optional range selection only: convert the spectral candidate centre to a Natural lower edge.
+        // These legacy analysis ratios/thresholds no longer control audio attenuation.
         int selected = 0;
         double best = -1;
         for (int j = 0; j < 4; ++j)
@@ -458,7 +459,7 @@ class Analysis
         std::sort(scratch.begin(), scratch.end());
         const double relative = std::clamp(scratch[size_t(.6 * (scratch.size() - 1))] * 1.8, .18, .55);
         p.v[Profile::DeessRatio] = relative;
-        p.v[Profile::DeessHz] = centers[size_t(selected)];
+        p.v[Profile::DeessHz] = std::clamp(centers[size_t(selected)] * .85, 4000., 7500.);
         scratch.clear();
         for (const auto &f : features)
             if (db(std::sqrt(f.power)) > gate && f.sibRatio[size_t(selected)] < relative)
