@@ -32,6 +32,8 @@ source_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, 
 
 
 def write_zip(path, entries, generated=None):
+    if path.exists():
+        raise FileExistsError('Refusing to overwrite an existing DEV package: ' + str(path))
     with zipfile.ZipFile(path, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for name, file in sorted(entries):
             info = zipfile.ZipInfo(name, date_time=(2026, 12, 16, 0, 0, 0))
@@ -48,7 +50,7 @@ def write_zip(path, entries, generated=None):
 common = [(p.name, p) for p in (root / 'README.md', root / 'LICENSE', root / 'THIRD_PARTY.md')]
 common += [(p.relative_to(root).as_posix(), p) for p in (root / 'docs').rglob('*') if p.is_file()]
 common += [(p.relative_to(root).as_posix(), p) for p in (root / 'Assets').rglob('*') if p.is_file()]
-common += [(n, root / n) for n in subprocess.check_output(['git', 'ls-files', 'research/dereverb', 'research/feedback-0.5', 'research/feedback-0.6'], cwd=root, text=True).splitlines()]
+common += [(n, root / n) for n in subprocess.check_output(['git', 'ls-files', 'research/dereverb', 'research/feedback-0.5', 'research/feedback-0.6', 'research/feedback-0.8'], cwd=root, text=True).splitlines()]
 common += [('JUCE-LICENSE.md', root / 'third_party/JUCE/LICENSE.md')]
 common += [('ThirdPartyLicenses/JUCE/' + p.relative_to(root / 'third_party/JUCE').as_posix(), p)
            for p in (root / 'third_party/JUCE').rglob('*')

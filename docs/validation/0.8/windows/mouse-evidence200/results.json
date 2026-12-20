@@ -1,0 +1,910 @@
+{
+  "actual_os_input": true,
+  "checks": 21,
+  "requested_scale": 200,
+  "trace": [
+    {
+      "check": "native editor is ready",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "",
+        "input": 0.0,
+        "output": 0.0,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "OS release delivered to window",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP ",
+        "input": 0.0,
+        "output": 0.0,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "OS release delivered to Input Gain plus",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Input Gain plus",
+        "input": 0.5,
+        "output": 0.0,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "0.5 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "short INPUT plus click = +0.5dB",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Input Gain plus",
+        "input": 0.5,
+        "output": 0.0,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "0.5 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "OS release delivered to Input Gain minus",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Input Gain minus",
+        "input": 0.0,
+        "output": 0.0,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "short INPUT minus click = -0.5dB",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Input Gain minus",
+        "input": 0.0,
+        "output": 0.0,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "OS release delivered to Output Gain minus",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Output Gain minus",
+        "input": 0.0,
+        "output": -0.5,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "-0.5 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "short OUTPUT minus click = -0.5dB",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Output Gain minus",
+        "input": 0.0,
+        "output": -0.5,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "-0.5 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "OS release delivered to Output Gain plus",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Output Gain plus",
+        "input": 0.0,
+        "output": 0.0,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "short OUTPUT plus click = +0.5dB",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Output Gain plus",
+        "input": 0.0,
+        "output": 0.0,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "holding repeats real clicks",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "DOWN Input Gain plus",
+        "input": 3.0,
+        "output": 0.0,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "3.0 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "held OS release delivered",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Input Gain plus",
+        "input": 3.0,
+        "output": 0.0,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "3.0 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "release stops repeat",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Input Gain plus",
+        "input": 3.0,
+        "output": 0.0,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "3.0 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "OS release delivered to Input Gain value",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Input Gain value",
+        "input": 3.0,
+        "output": 0.0,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": true,
+            "text": "3.0 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "real mouse opened Input Gain value editor",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Input Gain value",
+        "input": 3.0,
+        "output": 0.0,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": true,
+            "text": "3.0 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "Enter closed Input Gain value editor",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Input Gain value",
+        "input": 6.25,
+        "output": 0.0,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "6.25 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "typed INPUT preserves0.01dB precision",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Input Gain value",
+        "input": 6.25,
+        "output": 0.0,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "6.25 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "0.0 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "OS release delivered to Output Gain value",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Output Gain value",
+        "input": 6.25,
+        "output": 0.0,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "6.25 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": true,
+            "text": "0.0 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "real mouse opened Output Gain value editor",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Output Gain value",
+        "input": 6.25,
+        "output": 0.0,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "6.25 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": true,
+            "text": "0.0 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "Enter closed Output Gain value editor",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Output Gain value",
+        "input": 6.25,
+        "output": -2.75,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "6.25 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "-2.75 dB"
+          }
+        }
+      }
+    },
+    {
+      "check": "typed OUTPUT supports comma decimal",
+      "state": {
+        "ready": true,
+        "last_mouse_event": "UP Output Gain value",
+        "input": 6.25,
+        "output": -2.75,
+        "requested_scale": 200,
+        "editor_width": 495,
+        "focus_x": 512,
+        "focus_y": 373,
+        "controls": {
+          "Input Gain minus": {
+            "x": 432,
+            "y": 531
+          },
+          "Input Gain plus": {
+            "x": 449,
+            "y": 531
+          },
+          "Output Gain minus": {
+            "x": 669,
+            "y": 531
+          },
+          "Output Gain plus": {
+            "x": 686,
+            "y": 531
+          },
+          "Input Gain value": {
+            "x": 383,
+            "y": 531,
+            "editing": false,
+            "text": "6.25 dB"
+          },
+          "Output Gain value": {
+            "x": 620,
+            "y": 531,
+            "editing": false,
+            "text": "-2.75 dB"
+          }
+        }
+      }
+    }
+  ]
+}

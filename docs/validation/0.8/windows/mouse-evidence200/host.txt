@@ -1,0 +1,16 @@
+DOWN
+UP
+DOWN Input Gain plus
+UP Input Gain plus
+DOWN Input Gain minus
+UP Input Gain minus
+DOWN Output Gain minus
+UP Output Gain minus
+DOWN Output Gain plus
+UP Output Gain plus
+DOWN Input Gain plus
+UP Input Gain plus
+DOWN Input Gain value
+UP Input Gain value
+DOWN Output Gain value
+UP Output Gain value

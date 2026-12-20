@@ -1,0 +1,40 @@
+{
+  "ready": true,
+  "last_mouse_event": "UP Output Gain value",
+  "input": 6.25,
+  "output": -2.75,
+  "requested_scale": 100,
+  "editor_width": 495,
+  "focus_x": 512,
+  "focus_y": 373,
+  "controls": {
+    "Input Gain minus": {
+      "x": 432,
+      "y": 531
+    },
+    "Input Gain plus": {
+      "x": 449,
+      "y": 531
+    },
+    "Output Gain minus": {
+      "x": 669,
+      "y": 531
+    },
+    "Output Gain plus": {
+      "x": 686,
+      "y": 531
+    },
+    "Input Gain value": {
+      "x": 383,
+      "y": 531,
+      "editing": false,
+      "text": "6.25 dB"
+    },
+    "Output Gain value": {
+      "x": 620,
+      "y": 531,
+      "editing": false,
+      "text": "-2.75 dB"
+    }
+  }
+}

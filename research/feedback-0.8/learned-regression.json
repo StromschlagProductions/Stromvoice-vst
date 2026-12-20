@@ -1,0 +1,365 @@
+{
+  "human_listening": false,
+  "cases": [
+    {
+      "speaker": "6930",
+      "input_db": 0,
+      "dynamics": 0,
+      "old_learn_seconds": 14,
+      "new_learn_seconds": 14,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "6930",
+      "input_db": 0,
+      "dynamics": 25,
+      "old_learn_seconds": 14,
+      "new_learn_seconds": 14,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "6930",
+      "input_db": 0,
+      "dynamics": 50,
+      "old_learn_seconds": 14,
+      "new_learn_seconds": 14,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "6930",
+      "input_db": 0,
+      "dynamics": 75,
+      "old_learn_seconds": 14,
+      "new_learn_seconds": 14,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "6930",
+      "input_db": 0,
+      "dynamics": 100,
+      "old_learn_seconds": 14,
+      "new_learn_seconds": 14,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "6930",
+      "input_db": -12,
+      "dynamics": 0,
+      "old_learn_seconds": 14,
+      "new_learn_seconds": 14,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "6930",
+      "input_db": -12,
+      "dynamics": 25,
+      "old_learn_seconds": 14,
+      "new_learn_seconds": 14,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "6930",
+      "input_db": -12,
+      "dynamics": 50,
+      "old_learn_seconds": 14,
+      "new_learn_seconds": 14,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "6930",
+      "input_db": -12,
+      "dynamics": 75,
+      "old_learn_seconds": 14,
+      "new_learn_seconds": 14,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "6930",
+      "input_db": -12,
+      "dynamics": 100,
+      "old_learn_seconds": 14,
+      "new_learn_seconds": 14,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "1320",
+      "input_db": 0,
+      "dynamics": 0,
+      "old_learn_seconds": 18,
+      "new_learn_seconds": 18,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "1320",
+      "input_db": 0,
+      "dynamics": 25,
+      "old_learn_seconds": 18,
+      "new_learn_seconds": 18,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "1320",
+      "input_db": 0,
+      "dynamics": 50,
+      "old_learn_seconds": 18,
+      "new_learn_seconds": 18,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "1320",
+      "input_db": 0,
+      "dynamics": 75,
+      "old_learn_seconds": 18,
+      "new_learn_seconds": 18,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "1320",
+      "input_db": 0,
+      "dynamics": 100,
+      "old_learn_seconds": 18,
+      "new_learn_seconds": 18,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "1320",
+      "input_db": -12,
+      "dynamics": 0,
+      "old_learn_seconds": 18,
+      "new_learn_seconds": 18,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "1320",
+      "input_db": -12,
+      "dynamics": 25,
+      "old_learn_seconds": 18,
+      "new_learn_seconds": 18,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "1320",
+      "input_db": -12,
+      "dynamics": 50,
+      "old_learn_seconds": 18,
+      "new_learn_seconds": 18,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "1320",
+      "input_db": -12,
+      "dynamics": 75,
+      "old_learn_seconds": 18,
+      "new_learn_seconds": 18,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "1320",
+      "input_db": -12,
+      "dynamics": 100,
+      "old_learn_seconds": 18,
+      "new_learn_seconds": 18,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "260",
+      "input_db": 0,
+      "dynamics": 0,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "260",
+      "input_db": 0,
+      "dynamics": 25,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "260",
+      "input_db": 0,
+      "dynamics": 50,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "260",
+      "input_db": 0,
+      "dynamics": 75,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "260",
+      "input_db": 0,
+      "dynamics": 100,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "260",
+      "input_db": -12,
+      "dynamics": 0,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "260",
+      "input_db": -12,
+      "dynamics": 25,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "260",
+      "input_db": -12,
+      "dynamics": 50,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "260",
+      "input_db": -12,
+      "dynamics": 75,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "260",
+      "input_db": -12,
+      "dynamics": 100,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "5639",
+      "input_db": 0,
+      "dynamics": 0,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "5639",
+      "input_db": 0,
+      "dynamics": 25,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "5639",
+      "input_db": 0,
+      "dynamics": 50,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "5639",
+      "input_db": 0,
+      "dynamics": 75,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "5639",
+      "input_db": 0,
+      "dynamics": 100,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "5639",
+      "input_db": -12,
+      "dynamics": 0,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "5639",
+      "input_db": -12,
+      "dynamics": 25,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "5639",
+      "input_db": -12,
+      "dynamics": 50,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "5639",
+      "input_db": -12,
+      "dynamics": 75,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    },
+    {
+      "speaker": "5639",
+      "input_db": -12,
+      "dynamics": 100,
+      "old_learn_seconds": 25,
+      "new_learn_seconds": 25,
+      "dynamics_clean_eq_calibration_identical": true,
+      "audio_byte_identical": true
+    }
+  ]
+}
