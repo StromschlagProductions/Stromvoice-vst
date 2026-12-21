@@ -1,8 +1,7 @@
 {
   "product": "Stromvoice",
-  "version": "1.0.0",
-  "release_tag": "v1.0",
-  "accepted_commit": "3f69bbd99703c66192444957442c68e2ed5560c5",
-  "native_record": "https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.0/Stromvoice-v1.0-BUILDINFO.json",
-  "note": "The attached native release record and both packaged records contain the exact tested product commit, DLL hash and completed validation jobs."
+  "version": "1.1.0",
+  "release_tag": "v1.1",
+  "build_provenance_asset": "https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.1/Stromvoice-v1.1-BUILDINFO.json",
+  "note": "Native CI records the exact tested commit, actual Windows module SHA256 and completed cross-platform validation in this release asset and in the full corresponding Source ZIP. This tracked file is the stable provenance pointer, not a claim of precompleted validation."
 }

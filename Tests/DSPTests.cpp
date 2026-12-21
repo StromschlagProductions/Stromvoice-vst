@@ -551,6 +551,20 @@ int main()
 #endif
         check(e->status.load() == LearnStatus::Calibrated,
               "off-thread analysis completed while real-time path remained allocation-free");
+#ifndef __SANITIZE_ADDRESS__
+        allocations.store(0);
+        Controls broadcastControl{0, 70, 80, 85, 0, false, 100, true};
+        for (int k = 0; k < 400; ++k)
+        {
+            for (int i = 0; i < 257; ++i)
+                l[size_t(i)] = r[size_t(i)] = speechSample(uint64_t(k * 257 + i), 48000);
+            watchAlloc.store(true);
+            e->process(stereo, 2, 257, broadcastControl);
+            watchAlloc.store(false);
+        }
+        check(allocations.load() == 0,
+              "Broadcast activation, detector history, automation and active audio allocate nothing");
+#endif
         std::cout << "Stereo 26.77s DSP + worker FFT + synthetic generator wall time: "
                   << std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count()
                   << " s\n";

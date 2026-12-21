@@ -1,46 +1,24 @@
-# Stromvoice v0.8 DEV · Messung und Grenzen
+# Stromvoice 1.1 · Messung und Grenzen
 
-Die Ergebnisse belegen ausgeführte Signalverarbeitung, keine menschliche Hörabnahme. Automatisch gewählte hochfrequente Ereignisbereiche sind keine bestätigten S-/Sch-/F-Annotationen. Ein angenehmerer Klang und die konkrete Nutzerabnahme bleiben praktisch zu prüfen.
+BROADCAST AUS ist samplegleich zu v1.0. EIN ergänzt einen eigenen Sprach-EQ sowie begrenzten Phrasenausgleich und zwei Kompressionszeiten. Die Beurteilung beruht auf ausgeführten Messungen; keine menschliche Hörabnahme oder Studio-One-Prüfung.
 
-## Natural-De-Esser ohne LEARN
+Vier reale Stimmen mit bekannten künstlichen Phrasenpegeldifferenzen14 dB: Vergleich bei gleichem Eingangspegel ohne Abgleich der Rohdaten. CLEAN25, ENHANCE/DYNAMICS50 für v1.0/AUS, Broadcast mittel50/50 bzw. kräftig85/85. Die folgende Spanne ist der RMS-Unterschied zwischen den markierten6-s-Phrasen, kein vollständiger Natürlichkeitsindikator.
 
-Zusätzliche HF-Energieänderung gegenüber Klang-EQ allein, Band 4,5–11,5 kHz; vollständiges Ausgangssignal einschließlich Filtertransienten, Originalpegel. Stimmhafte Kontrollframes liegen mindestens drei 20-ms-Frames von Ereigniskandidaten entfernt. Keine LUFS-Normalisierung in diesen Messwerten.
+| Stimme | v1.0 / 1.1 AUS | Broadcast mittel | Broadcast kräftig |
+|---|---:|---:|---:|
+| 6930 | 3.51 dB | 7.51 dB | 6.68 dB |
+| 1320 | 3.54 dB | 5.45 dB | 4.09 dB |
+| 260 | 3.46 dB | 5.35 dB | 3.94 dB |
+| 5639 | 8.48 dB | 8.31 dB | 6.29 dB |
 
-| Stimme | ENHANCE 50: HF-Ereignisse | ENHANCE 100: HF-Ereignisse | ENHANCE 100: HF in stimmhaften Kontrollframes | ENHANCE 100: Breitband in Kontrollframes |
-|---|---:|---:|---:|---:|
-| 6930 | -2.56 dB | -4.48 dB | -0.005 dB | -0.0005 dB |
-| 1320 | -3.00 dB | -5.62 dB | -0.004 dB | -0.0000 dB |
-| 260 | -4.13 dB | -7.89 dB | -0.205 dB | -0.0003 dB |
-| 5639 | -4.21 dB | -7.73 dB | -0.002 dB | -0.0000 dB |
+Die neue Verarbeitung reduziert die angelegten Phrasenunterschiede deutlich, ist jedoch nicht in jedem Fall stärker nivellierend als die bereits kräftige v1.0-Kompression. Daraus wird keine pauschale Überlegenheit abgeleitet. Die neuen Zeitkonstanten lassen bewusst Betonungen zu. Beim stark HF-lastig gewählten kurzen Clip6930 fehlt geeignete anhaltende stimmhafte Aktivität: Phrasengain/Tone-Anpassung bleiben dort neutral, Kompression/De-Essing wirken dennoch. Das ist eine dokumentierte Grenze, kein Erfolg der Phrasenerkennung.
 
-Die Stufe wirkt bereits im mittleren Bereich deutlich auf diese Kandidaten und bleibt in den ausgewählten stimmhaften Passagen weitgehend neutral. Das ist keine Garantie für jede Stimme: Bei Stimme 260 fällt die HF-Absenkung im Kontrollbereich bei maximaler neuer Stärke mit rund 0,205 dB etwas größer aus als bei v0.7 (rund 0,011 dB); die neue Stufe ist nicht in jedem Messfeld pauschal besser. Stimme 6930 hat in diesem kurzen Ausschnitt nur fünf strenge stimmhafte Kontrollframes. Kein daraus abgeleitetes allgemeines Natürlichkeitsurteil.
+Auf den anderen Referenzstimmen arbeitet die Phrasennachführung mit tatsächlich angezeigten, begrenzten positiven und negativen Gains. Kräftige Körperkompression erreicht je Signal mehrere dB angewandte Reduktion; die zweite Stufe behandelt nur zusätzlich verbleibende kurze Spitzen. Bei einem definierten6-ms-Spitzenverlauf lag der Ausgangspeak gegenüber Körperkompression allein rund0,96 dB niedriger. Das ist kein Nachweis einer allgemeinen Peak-Garantie: der erste unerwartete Impuls bleibt kausal nicht vorhersagbar.
 
-Bei−12 dB Eingang ebenfalls geprüft. Die relative Erkennung ist weitgehend pegelunabhängig, aber die absolute Mindestenergie1e−8 bleibt Bestandteil der Referenz. Sehr leise oder schmalbandige Aufnahmen können weniger Eingriff zeigen. Unterhalb des gewählten Zischbands kann Schärfe verbleiben; Präsenz um 2,8 kHz wird nicht pauschal als Sibilanz abgesenkt. Optionales LEARN kann die Bandgrenze verschieben, ist kein Funktionsschalter.
+Synthetische Gegenprüfung: nach6 s gehaltener leiser stimmhafter Testphrase etwa3,58 dB tatsächlicher Lift. In der anschließenden etablierten Pause kein zusätzlicher Gain. Ein stationärer700-Hz-Fan-Proxy bei ungefähr−40 dBFS erhält ohne LEARN ebenfalls keinen stetigen Aufbau. Die Historie dient ausschließlich der Steuerung; das vollständige Ausgangssample wird aus dem aktuellen Eingang gebildet. Bei periodischen Störungen und stark unvoicierter/geraushafter Sprache bleibt diese Heuristik begrenzt.
 
-Gegenüber v0.7 entfällt insbesondere dessen zusätzliche dynamische Präsenzabsenkung. Die neue Hüllkurve kehrt bei einem definierten HF-Burst nach etwa56–71 ms unter 0,1 dB Steuerreduktion zurück. Diese Zeiten sind vom Signal abhängig;15 ms ist die interne Release-Zeitkonstante, nicht die Gesamtdauer bis zur Neutralität.
+Die EQ-Wirkung ist vom Signal und den verfügbaren stimmhaften Abschnitten abhängig. Keine feste Bass-/Höhenanhebung auf jede Aufnahme. Erhöhte Präsenz wird moderat geformt; Natural bleibt hinter dem tatsächlichen EQ. Spektrale Ereignis-/Kontrollfenster prüfen die lokale HF-Absenkung und Rückkehr, ersetzen keine S-/F-/Sch-Annotation oder Hörprüfung. Hohe Einstellungen können gewünschte HF während eines Ereignisses ebenfalls reduzieren.
 
-## DE-REVERB
+LUFS und Spitzen sind getrennt ausgewertet. Mittel-/kräftige Einstellungen haben unterschiedliche rohe Ausgangslautheit. Die vorbereiteten Hörvergleiche verwenden deshalb jeweils einen festen Gain und gemeinsamen Headroom. Ein größerer Pegel allein gilt nicht als Qualitätsgewinn. Float-Peaks bleiben in Rohdaten erhalten; der Modus ist kein Limiter.
 
-Die neue Kennlinie ist eine echte Änderung der angewandten Gain-Tiefe. Sie ersetzt weder den bestehenden Algorithmus noch den Sprachschutz.
-
-| Neuer Regler | Vergleichbarer bisheriger Drive |
-|---|---:|
-| 0 % | 0 % |
-| 25 % | 42,25 % |
-| 50 % | 75 % |
-| 75 % | 98,25 % |
-| 100 % | 112 % der bisherigen Tiefe in dB |
-
-Neue50 % vs alte 75 % wurden zusätzlich im tatsächlichen Ausgangssignal verglichen: alle vier realen Referenzstimmen sowie die private Aufnahme sampleweise gleich. Die Maximalreserve beträgt 12 % mehr dB-Tiefe, keine behaupteten 12 % zusätzliche wahrgenommene Trockenheit.
-
-Bekannte trockene Referenzen mit hinzugefügtem Hall: Bei Maximalstellung sinkt die Energie in den markierten Nachlaufbereichen für kurze Reflexionsmuster um 10,6–14,6 dB, kleine Räume um 10,0–17,7 dB, Bürohall um 10,5–12,2 dB. Im langen diffusen Hall nur 1,3–5,2 dB. Diese Messbereiche enthalten auch Filterausklang und Sprachreste; die Zahlen sind keine isolierte Hallentfernung. Leise künstlich abgeschwächte Endbereiche verändern sich bei 100 % um etwa 0,1–1,6 dB. Lokale einzelne Silben können anders reagieren und müssen abgehört werden.
-
-Auch trockene Sprache besitzt fallende Anteile; deren Ausklang kann mit verkürzt werden. Kurze Reflexionen und einzelnes Echo während zusammenhängender Stimme werden nicht gezielt invertiert. Stark diffuser langer Raumhall bleibt ein begrenzter Fall. Keine perfekte Trennung zwischen Stimme und Raum, kein trockenes Referenzsignal für die physischen Raumaufnahmen, keine SPL-/Accentize-Gleichwertigkeit.
-
-## CLEAN, DYNAMICS und Ausgangsreserve
-
-Beide Stufen unverändert und durch identische Ausgangssamples bei isolierter Verarbeitung sowie bestehende Sidechain-/Makeup-Regression abgesichert. CLEAN kann kurze Stöße voll öffnen. Eine strengere Entscheidung müsste deren mit Sprachansätzen überlappende Anfangsmerkmale bewerten; ohne Beleg einer sprachschonenden Verbesserung bleibt die schnelle Öffnung erhalten.
-
-Kein Limiter und keine neue Pegelkompensation. Float-Spitzen oberhalb 0 dBFS sind möglich; vollständige rohe Verläufe bleiben erhalten, PCM-Hördateien erhalten gemeinsamen Headroom. LUFS und Spitzenwerte werden getrennt protokolliert. Output bei Bedarf senken. Kein Erfolg durch stillschweigendes Abschneiden oder wechselnde Normalisierung.
-
-Die private Nutzeraufnahme wurde lokal mit Werkseinstellungen und isolierten Stufen sowie vollständiger Kette verarbeitet. Keine persönlichen Metriken/Medien im öffentlichen Repository oder Downloadpaket. Eigene Abhörmöglichkeit fehlt; die vorbereiteten Vergleiche dienen der praktischen Rückmeldung. Nach Auslieferung Entwicklungsstopp.
+Persönliche Aufnahme zusätzlich ausschließlich lokal verarbeitet, keine persönlichen Medien/Metriken im öffentlichen Repository oder Release-Paket. Die abschließende klangliche Nutzerbeurteilung bleibt offen. Quellpfadprüfung, vollständige Wet-Gleichungen, unabhängige v1.0-Regression, Block-/Sampleratenmatrizen und tatsächliche native VST3-Ausgaben ergänzen die0-Sample-Hostmeldung; ein erster Impulsanteil allein wird nicht als Beweis verwendet.

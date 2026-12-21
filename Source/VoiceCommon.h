@@ -279,7 +279,8 @@ struct Controls
 {
     double input = 0, clean = 25, enhance = 50, dynamics = 40, output = 0;
     bool bypass = false;
-    double dereverb = 0; // appended: existing aggregate initializers and IDs retain their meaning
+    double dereverb = 0;    // appended: existing aggregate initializers and IDs retain their meaning
+    bool broadcast = false; // v1.1 appended only; legacy projects remain off
 };
 enum class LearnStatus : int
 {
@@ -302,6 +303,8 @@ struct MeterFrame
           dereverb = 0;
     std::array<Coeff, eqStages> eq{};
     float sampleRate = 48000, bypassMix = 1;
+    float broadcastMix = 0, rider = 0, broadcastBody = 0, broadcastPeak = 0;
+    std::array<Coeff, 5> broadcastEq{};
 };
 template <class T, size_t N> struct Spsc
 {

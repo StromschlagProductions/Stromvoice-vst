@@ -1,6 +1,7 @@
 // Copyright (C) 2026 Stromschlag Audio · AGPL-3.0. Causal narration DSP; no analysis work in process().
 #pragma once
 #include "VoiceAnalysis.h"
+#include "VoiceBroadcast.h"
 #include "VoiceDeesser.h"
 #include "VoiceSustain.h"
 namespace voice
@@ -46,6 +47,8 @@ class Engine
         removedMix.prepare(sr, 5, auditionRemoved.load() ? 1 : 0);
         sustain.prepare(sr);
         deesser.prepare(sr);
+        broadcast.prepare(sr, profile);
+        broadcastMix.prepare(sr, 30, controls.broadcast ? 1 : 0);
         wet.prepare(sr, 5, controls.bypass ? 0 : 1);
         hp.prepare(sr, 250, profile.v[Profile::HP]);
         body.prepare(sr, 250, profile.v[Profile::Body]);
@@ -93,6 +96,7 @@ class Engine
                                                                   : LearnStatus::Calibrated)
                          : LearnStatus::Ready);
         progress.store(0);
+        broadcastBefore = broadcastAfter = 0;
         updateFilters();
     }
     void serviceAnalysis()
@@ -113,7 +117,10 @@ class Engine
         next.enhance = valid(next.enhance, 0, 100, 50);
         next.dynamics = valid(next.dynamics, 0, 100, 40);
         next.dereverb = valid(next.dereverb, 0, 100, 0);
+        if (next.broadcast && !controls.broadcast && broadcastMix.value == 0)
+            broadcast.prepare(sr, profile);
         controls = next;
+        broadcastMix.target = next.broadcast ? 1 : 0;
         input.target = next.input;
         output.target = next.output;
         clean.target = next.clean / 100;
@@ -136,6 +143,7 @@ class Engine
             const double inDb = input.tick(), inGain = gain(inDb), outGain = gain(output.tick()),
                          cl = std::pow(clean.tick(), .8), en = enhance.tick(), dy = dynamics.tick(),
                          mix = wet.tick();
+            const double broadcastBlend = broadcastMix.tick();
             activityFloor.tick();
             for (auto &k : makeupCurve)
                 k.tick();
@@ -250,11 +258,27 @@ class Engine
                          deessEnabled.load(std::memory_order_relaxed)
                              ? NaturalDeesser::amountForEnhance(en * 100)
                              : 0);
+            std::array<double, 2> broadcastInput{}, broadcastOutput{};
+            for (int c = 0; c < channels; ++c)
+                broadcastInput[size_t(c)] = roomOutput[size_t(c)] * cleanGain;
+            Broadcast::Reading broadcastReading{};
+            if (broadcastBlend > 0)
+            {
+                broadcast.tick(broadcastInput.data(), broadcastOutput.data(), channels, en, dy, shortLevel,
+                               floor, offset, eqEnabled.load(std::memory_order_relaxed),
+                               deessEnabled.load(std::memory_order_relaxed));
+                broadcastReading = broadcast.reading();
+            }
+            broadcastBefore += broadcastReading.before;
+            broadcastAfter += broadcastReading.after;
             for (int c = 0; c < channels; ++c)
             {
                 const double selected = deProcessed[size_t(c)];
                 deAfter += selected * selected / channels;
-                const double normal = selected * amplitude;
+                const double legacy = selected * amplitude, modern = broadcastOutput[size_t(c)] * outGain;
+                const double normal = broadcastBlend == 0   ? legacy
+                                      : broadcastBlend == 1 ? modern
+                                                            : legacy + broadcastBlend * (modern - legacy);
                 const double residual = roomInput[size_t(c)] - roomOutput[size_t(c)];
                 const double processed = removed == 0   ? normal
                                          : removed == 1 ? residual
@@ -267,9 +291,23 @@ class Engine
                 meter.output = std::max(meter.output, float(std::min(1e12, std::abs(double(audio[c][i])))));
             }
             meter.expander = std::max(meter.expander, float(expReduction * mix));
-            meter.compressor = std::max(meter.compressor, float(compressorReduction * mix));
-            meter.deesserControl = std::max(meter.deesserControl, float(deesser.controlReductionDb() * mix));
-            meter.makeup = std::max(meter.makeup, float(makeup * mix));
+            meter.compressor = std::max(
+                meter.compressor,
+                float((compressorReduction + broadcastBlend * (broadcastReading.body + broadcastReading.peak -
+                                                               compressorReduction)) *
+                      mix));
+            meter.deesserControl =
+                std::max(meter.deesserControl,
+                         float((deesser.controlReductionDb() +
+                                broadcastBlend * (broadcastReading.control - deesser.controlReductionDb())) *
+                               mix));
+            meter.makeup = std::max(
+                meter.makeup, float((makeup + broadcastBlend * (broadcastReading.makeup - makeup)) * mix));
+            meter.rider = float(broadcastReading.rider * broadcastBlend * mix);
+            meter.broadcastBody =
+                std::max(meter.broadcastBody, float(broadcastReading.body * broadcastBlend * mix));
+            meter.broadcastPeak =
+                std::max(meter.broadcastPeak, float(broadcastReading.peak * broadcastBlend * mix));
             if (capture)
             {
                 auto &f = packet.feature;
@@ -301,12 +339,15 @@ class Engine
     Smooth dereverbAmount, removedMix;
     Sustain sustain;
     NaturalDeesser deesser;
+    Broadcast broadcast;
+    Smooth broadcastMix;
     uint64_t phase = 0, restoredRevision = 0, sessionCounter = 0, activeToken = 0;
     int frameSamples = 480, frameCount = 0, packetCount = 0, hold = 0, pauseSamples = 0;
     AnalysisPacket packet;
     MeterFrame meter;
     double rmsEnv = 0, expEnv = 0, fastEnv = 0, expReduction = 0;
     double shortEnv = 0, makeupActivity = 0, deBefore = 0, deAfter = 0, roomBefore = 0, roomAfter = 0;
+    double broadcastBefore = 0, broadcastAfter = 0;
     double cleanEnv = 0, cleanShort = 0, cleanActivity = 0, cleanShortR = 0;
     double shortA = 0, shortR = 0, makeupA = 0, makeupR = 0;
     double expDetA = 0, expDetR = 0, rmsA = 0, rmsR = 0, peakA = 0, peakR = 0, expA = 0, expR = 0, compA = 0,
@@ -326,6 +367,7 @@ class Engine
         if (profile.v[Profile::Valid] < .5 && p.v[Profile::Valid] > .5)
             reference.value = p.v[Profile::Reference];
         profile = p;
+        broadcast.setProfile(p);
         calibratedMix.target = p.v[Profile::Valid];
         activityFloor.target = p.v[Profile::Activity];
         for (int k = 0; k < 4; ++k)
@@ -449,12 +491,23 @@ class Engine
                 ? float(std::clamp(10 * std::log10(deBefore / std::max(1e-24, deAfter)), 0.0, 12.0) *
                         wet.value)
                 : 0;
+        meter.deesser =
+            float(meter.deesser +
+                  broadcastMix.value *
+                      ((broadcastBefore > 1e-24
+                            ? std::clamp(10 * std::log10(broadcastBefore / std::max(broadcastAfter, 1e-24)),
+                                         0., 14.)
+                            : 0) *
+                           wet.value -
+                       meter.deesser));
+        meter.broadcastMix = float(broadcastMix.value);
+        meter.broadcastEq = broadcast.coefficients();
         meter.dereverb =
             roomBefore > 1e-24
                 ? float(std::clamp(10 * std::log10(roomBefore / std::max(1e-24, roomAfter)), 0., 30.) *
                         wet.value)
                 : 0;
-        deBefore = deAfter = roomBefore = roomAfter = 0;
+        deBefore = deAfter = roomBefore = roomAfter = broadcastBefore = broadcastAfter = 0;
         if (monitor.enabled.load(std::memory_order_relaxed))
         {
             for (size_t i = 0; i < eqStages; ++i)

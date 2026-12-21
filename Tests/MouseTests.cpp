@@ -78,6 +78,7 @@ class MouseHost final : private juce::Timer, public juce::MouseListener
         obj->setProperty("ready", ++ticks >= 5);
         obj->setProperty("last_mouse_event", lastEvent);
         obj->setProperty("input", processor->parameters.getRawParameterValue("sv_input")->load());
+        obj->setProperty("broadcast", processor->parameters.getRawParameterValue("sv_broadcast")->load());
         obj->setProperty("output", processor->parameters.getRawParameterValue("sv_output")->load());
         obj->setProperty("requested_scale", requestedScale);
         obj->setProperty("editor_width", window.getContentComponent()->getWidth());
@@ -86,7 +87,7 @@ class MouseHost final : private juce::Timer, public juce::MouseListener
         obj->setProperty("focus_y", centre.y);
         auto *controls = new juce::DynamicObject();
         for (const auto &name : {"Input Gain minus", "Input Gain plus", "Output Gain minus",
-                                 "Output Gain plus", "Input Gain value", "Output Gain value"})
+                                 "Output Gain plus", "Input Gain value", "Output Gain value", "Broadcast"})
             if (auto *c = find(name))
             {
                 auto *item = new juce::DynamicObject();

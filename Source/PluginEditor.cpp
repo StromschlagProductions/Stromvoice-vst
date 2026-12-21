@@ -104,7 +104,7 @@ StromvoiceEditor::StromvoiceEditor(StromvoiceProcessor &p) : AudioProcessorEdito
     content.addAndMakeVisible(output);
     input.attach(*p.parameters.getParameter("sv_input"), "Input Gain");
     output.attach(*p.parameters.getParameter("sv_output"), "Output Gain");
-    for (auto *b : {&learn, &cancel, &reset, &bypass})
+    for (auto *b : {&learn, &cancel, &reset, &bypass, &broadcast})
         content.addAndMakeVisible(b);
     learn.setTooltip(juce::String::fromUTF8(
         "Optional: bis zu 25 Sekunden normal sprechen. Bei ausreichenden stabilen Daten "
@@ -120,6 +120,15 @@ StromvoiceEditor::StromvoiceEditor(StromvoiceProcessor &p) : AudioProcessorEdito
     learn.onClick = [this] { processor.requestLearn(1); };
     cancel.onClick = [this] { processor.requestLearn(2); };
     reset.onClick = [this] { processor.requestLearn(3); };
+    broadcast.setClickingTogglesState(true);
+    broadcast.setName("Broadcast");
+    broadcast.setTooltip(
+        "Zuschaltbarer Sprecherklang: adaptive Klangformung und begrenzter Phrasenausgleich. Aus bleibt v1.0 "
+        "unveraendert. Kein LEARN erforderlich, kein Limiter.");
+    broadcast.setColour(juce::TextButton::buttonOnColourId, live::gold.withAlpha(.24f));
+    broadcast.setColour(juce::TextButton::textColourOnId, live::gold);
+    broadcastAttachment = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(
+        p.parameters, "sv_broadcast", broadcast);
     bypass.setClickingTogglesState(true);
     bypass.setColour(juce::TextButton::buttonOnColourId, live::selected);
     bypassAttachment = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(
@@ -171,12 +180,14 @@ void StromvoiceEditor::resized()
     cancel.setBounds(220, 685, 100, 36);
     reset.setBounds(332, 685, 100, 36);
     bypass.setBounds(460, 685, 162, 36);
+    broadcast.setBounds(464, 103, 172, 26);
     if (sizeReady)
         processor.rememberEditorWidth(getWidth());
     repaint();
 }
 void StromvoiceEditor::timerCallback()
 {
+    broadcast.setButtonText(broadcast.getToggleState() ? "BROADCAST ON" : "BROADCAST OFF");
     if (getPeer() != nullptr)
         if (const auto *screen =
                 juce::Desktop::getInstance().getDisplays().getDisplayForRect(getScreenBounds()))
@@ -296,6 +307,15 @@ void StromvoiceEditor::drawSpectrum(juce::Graphics &g)
         const auto z = std::polar(1.0, -2 * voice::pi * hz / frame.sampleRate);
         for (const auto &f : frame.eq)
             response *= (f.b0 + f.b1 * z + f.b2 * z * z) / (1.0 + f.a1 * z + f.a2 * z * z);
+        std::complex<double> broadcastResponse{1, 0};
+        for (size_t j = 0; j < 2; ++j)
+        {
+            const auto &f = frame.eq[j];
+            broadcastResponse *= (f.b0 + f.b1 * z + f.b2 * z * z) / (1.0 + f.a1 * z + f.a2 * z * z);
+        }
+        for (const auto &f : frame.broadcastEq)
+            broadcastResponse *= (f.b0 + f.b1 * z + f.b2 * z * z) / (1.0 + f.a1 * z + f.a2 * z * z);
+        response += double(frame.broadcastMix) * (broadcastResponse - response);
         response = 1.0 + double(frame.bypassMix) * (response - 1.0);
         const float x = xFor(hz, upper), y = eqY(voice::db(std::abs(response)));
         if (i == 0)
@@ -314,7 +334,7 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
                   right = juce::Justification::centredRight;
     std::vector<Caption> result{
         {"STROMVOICE", {163, 35, 295, 65}, 38, text, left, true, FontRole::productTitle},
-        {"ZERO LATENCY NARRATOR CHANNEL", {126, 101, 510, 24}, 14, gold},
+        {"ZERO LATENCY NARRATOR CHANNEL", {126, 101, 310, 24}, 14, gold},
         ZeroLatencyBadge::captions(latencyBadge)[0],
         ZeroLatencyBadge::captions(latencyBadge)[1],
         {"VOICE OPTIMIZATION", {42, 155, 240, 25}, 14, secondary, left, true},
@@ -362,7 +382,7 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
          true},
         {"OPTIONAL · UP TO 25 s", {326, 728, 296, 22}, 13, secondary, right},
         {"LIVE SERIES", {24, 765, 140, 22}, 12.5f, gold, left, true},
-        {"v1.0", {232, 765, 190, 22}, 12.5f, secondary, centre},
+        {"v1.1", {232, 765, 190, 22}, 12.5f, secondary, centre},
         {"VST3", {523, 765, 100, 22}, 13, secondary, right}};
     const double upper = std::min(20000.0, double(frame.sampleRate) / 2);
     for (double hz : {20., 100., 1000., 10000.})
@@ -428,8 +448,9 @@ juce::StringArray StromvoiceEditor::layoutProblems() const
             if (c.bounds.intersects(labels[j].bounds))
                 problems.add("Overlapping labels: " + c.text + " / " + labels[j].text);
     }
-    std::array<const juce::Component *, 10> controls{&macro[0], &macro[1], &macro[2], &macro[3], &input,
-                                                     &output,   &learn,    &cancel,   &reset,    &bypass};
+    std::array<const juce::Component *, 11> controls{&macro[0], &macro[1], &macro[2], &macro[3],
+                                                     &input,    &output,   &learn,    &cancel,
+                                                     &reset,    &bypass,   &broadcast};
     for (size_t i = 0; i < controls.size(); ++i)
     {
         if (!content.getLocalBounds().contains(controls[i]->getBounds()))

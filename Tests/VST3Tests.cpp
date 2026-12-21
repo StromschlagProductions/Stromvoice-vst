@@ -45,10 +45,10 @@ int main(int argc, char **argv)
                 }
             check(found, std::string("wrapper parameter ") + name);
         };
-        const std::array<const char *, 7> order{"Input Gain",  "Clean",  "Enhance",  "Dynamics",
-                                                "Output Gain", "Bypass", "De-Reverb"};
-        check(plugin->getParameters().size() == 7, "only one new parameter");
-        for (int i = 0; i < 7; ++i)
+        const std::array<const char *, 8> order{"Input Gain",  "Clean",  "Enhance",   "Dynamics",
+                                                "Output Gain", "Bypass", "De-Reverb", "Broadcast"};
+        check(plugin->getParameters().size() == 8, "only one new parameter");
+        for (int i = 0; i < 8; ++i)
             check(plugin->getParameters()[i]->getName(64) == order[size_t(i)],
                   "existing native parameter order");
         check(plugin->getParameters()[6]->getValue() == 0, "native De-Reverb defaults to zero");
@@ -103,7 +103,7 @@ int main(int argc, char **argv)
         juce::MemoryBlock state;
         plugin->getStateInformation(state);
         auto xml = processorXml(state);
-        check(xml && xml->getIntAttribute("schema") == 5, "native wrapper state schema5");
+        check(xml && xml->getIntAttribute("schema") == 6, "native wrapper state schema6");
         auto *c = xml->getChildByName("CALIBRATION");
         check(c && c->getIntAttribute("model") == 7, "native calibration model7");
         juce::MemoryBlock learnedState;
@@ -119,6 +119,7 @@ int main(int argc, char **argv)
         juce::MemoryBlock wrapped;
         juce::AudioProcessor::copyXmlToBinary(hostRecall, wrapped);
         plugin->setStateInformation(wrapped.getData(), int(wrapped.getSize()));
+        set("Broadcast", 0); // Keep the accepted legacy calibration regression separate from the new mode.
         set("Input Gain", .5f);
         set("Output Gain", .5f);
         const double calibrated = tone(0, .5f);
@@ -217,6 +218,80 @@ int main(int argc, char **argv)
               "IIR tail is reported separately from zero transport latency");
         baseline->releaseResources();
         active->releaseResources();
+        {
+            auto imported = format.createInstanceFromDescription(*types[0], 48000, 64, error);
+            check(imported != nullptr, "native old-state import instance");
+            for (auto *parameter : imported->getParameters())
+                if (parameter->getName(64) == "Broadcast")
+                    parameter->setValueNotifyingHost(1);
+            juce::MemoryBlock old10;
+            check(juce::File(juce::String::fromUTF8(argv[2]))
+                      .getSiblingFile("calibration-v10.bin")
+                      .loadFileAsData(old10),
+                  "native genuine v1.0 state fixture");
+            juce::XmlElement hostRecall("VST3PluginState");
+            hostRecall.createNewChildElement("IComponent")->addTextElement(old10.toBase64Encoding());
+            juce::MemoryBlock wrapper;
+            juce::AudioProcessor::copyXmlToBinary(hostRecall, wrapper);
+            imported->setStateInformation(wrapper.getData(), int(wrapper.getSize()));
+            juce::MemoryBlock now;
+            imported->getStateInformation(now);
+            auto actual = processorXml(now);
+            auto previous = juce::AudioProcessor::getXmlFromBinary(old10.getData(), int(old10.getSize()));
+            check(actual->getIntAttribute("schema") == 6, "native v1.0 import saves new schema6");
+            bool broadcastOff = false;
+            for (auto *child : actual->getChildIterator())
+                if (child->getStringAttribute("id") == "sv_broadcast")
+                    broadcastOff = child->getDoubleAttribute("value") == 0;
+            check(broadcastOff, "actual native old-state import forces Broadcast OFF");
+            for (const auto *name : voice::Profile::names)
+                check(actual->getChildByName("CALIBRATION")->getDoubleAttribute(name) ==
+                          previous->getChildByName("CALIBRATION")->getDoubleAttribute(name),
+                      "native old model7 calibration is unchanged");
+        }
+        for (double rate : {44100., 48000., 96000.})
+            for (int block : {31, 257})
+            {
+                auto native = format.createInstanceFromDescription(*types[0], rate, block, error);
+                check(native != nullptr, "native Broadcast instance");
+                for (auto *parameter : native->getParameters())
+                {
+                    const auto name = parameter->getName(64);
+                    const float v = name == "Input Gain" || name == "Output Gain" ? .5f
+                                    : name == "Enhance"                           ? .75f
+                                    : name == "Dynamics"                          ? .8f
+                                    : name == "De-Reverb"                         ? .5f
+                                    : name == "Broadcast"                         ? 1.f
+                                                                                  : 0.f;
+                    parameter->setValueNotifyingHost(v);
+                }
+                native->setProcessingPrecision(juce::AudioProcessor::doublePrecision);
+                native->prepareToPlay(rate, block);
+                check(native->getLatencySamples() == 0, "ON native latency report remains zero");
+                auto core = std::make_unique<voice::Engine>();
+                core->prepare(rate);
+                voice::Controls controls{0, 0, 75, 80, 0, false, 50, true};
+                juce::AudioBuffer<double> a(2, block), b(2, block);
+                for (int start = 0; start < int(rate * .4); start += block)
+                {
+                    for (int n = 0; n < block; ++n)
+                    {
+                        const double x = speechSample(uint64_t(start + n), rate);
+                        a.setSample(0, n, x);
+                        a.setSample(1, n, -x);
+                        b.setSample(0, n, x);
+                        b.setSample(1, n, -x);
+                    }
+                    native->processBlock(a, midi);
+                    core->process(b.getArrayOfWritePointers(), 2, block, controls);
+                    for (int n = 0; n < block; ++n)
+                        for (int ch = 0; ch < 2; ++ch)
+                            check(std::abs(a.getSample(ch, n) - b.getSample(ch, n)) < 1e-10,
+                                  "complete native Broadcast wet output matches causal core across sample "
+                                  "rates and host blocks");
+                }
+                native->releaseResources();
+            }
         std::cout << "PASS " << checks << " native VST3 wrapper checks\n";
         return 0;
     }

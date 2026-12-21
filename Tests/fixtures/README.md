@@ -15,3 +15,7 @@ No speech audio is stored in either fixture. AGPL-3.0, same authorship/license a
 ## v0.7-Zustand
 
 `stromvoice-v07-state.bin`: unveränderte synthetische Kalibrierung aus dem tatsächlich gebauten v0.7-ProcessorTests (Build `6f93384c2cddf9f794fbd93f1f1a74348ca6bc39`, schema5/model6), vor dem v0.8-Neubau gesichert. Prüft Übernahme aller sieben Parameter und übriger Kalibrierdaten sowie gezielte Frequenzmigration für Natural. Enthält keine Sprachaufnahme.
+
+## v1.0-Referenz und Zustand
+
+`v10/Baseline10Voice*.h` enthält den unveränderten portablen DSP vom offiziellen Commit361c78e, nur Namespace/Includes für unabhängige Gegenprüfung umbenannt. Rücktransformation und ursprüngliche Hashes werden im Release-Gate geprüft. `stromvoice-v10-state.bin` wurde durch die unveränderte offizielle Windows-DLL1.0 unter Wine gespeichert, ausschließlich mit synthetischem500-Hz-Signal und vorhandenem synthetischem Profil als Eingabe. Schema5/Modell7, sieben Parameter und Fenstergröße; keine persönliche Aufnahme. Neue Prozessor-/native VST3-Tests laden diese tatsächlichen Bytes und prüfen Broadcast AUS sowie Profil-/Parameter-/Fenstererhalt.

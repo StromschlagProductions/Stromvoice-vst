@@ -1,7 +1,11 @@
-# Stromvoice 1.0 · Windows-Installation
+# Stromvoice 1.1 · Installation und Test
 
-Das [Windows-x64-VST3-Paket](https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.0/Stromvoice-v1.0-Windows-x64-VST3.zip) enthält den vollständigen Ordner **Stromvoice.vst3**. Vor dem Austausch DAW schließen, Projekt und bisheriges Bundle sichern. Diesen gesamten Ordner nach `C:\Program Files\Common Files\VST3\` kopieren; keine innere DLL einzeln installieren. Keine zweite umbenannte Kopie mit derselben ID anlegen.
+Das Windows-ZIP enthält ausschließlich den vollständigen Ordner **Stromvoice.vst3**. DAW schließen, bisherigen vollständigen Bundle-Ordner und Projekt sichern; den neuen gleichnamigen Ordner nach `C:\Program Files\Common Files\VST3\` kopieren. Keine interne DLL einzeln installieren. Host neu starten/neu scannen; Fußzeile **v1.1** prüfen. Lizenztexte und Source-Verweis bleiben im Bundle unter Contents/Resources/Licenses. Vollständige Quellen/JUCE/Dokumentation gibt es separat.
 
-Host neu starten oder neu scannen. Hersteller **Stromschlag Audio**, Produkt **Stromvoice**, Versionsanzeige **v1.0**. Statische MSVC-Laufzeit; kein separates Redistributable erforderlich. Entfernung durch Löschen ausschließlich dieses Bundle-Ordners bei geschlossenem Host.
+1. BROADCAST AUS: bisherige Verarbeitung, alte Projekte und gewohnte Werte prüfen.
+2. BROADCAST EIN: zunächst ENHANCE/DYNAMICS40–50 %. Lautheit angleichen; Körper/Präsenz, Betonungen, Zischlaute und leise Satzenden vergleichen. Hohe Werte sind Reserve.
+3. CLEAN und DE-REVERB unverändert unabhängig einstellen. Pausen mit vorhandenen Hintergrundgeräuschen prüfen. DYNAMICS0 deaktiviert neuen Pegelausgleich, beide Kompressionsstufen und Makeup; ENHANCE0 ist tonal neutral.
+4. Kein Pflichtlernen: Optionales LEARN verwendet normales Sprechen und natürliche Pausen wie bisher. Zu leise Sprache oder reine Flüsterpassagen werden bewusst nicht unbegrenzt hochgezogen.
+5. Ausgangsspitzen und Headroom prüfen, bei Bedarf Output senken. Kein garantierter Peak-/True-Peak-Limiter. Globaler BYPASS umgeht alles.
 
-[Upgrade und Zustandskompatibilität](UPGRADE.md). Originale IDs, Parameter, Standardwerte und gespeicherte Fenstergröße bleiben erhalten. Die praktische Abnahme des angegebenen Entwicklungsstands wurde durch den Nutzer bestätigt; für das offizielle Release werden automatisierte native Tests erneut ausgeführt.
+Die klangliche Nutzerbeurteilung des neuen Modus steht unabhängig von technischen Messungen. Persönliche Vergleichsdateien nicht veröffentlichen. [Upgrade und Zustände](UPGRADE.md) · [Broadcast](BROADCAST.md).

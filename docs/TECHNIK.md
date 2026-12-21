@@ -1,4 +1,7 @@
-# Stromvoice v1.0 · Technik
+# Stromvoice v1.1 · Technik
+
+Der folgende Abschnitt beschreibt die erhaltene v1.0-Grundverarbeitung bei BROADCAST AUS. Der neue zuschaltbare Pfad und seine tatsächlichen Gain-/Detektorwege stehen in [BROADCAST.md](BROADCAST.md). Schema6 ergänzt nur den Broadcast-Parameter; die unten erläuterte Profilkalibrierung bleibt Modell7.
+
 
 Signalweg: Input → kausaler Low Cut → DE-REVERB → CLEAN → Klang-EQ → Natural-De-Esser → DYNAMICS/Makeup → Output. Kein Lookahead, Audiodelay, Oversampling oder Fensterwarten. Analysefenster betreffen ausschließlich die optionale Kalibrierung/Anzeige, nicht den Audioausgang.
 

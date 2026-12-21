@@ -10,10 +10,10 @@
 using namespace voice;
 int main(int argc, char **argv)
 {
-    if (argc < 9 || argc > 11)
+    if (argc < 9 || argc > 12)
     {
         std::cerr << "input.f32 output.f32 samplerate clean enhance dynamics learn|factory|PROFILE "
-                     "METRICS.json [DEREVERB_PERCENT [both|eq|deess|off|removed]]\n";
+                     "METRICS.json [DEREVERB_PERCENT [both|eq|deess|off|removed] [BROADCAST_0_OR_1]]\n";
         return 1;
     }
     std::ifstream input(argv[1], std::ios::binary | std::ios::ate);
@@ -32,7 +32,8 @@ int main(int argc, char **argv)
                             std::stod(argv[6]),
                             0,
                             false,
-                            argc > 9 ? std::stod(argv[9]) : 0};
+                            argc > 9 ? std::stod(argv[9]) : 0,
+                            argc > 11 && std::stoi(argv[11]) != 0};
     const std::string mode = argv[7];
     Profile profile;
     LearnStatus learnStatus = LearnStatus::Ready;
@@ -111,7 +112,7 @@ int main(int argc, char **argv)
     }
     std::vector<float> audio = original;
     std::array<std::vector<double>, 6> reductions;
-    std::vector<std::array<double, 8>> trace;
+    std::vector<std::array<double, 16>> trace;
     uint64_t frameCount = 0;
     MeterFrame f;
     for (size_t i = 0; i < audio.size(); i += 256)
@@ -122,8 +123,25 @@ int main(int argc, char **argv)
         while (engine->monitor.pop(f))
         {
             ++frameCount;
+            std::array<double, 4> eqDb{};
+            const double frequencies[4]{150, 400, 2800, 8000};
+            for (int k = 0; k < 4; ++k)
+            {
+                const auto z = std::polar(1., -2 * pi * std::min(frequencies[k], sr * .45) / sr);
+                auto response = [&](const Coeff &c)
+                { return (c.b0 + c.b1 * z + c.b2 * z * z) / (1. + c.a1 * z + c.a2 * z * z); };
+                std::complex<double> old{1, 0}, modern{1, 0};
+                for (const auto &c : f.eq)
+                    old *= response(c);
+                for (int j = 0; j < 2; ++j)
+                    modern *= response(f.eq[size_t(j)]);
+                for (const auto &c : f.broadcastEq)
+                    modern *= response(c);
+                eqDb[size_t(k)] = db(std::abs(old + double(f.broadcastMix) * (modern - old)));
+            }
             trace.push_back({frameCount * .01, f.expander, f.compressor, f.makeup, f.deesser,
-                             f.deesserControl, f.dereverb, f.output});
+                             f.deesserControl, f.dereverb, f.output, f.rider, f.broadcastBody,
+                             f.broadcastPeak, f.broadcastMix, eqDb[0], eqDb[1], eqDb[2], eqDb[3]});
             if (frameCount > 50)
             {
                 reductions[0].push_back(f.expander);
@@ -141,7 +159,8 @@ int main(int argc, char **argv)
         return 3;
     std::ofstream timeline(std::string(argv[8]) + ".trace.csv");
     timeline << "seconds,clean_db,compressor_db,makeup_db,deess_measured_db,deess_control_db,room_energy_db,"
-                "output_peak\n";
+                "output_peak,rider_db,broadcast_body_db,broadcast_peak_db,broadcast_mix,eq150_db,eq400_db,"
+                "eq2800_db,eq8000_db\n";
     timeline << std::setprecision(12);
     for (auto row : trace)
     {

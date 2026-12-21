@@ -1,0 +1,30 @@
+[
+  {
+    "speaker": "6930",
+    "input_phrase_span_db": 14,
+    "old_off_output_phrase_span_db": 3.5107901146088736,
+    "new_mid_output_phrase_span_db": 7.510568598224815,
+    "new_strong_output_phrase_span_db": 6.6813711709229935
+  },
+  {
+    "speaker": "1320",
+    "input_phrase_span_db": 14,
+    "old_off_output_phrase_span_db": 3.54261133674337,
+    "new_mid_output_phrase_span_db": 5.447064932327979,
+    "new_strong_output_phrase_span_db": 4.089091239725846
+  },
+  {
+    "speaker": "260",
+    "input_phrase_span_db": 14,
+    "old_off_output_phrase_span_db": 3.457256498695756,
+    "new_mid_output_phrase_span_db": 5.347558190208229,
+    "new_strong_output_phrase_span_db": 3.9429902308526863
+  },
+  {
+    "speaker": "5639",
+    "input_phrase_span_db": 14,
+    "old_off_output_phrase_span_db": 8.476881456784952,
+    "new_mid_output_phrase_span_db": 8.314917482814092,
+    "new_strong_output_phrase_span_db": 6.2947332851791415
+  }
+]

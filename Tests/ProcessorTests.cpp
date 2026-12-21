@@ -25,7 +25,7 @@ int main(int argc, char **argv)
         juce::MidiBuffer midi;
         auto p = std::make_unique<StromvoiceProcessor>(false);
         check(p->getName() == "Stromvoice", "DAW product name");
-        check(p->getParameters().size() == 7, "existing six plus appended De-Reverb only");
+        check(p->getParameters().size() == 8, "existing seven plus appended Broadcast only");
         check(p->getBypassParameter() != nullptr, "host bypass parameter");
         for (double sr : {44100., 48000., 96000., 192000.})
             for (int channels : {1, 2})
@@ -69,6 +69,7 @@ int main(int argc, char **argv)
         set(*p, "sv_dynamics", 77);
         set(*p, "sv_output", -3);
         set(*p, "sv_dereverb", 73);
+        set(*p, "sv_broadcast", 1);
         p->rememberEditorWidth(825);
         juce::MemoryBlock state;
         p->getStateInformation(state);
@@ -84,8 +85,8 @@ int main(int argc, char **argv)
                           << restored->currentProfile().v[i] << "\n";
         check(restored->currentProfile().v == profile.v, "calibration restored even before audio starts");
         check(restored->editorWidth() == 825, "window recall");
-        for (const char *id :
-             {"sv_input", "sv_clean", "sv_enhance", "sv_dynamics", "sv_output", "sv_bypass", "sv_dereverb"})
+        for (const char *id : {"sv_input", "sv_clean", "sv_enhance", "sv_dynamics", "sv_output", "sv_bypass",
+                               "sv_dereverb", "sv_broadcast"})
             check(restored->parameters.getRawParameterValue(id)->load() ==
                       p->parameters.getRawParameterValue(id)->load(),
                   "parameter recall");
@@ -265,9 +266,66 @@ int main(int argc, char **argv)
             check(saved->getChildByName("CALIBRATION")->getIntAttribute("model") == 7,
                   "migrated save is model7");
         }
+        if (argc > 1)
+        {
+            juce::MemoryBlock old10actual;
+            check(juce::File(juce::String::fromUTF8(argv[1]))
+                      .getSiblingFile("calibration-v10.bin")
+                      .loadFileAsData(old10actual),
+                  "genuine v1.0 Windows DLL state fixture");
+            auto old =
+                juce::AudioProcessor::getXmlFromBinary(old10actual.getData(), int(old10actual.getSize()));
+            check(old->getIntAttribute("schema") == 5 &&
+                      old->getChildByName("CALIBRATION")->getIntAttribute("model") == 7,
+                  "official v1.0 fixture layout");
+            auto imported = std::make_unique<StromvoiceProcessor>(false);
+            set(*imported, "sv_broadcast", 1);
+            imported->setStateInformation(old10actual.getData(), int(old10actual.getSize()));
+            check(imported->parameters.getRawParameterValue("sv_broadcast")->load() == 0,
+                  "genuine old v1.0 state disables previously active Broadcast");
+            for (size_t i = 0; i < voice::Profile::Count; ++i)
+                check(std::abs(
+                          imported->currentProfile().v[i] -
+                          old->getChildByName("CALIBRATION")->getDoubleAttribute(voice::Profile::names[i])) <
+                          1e-9,
+                      "actual v1.0 calibration retained exactly");
+            check(imported->editorWidth() == old->getIntAttribute("uiW"),
+                  "actual v1.0 window geometry retained");
+            for (auto *child : old->getChildIterator())
+                if (child->hasTagName("PARAM"))
+                    check(std::abs(imported->parameters.getRawParameterValue(child->getStringAttribute("id"))
+                                       ->load() -
+                                   child->getDoubleAttribute("value")) < 1e-6,
+                          "genuine v1.0 parameter mapping/value retained");
+        }
+        // A genuine model7-shaped v1.0 state must force a currently active new mode OFF.
+        auto old10 = juce::AudioProcessor::getXmlFromBinary(state.getData(), int(state.getSize()));
+        old10->setAttribute("schema", 5);
+        for (auto *child : old10->getChildIterator())
+            if (child->getStringAttribute("id") == "sv_broadcast")
+            {
+                old10->removeChildElement(child, true);
+                break;
+            }
+        juce::MemoryBlock old10state;
+        juce::AudioProcessor::copyXmlToBinary(*old10, old10state);
+        auto compatibility10 = std::make_unique<StromvoiceProcessor>(false);
+        set(*compatibility10, "sv_broadcast", 1);
+        compatibility10->setStateInformation(old10state.getData(), int(old10state.getSize()));
+        check(compatibility10->parameters.getRawParameterValue("sv_broadcast")->load() == 0,
+              "v1.0 loading forces Broadcast OFF even after ON");
+        check(compatibility10->currentProfile().v == profile.v, "v1.0 model7 calibration is unchanged");
+        check(restored->parameters.getRawParameterValue("sv_broadcast")->load() == 1,
+              "new Broadcast state recalled ON");
         // A genuine model2-shaped state preserves automation but requires new detector/makeup learning.
         auto v2xml = juce::AudioProcessor::getXmlFromBinary(state.getData(), int(state.getSize()));
         v2xml->setAttribute("schema", 2);
+        for (auto *child : v2xml->getChildIterator())
+            if (child->getStringAttribute("id") == "sv_broadcast")
+            {
+                v2xml->removeChildElement(child, true);
+                break;
+            }
         for (auto *child : v2xml->getChildIterator())
             if (child->getStringAttribute("id") == "sv_dereverb")
             {
@@ -292,6 +350,12 @@ int main(int argc, char **argv)
         while (legacy.getChildWithName("CALIBRATION").isValid())
             legacy.removeChild(legacy.getChildWithName("CALIBRATION"), nullptr);
         legacy.setProperty("schema", 1, nullptr);
+        for (auto child : legacy)
+            if (child["id"].toString() == "sv_broadcast")
+            {
+                legacy.removeChild(child, nullptr);
+                break;
+            }
         for (auto child : legacy)
             if (child["id"].toString() == "sv_dereverb")
             {
@@ -323,9 +387,9 @@ int main(int argc, char **argv)
         migrated->getStateInformation(oldState);
         auto migratedXml =
             juce::AudioProcessor::getXmlFromBinary(oldState.getData(), int(oldState.getSize()));
-        check(migratedXml->getIntAttribute("schema") == 5 &&
+        check(migratedXml->getIntAttribute("schema") == 6 &&
                   migratedXml->getChildByName("CALIBRATION")->getIntAttribute("model") == 7,
-              "migration is saved as schema5/model7");
+              "migration is saved as schema6/model7");
         auto asynchronous = std::make_unique<StromvoiceProcessor>();
         asynchronous->prepareToPlay(48000, 512);
         std::unique_ptr<juce::AudioProcessorEditor> asyncEditor(asynchronous->createEditor());
