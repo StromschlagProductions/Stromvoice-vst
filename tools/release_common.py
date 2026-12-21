@@ -169,18 +169,18 @@ Die frühere Grundfunktion von v1.0 wurde vom Auftraggeber akzeptiert. Für den 
         (out/(PREFIX+'-Testprotokoll.md')).write_text(protocol,encoding='utf-8')
         for n,raw in updates.items():p=ROOT/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
     (out/'SHA256SUMS.txt').write_text(''.join(sha(p.read_bytes())+'  '+p.name+'\n' for p in sorted(out.iterdir()) if p.is_file() and p.name!='SHA256SUMS.txt'),encoding='ascii')
-    print('PASS native release archives, complete cross-platform validation, frozen audio/identity, source correspondence and six real Windows screenshots:',head)
+    print('PASS native release archives, complete cross-platform validation, frozen audio/identity, source correspondence and seven real Windows screenshots:',head)
 def publish():
     check();repo=os.environ['GITHUB_REPOSITORY'];head=git('rev-parse','HEAD');assets=ROOT/'release-assets'
     old=subprocess.run(['gh','release','view','v1.1','--repo',repo],capture_output=True)
     assert old.returncode!=0,'Release already exists; refusing to overwrite'
     assert not subprocess.check_output(['git','ls-remote','--tags','origin','refs/tags/v1.1'],cwd=ROOT).strip(),'Tag already exists; refusing to overwrite'
-    subprocess.run(['gh','release','create','v1.1',*[str(p) for p in sorted(assets.iterdir())],'--repo',repo,'--target',head,'--title',PRODUCT+' 1.0','--notes-file',str(ROOT/'docs/releases/1.0.md'),'--draft'],check=True)
+    subprocess.run(['gh','release','create','v1.1',*[str(p) for p in sorted(assets.iterdir())],'--repo',repo,'--target',head,'--title',PRODUCT+' 1.1','--notes-file',str(ROOT/'docs/releases/1.1.md'),'--draft'],check=True)
     remote=ROOT/'release-download-verification';remote.mkdir(exist_ok=True)
     subprocess.run(['gh','release','download','v1.1','--repo',repo,'--dir',str(remote)],check=True)
     for p in assets.iterdir():assert (remote/p.name).read_bytes()==p.read_bytes(),'Uploaded release asset mismatch: '+p.name
     subprocess.run(['gh','release','edit','v1.1','--repo',repo,'--draft=false','--latest'],check=True)
-    result=api(f'repos/{repo}/releases/tags/v1.1');assert not result['draft'] and not result['prerelease'] and result['name']==PRODUCT+' 1.0'
+    result=api(f'repos/{repo}/releases/tags/v1.1');assert not result['draft'] and not result['prerelease'] and result['name']==PRODUCT+' 1.1'
     tag=api(f'repos/{repo}/git/ref/tags/v1.1');assert tag['object']['sha']==head
     print('PASS verified official release',result['html_url'],head)
 if __name__=='__main__':

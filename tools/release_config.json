@@ -112,7 +112,7 @@
     "tools/package_dev.py": "76c056a831ed1482fb125ff6a2a7ba2c47ea82d5dc5ae50e61f3b24e053a0839",
     "tools/practical_qa.py": "e686d34937569bed782be9ca49c17bea8ae37389ddca6cfd2313bad2bb289be7",
     "tools/real_speech_qa.py": "0f376bac63bb9cb5deb55b07a652e60d38e1b694c0b2f0a844285962dc727052",
-    "tools/release_common.py": "d80462db9260ba2429b8da0cfb97232bb8d18ec5ea41d5e7be6bc41c27c5e93e",
+    "tools/release_common.py": "1045387dd32f0c968b0cd954b0bb2ba52fd9cf74e6affcd61a7d13fff324d33c",
     "tools/render.cpp": "fe8539b2f837fb80405ec3e6cf02b1146456e35b309088cefce413002509b4fd",
     "tools/render_v04.cpp": "6df8945a3c7e6a01b336a8660c3b889dca3039363c9c8f312eb2e0eba3fcde95",
     "tools/render_v05.cpp": "7502bcce3cd1fb2dab22ba055a2ba13036b863e891640d005f9ca292a1dc5452",
