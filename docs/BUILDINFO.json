@@ -1,7 +1,59 @@
 {
   "product": "Stromvoice",
   "version": "1.1.0",
+  "public_version": "1.1",
+  "channel": "stable",
   "release_tag": "v1.1",
-  "build_provenance_asset": "https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.1/Stromvoice-v1.1-BUILDINFO.json",
-  "note": "Native CI records the exact tested commit, actual Windows module SHA256 and completed cross-platform validation in this release asset and in the full corresponding Source ZIP. This tracked file is the stable provenance pointer, not a claim of precompleted validation."
+  "build_commit": "de5c26ec8e561f98614c556b245d8c218eed0908",
+  "tested_code_commit": "de5c26ec8e561f98614c556b245d8c218eed0908",
+  "source_commit": "de5c26ec8e561f98614c556b245d8c218eed0908",
+  "release_commit": "de5c26ec8e561f98614c556b245d8c218eed0908",
+  "windows_plugin_sha256": "6a47a6140f147a289819cd81c89a8139f9658eb5e44533ff21931236128963b0",
+  "windows_binary_sha256": "6a47a6140f147a289819cd81c89a8139f9658eb5e44533ff21931236128963b0",
+  "accepted_commit": "361c78e22f4a8a451bdb401244e9dd5d25876124",
+  "accepted_branch": "v1.0",
+  "accepted_frozen_sources": {
+    "Source/VoiceAnalysis.h": "d7a86ba484adbeb0c98e22856fda2359795feb0f578a5407ce3363d453c61e6c",
+    "Source/VoiceDeesser.h": "05745e3adf9755b45a1bdc23d758715884caf518e392a78cedc700a79190030d",
+    "Source/VoiceDynamics.h": "9ed0e40aaea1b23d084c624a0aafb4c316a158a46bd6c604e5229361475189df",
+    "Source/VoiceSustain.h": "5aaff52a170cfd3831c07c95cd3b975839ed4e795132e6c552744aa93043cc3e",
+    "Source/VoiceEcho.h": "5f7cedf9a1f294b6ae1fabd9cdae1d76eb49d3295662d6b4d54cb99bc7586925",
+    "Source/VoiceDereverb.h": "810469cf17dd7d33d66e5a244821ef1e4ed65971115f22d9aeea8c444ec87031",
+    "Source/GainControl.h": "67aeefe90582fde7971807df69ebff508645b43cdff786160b0c1e73c43fdd3c",
+    "Source/LiveSeries.h": "a0e4128cc45106920d07adc5f2b45e6c6cecef511db9ff03451eb1db59f7a299",
+    "Source/EditorGeometry.h": "dd416a9e2739c6845439266c664e1b99a9f4abec29d1939c44e5273b766d6a66",
+    "Source/ProductTypography.cpp": "7d285aa831895e8897647c36c251333a94737364a5a76bc008ee588dc9aa2cc8",
+    "Source/ProductTypography.h": "4a70264ac964a7c563ee1ee413565b5a5dec3945b08360ebaaeee34a6a2fdacc",
+    "Tests/fixtures/v10/Baseline10VoiceAnalysis.h": "f655d1195f7685475ac32fd1af82c109b0a6c80d8301ae9e0c60162193018568",
+    "Tests/fixtures/v10/Baseline10VoiceCommon.h": "158de5e1479c2a42345a2f8df53969eebdece869f04c2597e0148053ee690263",
+    "Tests/fixtures/v10/Baseline10VoiceDeesser.h": "30b6a2b9e9048aaa2fd4bb15ebf5d6d2ff3fbe5495b8862a8e3c5abf363686da",
+    "Tests/fixtures/v10/Baseline10VoiceDereverb.h": "934112f4d3a02e68f5fa6f3becd4db2cc56aa7a84f00811fa1e806758b237a98",
+    "Tests/fixtures/v10/Baseline10VoiceDynamics.h": "ce055f4a7c793767ffe75cd68bb69a137994b15b114d34910e3e87ed0be9b50a",
+    "Tests/fixtures/v10/Baseline10VoiceEcho.h": "24c9a04f35c3b61a0eafe267d874c5ebfd2d2d577d840854c532f3e71427a9df",
+    "Tests/fixtures/v10/Baseline10VoiceEngine.h": "ef319801154a61790ca9cded9473c3b3d1cdbf22265b95ca032383f1c610a3c1",
+    "Tests/fixtures/v10/Baseline10VoiceSustain.h": "2cffabc71e6761dfd91047a3f2175829c4bb937613fcf3badbd407f3f274f7ba"
+  },
+  "vst3_cids": [
+    "ABCDEF019182FAEB5374726D5374766F",
+    "ABCDEF011234ABCD5374726D5374766F"
+  ],
+  "juce_commit": "f72bad64d29715216226685810c5196bd0d79d77",
+  "product_font": {
+    "family": "Selawik",
+    "style": "Bold",
+    "embedded": true,
+    "sha256": "f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904"
+  },
+  "validation_run": "https://github.com/StromschlagProductions/Stromvoice-vst/actions/runs/50838819606",
+  "windows_tests": "passed",
+  "windows_pluginval_strictness": 8,
+  "official_release": true,
+  "windows_zip_layout": "bundle-only with legal notices inside Resources/Licenses",
+  "manual_acceptance": "Legacy v1.0 was accepted earlier. New Broadcast processing is technically measured; no human listening or Studio One acceptance is asserted.",
+  "validated_jobs": [
+    "windows",
+    "linux",
+    "sanitizers"
+  ],
+  "archives_verified": "ZIP CRC, input SHA256, AMD64 PE, unchanged DLL, module identity/CIDs, full corresponding source, JUCE and licenses"
 }
