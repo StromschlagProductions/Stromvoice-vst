@@ -129,7 +129,7 @@ class Broadcast
         speechSamples = speech ? std::min(speechSamples + 1, int(sr)) : 0;
         periodicSamples = periodicity > .55 ? std::min(periodicSamples + 1, int(sr * .1))
                                             : std::max(0, periodicSamples - 2);
-        if (periodicSamples > int(sr * .03) && speechLevel > gate + 3)
+        if (periodicSamples > int(sr * .03) && speech)
             voiceHold = int(sr * .16);
         else if (voiceHold > 0)
             --voiceHold;
