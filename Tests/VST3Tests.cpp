@@ -1,5 +1,6 @@
 #include "Signals.h"
 #include "Test.h"
+#include "VoiceDynamics.h"
 #include "VoiceEngine.h"
 #include <chrono>
 #include <filesystem>
@@ -138,7 +139,30 @@ int main(int argc, char **argv)
         const double thresholdEffect = voice::db(calibrated / factoryMedium) - learnedMakeup + 2;
         std::cout << "Native VST3 threshold effect after removing known static makeup: " << thresholdEffect
                   << " dB\n";
-        check(std::abs(thresholdEffect) > .5, "actual learned thresholds affect audio in delivered VST3");
+        // The synthetic voice learns nearly the factory threshold. Prove the dependency unambiguously:
+        // the same state with 10 dB lower thresholds must compress clearly more through the native wrapper.
+        auto lowered = juce::AudioProcessor::getXmlFromBinary(learnedState.getData(), int(learnedState.getSize()));
+        auto *loweredCalibration = lowered->getChildByName("CALIBRATION");
+        for (const auto *name : {"comp", "fastComp"})
+            loweredCalibration->setAttribute(name, loweredCalibration->getDoubleAttribute(name) - 10);
+        juce::MemoryBlock loweredState;
+        juce::AudioProcessor::copyXmlToBinary(*lowered, loweredState);
+        auto recall = [&](const juce::MemoryBlock &inner)
+        {
+            juce::XmlElement host("VST3PluginState");
+            host.createNewChildElement("IComponent")->addTextElement(inner.toBase64Encoding());
+            juce::MemoryBlock outer;
+            juce::AudioProcessor::copyXmlToBinary(host, outer);
+            plugin->setStateInformation(outer.getData(), int(outer.getSize()));
+            set("Broadcast", 0);
+            set("Input Gain", .5f);
+            set("Output Gain", .5f);
+        };
+        recall(loweredState);
+        const double loweredEffect = voice::db(tone(0, .5f) / calibrated);
+        std::cout << "Native VST3 effect of 10 dB lower learned thresholds: " << loweredEffect << " dB\n";
+        check(loweredEffect < -4, "actual learned thresholds affect audio in delivered VST3");
+        recall(learnedState);
         set("Bypass", 1);
         for (int i = 0; i < 150; ++i)
         {
@@ -244,10 +268,14 @@ int main(int argc, char **argv)
                 if (child->getStringAttribute("id") == "sv_broadcast")
                     broadcastOff = child->getDoubleAttribute("value") == 0;
             check(broadcastOff, "actual native old-state import forces Broadcast OFF");
-            for (const auto *name : voice::Profile::names)
-                check(actual->getChildByName("CALIBRATION")->getDoubleAttribute(name) ==
-                          previous->getChildByName("CALIBRATION")->getDoubleAttribute(name),
-                      "native old model7 calibration is unchanged");
+            voice::Profile expected;
+            for (size_t i = 0; i < voice::Profile::Count; ++i)
+                expected.v[i] = previous->getChildByName("CALIBRATION")->getDoubleAttribute(voice::Profile::names[i]);
+            expected.migrateDynamics();
+            for (size_t i = 0; i < voice::Profile::Count; ++i)
+                check(std::abs(actual->getChildByName("CALIBRATION")->getDoubleAttribute(voice::Profile::names[i]) -
+                               expected.v[i]) < 1e-9,
+                      "native old model7 calibration retained, makeup converted once");
         }
         for (double rate : {44100., 48000., 96000.})
             for (int block : {31, 257})

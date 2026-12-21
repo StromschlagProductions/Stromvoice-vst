@@ -57,7 +57,7 @@ class StromvoiceEditor final : public juce::AudioProcessorEditor, private juce::
     std::array<int, 3> reductionHold{};
     float scale = 1;
     bool sizeReady = false;
-    int clipFrames = 0;
+    int clipFrames = 0, limitFrames = 0;
     juce::Rectangle<int> lastUserArea;
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(StromvoiceEditor)
 };

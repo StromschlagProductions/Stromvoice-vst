@@ -1,8 +1,8 @@
-# Stromvoice 1.1 · Broadcast
+# Stromvoice 1.2 · Broadcast
 
 ## Signalfluss und Neutralität
 
-Input → Low Cut → unverändertes DE-REVERB → unverändertes CLEAN → wählbare Klang-/Dynamikabstimmung → Output. AUS bleibt exakt der eingefrorene v1.0-Pfad. EIN verwendet eine eigene tonale Abstimmung mit derselben vollständigen Natural-Stufe und eigener Dynamik. Umschaltung über einen30-ms-Smoother zwischen zwei vollständig kausalen, aktuellen Wet-Samples. Beide Pfade führen keine Audiodaten verzögert zusammen. Während des Übergangs laufen beide; im stabilen AUS-Zustand bleibt die zusätzliche Stufe im Standby und wird vor neuem Einschalten ohne Allokation zurückgesetzt. Kein veralteter Phrasengain wird wieder eingeschaltet.
+Input → Low Cut → unverändertes DE-REVERB → unverändertes CLEAN → wählbare Klang-/Dynamikabstimmung → Output. AUS verwendet die normale Abstimmung (siehe [Technik](TECHNIK.md)). EIN verwendet eine eigene tonale Abstimmung mit derselben vollständigen Natural-Stufe und eigener Dynamik. Umschaltung über einen30-ms-Smoother zwischen zwei vollständig kausalen, aktuellen Wet-Samples. Beide Pfade führen keine Audiodaten verzögert zusammen. Während des Übergangs laufen beide; im stabilen AUS-Zustand bleibt die zusätzliche Stufe im Standby und wird vor neuem Einschalten ohne Allokation zurückgesetzt. Kein veralteter Phrasengain wird wieder eingeschaltet.
 
 ENHANCE0 umgeht neue Tonformung und De-Essing. DYNAMICS0 deaktiviert den neuen Phrasenausgleich, die beiden Kompressionsgewinne und Makeup. Eingang/Low Cut/CLEAN/DE-REVERB/Output bleiben separat. Die globale Umgehung hat wie bisher einen eigenen geglätteten Übergang und ist am Endpunkt vollständig neutral.
 
@@ -26,7 +26,7 @@ Das ist eine heuristische Sprachaktivitätsprüfung, keine garantierte Stimm-/St
 
 Die langsame Körperstufe misst das tatsächliche Signal nach Klangformung und Natural. Ratio1:1 bis4:1; Referenzschwelle3–9 dB unter dem Sprachmedian, weiches6-dB-Knie, Attack24–12 ms, gainabhängiges Releaseab150 ms, maximal18 dB Reduktion. Der vorgeschaltete begrenzte Phrasengain wird im Detektor berücksichtigt.
 
-Die zweite Stufe misst kurze Spitzen nach der rechnerisch bereits angewandten Körperabsenkung: Ratio1:1 bis8:1, Attack0,25 ms, Releaseab55 ms, maximal6 dB Reduktion. Die Schwelle folgt der Referenz mit eigener Begrenzung. Sie kann kurze geformte Spitzen zusätzlich reduzieren, benötigt keine Vorankündigung und kann den ersten unerwarteten Impuls nicht zuverlässig begrenzen. **Kein Lookahead- oder True-Peak-Limiter.** Keine Sättigung.
+Die zweite Stufe misst kurze Spitzen nach der rechnerisch bereits angewandten Körperabsenkung: Ratio1:1 bis8:1, Attack0,25 ms, Releaseab55 ms, maximal6 dB Reduktion. Die Schwelle folgt der Referenz mit eigener Begrenzung. Sie kann kurze geformte Spitzen zusätzlich reduzieren, benötigt keine Vorankündigung und kann den ersten unerwarteten Impuls nicht zuverlässig begrenzen. **Kein Lookahead- oder True-Peak-Limiter.** Keine Sättigung. Unerwartete Samplespitzen fängt seit v1.2 der gemeinsame Spitzenschutz am Ausgang ab.
 
 Makeup ist ein eigener, vorhergesagter und begrenzter Anteil, maximal5,5 dB×DYNAMICS. Sprachfreigabe und aktuell tatsächlich angewandte Körperreduktion verhindern, dass fehlende Sprachfreigabe allein wegen eines festen Makeup-Werts Rauschen aufzieht. Phrasengain und Makeup bleiben separat protokolliert. COMP zeigt die tatsächlich angewandte Summe der beiden Kompressions-Gains; Diagnose-CSV zusätzlich beide Stufen, Phrasengain und Makeup. Eine höhere Anzeige allein gilt nicht als Wirkungsnachweis.
 

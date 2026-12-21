@@ -1,5 +1,7 @@
 # Stromvoice 1.1 · Messung und Grenzen
 
+Messungen von v1.1. Die Änderungen von v1.2 an CLEAN, DYNAMICS und Ausgang stehen in [TECHNIK.md](TECHNIK.md).
+
 BROADCAST AUS ist samplegleich zu v1.0. EIN ergänzt einen eigenen Sprach-EQ sowie begrenzten Phrasenausgleich und zwei Kompressionszeiten. Die Beurteilung beruht auf ausgeführten Messungen; keine menschliche Hörabnahme oder Studio-One-Prüfung.
 
 Vier reale Stimmen mit bekannten künstlichen Phrasenpegeldifferenzen14 dB: Vergleich bei gleichem Eingangspegel ohne Abgleich der Rohdaten. CLEAN25, ENHANCE/DYNAMICS50 für v1.0/AUS, Broadcast mittel50/50 bzw. kräftig85/85. Die folgende Spanne ist der RMS-Unterschied zwischen den markierten6-s-Phrasen, kein vollständiger Natürlichkeitsindikator.

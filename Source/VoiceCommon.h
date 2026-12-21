@@ -234,6 +234,7 @@ struct Profile
         v[DeessHz] = v[Valid] > .5 ? std::clamp(v[DeessHz] * .85, 4000., 7500.) : 5500.;
         v[DeessRelearn] = v[Valid];
     }
+    void migrateDynamics() noexcept; // VoiceDynamics.h: makeup learned with the pre-1.2 control law
     bool plausible() const noexcept
     {
         for (size_t i = 0; i < v.size(); ++i)
@@ -303,6 +304,7 @@ struct MeterFrame
           dereverb = 0;
     std::array<Coeff, eqStages> eq{};
     float sampleRate = 48000, bypassMix = 1;
+    float protect = 0; // sample-peak protection, dB
     float broadcastMix = 0, rider = 0, broadcastBody = 0, broadcastPeak = 0;
     std::array<Coeff, 5> broadcastEq{};
 };

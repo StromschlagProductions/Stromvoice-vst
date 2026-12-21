@@ -147,6 +147,8 @@ void StromvoiceProcessor::getStateInformation(juce::MemoryBlock &b)
     state.setProperty("uiW", editorWidth(), nullptr);
     juce::ValueTree calibration("CALIBRATION");
     calibration.setProperty("model", 7, nullptr);
+    // Additional marker, ignored by v1.1: makeup belongs to the v1.2 DYNAMICS control law.
+    calibration.setProperty("dynamics", 2, nullptr);
     for (size_t i = 0; i < fields.size(); ++i)
         calibration.setProperty(fields[i], juce::String(p.v[i], 17), nullptr);
     state.addChild(calibration, -1, nullptr);
@@ -218,6 +220,8 @@ void StromvoiceProcessor::setStateInformation(const void *data, int bytes)
                     profile.migrateModel5();
                 if (schema < 5 || model < 7)
                     profile.migrateModel6();
+                if (schema >= 3 && int(child.getProperty("dynamics", 1)) < 2)
+                    profile.migrateDynamics();
                 if (schema == 2)
                 {
                     const double valid = profile.v[voice::Profile::Valid];

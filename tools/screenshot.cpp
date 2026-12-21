@@ -43,7 +43,7 @@ int main(int argc, char **argv)
             std::cerr << issues.joinIntoString("\n") << '\n';
             return 3;
         }
-        const auto name = "Stromvoice-v1.1-" + juce::String(percent) + ".png";
+        const auto name = "Stromvoice-v1.2-" + juce::String(percent) + ".png";
         const auto file = output.getChildFile(name);
         file.deleteFile();
         juce::FileOutputStream stream(file);
@@ -56,7 +56,7 @@ int main(int argc, char **argv)
                   << "; layout passed\n";
     }
     editor->setSize(660, 790);
-    const auto hi = output.getChildFile("Stromvoice-v1.1-100-HiDPI.png");
+    const auto hi = output.getChildFile("Stromvoice-v1.2-100-HiDPI.png");
     hi.deleteFile();
     juce::FileOutputStream hiStream(hi);
     if (!juce::PNGImageFormat().writeImageToStream(
@@ -74,14 +74,14 @@ int main(int argc, char **argv)
         processor->processBlock(buffer, midi);
     }
     actual->refreshVisualisation();
-    const auto off = output.getChildFile("Stromvoice-v1.1-100-OFF.png");
+    const auto off = output.getChildFile("Stromvoice-v1.2-100-OFF.png");
     off.deleteFile();
     juce::FileOutputStream offStream(off);
     if (!juce::PNGImageFormat().writeImageToStream(
             editor->createComponentSnapshot(editor->getLocalBounds(), true, 1), offStream))
         return 2;
     auto *manifest = new juce::DynamicObject();
-    manifest->setProperty("version", "1.1.0");
+    manifest->setProperty("version", "1.2.0");
     manifest->setProperty("images", images);
     manifest->setProperty("hidpi", hi.getFileName());
     manifest->setProperty("signal", "synthetic modulated harmonic speech surrogate; no human listening test");

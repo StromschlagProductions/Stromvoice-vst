@@ -2,7 +2,7 @@
 import copy,hashlib,json,os,pathlib,re,struct,subprocess,sys,zipfile
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 CFG=json.loads((ROOT/'tools/release_config.json').read_text(encoding='utf-8'))
-PRODUCT=CFG['product'];PREFIX=PRODUCT+'-v1.1'
+PRODUCT=CFG['product'];PREFIX=PRODUCT+'-v1.2'
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT,text=True).strip()
 def api(path):return json.loads(subprocess.check_output(['gh','api',path],text=True))
@@ -12,10 +12,10 @@ def json_relaxed(raw):return json.loads(re.sub(r',(\s*[}\]])',r'\1',raw.decode('
 def check():
     for name,digest in CFG['release_inputs'].items():
         assert sha(normalized(name,(ROOT/name).read_bytes()))==digest,'Release input changed: '+name
-    assert (ROOT/'VERSION').read_text().strip()=='1.1.0'
+    assert (ROOT/'VERSION').read_text().strip()=='1.2.0'
     cmake=(ROOT/'CMakeLists.txt').read_text()
     for literal in CFG['identities']:assert literal in cmake,literal
-    assert '"v1.1"' in (ROOT/'Source/PluginEditor.cpp').read_text()
+    assert '"v1.2"' in (ROOT/'Source/PluginEditor.cpp').read_text()
     for name,digest in CFG['accepted_frozen_sources'].items():
         assert sha(normalized(name,(ROOT/name).read_bytes()))==digest,'Protected foundation or v1.0 reference changed: '+name
     for name,digest in CFG.get('baseline_original_sources',{}).items():
@@ -25,15 +25,15 @@ def check():
         assert sha(text.encode())==digest,'Frozen audio reference is not original v1.0: '+name
     ids=re.findall(r'"(sv_[a-z]+)"',(ROOT/'Source/PluginProcessor.cpp').read_text().split('constexpr auto fields')[0])
     assert ids==CFG['parameter_ids'],'Existing parameter order/IDs changed'
-    print('PASS immutable v1.0 reference and unchanged foundation/resources; stable identity, appended Broadcast parameter, v1.1 footer and exact build inputs')
+    print('PASS immutable v1.0 reference, unchanged protected foundation/resources outside the documented v1.2 changes; stable identity, v1.2 footer and exact build inputs')
 def module_info(folder):
     m=json_relaxed((folder/'Contents/Resources/moduleinfo.json').read_bytes())
-    assert m['Name']==PRODUCT and m['Version']=='1.1.0' and m['Factory Info']['Vendor']=='Stromschlag Audio'
+    assert m['Name']==PRODUCT and m['Version']=='1.2.0' and m['Factory Info']['Vendor']=='Stromschlag Audio'
     assert [c['CID'].upper() for c in m['Classes']]==CFG['cids'],'VST3 CIDs changed'
     dll=(folder/('Contents/x86_64-win/'+PRODUCT+'.vst3')).read_bytes()
     pe=struct.unpack_from('<I',dll,0x3c)[0]
     assert dll[:2]==b'MZ' and dll[pe:pe+4]==b'PE\x00\x00' and struct.unpack_from('<H',dll,pe+4)[0]==0x8664
-    assert b'v1.1' in dll,'Compiled stable GUI version missing'
+    assert b'v1.2' in dll,'Compiled stable GUI version missing'
     return m,sha(dll)
 def passed_tests(path):
     text=path.read_text(encoding='utf-8-sig',errors='replace')
@@ -49,7 +49,7 @@ def windows_info():
     bundle=ROOT/f'build/{PRODUCT}_artefacts/Release/VST3/{PRODUCT}.vst3'
     m,digest=module_info(bundle)
     passed_tests(ROOT/CFG['windows_tests']);passed_pluginval(ROOT/CFG['windows_pluginval'])
-    info={'product':PRODUCT,'version':'1.1.0','public_version':'1.1','channel':'stable','release_tag':'v1.1',
+    info={'product':PRODUCT,'version':'1.2.0','public_version':'1.2','channel':'stable','release_tag':'v1.2',
         'build_commit':head,'tested_code_commit':head,'source_commit':head,'release_commit':head,
         'windows_plugin_sha256':digest,'windows_binary_sha256':digest,'accepted_commit':CFG['accepted_commit'],
         'accepted_branch':CFG['accepted_branch'],'accepted_frozen_sources':CFG['accepted_frozen_sources'],
@@ -58,7 +58,7 @@ def windows_info():
         'validation_run':'https://github.com/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/'+os.environ['GITHUB_RUN_ID'],
         'windows_tests':'passed','windows_pluginval_strictness':8,'official_release':True,
         'windows_zip_layout':'bundle-only with legal notices inside Resources/Licenses',
-        'manual_acceptance':'Legacy v1.0 was accepted earlier. New Broadcast processing is technically measured; no human listening or Studio One acceptance is asserted.'}
+        'manual_acceptance':'v1.2 changes were requested and authorized by the owner and technically measured on real speech; no human listening or Studio One acceptance is asserted.'}
     (ROOT/'docs/BUILDINFO.json').write_text(json.dumps(info,indent=2)+'\n',encoding='utf-8')
     print('PASS measured Windows build record',head,digest)
 def matching_run(run_id,require_complete=True):
@@ -97,12 +97,12 @@ def assemble(artifacts,run_id,complete=False):
     with zipfile.ZipFile(inputs[0]) as binary,zipfile.ZipFile(inputs[1]) as source:
         assert binary.testzip() is None and source.testzip() is None
         info=json.loads(source.read('docs/BUILDINFO.json'))
-        assert info['build_commit']==head and info['version']=='1.1.0' and info['channel']=='stable'
+        assert info['build_commit']==head and info['version']=='1.2.0' and info['channel']=='stable'
         dll=binary.read(f'{PRODUCT}.vst3/Contents/x86_64-win/{PRODUCT}.vst3')
         assert sha(dll)==info['windows_plugin_sha256']
         pe=struct.unpack_from('<I',dll,0x3c)[0];assert dll[:2]==b'MZ' and dll[pe:pe+4]==b'PE\x00\x00' and struct.unpack_from('<H',dll,pe+4)[0]==0x8664
         m=json_relaxed(binary.read(f'{PRODUCT}.vst3/Contents/Resources/moduleinfo.json'))
-        assert m['Name']==PRODUCT and m['Version']=='1.1.0' and m['Factory Info']['Vendor']=='Stromschlag Audio'
+        assert m['Name']==PRODUCT and m['Version']=='1.2.0' and m['Factory Info']['Vendor']=='Stromschlag Audio'
         assert [c['CID'].upper() for c in m['Classes']]==CFG['cids']
         for name,digest in CFG['release_inputs'].items():assert sha(normalized(name,source.read(name)))==digest,'Source archive differs: '+name
         for name in ['third_party/JUCE/LICENSE.md','third_party/JUCE/CMakeLists.txt','third_party/JUCE/modules/juce_graphics/juce_graphics.cpp','third_party/JUCE/modules/juce_audio_processors/juce_audio_processors.cpp']:
@@ -123,10 +123,10 @@ def assemble(artifacts,run_id,complete=False):
         name=PREFIX+'-100-HiDPI.png';images[name]=unique(win,name).read_bytes()
         assert struct.unpack_from('>II',images[name],16)==tuple(CFG['gui_dimensions']['HiDPI'])
         images[PREFIX+'-100-OFF.png']=unique(win,PREFIX+'-100-OFF.png').read_bytes()
-        screenshots={'product':PRODUCT,'version':'1.1.0','source_commit':head,'capture':'actual native Windows x64 JUCE editor',
+        screenshots={'product':PRODUCT,'version':'1.2.0','source_commit':head,'capture':'actual native Windows x64 JUCE editor',
             'images':[{'file':n,'sha256':sha(raw),'width':struct.unpack_from('>II',raw,16)[0],'height':struct.unpack_from('>II',raw,16)[1]} for n,raw in images.items()]}
         info['validated_jobs']=['windows','linux','sanitizers'];info['archives_verified']='ZIP CRC, input SHA256, AMD64 PE, unchanged DLL, module identity/CIDs, full corresponding source, JUCE and licenses'
-        protocol=f'''# {PRODUCT} v1.1 · tatsächliches Release-Testprotokoll
+        protocol=f'''# {PRODUCT} v1.2 · tatsächliches Release-Testprotokoll
 
 Getesteter Produkt-Commit: `{head}`. Abgenommene Grundlage: `{CFG['accepted_branch']}` / `{CFG['accepted_commit']}`.
 
@@ -138,21 +138,21 @@ Getesteter Produkt-Commit: `{head}`. Abgenommene Grundlage: `{CFG['accepted_bran
 | Linux | Nativer Build und alle bestehenden Prozessor-/Zustands-/GUI-Prüfungen bestanden |
 | pluginval | Strictness 8 unter Windows und Linux, vollständig abgeschlossenes SUCCESS ohne Fehlermarker |
 | ASan/UBSan | Vorhandene instrumentierte Prüfungen bestanden; Umfang siehe vollständige Logs |
-| Audio/Kompatibilität | Broadcast AUS samplegleich zu eingefrorenem v1.0; bestehende IDs erhalten, neuer Parameter angehängt, Schema6 lädt alte Zustände mit Broadcast AUS; neue Broadcast-/Latenzprüfungen einschließlich vollständigem Wet-Pfad bestanden |
-| GUI | v1.1 mit Broadcast-Schalter, sieben echte Windows-Aufnahmen (75–200 %, 2× Pixeldichte und Broadcast AUS); vorhandene Skalierungs-, Recall- und Bypass-Prüfungen bestanden |
+| Audio/Kompatibilität | Klangformung, De-Essing, DE-REVERB und Gains (CLEAN/DYNAMICS 0, unterhalb des Spitzenschutzes) samplegleich zu eingefrorenem v1.0; neue DYNAMICS-Kennlinie steigt durchgehend, Ausgang bleibt unter −1 dBFS Samplespitze, CLEAN blendet später und weicher aus bei gleicher Pausentiefe, gespeicherte Werte gelten ab dem ersten Sample; IDs, Schema6 und alte Zustände geprüft |
+| GUI | v1.2 mit Broadcast-Schalter, sieben echte Windows-Aufnahmen (75–200 %, 2× Pixeldichte und Broadcast AUS); vorhandene Skalierungs-, Recall- und Bypass-Prüfungen bestanden |
 | Pakete | CRC, SHA256, AMD64-PE, VST3-Name/Version/CIDs, Binärhash, vollständiger passender Quellcode, JUCE und Lizenzen geprüft |
 
-Rohprotokolle und tatsächliche Diagnosedaten liegen im vollständigen Source-Paket unter `docs/releases/v1.1/validation/`. Der genaue Stand und die eingefrorenen Quelldateihashes stehen in `docs/BUILDINFO.json`. Die Quellen im Source-Archiv wurden gegen sämtliche aufgezeichneten Release-Build-Eingaben geprüft. Die veröffentlichte DLL bleibt bytegleich mit dem validierten Windows-Build.
+Rohprotokolle und tatsächliche Diagnosedaten liegen im vollständigen Source-Paket unter `docs/releases/v1.2/validation/`. Der genaue Stand und die eingefrorenen Quelldateihashes stehen in `docs/BUILDINFO.json`. Die Quellen im Source-Archiv wurden gegen sämtliche aufgezeichneten Release-Build-Eingaben geprüft. Die veröffentlichte DLL bleibt bytegleich mit dem validierten Windows-Build.
 
-Die frühere Grundfunktion von v1.0 wurde vom Auftraggeber akzeptiert. Für den neuen Broadcast-Modus werden Messungen und private pegelangeglichene Vergleiche bereitgestellt; keine menschliche Hörabnahme oder Studio-One-Prüfung wird behauptet. Screenshots stammen aus dem tatsächlichen Editor mit den vorhandenen dokumentierten Testsignalen, nicht aus einer Studio-One-Sitzung. Neue optionale adaptive Klangformung und begrenzte Phrasen-/Dynamikbearbeitung; kein Lookahead und kein True-Peak-Limiter. Einzelheiten und Grenzen in docs/BROADCAST.md und docs/WIRKSAMKEIT.md. Produktgrenzen und notwendige Upgrade-/RELEARN-Schritte bleiben gemäß Installation, Technik und Migration bestehen.
+Die Änderungen an CLEAN, DYNAMICS und Ausgang wurden mit echten Sprachaufnahmen gemessen; eine menschliche Hörabnahme oder Studio-One-Prüfung von v1.2 wird nicht behauptet. Screenshots stammen aus dem tatsächlichen Editor mit den vorhandenen dokumentierten Testsignalen, nicht aus einer Studio-One-Sitzung. Der Spitzenschutz begrenzt Samplespitzen ohne Lookahead und ist kein True-Peak-Limiter. Einzelheiten und Grenzen in docs/TECHNIK.md und docs/BROADCAST.md. Produktgrenzen und notwendige Upgrade-/RELEARN-Schritte bleiben gemäß Installation, Technik und Migration bestehen.
 '''
         updates={'docs/BUILDINFO.json':(json.dumps(info,indent=2)+'\n').encode(),
             'docs/TESTPROTOKOLL.md':protocol.encode(),'docs/screenshots.json':(json.dumps(screenshots,indent=2)+'\n').encode()}
-        for n,raw in images.items():updates['docs/releases/v1.1/'+n]=raw
+        for n,raw in images.items():updates['docs/releases/v1.2/'+n]=raw
         for platform,folder in [('windows',win),('linux',linux),('sanitizers',san)]:
             for path in folder.rglob('*'):
                 if path.is_file() and path.suffix.lower() in {'.txt','.json','.xml','.png','.csv'} and path.name!='SHA256SUMS.txt':
-                    updates['docs/releases/v1.1/validation/'+platform+'/'+path.relative_to(folder).as_posix()]=path.read_bytes()
+                    updates['docs/releases/v1.2/validation/'+platform+'/'+path.relative_to(folder).as_posix()]=path.read_bytes()
         for name,original in zip(archive_names,[binary,source]):
             if 'Windows-x64' in name:
                 (out/name).write_bytes(inputs[0].read_bytes())
@@ -172,16 +172,16 @@ Die frühere Grundfunktion von v1.0 wurde vom Auftraggeber akzeptiert. Für den 
     print('PASS native release archives, complete cross-platform validation, frozen audio/identity, source correspondence and seven real Windows screenshots:',head)
 def publish():
     check();repo=os.environ['GITHUB_REPOSITORY'];head=git('rev-parse','HEAD');assets=ROOT/'release-assets'
-    old=subprocess.run(['gh','release','view','v1.1','--repo',repo],capture_output=True)
+    old=subprocess.run(['gh','release','view','v1.2','--repo',repo],capture_output=True)
     assert old.returncode!=0,'Release already exists; refusing to overwrite'
-    assert not subprocess.check_output(['git','ls-remote','--tags','origin','refs/tags/v1.1'],cwd=ROOT).strip(),'Tag already exists; refusing to overwrite'
-    subprocess.run(['gh','release','create','v1.1',*[str(p) for p in sorted(assets.iterdir())],'--repo',repo,'--target',head,'--title',PRODUCT+' 1.1','--notes-file',str(ROOT/'docs/releases/1.1.md'),'--draft'],check=True)
+    assert not subprocess.check_output(['git','ls-remote','--tags','origin','refs/tags/v1.2'],cwd=ROOT).strip(),'Tag already exists; refusing to overwrite'
+    subprocess.run(['gh','release','create','v1.2',*[str(p) for p in sorted(assets.iterdir())],'--repo',repo,'--target',head,'--title',PRODUCT+' 1.2','--notes-file',str(ROOT/'docs/releases/1.2.md'),'--draft'],check=True)
     remote=ROOT/'release-download-verification';remote.mkdir(exist_ok=True)
-    subprocess.run(['gh','release','download','v1.1','--repo',repo,'--dir',str(remote)],check=True)
+    subprocess.run(['gh','release','download','v1.2','--repo',repo,'--dir',str(remote)],check=True)
     for p in assets.iterdir():assert (remote/p.name).read_bytes()==p.read_bytes(),'Uploaded release asset mismatch: '+p.name
-    subprocess.run(['gh','release','edit','v1.1','--repo',repo,'--draft=false','--latest'],check=True)
-    result=api(f'repos/{repo}/releases/tags/v1.1');assert not result['draft'] and not result['prerelease'] and result['name']==PRODUCT+' 1.1'
-    tag=api(f'repos/{repo}/git/ref/tags/v1.1');assert tag['object']['sha']==head
+    subprocess.run(['gh','release','edit','v1.2','--repo',repo,'--draft=false','--latest'],check=True)
+    result=api(f'repos/{repo}/releases/tags/v1.2');assert not result['draft'] and not result['prerelease'] and result['name']==PRODUCT+' 1.2'
+    tag=api(f'repos/{repo}/git/ref/tags/v1.2');assert tag['object']['sha']==head
     print('PASS verified official release',result['html_url'],head)
 if __name__=='__main__':
     mode=sys.argv[1]

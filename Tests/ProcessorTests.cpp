@@ -8,6 +8,15 @@ void set(StromvoiceProcessor &p, const char *id, float v)
     auto *parameter = p.parameters.getParameter(id);
     parameter->setValueNotifyingHost(parameter->convertTo0to1(v));
 }
+// Calibration as stored by an older version, with makeup converted to the v1.2 DYNAMICS law.
+voice::Profile storedForV12(const juce::XmlElement &calibration)
+{
+    voice::Profile p;
+    for (size_t i = 0; i < voice::Profile::Count; ++i)
+        p.v[i] = calibration.getDoubleAttribute(voice::Profile::names[i], p.v[i]);
+    p.migrateDynamics();
+    return p;
+}
 int main(int argc, char **argv)
 {
     try
@@ -151,8 +160,7 @@ int main(int argc, char **argv)
                 if (i != voice::Profile::Deess && i != voice::Profile::DeessRatio &&
                     i != voice::Profile::DeessHz)
                     check(std::abs(compatibility->currentProfile().v[i] -
-                                   original03->getChildByName("CALIBRATION")
-                                       ->getDoubleAttribute(voice::Profile::names[i])) < 1e-9,
+                                   storedForV12(*original03->getChildByName("CALIBRATION")).v[i]) < 1e-9,
                           "genuine v0.3 DYNAMICS/EQ calibration preserved");
         }
         if (argc > 1)
@@ -172,8 +180,7 @@ int main(int argc, char **argv)
                                voice::Profile::Makeup25, voice::Profile::Makeup50, voice::Profile::Makeup75,
                                voice::Profile::Makeup100})
                 check(std::abs(migrated04->currentProfile().v[size_t(field)] -
-                               oldXml->getChildByName("CALIBRATION")
-                                   ->getDoubleAttribute(voice::Profile::names[size_t(field)])) < 1e-9,
+                               storedForV12(*oldXml->getChildByName("CALIBRATION")).v[size_t(field)]) < 1e-9,
                       "v0.4 learned DYNAMICS retained");
             check(migrated04->currentProfile().v[voice::Profile::EchoMs] == 0,
                   "old project gets no invented echo model");
@@ -195,8 +202,7 @@ int main(int argc, char **argv)
                 if (field != voice::Profile::DeessRatio && field != voice::Profile::DeessRelearn &&
                     field != voice::Profile::DeessHz)
                     check(std::abs(imported.v[field] -
-                                   old->getChildByName("CALIBRATION")
-                                       ->getDoubleAttribute(voice::Profile::names[field])) < 1e-9,
+                                   storedForV12(*old->getChildByName("CALIBRATION")).v[field]) < 1e-9,
                           "v0.5 DYNAMICS/CLEAN/EQ/echo calibration retained");
         }
         if (argc > 1)
@@ -214,8 +220,7 @@ int main(int argc, char **argv)
             for (size_t field = 0; field < voice::Profile::Count; ++field)
                 if (field != voice::Profile::DeessHz && field != voice::Profile::DeessRelearn)
                     check(std::abs(migrated->currentProfile().v[field] -
-                                   old->getChildByName("CALIBRATION")
-                                       ->getDoubleAttribute(voice::Profile::names[field])) < 1e-9,
+                                   storedForV12(*old->getChildByName("CALIBRATION")).v[field]) < 1e-9,
                           "model5 preserves calibration outside the intentionally replaced de-esser");
             // A formerly qualified echo changes the de-esser detector path, not the state layout.
             auto *cal = old->getChildByName("CALIBRATION");
@@ -246,7 +251,7 @@ int main(int argc, char **argv)
             for (size_t field = 0; field < voice::Profile::Count; ++field)
                 if (field != voice::Profile::DeessHz && field != voice::Profile::DeessRelearn)
                     check(std::abs(migrated->currentProfile().v[field] -
-                                   cal->getDoubleAttribute(voice::Profile::names[field])) < 1e-9,
+                                   storedForV12(*cal).v[field]) < 1e-9,
                           "v0.7 calibration retained outside deliberate Natural range migration");
             check(std::abs(migrated->currentProfile().v[voice::Profile::DeessHz] -
                            std::clamp(cal->getDoubleAttribute("deessHz") * .85, 4000., 7500.)) < 1e-9,
@@ -286,9 +291,9 @@ int main(int argc, char **argv)
             for (size_t i = 0; i < voice::Profile::Count; ++i)
                 check(std::abs(
                           imported->currentProfile().v[i] -
-                          old->getChildByName("CALIBRATION")->getDoubleAttribute(voice::Profile::names[i])) <
+                          storedForV12(*old->getChildByName("CALIBRATION")).v[i]) <
                           1e-9,
-                      "actual v1.0 calibration retained exactly");
+                      "actual v1.0 calibration retained, makeup converted");
             check(imported->editorWidth() == old->getIntAttribute("uiW"),
                   "actual v1.0 window geometry retained");
             for (auto *child : old->getChildIterator())
@@ -317,6 +322,25 @@ int main(int argc, char **argv)
         check(compatibility10->currentProfile().v == profile.v, "v1.0 model7 calibration is unchanged");
         check(restored->parameters.getRawParameterValue("sv_broadcast")->load() == 1,
               "new Broadcast state recalled ON");
+        {
+            // A v1.0/v1.1 state carries no DYNAMICS marker: convert makeup once, never a second time.
+            auto unmarked = juce::AudioProcessor::getXmlFromBinary(state.getData(), int(state.getSize()));
+            auto *calibration = unmarked->getChildByName("CALIBRATION");
+            check(calibration->getIntAttribute("dynamics") == 2, "v1.2 state is marked");
+            calibration->removeAttribute("dynamics");
+            juce::MemoryBlock olderState, again;
+            juce::AudioProcessor::copyXmlToBinary(*unmarked, olderState);
+            auto older = std::make_unique<StromvoiceProcessor>(false);
+            older->setStateInformation(olderState.getData(), int(olderState.getSize()));
+            auto converted = profile;
+            converted.migrateDynamics();
+            check(older->currentProfile().v == converted.v && converted.v != profile.v,
+                  "v1.1 makeup converted to the v1.2 DYNAMICS law");
+            older->getStateInformation(again);
+            auto second = std::make_unique<StromvoiceProcessor>(false);
+            second->setStateInformation(again.getData(), int(again.getSize()));
+            check(second->currentProfile().v == converted.v, "conversion happens only once");
+        }
         // A genuine model2-shaped state preserves automation but requires new detector/makeup learning.
         auto v2xml = juce::AudioProcessor::getXmlFromBinary(state.getData(), int(state.getSize()));
         v2xml->setAttribute("schema", 2);

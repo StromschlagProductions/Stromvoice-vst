@@ -1,39 +1,72 @@
-# Stromvoice 1.1
+# STROMVOICE – Zero Latency Narrator Channel
 
-**Stromschlag Audio · LIVE SERIES · v1.1**
+VST3-Kanalzug für Sprache, für Aufnahme, Live-Moderation und Hörspiel. Er senkt Hintergrund und Raumhall ab, formt den Stimmklang, entschärft S-Laute und gleicht laute und leise Stellen aus. Dabei entsteht keine zusätzliche Verzögerung: Man kann sich beim Einsprechen direkt durch das Plugin hören.
 
-Sprachbearbeitung für Aufnahme und Live-Moderation mit **0 Samples tatsächlicher und gemeldeter Zusatzlatenz**. Der neue Schalter **BROADCAST** ergänzt adaptive Klangformung, langsamen begrenzten Phrasenausgleich und abgestimmte Körper-/Spitzenkompression. Ohne vorheriges LEARN verwendbar.
+**⬇ Download (Windows · VST3):** https://github.com/StromschlagProductions/Stromvoice-vst/releases/latest
 
-**BROADCAST aus ist die bisherige v1.0-Verarbeitung.** Neue Instanzen und alte Projekte starten damit ausgeschaltet. Die vier Hauptregler DE-REVERB · CLEAN · ENHANCE · DYNAMICS und ihre bisherigen IDs/Automationen bleiben erhalten. Nur der neue Schalter wird angehängt. Plugin heißt weiterhin Stromvoice, Bundle Stromvoice.vst3.
+![Stromvoice](https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.2/Stromvoice-v1.2-100.png)
 
-![Stromvoice v1.1 – tatsächlicher Windows-Editor mit Broadcast](https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.1/Stromvoice-v1.1-100.png)
+## Was Stromvoice kann
 
-- [Stromvoice 1.1 · offizielles Release](https://github.com/StromschlagProductions/Stromvoice-vst/releases/tag/v1.1)
-- [Windows x64 VST3](https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.1/Stromvoice-v1.1-Windows-x64-VST3.zip)
-- [Vollständiger Quellcode mit JUCE und Lizenzen](https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.1/Stromvoice-v1.1-Source.zip)
-- [SHA-256](https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.1/SHA256SUMS.txt)
-- [Tatsächliches Testprotokoll](https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.1/Stromvoice-v1.1-Testprotokoll.md) · [Native Buildinformationen](https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.1/Stromvoice-v1.1-BUILDINFO.json)
+- **0 Samples Latenz**, tatsächlich und gemeldet. Kein Vorausschauen, kein verzögerter Signalanteil.
+- **LEARN VOICE** hört bis zu 25 Sekunden zu und stimmt die Regler auf Stimme und Grundrauschen ab. Es wird nichts aufgenommen oder gespeichert.
+- **Vier Regler statt vieler Einzelgeräte**, jeder bei 0 % ganz aus.
+- **Spitzenschutz am Ausgang:** hält die Samplespitzen unter −1 dBFS, ohne Verzögerung. Normale Pegel bleiben unberührt.
+- **BROADCAST** für einen dichten, präsenten Sprecherklang mit langsamem Ausgleich lauter und leiser Sätze.
+- Alle Regler automatisierbar, Fenstergröße 75–200 %, wird mit dem Projekt gespeichert.
 
-Das Windows-ZIP enthält ausschließlich den vollständigen Ordner **Stromvoice.vst3**. Lizenz-/Copyrighttexte und Source-Verweis liegen darin unter Contents/Resources/Licenses. Keine lose Zusatzdatei neben dem installierbaren Plugin. Das separate Source-ZIP enthält vollständige Quellen, JUCE, Ressourcen, Lizenzen und Prüfnachweise.
+## Regler
 
-## Bedienung
+| Regler | Wirkung |
+|---|---|
+| **DE-REVERB** | Verkürzt den Nachhall des Raums. Hohe Werte verkürzen auch leise Ausklänge. |
+| **CLEAN** | Senkt den Hintergrund in Sprechpausen ab, bis zu 30 dB, und blendet nach Wortenden weich aus. Am zuverlässigsten nach LEARN. |
+| **ENHANCE** | Klangformung für Sprache und De-Esser in einem. |
+| **DYNAMICS** | Kompression mit Pegelausgleich: Leises und Lautes rücken zusammen. |
+| **BROADCAST** | Schaltet auf den Sprecherklang um. ENHANCE und DYNAMICS dosieren ihn. |
+| **INPUT / OUTPUT** | Pegel vor und hinter der Bearbeitung, ±24 dB. |
+| **BYPASS** | Umgeht alles, auch Low Cut und Spitzenschutz. |
 
-BROADCAST einschalten und zunächst ENHANCE/DYNAMICS um40–50 % vergleichen. ENHANCE steuert die adaptive tonale Formung und den bewährten Natural-De-Esser. DYNAMICS dosiert Phrasenausgleich, Kompression und begrenztes Makeup gemeinsam. Hohe Werte sind eine Reserve. Pegelangeglichen vergleichen; lauter ist kein Nachweis besserer Qualität.
+Neben dem Ausgangspegel steht **LIMIT**, sobald der Spitzenschutz eingreift.
 
-ENHANCE0 ist tonal neutral, DYNAMICS0 schaltet den neuen Pegelausgleich und die neue Kompression/Makeup aus. Low Cut, CLEAN, DE-REVERB und Input/Output bleiben unabhängig bedienbar; globaler BYPASS umgeht alles. BROADCAST benötigt kein zusätzliches Anlernen. Optionales normales LEARN liefert stimmbezogene Referenzen wie bisher.
+## So geht es am schnellsten
 
-[Installation](docs/INSTALLATION.md) · [Upgrade/Kompatibilität](docs/UPGRADE.md) · [Broadcast-Technik und Grenzen](docs/BROADCAST.md) · [Technik](docs/TECHNIK.md)
+1. Plugin auf die Sprecherspur legen.
+2. **LEARN VOICE** drücken und normal sprechen, mit kurzen Pausen, bis CALIBRATED erscheint.
+3. Mit den Vorgabewerten anfangen und nach Gehör nachregeln.
 
-Keine Sättigung, Stereo-Verbreiterung oder neue Hallbearbeitung. Die kausale Spitzenkompression ist **kein garantierter True-Peak-Limiter**. Ausgangsreserve prüfen; Float-Peaks oberhalb0 dBFS sind möglich. Persönliche Aufnahmen und daraus abgeleitete Vergleiche bleiben privat. Für den neuen Modus wird keine menschliche Hörabnahme oder Studio-One-Prüfung behauptet.
+## Hinweise
 
-## Build
+- Ohne LEARN wirkt CLEAN nur bei sehr leisem Grundrauschen.
+- Der Spitzenschutz begrenzt Samplespitzen. Zwischen den Samples können Spitzen minimal darüber liegen, er ersetzt also keinen True-Peak-Limiter im Mastering.
+- Flüstern und stark verrauschte Sprache erhalten im Modus BROADCAST weniger Pegelausgleich.
 
-CMake≥3.22, C++17; Windows Visual Studio2022 x64. Vollständiges Source-ZIP enthält JUCE8.0.9; Git-Checkout lädt bei Bedarf den gepinnten JUCE-Commit mit SHA256-Prüfung.
+## Installation (Windows)
 
-```
-cmake -S . -B build -A x64
-cmake --build build --config Release --parallel 3
-ctest --test-dir build -C Release --output-on-failure
-```
+1. Über den Download-Link oben das ZIP `Stromvoice-…-Windows-x64-VST3.zip` laden.
+2. ZIP entpacken und den **ganzen Ordner** `Stromvoice.vst3` nach `C:\Program Files\Common Files\VST3` kopieren.
+3. DAW neu starten bzw. Plugins neu scannen.
 
-Optional: AUDIO_DSP_ONLY, STROMVOICE_SANITIZE und der unveränderte externe Doppelgänger-v2.7-Referenzvergleich. Native Windows/Linux, Sanitizer, GUI, OS-Maus-/Tastatur und Pluginval Strictness8 laufen vor der offiziellen Veröffentlichung. Die Release-Assets enthalten die tatsächlich abgeschlossenen Nachweise zum geprüften Commit. Kein öffentliches v1.0-Asset wird ersetzt. LIVE SERIES bleibt außerhalb des Hörspiel-Bundles. AGPL-3.0.
+Mehr dazu: [Installation](docs/INSTALLATION.md) · [Upgrade](docs/UPGRADE.md) · [Technik](docs/TECHNIK.md) · [Broadcast](docs/BROADCAST.md)
+
+## Versionen
+
+- **1.2** – DYNAMICS: laute Stellen bleiben lauter als normale. CLEAN blendet Wortenden weicher aus. Neuer Spitzenschutz am Ausgang. BROADCAST braucht bei Stille nicht mehr Rechenleistung als sonst. Gespeicherte Einstellungen gelten ab dem ersten Ton. Hilfetexte überarbeitet, LEARN wird empfohlen. [Release-Hinweise](https://github.com/StromschlagProductions/Stromvoice-vst/releases/tag/v1.2).
+- **1.1** – Neuer Modus BROADCAST. [Release-Hinweise](https://github.com/StromschlagProductions/Stromvoice-vst/releases/tag/v1.1).
+- **1.0** – Erste offizielle Version. [Release-Hinweise](https://github.com/StromschlagProductions/Stromvoice-vst/releases/tag/v1.0).
+
+## Qualität und Prüfung
+
+Wenige Regler heißen nicht, dass wenig dahintersteckt. Vor jeder Veröffentlichung laufen automatisch:
+
+- **pluginval, Stufe 8**, unter Windows und Linux: laden, Abtastraten und Puffergrößen wechseln, Einstellungen speichern und laden, alle Regler mit Zufallswerten.
+- **Tests der Klangberechnung**, zusätzlich mit Speicher- und Fehlerprüfern: Latenz, Kennlinien, Spitzenschutz, Projekte aus älteren Versionen.
+- **Echtzeitsicher:** Während der Wiedergabe wird kein Speicher angefordert und nirgends gewartet.
+
+Testprotokoll, Prüfsummen und der vollständige Quellcode liegen bei jedem Release.
+
+Quellcode bauen: CMake ab 3.22, C++17, unter Windows Visual Studio 2022. `cmake -S . -B build -A x64`, dann `cmake --build build --config Release`. Gebaut mit [JUCE](https://juce.com) 8, Lizenz AGPL-3.0. Stromvoice gehört zur LIVE SERIES und ist nicht Teil des Hörspiel-Bundles.
+
+*Stromvoice soll das Arbeiten an der eigenen Stimme nicht ersetzen und auch nicht das Lernen, wie Kompressor, EQ und De-Esser zusammenspielen. Ich bin dankbar, dass ich diesen Weg selbst gegangen bin. Das Plugin soll nur die technische Umsetzung im Alltag einfacher machen.*
+
+– Lars Eickstädt, Stromschlag Audio

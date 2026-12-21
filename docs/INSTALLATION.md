@@ -1,11 +1,11 @@
-# Stromvoice 1.1 · Installation und Test
+# Stromvoice 1.2 · Installation und erster Einsatz
 
-Das Windows-ZIP enthält ausschließlich den vollständigen Ordner **Stromvoice.vst3**. DAW schließen, bisherigen vollständigen Bundle-Ordner und Projekt sichern; den neuen gleichnamigen Ordner nach `C:\Program Files\Common Files\VST3\` kopieren. Keine interne DLL einzeln installieren. Host neu starten/neu scannen; Fußzeile **v1.1** prüfen. Lizenztexte und Source-Verweis bleiben im Bundle unter Contents/Resources/Licenses. Vollständige Quellen/JUCE/Dokumentation gibt es separat.
+Das Windows-ZIP enthält ausschließlich den vollständigen Ordner **Stromvoice.vst3**. DAW schließen, bisherigen Ordner und Projekt sichern, den neuen Ordner nach `C:\Program Files\Common Files\VST3\` kopieren. DAW neu starten bzw. neu scannen; in der Fußzeile steht **v1.2**. Lizenztexte und Source-Verweis liegen im Bundle unter Contents/Resources/Licenses.
 
-1. BROADCAST AUS: bisherige Verarbeitung, alte Projekte und gewohnte Werte prüfen.
-2. BROADCAST EIN: zunächst ENHANCE/DYNAMICS40–50 %. Lautheit angleichen; Körper/Präsenz, Betonungen, Zischlaute und leise Satzenden vergleichen. Hohe Werte sind Reserve.
-3. CLEAN und DE-REVERB unverändert unabhängig einstellen. Pausen mit vorhandenen Hintergrundgeräuschen prüfen. DYNAMICS0 deaktiviert neuen Pegelausgleich, beide Kompressionsstufen und Makeup; ENHANCE0 ist tonal neutral.
-4. Kein Pflichtlernen: Optionales LEARN verwendet normales Sprechen und natürliche Pausen wie bisher. Zu leise Sprache oder reine Flüsterpassagen werden bewusst nicht unbegrenzt hochgezogen.
-5. Ausgangsspitzen und Headroom prüfen, bei Bedarf Output senken. Kein garantierter Peak-/True-Peak-Limiter. Globaler BYPASS umgeht alles.
+1. **LEARN VOICE** drücken und bis zu 25 Sekunden normal sprechen, mit kurzen Pausen. Das stimmt CLEAN, ENHANCE und DYNAMICS auf Stimme und Grundrauschen ab. Ohne LEARN wirkt CLEAN nur bei sehr leisem Grundrauschen.
+2. CLEAN, ENHANCE und DYNAMICS zuerst bei den Vorgabewerten lassen und dann nach Gehör dosieren.
+3. BROADCAST bei Bedarf einschalten: adaptive Klangformung und langsamer Ausgleich lauter und leiser Sätze.
+4. DE-REVERB nur so weit aufdrehen, bis der Raum stört; hohe Werte verkürzen auch leise Ausklänge.
+5. Leuchtet neben dem Ausgangspegel **LIMIT**, greift der Spitzenschutz ein. Kurz ist das in Ordnung, dauerhaft OUTPUT etwas senken.
 
-Die klangliche Nutzerbeurteilung des neuen Modus steht unabhängig von technischen Messungen. Persönliche Vergleichsdateien nicht veröffentlichen. [Upgrade und Zustände](UPGRADE.md) · [Broadcast](BROADCAST.md).
+BYPASS umgeht alles, auch Low Cut und Spitzenschutz. [Upgrade](UPGRADE.md) · [Technik](TECHNIK.md) · [Broadcast](BROADCAST.md).

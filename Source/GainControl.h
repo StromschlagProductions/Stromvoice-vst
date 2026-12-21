@@ -47,8 +47,8 @@ class GainControl final : public juce::Component
             b->setTriggeredOnMouseDown(true);
             b->setRepeatSpeed(400, 95, 55);
         }
-        minus.setTooltip("-0.5 dB pro Klick; gedrueckt halten: Wiederholung.");
-        plus.setTooltip("+0.5 dB pro Klick; gedrueckt halten: Wiederholung.");
+        minus.setTooltip(juce::String::fromUTF8("-0.5 dB pro Klick; gedrückt halten: Wiederholung."));
+        plus.setTooltip(juce::String::fromUTF8("+0.5 dB pro Klick; gedrückt halten: Wiederholung."));
         minus.onClick = [this] { set(current - .5f); };
         plus.onClick = [this] { set(current + .5f); };
         value.onTextChange = [this]

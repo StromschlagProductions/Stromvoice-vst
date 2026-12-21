@@ -78,6 +78,14 @@ class Broadcast
     {
         return coeffs;
     }
+    // Test hook: true when no decaying correlation state is stuck at a tiny nonzero value.
+    bool detectorsAtRest() const noexcept
+    {
+        for (int k = 0; k < 40; ++k)
+            if (correlations[size_t(k)] != 0 || delayedPowers[size_t(k)] != 0)
+                return false;
+        return correlationPower == 0;
+    }
     Reading reading() const noexcept
     {
         return last;
@@ -116,6 +124,16 @@ class Broadcast
             const double product = voiceSample * past, delayed = past * past;
             correlations[size_t(k)] = product + correlationPole * (correlations[size_t(k)] - product);
             delayedPowers[size_t(k)] = delayed + correlationPole * (delayedPowers[size_t(k)] - delayed);
+        }
+        // Decaying correlations must reach true zero in digital silence, not linger as denormals.
+        if (correlationPower < 1e-30)
+            correlationPower = 0;
+        for (int k = 0; k < 40; ++k)
+        {
+            if (std::abs(correlations[size_t(k)]) < 1e-30)
+                correlations[size_t(k)] = 0;
+            if (delayedPowers[size_t(k)] < 1e-30)
+                delayedPowers[size_t(k)] = 0;
         }
         history[size_t(historyAt)] = voiceSample;
         historyAt = (historyAt + 1) & 16383;

@@ -1,9 +1,18 @@
-# Stromvoice v1.1 · Technik
+# Stromvoice v1.2 · Technik
 
-Der folgende Abschnitt beschreibt die erhaltene v1.0-Grundverarbeitung bei BROADCAST AUS. Der neue zuschaltbare Pfad und seine tatsächlichen Gain-/Detektorwege stehen in [BROADCAST.md](BROADCAST.md). Schema6 ergänzt nur den Broadcast-Parameter; die unten erläuterte Profilkalibrierung bleibt Modell7.
+Der folgende Abschnitt beschreibt die Grundverarbeitung bei BROADCAST AUS. Die Änderungen von v1.2 stehen im Abschnitt „Neu in v1.2“ und haben Vorrang vor älteren Zahlen. Der neue zuschaltbare Pfad und seine tatsächlichen Gain-/Detektorwege stehen in [BROADCAST.md](BROADCAST.md). Schema6 ergänzt nur den Broadcast-Parameter; die unten erläuterte Profilkalibrierung bleibt Modell7.
 
 
-Signalweg: Input → kausaler Low Cut → DE-REVERB → CLEAN → Klang-EQ → Natural-De-Esser → DYNAMICS/Makeup → Output. Kein Lookahead, Audiodelay, Oversampling oder Fensterwarten. Analysefenster betreffen ausschließlich die optionale Kalibrierung/Anzeige, nicht den Audioausgang.
+## Neu in v1.2
+
+- **DYNAMICS:** Die schnelle Spitzenstufe misst jetzt den Pegel, den die langsame Stufe übrig lässt (`Spitzenpegel − langsame Reduktion`). Vorher zogen beide Stufen denselben Eingangspegel ab; oberhalb beider Schwellen war die Summe steiler als 1:1 und lauteres Sprechen wurde leiser. Die Kennlinie steigt jetzt bei jeder Reglerstellung. Schwellen, Ratios, Zeiten und Grenzen sind unverändert, ebenso die eigene Dynamik von BROADCAST.
+- **Gelerntes Makeup aus v1.0/v1.1:** wird beim Laden einmalig auf die neue Kennlinie umgerechnet (Arbeitspunkt aus Rms50/Rms90/Peak80). Das Zusatzattribut `dynamics="2"` im Zustand kennzeichnet umgerechnete Profile; Schema 6 und Modell 7 bleiben.
+- **CLEAN:** Hold 120 statt 80 ms, Pausenrampe 150 statt 42 ms, Gain-Schließen 40 statt 10 ms. Öffnen (0,25 ms), Schwellen und maximale Pausenabsenkung sind unverändert.
+- **Spitzenschutz:** `VoiceProtect.h`, hinter Output Gain und vor der Bypass-Mischung, für beide Klangwege. Verkoppelte Kanäle, sofortiger Angriff, Release 60 ms, weiches Knie ab −4 dBFS, Samplespitzen immer unter −1 dBFS. Unterhalb des Knies exakt neutral. Kein Lookahead, daher kein True-Peak-Limiter. LIMIT neben dem Ausgangspegel zeigt den Eingriff.
+- **Start:** Der erste Block nach `prepare` beginnt mit den gespeicherten Werten; kein Einblenden von den Werkswerten mehr.
+- **BROADCAST:** Die Korrelationsspeicher fallen in digitaler Stille auf echte Null. Vorher blieben denormale Werte stehen und erhöhten die Rechenlast, wenn der Host sie nicht abfängt.
+
+Signalweg: Input → kausaler Low Cut → DE-REVERB → CLEAN → Klang-EQ → Natural-De-Esser → DYNAMICS/Makeup → Output → Spitzenschutz. Kein Lookahead, Audiodelay, Oversampling oder Fensterwarten. Analysefenster betreffen ausschließlich die optionale Kalibrierung/Anzeige, nicht den Audioausgang.
 
 ## Natural-De-Esser
 
@@ -27,7 +36,7 @@ Nur der Regelweg ist neu: `p=percent/100; drive=p×(1,88−0,76p)`. Ableitung bl
 
 Low Cut vierter Ordnung Butterworth als zwei Biquads, kausal Minimum Phase, Standard90 Hz, gelernt 85–100 Hz, 24 dB/Oktave. Auch bei ENHANCE 0 aktiv; globaler Bypass vollständig neutral.
 
-CLEAN unverändert: Sprachaktivität vor Sustain, Gain-Detektor dahinter; Hold80 ms, Pausenqualifikation8 ms/Rampe42 ms, Gain-Schließen10 ms/Öffnen0,25 ms, maximale Pausenabsenkung30 dB. Keine neue Stoßsperre. DYNAMICS und statische gelernte Makeup-Knoten bleiben unverändert, Sidechain weiterhin vor Sustain. Keine ständig nachregelnde Normalisierung.
+CLEAN: Sprachaktivität vor Sustain, Gain-Detektor dahinter; Hold 120 ms, Pausenqualifikation 8 ms/Rampe 150 ms, Gain-Schließen 40 ms/Öffnen 0,25 ms, maximale Pausenabsenkung 30 dB. Keine Stoßsperre. DYNAMICS mit statischen gelernten Makeup-Knoten, Sidechain weiterhin vor Sustain. Keine ständig nachregelnde Normalisierung.
 
 Schema 5/Modell 7, weiterhin 38 Profilfelder. Modelle2–6 werden mit bestehenden Brücken gelesen; Modell 6→7 setzt die alte Detektor-Mittelfrequenz×0,85 (4000–7500 Hz) als neue untere Bandgrenze und markiert eine optionale Neukalibrierung. Ungelernte Profile verwenden5500 Hz. Alle übrigen Felder und Parameter bleiben erhalten. Keine Umdeutung oder Neunummerierung bestehender sieben Hostparameter. Das neue EQ-/De-Essing und die absichtlich stärkere DE-Kurve ändern den Klang, nicht die Automationswerte.
 

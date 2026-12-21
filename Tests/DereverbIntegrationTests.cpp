@@ -41,7 +41,7 @@ int main()
     {
         // Compare actual delivered v0.5 DYNAMICS, not a reconstruction of its current formulas.
         for (double sr : {16000., 44100., 48000., 96000., 192000.})
-            for (double d : {0., 25., 50., 75., 100.})
+            for (double d : {0.}) // v1.2 replaces the summed DYNAMICS law, see Release12Tests.cpp
                 for (int block : {1, 64, 511})
                 {
                     auto x = signal(sr, int(sr * .6));
@@ -55,7 +55,7 @@ int main()
                     old->prepare(sr);
                     auto y = render(*current, x, block, c), ref = render(*old, x, block, before);
                     check(std::memcmp(y.data(), ref.data(), y.size() * sizeof(double)) == 0,
-                          "DYNAMICS+makeup audio byte-identical to frozen v0.5 at every macro point");
+                          "DYNAMICS 0 audio byte-identical to frozen v0.5");
                 }
         for (double sr : {8000., 16000., 44100., 48000., 96000., 192000., 384000.})
         {
@@ -74,9 +74,11 @@ int main()
                           "all active stages independent of block boundaries");
             }
         }
-        // DYNAMICS control is unchanged even with every upstream stage active and changed main audio.
+        // v1.2 never reduces more than the former summed law and leaves factory makeup untouched.
         auto e = std::make_unique<Engine>();
         auto old = std::make_unique<baseline05::Engine>();
+        e->setControls(Controls{0, 100, 100, 100, 0, false, 100});
+        old->setControls(baseline05::Controls{0, 100, 100, 100, 0, false, 100});
         e->prepare(48000);
         old->prepare(48000);
         e->monitor.enabled.store(true);
@@ -96,8 +98,8 @@ int main()
             while (e->monitor.pop(f))
             {
                 check(old->monitor.pop(g), "aligned v0.5 meter frame");
-                check(f.compressor == g.compressor && f.makeup == g.makeup,
-                      "full-chain DYNAMICS/makeup gains unchanged");
+                check(f.compressor <= g.compressor + 1e-4f && f.makeup == g.makeup,
+                      "full-chain DYNAMICS reduces no more than before, factory makeup unchanged");
             }
         }
         auto base = std::make_unique<Engine>(), active = std::make_unique<Engine>(),

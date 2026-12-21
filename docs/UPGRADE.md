@@ -1,7 +1,13 @@
-# Stromvoice 1.1 · Upgrade
+# Stromvoice 1.2 · Upgrade
 
-Bisherigen kompletten Stromvoice.vst3-Ordner und Projekt sichern, Host schließen, neuen gleichnamigen Bundle-Ordner kopieren und neu scannen. Hersteller/Produkt/Bündel/VST3-CIDs und die bisherigen sieben Parameter-IDs, Wertebereiche, Defaults, Automationsreihenfolgen bleiben erhalten. Keine umbenannte Zweitinstallation.
+DAW schließen, Projekt und bisherigen vollständigen Ordner Stromvoice.vst3 sichern, neuen gleichnamigen Ordner kopieren, neu scannen. Hersteller, Produktname, VST3-CIDs und alle acht Parameter mit IDs, Reihenfolge, Wertebereichen und Automation bleiben erhalten. Keine umbenannte Zweitinstallation.
 
-Achter Parameter **sv_broadcast**, Bool, DefaultAUS, angehängt. Neues Zustandsschema6; Kalibriermodell7 und seine38 Felder unverändert. Alte Zustände Schema1–5 laden mit BROADCAST AUS, auch wenn davor im aktuellen Plugin EIN gewählt war. v1.0-Modell7-Profile bleiben vollständig erhalten; kein neuer Lernzwang durch das Upgrade. Frühere Migrationen bleiben bestehen. Fenstergröße/Skalierung werden unverändert geladen.
+**Vorhandene Projekte klingen etwas anders als mit 1.0/1.1:**
 
-BROADCAST AUS reproduziert bei gleichen Profilen/Parametern den v1.0-Signalweg sampleweise. Neue Zustände mit gespeichertem Broadcast-Schalter werden in1.1 gespeichert/geladen und automatisiert. Ein älteres Plugin versteht Schema6 nicht: Für Rückkehr zu1.0 das gesicherte ursprüngliche Projekt benutzen. Das öffentliche v1.0-Release wird nicht verändert.
+- Laute Stellen kommen mit DYNAMICS nicht mehr leiser heraus als normale.
+- CLEAN blendet nach Wortenden später und weicher aus. Pausen werden gleich weit abgesenkt.
+- Der Ausgang bleibt immer unter −1 dBFS Samplespitze. Unter −4 dBFS wird nichts verändert.
+
+Gelernte Einstellungen bleiben erhalten. Der gelernte Pegelausgleich wird beim Laden einmal auf die neue DYNAMICS-Kennlinie umgerechnet; in den Messungen blieb die Lautheit dabei innerhalb von etwa 1 dB. Für die genaueste Abstimmung LEARN einmal neu ausführen, nötig ist es nicht.
+
+Zurück zu 1.1: Stromvoice 1.1 liest auch mit 1.2 gespeicherte Projekte. Das gesicherte ursprüngliche Projekt bleibt der sicherste Weg. Zustände aus 1.0 und den Entwicklungsversionen werden wie bisher geladen, BROADCAST bleibt dabei aus.

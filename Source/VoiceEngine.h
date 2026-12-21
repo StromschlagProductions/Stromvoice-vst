@@ -3,6 +3,7 @@
 #include "VoiceAnalysis.h"
 #include "VoiceBroadcast.h"
 #include "VoiceDeesser.h"
+#include "VoiceProtect.h"
 #include "VoiceSustain.h"
 namespace voice
 {
@@ -82,7 +83,7 @@ class Engine
         rmsR = pole(100, sr);
         peakA = pole(.25, sr);
         peakR = pole(45, sr);
-        expA = pole(10, sr);
+        expA = pole(40, sr);
         expR = pole(.25, sr);
         shortA = pole(1, sr);
         shortR = pole(18, sr);
@@ -97,6 +98,8 @@ class Engine
                          : LearnStatus::Ready);
         progress.store(0);
         broadcastBefore = broadcastAfter = 0;
+        protect.prepare(sr);
+        settle = true;
         updateFilters();
     }
     void serviceAnalysis()
@@ -134,6 +137,8 @@ class Engine
     {
         setControls(next);
         acceptCommands();
+        if (settle)
+            settleControls();
         channels = std::clamp(channels, 0, 2);
         if (channels == 0)
             return;
@@ -218,7 +223,7 @@ class Engine
             const double cleanLevel = db(std::sqrt(cleanShort));
             if (db(std::sqrt(cleanActivity)) > floor || detector > gain(floor + 8))
             {
-                hold = int(sr * .08);
+                hold = int(sr * .12);
                 pauseSamples = 0;
             }
             else if (hold > 0)
@@ -226,7 +231,7 @@ class Engine
             else
                 pauseSamples = std::min(pauseSamples + 1, int(sr * 2));
             const double established =
-                cleanLevel < floor - 2 ? std::clamp((pauseSamples / sr - .008) / .042, 0.0, 1.0) : 0;
+                cleanLevel < floor - 2 ? std::clamp((pauseSamples / sr - .008) / .15, 0.0, 1.0) : 0;
             const double expTarget =
                 hold > 0 ? 0
                          : std::max(std::min(12.0, kneeAbove(-db(cleanEnv), -expThreshold, 8) * .9),
@@ -271,14 +276,22 @@ class Engine
             }
             broadcastBefore += broadcastReading.before;
             broadcastAfter += broadcastReading.after;
+            std::array<double, 2> finished{};
+            double finishedPeak = 0;
             for (int c = 0; c < channels; ++c)
             {
                 const double selected = deProcessed[size_t(c)];
                 deAfter += selected * selected / channels;
                 const double legacy = selected * amplitude, modern = broadcastOutput[size_t(c)] * outGain;
-                const double normal = broadcastBlend == 0   ? legacy
+                finished[size_t(c)] = broadcastBlend == 0   ? legacy
                                       : broadcastBlend == 1 ? modern
                                                             : legacy + broadcastBlend * (modern - legacy);
+                finishedPeak = std::max(finishedPeak, std::abs(finished[size_t(c)]));
+            }
+            const double protection = protect.tick(finishedPeak);
+            for (int c = 0; c < channels; ++c)
+            {
+                const double normal = finished[size_t(c)] * protection;
                 const double residual = roomInput[size_t(c)] - roomOutput[size_t(c)];
                 const double processed = removed == 0   ? normal
                                          : removed == 1 ? residual
@@ -303,6 +316,7 @@ class Engine
                                mix));
             meter.makeup = std::max(
                 meter.makeup, float((makeup + broadcastBlend * (broadcastReading.makeup - makeup)) * mix));
+            meter.protect = std::max(meter.protect, float(protect.reductionDb() * mix));
             meter.rider = float(broadcastReading.rider * broadcastBlend * mix);
             meter.broadcastBody =
                 std::max(meter.broadcastBody, float(broadcastReading.body * broadcastBlend * mix));
@@ -341,6 +355,8 @@ class Engine
     NaturalDeesser deesser;
     Broadcast broadcast;
     Smooth broadcastMix;
+    PeakProtect protect;
+    bool settle = true; // first block after prepare(): start on the stored values, never fade in to them
     uint64_t phase = 0, restoredRevision = 0, sessionCounter = 0, activeToken = 0;
     int frameSamples = 480, frameCount = 0, packetCount = 0, hold = 0, pauseSamples = 0;
     AnalysisPacket packet;
@@ -441,6 +457,22 @@ class Engine
         }
         if (activeToken)
             progress.store(analysis.progress.load(std::memory_order_relaxed), std::memory_order_relaxed);
+    }
+    // Audio thread, no allocation. Loading a project or starting an export begins with the saved sound.
+    void settleControls() noexcept
+    {
+        settle = false;
+        for (auto *s : {&input,      &output,       &clean,         &enhance,       &dynamics,
+                        &wet,        &hp,           &body,          &presence,      &air,
+                        &mud,        &compThreshold, &fastThreshold, &noiseThreshold, &deHz,
+                        &reference,  &calibratedMix, &resHz,         &resDb,         &bodyHz,
+                        &presenceHz, &airHz,        &mudHz,         &activityFloor, &dereverbAmount,
+                        &removedMix, &broadcastMix})
+            s->value = s->target;
+        for (auto &k : makeupCurve)
+            k.value = k.target;
+        broadcast.prepare(sr, profile);
+        updateFilters();
     }
     double learnInput = 0;
     void updateFilters() noexcept

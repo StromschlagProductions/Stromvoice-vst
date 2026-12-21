@@ -36,12 +36,12 @@ def write_zip(path, entries, generated=None):
         raise FileExistsError('Refusing to overwrite an existing DEV package: ' + str(path))
     with zipfile.ZipFile(path, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for name, file in sorted(entries):
-            info = zipfile.ZipInfo(name, date_time=(2026, 12, 16, 0, 0, 0))
+            info = zipfile.ZipInfo(name, date_time=(2026, 12, 21, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = (0o100644 << 16)
             archive.writestr(info, file.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
         for name, data in (generated or {}).items():
-            info = zipfile.ZipInfo(name, date_time=(2026, 12, 16, 0, 0, 0))
+            info = zipfile.ZipInfo(name, date_time=(2026, 12, 21, 0, 0, 0))
             archive.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
     with zipfile.ZipFile(path) as archive:
         assert archive.testzip() is None
@@ -62,17 +62,17 @@ legal_entries=[(legal+'Stromvoice-LICENSE.txt',root/'LICENSE'),(legal+'THIRD_PAR
                (legal+'Selawik-OFL.txt',root/'Assets/fonts/OFL.txt'),(legal+'Lucide-ISC.txt',root/'Assets/LUCIDE-LICENSE')]
 legal_entries += [(legal+'JUCE/'+p.relative_to(juce).as_posix(),p) for p in juce.rglob('*')
                   if p.is_file() and p.name.upper().startswith(('LICENSE','COPYING','NOTICE'))]
-reference='Complete corresponding source, JUCE and licenses: https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.1/Stromvoice-v1.1-Source.zip\nSource repository/tag: https://github.com/StromschlagProductions/Stromvoice-vst/tree/v1.1\n'
-write_zip(output/'Stromvoice-v1.1-Windows-x64-VST3.zip',windows+legal_entries,{legal+'Source-Reference.txt':reference})
-with zipfile.ZipFile(output/'Stromvoice-v1.1-Windows-x64-VST3.zip') as archive:
+reference='Complete corresponding source, JUCE and licenses: https://github.com/StromschlagProductions/Stromvoice-vst/releases/download/v1.2/Stromvoice-v1.2-Source.zip\nSource repository/tag: https://github.com/StromschlagProductions/Stromvoice-vst/tree/v1.2\n'
+write_zip(output/'Stromvoice-v1.2-Windows-x64-VST3.zip',windows+legal_entries,{legal+'Source-Reference.txt':reference})
+with zipfile.ZipFile(output/'Stromvoice-v1.2-Windows-x64-VST3.zip') as archive:
     assert {pathlib.PurePosixPath(n).parts[0] for n in archive.namelist()}=={'Stromvoice.vst3'}
     assert all(n.startswith('Stromvoice.vst3/') for n in archive.namelist())
 tracked = subprocess.check_output(['git', 'ls-files', '-z'], cwd=root).split(b'\0')
 source = [(n.decode(), root / n.decode()) for n in tracked if n and not n.decode().startswith('downloads/')]
 assert (juce / 'CMakeLists.txt').is_file()
 source += [('third_party/JUCE/' + p.relative_to(juce).as_posix(), p) for p in juce.rglob('*') if p.is_file() and '.git' not in p.parts]
-write_zip(output / 'Stromvoice-v1.1-Source.zip', source, {'SOURCE-COMMIT.txt': source_commit + '\n', 'BUILD-COMMIT.txt': manifest['build_commit'] + '\n'})
-paths = sorted(output.glob('Stromvoice-v1.1-*.zip'))
+write_zip(output / 'Stromvoice-v1.2-Source.zip', source, {'SOURCE-COMMIT.txt': source_commit + '\n', 'BUILD-COMMIT.txt': manifest['build_commit'] + '\n'})
+paths = sorted(output.glob('Stromvoice-v1.2-*.zip'))
 (output / 'SHA256SUMS.txt').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.name + '\n' for p in paths), encoding='ascii')
 for p in paths:
     print(p.name, p.stat().st_size, hashlib.sha256(p.read_bytes()).hexdigest())

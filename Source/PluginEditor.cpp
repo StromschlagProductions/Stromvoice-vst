@@ -35,7 +35,7 @@ juce::String learnText(voice::LearnStatus s)
     case S::AnalysisOverload:
         return "ANALYSIS OVERLOAD";
     case S::Ready:
-        return "READY";
+        return "NOT LEARNED YET";
     case S::Learning:
         return "LEARNING";
     case S::Calibrated:
@@ -72,17 +72,18 @@ StromvoiceEditor::StromvoiceEditor(StromvoiceProcessor &p) : AudioProcessorEdito
     }
     const std::array<const char *, 4> names{"DE-REVERB", "CLEAN", "ENHANCE", "DYNAMICS"};
     const std::array<const char *, 4> tooltips{
-        "Sofortige kausale Sustain-Absenkung ohne LEARN. Verkuerzt fallende Signalanteile; "
-        "kein Modell einzelner Raumreflexionen. Hohe Werte koennen leise Ausklaenge veraendern. "
+        "Sofortige Absenkung von Raumhall, ohne LEARN. Verkürzt ausklingende Signalanteile; "
+        "kein Modell einzelner Raumreflexionen. Hohe Werte können leise Ausklänge verändern. "
         "0 % ist neutral.",
 
-        "Sanfte Hintergrundabsenkung in Pausen. Maximal 30 dB in etablierten Pausen bei 100 %. 0 % "
+        "Sanfte Hintergrundabsenkung in Pausen, blendet nach Wortenden weich aus. Am zuverlässigsten nach "
+        "LEARN. Maximal 30 dB in etablierten Pausen bei 100 %. 0 % "
         "deaktiviert den Expander. Keine "
         "KI-Rauschunterdrückung.",
         "Stimmabhängige Sprach-EQ-Korrektur und dynamischer De-Esser. 0 % deaktiviert beides. Der schützende "
         "Low Cut bleibt aktiv.",
         "Musikalische Sprachkompression mit begrenzter Pegelkompensation. 0 % deaktiviert Kompression und "
-        "Makeup. Kein Limiter."};
+        "Makeup. Der Spitzenschutz am Ausgang bleibt aktiv."};
     const std::array<const char *, 4> ids{"sv_dereverb", "sv_clean", "sv_enhance", "sv_dynamics"};
     const std::array<double, 4> defaults{0, 25, 50, 40};
     for (size_t i = 0; i < 4; ++i)
@@ -107,7 +108,9 @@ StromvoiceEditor::StromvoiceEditor(StromvoiceProcessor &p) : AudioProcessorEdito
     for (auto *b : {&learn, &cancel, &reset, &bypass, &broadcast})
         content.addAndMakeVisible(b);
     learn.setTooltip(juce::String::fromUTF8(
-        "Optional: bis zu 25 Sekunden normal sprechen. Bei ausreichenden stabilen Daten "
+        "Empfohlen vor der ersten Aufnahme: stimmt CLEAN, ENHANCE und DYNAMICS auf deine Stimme und dein "
+        "Grundrauschen ab. Ohne LEARN wirkt CLEAN nur bei sehr leisem Grundrauschen. Bis zu 25 Sekunden "
+        "normal sprechen, mit Pausen. Bei ausreichenden stabilen Daten "
         "endet LEARN früher. Bisherige gültige "
         "Kalibrierung bleibt bei Fehlern erhalten. Keine Aufnahme wird gespeichert."));
     cancel.setTooltip(juce::String::fromUTF8(
@@ -122,9 +125,9 @@ StromvoiceEditor::StromvoiceEditor(StromvoiceProcessor &p) : AudioProcessorEdito
     reset.onClick = [this] { processor.requestLearn(3); };
     broadcast.setClickingTogglesState(true);
     broadcast.setName("Broadcast");
-    broadcast.setTooltip(
-        "Zuschaltbarer Sprecherklang: adaptive Klangformung und begrenzter Phrasenausgleich. Aus bleibt v1.0 "
-        "unveraendert. Kein LEARN erforderlich, kein Limiter.");
+    broadcast.setTooltip(juce::String::fromUTF8(
+        "Zuschaltbarer Sprecherklang: adaptive Klangformung und begrenzter Phrasenausgleich. Aus: normale "
+        "Abstimmung. LEARN ist nicht zwingend erforderlich."));
     broadcast.setColour(juce::TextButton::buttonOnColourId, live::gold.withAlpha(.24f));
     broadcast.setColour(juce::TextButton::textColourOnId, live::gold);
     broadcastAttachment = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment>(
@@ -207,7 +210,7 @@ void StromvoiceEditor::timerCallback()
     voice::MeterFrame next;
     bool received = false;
     voice::MeterFrame newest;
-    float inPeak = 0, outPeak = 0, e = 0, c = 0, d = 0;
+    float inPeak = 0, outPeak = 0, e = 0, c = 0, d = 0, limit = 0;
     while (processor.engine.monitor.pop(next))
     {
         received = true;
@@ -217,6 +220,7 @@ void StromvoiceEditor::timerCallback()
         e = std::max(e, next.expander);
         c = std::max(c, next.compressor);
         d = std::max(d, next.deesser);
+        limit = std::max(limit, next.protect);
     }
     if (received)
     {
@@ -264,6 +268,10 @@ void StromvoiceEditor::timerCallback()
         clipFrames = 90;
     else if (clipFrames > 0)
         --clipFrames;
+    if (limit > .1f)
+        limitFrames = 15;
+    else if (limitFrames > 0)
+        --limitFrames;
     const bool learning = processor.engine.status.load() == voice::LearnStatus::Learning;
     cancel.setEnabled(learning);
     learn.setEnabled(!learning);
@@ -360,10 +368,10 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
         {"SPEECH CONTROL", {492, 414, 144, 18}, 13, secondary, centre},
         {"INPUT", {28, 590, 72, 30}, 14, secondary, left, true},
         {"OUTPUT", {336, 590, 80, 30}, 14, secondary, left, true},
-        {clipFrames > 0 ? "CLIP" : "PEAK",
+        {clipFrames > 0 ? "CLIP" : limitFrames > 0 ? "LIMIT" : "PEAK",
          {584, 590, 48, 30},
          13,
-         clipFrames > 0 ? juce::Colour(0xffeb8b78) : secondary,
+         clipFrames > 0 ? juce::Colour(0xffeb8b78) : limitFrames > 0 ? gold : secondary,
          right,
          true},
         {peakText(frame.input), {28, 637, 126, 25}, 13, live::input},
@@ -380,9 +388,9 @@ std::vector<live::Caption> StromvoiceEditor::captions() const
          processor.engine.status.load() == voice::LearnStatus::Calibrated ? status : secondary,
          left,
          true},
-        {"OPTIONAL · UP TO 25 s", {326, 728, 296, 22}, 13, secondary, right},
+        {"RECOMMENDED · UP TO 25 s", {326, 728, 296, 22}, 13, secondary, right},
         {"LIVE SERIES", {24, 765, 140, 22}, 12.5f, gold, left, true},
-        {"v1.1", {232, 765, 190, 22}, 12.5f, secondary, centre},
+        {"v1.2", {232, 765, 190, 22}, 12.5f, secondary, centre},
         {"VST3", {523, 765, 100, 22}, 13, secondary, right}};
     const double upper = std::min(20000.0, double(frame.sampleRate) / 2);
     for (double hz : {20., 100., 1000., 10000.})

@@ -20,8 +20,10 @@ int main()
                     {
                         auto current = std::make_unique<Engine>();
                         auto old = std::make_unique<baseline10::Engine>();
-                        Controls c{2, amount, amount, amount, -3, false, amount, false};
-                        baseline10::Controls b{2, amount, amount, amount, -3, false, amount};
+                        // v1.2 intentionally changes CLEAN timing, the DYNAMICS law and output peaks.
+                        // Everything else (gain, low cut, tone, de-essing, De-Reverb) stays v1.0.
+                        Controls c{2, 0, amount, 0, -9, false, amount, false};
+                        baseline10::Controls b{2, 0, amount, 0, -9, false, amount};
                         Profile p;
                         baseline10::Profile bp;
                         if (learned)
@@ -38,6 +40,12 @@ int main()
                         old->restored.store(bp);
                         current->setControls(c);
                         old->setControls(b);
+                        current->prepare(sr);
+                        old->prepare(sr);
+                        // v1.0 faded in to a stored profile. Adopt it first, then start both settled.
+                        double zero = 0, *silent[]{&zero, &zero};
+                        current->process(silent, 2, 1, c);
+                        old->process(silent, 2, 1, b);
                         current->prepare(sr);
                         old->prepare(sr);
                         std::mt19937 rng(43);
@@ -60,11 +68,11 @@ int main()
                             {
                                 maximumError = std::max(maximumError, std::abs(a[size_t(i)] - q[size_t(i)]));
                                 check(a[size_t(i)] == q[size_t(i)] && ar[size_t(i)] == qr[size_t(i)],
-                                      "OFF whole output exactly equals frozen v1.0, factory and calibrated");
+                                      "OFF tone, de-ess, De-Reverb and gains exactly equal frozen v1.0");
                             }
                         }
                     }
-        std::cout << "v1.0 OFF maximum double difference=" << maximumError << '\n';
+        std::cout << "v1.0 OFF (CLEAN/DYNAMICS 0) maximum double difference=" << maximumError << '\n';
         for (double sr : {8000., 22050., 48000., 96000., 192000., 384000.})
         {
             auto stage = std::make_unique<Broadcast>();
@@ -228,7 +236,7 @@ int main()
             previousDelta = delta;
             check(std::isfinite(a), "mode automation remains finite");
             if (n < 48000 || n > 144000)
-                check(a == b, "OFF before and after a mode transition returns exactly to v1.0");
+                check(a == b, "OFF before and after a mode transition returns exactly to the normal path");
         }
         check(maxChange < .004,
               "bounded switching residual on a controlled 200Hz signal, no hard mode discontinuity");

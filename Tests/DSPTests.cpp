@@ -187,7 +187,9 @@ int main()
         Controls loud = neutral;
         loud.input = 24;
         loud.output = 24;
-        check(tone(*unbounded, 1000, .5, 1, loud) > 10, "regular output peaks are not clipped or limited");
+        const double protectedRms = tone(*unbounded, 1000, .5, 1, loud);
+        check(protectedRms > .5 && protectedRms < gain(PeakProtect::ceilingDb),
+              "v1.2 peak protection keeps extreme gain below the ceiling");
         // Detector is linked for stereo, with mirrored anti-phase signal preserving coherence.
         e = make();
         std::array<double, 257> l{}, r{};
