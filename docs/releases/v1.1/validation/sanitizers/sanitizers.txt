@@ -1,0 +1,89 @@
+UpdateCTestConfiguration  from :/home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DartConfiguration.tcl
+Parse Config file:/home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DartConfiguration.tcl
+Test project /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: EchoLearn
+
+1: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/EchoLearnTests
+1: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+1: Test timeout computed to be: 1500
+1: Echo 31ms 0.5: learned 31ms 0.522299 confidence 0.975
+1: Held-out improvement 25.6087 dB
+1: Echo 65ms 0.5: learned 65ms 0.494927 confidence 0.9
+1: Held-out improvement 38.6211 dB
+1: Echo 31ms -0.35: learned 31ms -0.340385 confidence 0.95
+1: Held-out improvement 30.6792 dB
+1: Echo 7ms 0.5: learned 0ms 0 confidence 0
+1: Held vowel proxy 55 Hz: 0ms confidence 0
+1: Held vowel proxy 110 Hz: 0ms confidence 0
+1: Held vowel proxy 220 Hz: 0ms confidence 0
+1: PASS 26799 echo learning checks
+1/6 Test #1: EchoLearn ........................   Passed    3.95 sec
+test 2
+    Start 2: DereverbIntegration
+
+2: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DereverbIntegrationTests
+2: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+2: Test timeout computed to be: 1500
+2: PASS 9522505 feedback integration checks
+2/6 Test #2: DereverbIntegration ..............   Passed   10.20 sec
+test 3
+    Start 3: Sustain
+
+3: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/SustainTests
+3: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+3: Test timeout computed to be: 1500
+3: PASS 26248886 sustain checks
+3/6 Test #3: Sustain ..........................   Passed    7.28 sec
+test 4
+    Start 4: DeesserReference
+
+4: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DeesserReferenceTests
+4: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+4: Test timeout computed to be: 1500
+4: PASS 31271184 original-reference comparisons; maximum float difference=0
+4/6 Test #4: DeesserReference .................   Passed   14.01 sec
+test 5
+    Start 5: Broadcast
+
+5: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/BroadcastTests
+5: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+5: Test timeout computed to be: 1500
+5: v1.0 OFF maximum double difference=0
+5: Phrase lift=3.5771dB; established-pause maximum gain=0dB
+5: Stationary fan maximum gain=0dB
+5: Measured shaped full/body peaks 0.320722/0.3582 fast 1.3652
+5: Two-stage vs body-only shaped peak=-0.959948dB; fast maximum=1.3652dB
+5: Mode-switch residual maximum per-sample change=0.000794324
+5: PASS 5030689 Broadcast checks
+5/6 Test #5: Broadcast ........................   Passed   13.04 sec
+test 6
+    Start 6: DSP
+
+6: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DSPTests
+6: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+6: Test timeout computed to be: 1500
+6: Low cut 20/1000 Hz: -52.2575 dB
+6: Expander quiet attenuation: -30 dB
+6: Compressor net at -3.74 dBFS peak: -27.1465 dB
+6: De-esser 6.8kHz maximum reduction: 9.12207 dB
+6: Burst response: comp first/last attack=21.5994/26.6286 dB; exp at 50/500ms=0/30 dB; comp after 1s=0.199164 dB
+6: Macro 0: enhance2.8k=0 dB, ratio=1, clean=0 dB
+6: Macro 25: enhance2.8k=0.647886 dB, ratio=1.87505, clean=-9.89631 dB
+6: Macro 50: enhance2.8k=1.16767 dB, ratio=2.75011, clean=-17.2305 dB
+6: Macro 75: enhance2.8k=1.64786 dB, ratio=3.62506, clean=-23.8325 dB
+6: Macro 100: enhance2.8k=2.10388 dB, ratio=4.49999, clean=-30 dB
+6: Synthetic speech learn status: 2
+6: Stereo 26.77s DSP + worker FFT + synthetic generator wall time: 3.32009 s
+6: PASS 429835 checks
+6/6 Test #6: DSP ..............................   Passed   22.43 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =  70.93 sec
