@@ -1,0 +1,118 @@
+UpdateCTestConfiguration  from :/home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DartConfiguration.tcl
+Parse Config file:/home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DartConfiguration.tcl
+Test project /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: EchoLearn
+
+1: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/EchoLearnTests
+1: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+1: Test timeout computed to be: 1500
+1: Echo 31ms 0.5: learned 31ms 0.522299 confidence 0.975
+1: Held-out improvement 25.6087 dB
+1: Echo 65ms 0.5: learned 65ms 0.494927 confidence 0.9
+1: Held-out improvement 38.6211 dB
+1: Echo 31ms -0.35: learned 31ms -0.340385 confidence 0.95
+1: Held-out improvement 30.6792 dB
+1: Echo 7ms 0.5: learned 0ms 0 confidence 0
+1: Held vowel proxy 55 Hz: 0ms confidence 0
+1: Held vowel proxy 110 Hz: 0ms confidence 0
+1: Held vowel proxy 220 Hz: 0ms confidence 0
+1: PASS 26799 echo learning checks
+1/9 Test #1: EchoLearn ........................   Passed    2.36 sec
+test 2
+    Start 2: DereverbIntegration
+
+2: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DereverbIntegrationTests
+2: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+2: Test timeout computed to be: 1500
+2: PASS 3818605 feedback integration checks
+2/9 Test #2: DereverbIntegration ..............   Passed    1.11 sec
+test 3
+    Start 3: Sustain
+
+3: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/SustainTests
+3: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+3: Test timeout computed to be: 1500
+3: PASS 26248886 sustain checks
+3/9 Test #3: Sustain ..........................   Passed    0.65 sec
+test 4
+    Start 4: DeesserReference
+
+4: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DeesserReferenceTests
+4: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+4: Test timeout computed to be: 1500
+4: PASS 31271184 original-reference comparisons; maximum float difference=0
+4/9 Test #4: DeesserReference .................   Passed    2.66 sec
+test 5
+    Start 5: Broadcast
+
+5: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/BroadcastTests
+5: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+5: Test timeout computed to be: 1500
+5: v1.0 OFF (CLEAN/DYNAMICS 0) maximum double difference=0
+5: Phrase lift=3.5771dB; established-pause maximum gain=0dB
+5: Stationary fan maximum gain=0dB
+5: Deeply attenuated periodic tail maximum gain=0dB
+5: Measured shaped full/body peaks 0.320722/0.3582 fast 1.3652
+5: Two-stage vs body-only shaped peak=-0.959948dB; fast maximum=1.3652dB
+5: Mode-switch residual maximum per-sample change=0.000794324
+5: PASS 5030690 Broadcast checks
+5/9 Test #5: Broadcast ........................   Passed    2.97 sec
+test 6
+    Start 6: Release12
+
+6: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/Release12Tests
+6: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+6: Test timeout computed to be: 1500
+6: PASS 641358 Stromvoice 1.2 checks
+6/9 Test #6: Release12 ........................   Passed    3.26 sec
+test 7
+    Start 7: DSP
+
+7: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/DSPTests
+7: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+7: Test timeout computed to be: 1500
+7: Low cut 20/1000 Hz: -52.2575 dB
+7: Expander quiet attenuation: -30 dB
+7: Compressor net at -3.74 dBFS peak: -18.1333 dB
+7: De-esser 6.8kHz maximum reduction: 9.11657 dB
+7: Burst response: comp first/last attack=18.1046/18.9077 dB; exp at 50/500ms=0/29.8539 dB; comp after 1s=0.199164 dB
+7: Macro 0: enhance2.8k=0 dB, ratio=1, clean=0 dB
+7: Macro 25: enhance2.8k=0.647886 dB, ratio=1.87505, clean=-9.89631 dB
+7: Macro 50: enhance2.8k=1.16767 dB, ratio=2.75011, clean=-17.2305 dB
+7: Macro 75: enhance2.8k=1.64786 dB, ratio=3.62506, clean=-23.8325 dB
+7: Macro 100: enhance2.8k=2.10388 dB, ratio=4.5, clean=-30 dB
+7: Synthetic speech learn status: 2
+7: Stereo 26.77s DSP + worker FFT + synthetic generator wall time: 1.38931 s
+7: PASS 429837 checks
+7/9 Test #7: DSP ..............................   Passed    7.75 sec
+test 8
+    Start 8: Processor
+
+8: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/ProcessorTests_artefacts/Release/ProcessorTests "/home/runner/work/Stromvoice-vst/Stromvoice-vst/build/calibration-fixture.bin"
+8: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+8: Test timeout computed to be: 1500
+8: PASS 388 processor/GUI checks
+8/9 Test #8: Processor ........................   Passed    6.66 sec
+test 9
+    Start 9: NativeVST3
+
+9: Test command: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build/VST3Tests_artefacts/Release/VST3Tests "/home/runner/work/Stromvoice-vst/Stromvoice-vst/build/Stromvoice_artefacts/Release/VST3/Stromvoice.vst3/Contents/x86_64-linux/../.." "/home/runner/work/Stromvoice-vst/Stromvoice-vst/build/calibration-fixture.bin"
+9: Working Directory: /home/runner/work/Stromvoice-vst/Stromvoice-vst/build
+9: Test timeout computed to be: 1500
+9: Native VST3 enhance gain at 2.8kHz: 2.1039 dB; compression net: -10.1843 dB
+9: Native VST3 calibrated/factory dynamics50 difference: 1.41925 dB; measured learned compressor threshold -27.5634 dBFS
+9: Native VST3 threshold effect after removing known static makeup: -0.358703 dB
+9: Native VST3 effect of 10 dB lower learned thresholds: -6.3594 dB
+9: PASS 533203 native VST3 wrapper checks
+9/9 Test #9: NativeVST3 .......................   Passed    0.80 sec
+
+100% tests passed out of 9
+
+Total Test time (real) =  28.35 sec

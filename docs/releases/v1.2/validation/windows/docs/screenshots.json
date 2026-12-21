@@ -1,0 +1,12 @@
+{
+  "version": "1.2.0",
+  "images": [
+    "Stromvoice-v1.2-75.png",
+    "Stromvoice-v1.2-100.png",
+    "Stromvoice-v1.2-125.png",
+    "Stromvoice-v1.2-150.png",
+    "Stromvoice-v1.2-200.png"
+  ],
+  "hidpi": "Stromvoice-v1.2-100-HiDPI.png",
+  "signal": "synthetic modulated harmonic speech surrogate; no human listening test"
+}

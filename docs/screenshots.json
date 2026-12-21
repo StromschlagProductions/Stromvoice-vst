@@ -1,12 +1,50 @@
 {
-  "version": "0.8.0",
+  "product": "Stromvoice",
+  "version": "1.2.0",
+  "source_commit": "80c52f1a0c47b37ea1bd93a475e673850cccefef",
+  "capture": "actual native Windows x64 JUCE editor",
   "images": [
-    "Stromvoice-0.8-DEV-75.png",
-    "Stromvoice-0.8-DEV-100.png",
-    "Stromvoice-0.8-DEV-125.png",
-    "Stromvoice-0.8-DEV-150.png",
-    "Stromvoice-0.8-DEV-200.png"
-  ],
-  "hidpi": "Stromvoice-0.8-DEV-100-HiDPI.png",
-  "signal": "synthetic modulated harmonic speech surrogate; no human listening test"
+    {
+      "file": "Stromvoice-v1.2-75.png",
+      "sha256": "4b099642a889fac247eed8515227da73862458b86700e0563082a2d68588f1cb",
+      "width": 495,
+      "height": 593
+    },
+    {
+      "file": "Stromvoice-v1.2-100.png",
+      "sha256": "68bb396adc4660000a9828f78482bc54fcf914a0bcfcfa54fe4de698b4b426d5",
+      "width": 660,
+      "height": 790
+    },
+    {
+      "file": "Stromvoice-v1.2-125.png",
+      "sha256": "dd3c993f241c8a0560f53ad009e8e09744e8b11d0296989b546cb7440bb4d120",
+      "width": 825,
+      "height": 988
+    },
+    {
+      "file": "Stromvoice-v1.2-150.png",
+      "sha256": "a661e242ac072d8c2c8330acd0492da9a327123c91d85b22c22832083e15e21e",
+      "width": 990,
+      "height": 1185
+    },
+    {
+      "file": "Stromvoice-v1.2-200.png",
+      "sha256": "8ca7e7960203748fcc7c9beedd7622869020df4fc5ce6f123649cbe54b9dda21",
+      "width": 1320,
+      "height": 1580
+    },
+    {
+      "file": "Stromvoice-v1.2-100-HiDPI.png",
+      "sha256": "e5c1deb89c73fef6a7621d88da9643705d64ef91fcf084e3df7571fc7129863d",
+      "width": 1320,
+      "height": 1580
+    },
+    {
+      "file": "Stromvoice-v1.2-100-OFF.png",
+      "sha256": "190fc25491b8ef71b305ab15e055450870c9e6abaf250dfbd44ac7c77543b908",
+      "width": 660,
+      "height": 790
+    }
+  ]
 }
